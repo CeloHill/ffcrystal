@@ -1,0 +1,139 @@
+<?php
+
+namespace App\Http\Controllers\API\games;
+
+use App\Http\Controllers\Controller;
+use App\GamesSummons;
+use App\Games;
+use App\GamesSummonsLevel;
+use App\GamesElements;
+use App\GamesSummonsSkills;
+use App\GamesSummonsSkillsStarters;
+use App\Http\Controllers\API\ListagemController;
+use App\Http\Controllers\API\FormController;
+
+class GamesSummonsController extends Controller
+{
+    public function index(){
+        $table       = 'games_summons';
+        $filtro      = request('filter');
+        $campos      = ['games_summons.id', 'games.title as game', 'games_id', 'games_elements_id', 'name', 'description', 'img_mini', 'img_list', 'img_profile', 'acquire', 'order', 'games_summons.active'];
+        $leftJoin    = [['games', 'games_id', '=', 'games.id']];
+
+        $games   = new Games();
+        $listagem = new ListagemController($table);
+        $listagem->setFields    ($campos);
+        $listagem->setLeftJoin      ($leftJoin);
+        $listagem->setListFields('id', 'Id', 'id', true, '6%');
+        $listagem->setListFields('name', 'Summon', 'name', true, false, false, false, 'main-data');
+        $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $games->getForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
+        $listagem->setListFields('order', 'Ordem', 'order', true, '120px');
+        $listagem->setListFields('active', 'Ativo', 'active', true, '120px');
+        
+        if(!empty($filtro)){
+            $where = [];
+            if(isset($filtro['search'])){
+                $where['search'] = [
+                                    ['where'    => [$table . '.name', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => ['games.title', 'LIKE', $filtro['search'] . '%']],
+                                ];
+            }
+            if(isset($filtro['game'])){
+                $where['game'] = ['where' => ['games_id', '=', $filtro['game']]];
+            }
+            $listagem->setWhere($where);
+        }
+
+        $retorno  = $listagem->listagem(request('page'), request('pageSize'), request('orderBy'), request('order'));
+        return response()->json($retorno);
+    }
+    
+    public function form($id = 0)
+    {
+        $mTable     = new GamesSummons();
+        $table      = $mTable->getTable();
+
+        $game            = new Games();
+        $elemento        = new GamesElements();
+        $summonsSkills   = new GamesSummonsSkills();
+        $summonsLevel    = new GamesSummonsLevel();
+        $summonsSkillsS  = new GamesSummonsSkillsStarters();
+        $formulario      = new FormController();
+
+        $infoLvl           = $summonsLevel->getBySummon($id);
+        $formulario->builder(true);
+        
+        $info = $formulario->getFieldsTable($id, $table, $mTable);
+
+        $formulario->setFields($table.'.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 4, true);
+        $formulario->setSource('api/games/autocomplete');
+        $formulario->setFields($table.'.name', 'Nome', 'text', $info->name, 4, true);
+        $formulario->setFields($table.'.games_elements_id', 'Elemento', 'select', $elemento->getByIdForTable($info->games_elements_id), 4);
+        $formulario->setSource('api/gamesElements/autocomplete');
+        $formulario->createRow();  
+        $formulario->setFields($table.'.description', 'Descrição', 'editor', $info->description, 6);
+        $formulario->setHeight(200);
+        $formulario->setFields($table.'.acquire', 'Como Obter', 'editor', $info->acquire, 6);
+        $formulario->setHeight(200);
+        $formulario->createRow();  
+        $formulario->setFields($table.'.img_mini', 'Mini', 'files', [$info->img_mini], 4);
+        $formulario->setMax(1);
+        $formulario->setFields($table.'.img_list', 'Lista', 'files', [$info->img_list], 4);
+        $formulario->setMax(1);
+        $formulario->setFields($table.'.img_profile', 'Profile', 'files', [$info->img_profile], 4);
+        $formulario->setMax(1);
+        $formulario->createRow();
+        $formulario->setFields('games_summons_skills.games_skills_id', 'Habilidades', 'multiple', $summonsSkills->getBySummon($info->id), 12);
+        $formulario->setSource('api/gamesSkills/autocomplete');
+        $formulario->createRow();
+        $formulario->setFields('games_summons_skills_starters.games_skills_id', 'Habilidades Iniciais Completas', 'multiple', $summonsSkillsS->getBySummon($info->id), 12);
+        $formulario->setSource('api/gamesSkills/autocomplete');
+        $formulario->createRow();
+        $formulario->setFields($table.'.order', 'Ordem', 'text', $info->order, 2, true);
+        $formulario->createRow();
+        $formulario->setFields($table.'.active', '', 'bool', $info->active, 12);
+        $formulario->setWidth(90);
+        $formulario->createRow();
+
+        $formulario->createPanel('Summon');
+        $sub = 0;
+        for ($x = 0; $x <= 10; $x++) {
+            $formulario->setFields('games_summons_level.level[' . $x . ']', 'Level', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->level : ''), 1);
+            $formulario->setFields('games_summons_level.hp[' . $x . ']', 'HP', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->hp : ''), 1);
+            $formulario->setFields('games_summons_level.str[' . $x . ']', 'STR', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->str : ''), 1);
+            $formulario->createGroupRow();
+
+            if($x === 0){
+                $formulario->createGroup('Level 1 - 9');
+            }else{
+                if(($x * 10) == 100){
+                    $formulario->createGroup('Level 100');
+                }else{
+                    $formulario->createGroup('Level ' . ($x * 10) . ' - ' . (($x * 10) + 9));
+                }
+            }
+            if(isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level > 1 && $infoLvl[$x - $sub]->level > ($x*10))){
+                $sub++;
+            }
+        }
+        $formulario->createPanel('Status por Level');
+        $formulario->afterSave('Games', 'autoUpdate', $info->games_id);
+        
+        return response()->json($formulario->getJson());
+    }
+
+
+    
+    public function getForAutocomplete()
+    {
+        $model = new GamesSummons();
+        $games = $model->getForAutocomplete(request('query'));
+        $retorno = [];
+        foreach ($games as $game) {
+            $retorno[] = array('code' => $game->code, 'label' => $game->label);
+        }
+
+        return response()->json($retorno);
+    }
+
+}

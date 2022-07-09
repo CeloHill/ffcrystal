@@ -1,0 +1,437 @@
+<?php
+
+namespace App\Http\Controllers\API\games;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Games;
+use App\GamesConsoles;
+use App\GamesTypes;
+use App\GamesCompanies;
+use App\GamesStatus;
+use App\GamesRegions;
+use App\GamesCategories;
+use App\GamesReleaseDates;
+use App\GamesSeries;
+use App\GamesLinks;
+use App\GamesBoxes;
+use App\GamesParents;
+use App\GamesMainBoxes;
+use App\GamesReleaseDatesConsoles;
+use App\Http\Controllers\API\ListagemController;
+use App\Http\Controllers\API\FormController;
+
+class GamesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {   
+        // DB::enableQueryLog();
+        $table       = 'games';
+        $filtro      = request('filter');
+        $campos      = ['games.id', 'games_consoles.title as console', 'games_series.title as serie', 'games.games_series_id', 'games.games_categories_id', 'games.title', 'games.alternative_titles', 'games.url', 'games.active', 'games.views'];
+        $left_join   = [['games_series', 'games_series.id', '=', 'games.games_series_id']];
+        $join        = [['games_categories_list', 'games_categories_list.games_id', '=', 'games.id'], ['games_categories', 'games_categories.id', '=', 'games_categories_list.games_categories_id'], ['games_consoles_list', 'games_consoles_list.games_id', '=', 'games.id'], ['games_consoles', 'games_consoles.id', '=', 'games_consoles_list.games_consoles_id']];
+
+        $consoles    = new GamesConsoles();
+        $categorias  = new GamesCategories();
+        $series      = new GamesSeries();        
+        $listagem    = new ListagemController($table);        
+        $listagem->setFields    ($campos);
+        $listagem->setLeftJoin  ($left_join);
+        $listagem->setJoin      ($join);
+        $listagem->setGroup     ($table . '.id');
+        $listagem->setListFields('id', 'Id', 'id', true, '6%');
+        $listagem->setListFields('title', 'Game', ['title', 'alternative_titles'], true, false, false, false, 'main-data');
+        $listagem->setListFields('plataforma', 'Plataformas', ['controller' => 'App\Http\Controllers\API\games\GamesConsolesController', 'method' => 'getPlataforma', 'var' => 'id'], true, '210px', ['list' => $consoles->getConsolesForTable(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
+        $listagem->setListFields('category', 'Categoria', ['controller' => 'App\Http\Controllers\API\games\GamesCategoriesController', 'method' => 'getCategory', 'var' => 'id'], true, '210px', ['list' => $categorias->getCategoriesForTable(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
+        $listagem->setListFields('serie', 'Seriado', 'serie', true, '210px', ['list' => $series->getSeriesForTable(), 'type' => 'select', 'value' => ''], ['serie' => 'games_series_id']);
+        $listagem->setListFields('views', 'Views', 'views', true, '110px');
+        $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
+        
+        if(!empty($filtro)){
+            $where = [];
+            if(isset($filtro['search'])){
+                $where['search'] = [
+                                    ['where'    => [$table . '.title', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => [$table . '.alternative_titles', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => ['games_series.title', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => ['games_categories.title', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => ['games_consoles.title', 'LIKE', $filtro['search'] . '%']],
+                                ];
+            }
+            if(isset($filtro['category'])){
+                $where['category'] = ['where' => ['games_categories_list.games_categories_id', '=', $filtro['category']]];
+            }
+            if(isset($filtro['plataforma'])){
+                $where['plataforma'] = ['where' => ['games_consoles_list.games_consoles_id', '=',$filtro['plataforma']]];
+            }
+            if(isset($filtro['serie'])){
+                $where['serie'] = ['where' => ['games.games_series_id', '=', $filtro['serie']]];
+            }
+            $listagem->setWhere($where);
+        }
+
+
+        $retorno  = $listagem->listagem(request('page'), request('pageSize'), request('orderBy'), request('order'));
+        // $queries = DB::getQueryLog();
+        // return dd($queries);
+        return response()->json($retorno);
+    }
+
+    public function getForAutocomplete()
+    {
+        $model = new Games();
+        $games = $model->getForAutocomplete(request('query'));
+        $retorno = [];
+        foreach ($games as $game) {
+            $retorno[] = array('code' => $game->code, 'label' => $game->label, 'img' => $game->img);
+        }
+
+        return response()->json($retorno);
+    }
+
+    public function checkConsole($consoles, $console){
+        $retorno = false;
+
+        if(!empty($consoles)){
+            foreach($consoles as $p){
+                if($console === $p->code){
+                    $retorno = true;
+                }
+            }
+        }
+
+        return $retorno;
+    }
+
+    public function checkRegion($regions, $region){
+        //process based on regions selected on game
+
+        $retorno = false;
+        if(!empty($regions)){
+            foreach($regions as $r){
+                if($region === $r->code){
+                    $retorno = true;
+                }
+            }
+        }
+        return $retorno;
+
+    }
+
+    public function processReleaseDate($game)
+    {
+
+        $releaseDates  = new GamesReleaseDates();
+
+        $dates = $releaseDates->getReleaseDatesByGame($game);
+        $retorno = [];
+        if(!empty($dates)){
+            foreach($dates as $date){
+                $retorno[$date->games_regions_id][] = ['id' => $date->id, 'release_date' => $date->release_date, 'games_regions_id' => $date->games_regions_id, 'title' => $date->title, 'abreviation' => $date->abreviation];
+            }
+            
+            return $retorno;
+        }else{
+            return false;
+        }
+    }
+
+    public function getReleaseDatesConsolesByGame($id, $release_date = null)
+    {
+        $model = new GamesReleaseDatesConsoles();
+        $listas = $model->getReleaseDatesConsoleByGame($id, $release_date);
+        $retorno = [];
+        
+        if(!is_null($listas)){
+            if(!$listas->isEmpty()){
+                foreach($listas as $lista){
+                    $retorno[$lista->games_regions_id][] = ['code' => $lista->code, 'label' =>$lista->label];
+                }
+            }
+        }
+        return $retorno;
+    }
+
+    public function getBoxesGames($id, $region)
+    {
+        $lista      = new GamesBoxes();
+        $lista_main = new GamesMainBoxes();
+        $boxes      = $lista->getBoxesGames($id);
+        $main_boxes = $lista_main->getBoxesGames($id, null, $region);
+        $retorno = [];
+
+        foreach($main_boxes as $box){
+            $retorno['main'][$box->games_consoles_id] = $box->files_id;
+        }
+
+        foreach($boxes as $box){
+            $retorno[$box->games_consoles_id][] = $box->files_id;
+        }
+
+        return $retorno;
+
+    }
+    
+    //TODO: OTIMIZAR A QUANTIDADE DE CONSULTAS AO DB
+    public function form($id = 0)
+    {
+        $Region        = new GamesRegions();
+        $Status        = new GamesStatus();
+        $Series        = new GamesSeries();
+        $consoles      = new GamesConsoles();
+        $categorias    = new GamesCategories();
+        $Types         = new GamesTypes();
+        $Companies     = new GamesCompanies();
+        $Links         = new GamesLinks();
+        $Boxes         = new GamesBoxes();
+        $parents       = new GamesParents();
+
+        $regioes = $Region->getRegions();
+        $releaseDates = $this->processReleaseDate($id);
+        // return response()->json($releaseDates);
+        if($id > 0){
+            $games = new Games();
+            $info             = $games->getData($id);
+            $info->categories = $categorias->getCategoriesByGame($id);
+            $info->type       = $Types->getTypesById($info->games_types_id);
+            $info->consoles   = $consoles->getConsolesByGame($id);
+            $info->regions    = $Region->getRegionsByGame($id);
+            $info->producers  = $Companies->getProducersByGame($id);
+            $info->links      = $Links->getLinks($id);
+            $info->parent     = $games->getData($info->games_parent_id);
+            $info->serie      = $Series->getSerieByGame($id);
+            $info->status     = $Status->getStatusByGame($id);
+            $info->parents    = $parents->getParentsByGame($id);
+            // $info->publishers = $Region->getProducersByGame($id);
+            // print_r($info->type); die();
+        }else{
+            $info = (object)[
+                "title" => '',
+                "alternative_titles" => '',
+                "url" => '',
+                "sinopse" => '',
+                "features" => '',
+                "players" => '',
+                "categories" => '',
+                "type" => '',
+                "consoles" => '',
+                "regions" => '',
+                "producers" => '',
+                "links" => '',
+                "games_series_id" => 0,
+                "serie" => '',
+                "parent" => '',
+                "parents" => '',
+                "games_parent_id" => '',
+                "main_art" => '',
+                "poster" => '',
+                "img_top" => '',
+                "status" => '',
+                "active" => 1,
+            ];
+        }
+
+        $formulario = new FormController();
+        $formulario->builder(true,2);
+
+        $formulario->setFields('games.title', 'Título', 'text', $info->title, 4, true);
+        $formulario->setMaxLength(250);
+        // $formulario->setAppend('button', '', false, 'fas fa-plus');
+        $formulario->setFields('games.alternative_titles', 'Título Alternativos', 'text', $info->alternative_titles, 4);
+        $formulario->setHint("Nomes em outros países, diferentes do original e abreviações.");
+        $formulario->setFields('games.url', 'URL', 'text', $info->url, 4);
+        $formulario->setHint("Antigo MAQ usado na versão anterior da Nibel.");
+        $formulario->setMask("NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN");
+        $formulario->createRow();
+
+        $formulario->setFields('games_categories_list.games_categories_id', 'Categoria', 'multiple', $info->categories, 4, true);
+        $formulario->setList($categorias->getCategoriesForTable());
+        $formulario->setMicropanel('games_categories');
+        $formulario->setFields('games.games_types_id', 'Tipo', 'select', $info->type, 4, true);
+        $formulario->setOnChange('HabilitaGamesParentId');
+        $formulario->setList($Types->getTypes());
+        $formulario->setFields('games_parents.games_parent_id', 'Game Pai', 'multiple', $info->parents, 4, false);
+        $formulario->setSource('api/games/autocomplete');
+        $formulario->createRow();
+
+        $formulario->setFields('games.sinopse', 'Sinopse', 'editor', $info->sinopse, 12, true);
+        $formulario->createRow();
+
+        $formulario->setFields('games_consoles_list.games_consoles_id', 'Consoles', 'multiple', $info->consoles, 6, true);
+        $formulario->setList($consoles->getConsolesForTable());
+        $formulario->setDisabled(false);
+        $formulario->setOnChange('ConsoleListasECapas');
+
+        $formulario->setFields('games_regions_list.games_regions_id', 'Regiões', 'multiple', $info->regions, 6, true);
+        $formulario->setList($Region->getRegions());
+        $formulario->setOnChange('HabilitaGrupoVisilibilidade');
+        $formulario->createRow();
+
+        $formulario->setFields('games_companies_producers.games_companies_id', 'Produtores', 'multiple', $info->producers, 6, true);
+        $formulario->setSource("api/gamesCompanies/autocomplete");
+        $formulario->setSearchable(true);
+        $formulario->setMicropanel('games_companies');
+        $formulario->setFields('games.poster', 'Poster', 'files', [$info->poster], 6);
+        if($id > 0){
+            $formulario->setPath('/games/artes/' . $id . '/');    
+        }else{
+            $formulario->setPath('/games/artes/{id}/');  
+        }
+        $formulario->setHint("A imagem precisa ter pelo menos 400x555 pixels.");
+        $formulario->setMax(1);
+        $formulario->createRow();
+        $formulario->setFields('games.main_art', 'Logo', 'files', [$info->main_art], 6);
+        if($id > 0){
+            $formulario->setPath('/games/artes/' . $id . '/');    
+        }else{
+            $formulario->setPath('/games/artes/{id}/');  
+        }
+        // $formulario->setAspectRatio(200, 250);
+        $formulario->setHint("A imagem precisa ter pelo menos 400x400 pixels.");
+        $formulario->setMax(1);
+
+        $formulario->setFields('games.img_top', 'Imagem Topo', 'files', [$info->img_top], 6);
+        $formulario->setPath('/games/topo/');
+        $formulario->setAspectRatio(1920, 600);
+        $formulario->setHint("A imagem precisa ter pelo menos 1920x600 pixels.");
+        $formulario->setMax(1);
+        $formulario->createRow();
+
+        $formulario->setFields('games.games_status_id', 'Status', 'select', $info->status, 2);
+        $formulario->setList($Status->getStatus());
+
+        $formulario->setFields('games.games_series_id', 'Série', 'select', $info->serie, 4);
+        $formulario->setSearchable(true);
+        $formulario->setSource("api/gamesSeries/autocomplete");
+        $formulario->setMicropanel('games_series');
+
+        $formulario->setFields('games.features', 'Características', 'text', $info->features, 6);
+        $formulario->createRow();
+
+        $formulario->setFields('games.active', '', 'bool', $info->active, 12);
+        $formulario->setWidth(90);
+        $formulario->createRow();
+      
+        $formulario->createPanel('Informações Básicas');
+
+        $regionConsoles = $this->getReleaseDatesConsolesByGame($id);
+        foreach($regioes as $r){
+            if((isset($releaseDates[$r['code']]))){
+                foreach($releaseDates[$r['code']] as $releaseDate){
+                    $regionConsoles = $this->getReleaseDatesConsolesByGame($id, $releaseDate['id']);
+                    $formulario->setFields('games_release_dates.release_date', 'Data de Lançamento', 'date', $releaseDate['release_date'], 3);
+                    $formulario->setFields('games_release_dates_consoles.games_consoles_id', 'Consoles no Lançamento', 'multiple', (isset($regionConsoles[$r['code']])) ? $regionConsoles[$r['code']] : '', 9);
+                    $formulario->setDisabled(false);
+                    $formulario->setList($consoles->getConsolesForTable());
+                    $formulario->setEK('games_release_dates_id', ['GamesReleaseDates', 'getLastId', null]);
+                    $formulario->createGroupRow();
+
+                    $formulario->setFields('games_companies_publishers.games_companies_id', 'Distribuidores', 'multiple', $Companies->getPublishersByGame($id, $r['code'], $releaseDate['id']), 12);
+                    $formulario->setSource("api/gamesCompanies/autocomplete");
+                    $formulario->setSearchable(true);
+                    $formulario->setEK('games_release_dates_id', ['GamesReleaseDates', 'getLastId', null]);
+                    $formulario->createGroupRow();
+                    $formulario->createGroup($r['label'], $r['code'], 'games_release_dates.games_regions_id', $this->checkRegion($info->regions, $r['code']));
+                }
+            }else{
+                $formulario->setFields('games_release_dates.release_date', 'Data de Lançamento', 'date', '', 3);
+                $formulario->setFields('games_release_dates_consoles.games_consoles_id', 'Consoles no Lançamento', 'multiple', (isset($regionConsoles[$r['code']])) ? $regionConsoles[$r['code']] : '', 9);
+                $formulario->setDisabled(false);
+                $formulario->setList($consoles->getConsolesForTable());
+                $formulario->setEK('games_release_dates_id', ['GamesReleaseDates', 'getLastId', null]);
+                $formulario->createGroupRow();
+
+                $formulario->setFields('games_companies_publishers.games_companies_id', 'Distribuidores', 'multiple', $Companies->getPublishersByGame($id, $r['code']), 12);
+                $formulario->setSource("api/gamesCompanies/autocomplete");
+                $formulario->setSearchable(true);
+                $formulario->setEK('games_release_dates_id', ['GamesReleaseDates', 'getLastId', null]);
+                $formulario->createGroupRow();
+                $formulario->createGroup($r['label'], $r['code'], 'games_release_dates.games_regions_id', $this->checkRegion($info->regions, $r['code']));
+
+            }
+        }
+
+        $formulario->createPanel('Localidade');
+
+        $plataformas = $consoles->getConsolesForTable();
+        // print_r($lista_boxes); 
+        // echo 'dm: ' . $lista_boxes['main'][14];
+        // die();
+        foreach($plataformas as $p){
+            $regCount = 0;
+            foreach($regioes as $r){
+                $lista_boxes = $this->getBoxesGames($id, $r['code']);
+                $formulario->setFields('games_main_boxes.files_id', 'Capa ' . $r['label'], 'files', isset($lista_boxes['main'][$p['code']]) ? [$lista_boxes['main'][$p['code']]] : '', 6);
+                $formulario->setMax(1);
+                if($id > 0){
+                    $formulario->setPath('/games/capas/' . $id . '/');    
+                }else{
+                    $formulario->setPath('/games/capas/{id}/');  
+                }
+                $formulario->setEK('games_regions_id', ['GamesRegions', 'getReturnId', $r['code']]);
+                if($regCount == 1){
+                    $formulario->createGroupRow();
+                    $regCount = 0;
+                }else{
+                    $regCount++;
+                }
+            }
+            $formulario->setFields('games_boxes.files_id', 'Outras Imagens da Capa', 'files', isset($lista_boxes[$p['code']]) ? $lista_boxes[$p['code']] : '', 6);
+            $formulario->setMax(30);
+            if($id > 0){
+                $formulario->setPath('/games/capas/' . $id . '/');    
+            }else{
+                $formulario->setPath('/games/capas/{id}/');  
+            }
+            $formulario->createGroupRow();
+
+            $formulario->createGroup($p['label'], $p['code'], 'games_boxes.games_consoles_id', $this->checkConsole($info->consoles, $p['code']));
+        }
+        $formulario->createPanel('Capas');
+
+        $formulario->setFields('games_links.website', 'Website Oficial', 'text', (isset($info->links['website'])) ? $info->links['website'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+
+        $formulario->setFields('games_links.steam', 'Steam', 'text', (isset($info->links['steam'])) ? $info->links['steam'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+
+        $formulario->setFields('games_links.epic', 'Epic Store', 'text', (isset($info->links['epic'])) ? $info->links['epic'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+        $formulario->createRow();
+
+        $formulario->setFields('games_links.apple_iphone', 'Apple Store (Iphone)', 'text', (isset($info->links['apple_iphone'])) ? $info->links['apple_iphone'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+
+        $formulario->setFields('games_links.apple_ipad', 'Apple Store (Ipad)', 'text', (isset($info->links['apple_ipad'])) ? $info->links['apple_ipad'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+
+        $formulario->setFields('games_links.android', 'Google Play', 'text', (isset($info->links['android'])) ? $info->links['android'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+        $formulario->createRow();
+        $formulario->createPanel('Sites');
+        $formulario->afterSave('Games', 'autoUpdate', $id);
+
+        return response()->json($formulario->getJson());
+    }
+
+    public function restaurar()
+    {
+        // SQL GAMES
+        // INSERT INTO nibel_api.games_characters_jobs (`id`, `title`, `title_eng`) SELECT id_game_personagem_job, gaj_nome, gaj_nome_original FROM gamers_cafe_oficial.game_personagem_job
+
+        // SQL GAMES SERIES
+        // INSERT INTO nibel_api.games_series (id, users_id, title, description, cover, logo) SELECT id_game_seriado, id_usuario_inclusao, gas_nome, gas_descricao, gas_capa, gas_logo FROM gamerscafeoficial.game_seriado
+
+        // SQL GAMES CATEGORIES
+        // INSERT INTO nibel_api.games_categories (id, games_categories_group_id, title) SELECT id_game_categoria, id_game_categoria_setor, cag_nome FROM gamerscafeoficial.game_categoria
+
+        // SQL GAMES CATEGORIES
+        // INSERT INTO nibel_api.games_categories (id, games_categories_group_id, title) SELECT id_game_categoria, id_game_categoria_setor, cag_nome FROM gamerscafeoficial.game_categoria
+    }
+}
