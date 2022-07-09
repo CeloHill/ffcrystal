@@ -1,0 +1,100 @@
+<?php
+
+namespace App;
+
+use App\Init\Init;
+
+class GamesSummons extends Init{
+
+    private $table = 'games_summons';
+
+    public function getList($game)
+    {
+        $summons   = $this->Db()->query("SELECT c.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as  img_list_url, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url
+                                            FROM $this->table c 
+                                            LEFT JOIN files as icon_f ON c.img_list = icon_f.id
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
+                                            WHERE games_id = $game 
+                                            ORDER BY `order` ASC");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getProfile($id)
+    {
+        $summons   = $this->Db()->query("SELECT c.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as img_profile_url
+                                            FROM $this->table c 
+                                            LEFT JOIN files as icon_f ON c.img_profile = icon_f.id
+                                            WHERE c.id = $id");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getStatusLevel($id)
+    {
+        $summons   = $this->Db()->query("SELECT s.*
+                                            FROM games_summons_level s
+                                            WHERE s.games_summons_id = $id");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getSkills($id)
+    {
+        $skills   = $this->Db()->query("SELECT s.*, IF((SELECT id FROM games_summons_skills_starters ss WHERE ss.games_skills_id = s.id AND ss.games_summons_id = $id), '<b>Completo!</b>', ap) as ap
+                                            FROM games_skills s, games_summons_skills sk
+                                            WHERE sk.games_summons_id = $id
+                                            AND sk.games_skills_id = s.id
+                                            ORDER BY s.id ASC");
+        $retorno  = $skills->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getCharactersCompatibility($id)
+    {
+        $summons   = $this->Db()->query("SELECT sc.*, c.name, c.id, c.id, c.img_mini, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as img_mini_url
+                                            FROM games_summons_compatibility sc,
+                                                 games_characters c
+                                            LEFT JOIN files as icon_f ON c.img_mini = icon_f.id
+                                            WHERE sc.games_summons_id = $id
+                                            AND sc.games_characters_id = c.id
+                                            ORDER BY compatibility DESC");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getMiniatura($game)
+    {
+        $summons   = $this->Db()->query("SELECT c.name, c.id, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url
+                                            FROM $this->table c 
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
+                                            WHERE games_id = $game 
+                                            ORDER BY `order` ASC");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getSummonCompatibilityByChar($char){
+        $summons   = $this->Db()->query("SELECT c.compatibility, s.name, s.img_mini, s.id, CONCAT ('" . $this->getSite('url_api') . "', f.folder, f.title) as img_mini_full_url FROM $this->table s, games_summons_compatibility c, files f WHERE f.id = s.img_mini AND s.id = c.games_summons_id AND c.games_characters_id = $char ORDER BY `compatibility` DESC");
+        $retorno   = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function countByGame($game){
+        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno[0]['total'];
+    }
+
+    public function getDataById($id, $fields = '')
+    {
+        if(empty($fields)){
+            $game    = $this->Db()->query("SELECT * FROM $this->table WHERE id = " . $id);
+        }else{
+            $game    = $this->Db()->query("SELECT $fields FROM $this->table WHERE id = " . $id);
+        }
+
+        $retorno = $game->fetchAll(\PDO::FETCH_ASSOC);    
+        return $retorno[0];
+    }
+}

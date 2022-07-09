@@ -1,0 +1,210 @@
+<?php
+namespace App\Controllers;
+
+use App\Init\Init;
+use App\Games;
+use App\Files;
+use App\SearchConsole;
+
+class GamesController extends Init
+{
+    private $game = [];
+
+    public function setGame($game)
+    {
+        $this->game = $game;
+    }
+
+    public function getGame()
+    {
+        return $this->game;
+    }
+
+    public function  search($filter, $type = null)
+    {
+        $_page = '';
+
+        if(isset($_SERVER['HTTP_REFERER'])) {
+            $_page = $_SERVER['HTTP_REFERER'];
+        }elseif(isset($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            $_page = $_SERVER['HTTP_X_FORWARDED_FOR'];
+        }
+
+        $games = new Games();
+        $lista = $games->search(is_Array($filter) ? $filter['q'] : $filter, $type);
+
+        $search = new SearchConsole();
+        $search->search(is_Array($filter) ? $filter['q'] : $filter, $_page);
+
+        return $lista;
+    }
+
+    public function gamesBuildList($query = null)
+    {
+        $games = new Games();
+        $lista = $games->getList($query);
+        $corpoLista    = $this->view('games/games-lista-block', compact('lista', 'games'));
+        $retorno['html'] = $corpoLista;
+        $retorno['count']['total'] = $lista['total'];
+        return $retorno;
+    }
+
+    public function reviewsBuildList($query = null)
+    {
+        $games           = new Games();
+        $lista           = $games->getReviews($query);
+        $corpoLista      = $this->view('games/analises-lista-block', compact('lista', 'games'));
+        $retorno['html'] = $corpoLista;
+        $retorno['count']['total'] = $lista['total'];
+        return $retorno;
+    }
+
+    public function charactersBuildList($query = null, $pageSize = 20)
+    {
+        $games           = new Games();
+        $lista           = $games->getCharacters($query, $pageSize);
+        $corpoLista      = $this->view('games/personagens-lista-block', compact('lista', 'games'));
+        $retorno['html'] = $corpoLista;
+        $retorno['count']['total'] = $lista['total'];
+        return $retorno;
+    }
+
+    public function reviews()
+    {
+        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Análises');
+        $this->setSite('descricao', 'Lista das nossas análises dos games da série Final Fantasy. Conheça nossa opinião sobre cada um deles.');
+        $this->setSite('keywords', 'final fantasy, guides, análises, reviews, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
+
+        $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url')  . 'games/']);
+        $this->setBreadcrumbs(['title'=>'Análises', 'url'=>$this->getSite('url')  . 'games/analises/']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+
+        $games                 = new Games();
+        $series                = $games->getSeries();
+        $plataformas_lista     = $games->getConsolesList();
+        $desenvolvedores_lista = $games->getCompanyByType('desenvolvedores');
+        $publicadores_lista    = $games->getCompanyByType('publicadores');
+        $categorias_lista      = $games->getCategoriesList();
+        $serie_titulo          = '';
+        $_short                = '';
+
+        if(defined('SERIE')){
+            $serie_titulo = $games->getSerieById(SERIE)['title'];
+        }
+
+        if(defined('PLATAFORMA')){
+            $serie_titulo = $games->getConsoleById(PLATAFORMA)['title'];
+            $_short =  $games->getConsoleById(PLATAFORMA)['short_title'];
+        }
+
+        $corpoListaBlock = $this->reviewsBuildList();
+        // print_r($corpoListaBlock); die();
+        $corpoLista      = $this->view('games/analises-lista', compact('categorias_lista', 'publicadores_lista', 'desenvolvedores_lista', 'corpoListaBlock', 'games', 'series', 'serie_titulo', '_short', 'plataformas_lista'));
+        $body['site']    = $this->getSite(true);
+        $body['html']    = $this->view('games/corpo-lista', compact('corpoLista'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
+
+    public function characters()
+    {
+        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Personagens');
+        $this->setSite('descricao', 'Lista e todos os personagens da série Final Fantasy com seus perfils, armas, habilidades, tamanho entre outros atributos.');
+        $this->setSite('keywords', 'final fantasy, guides, characters, personagens, final fantasy characters, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
+
+        $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url')  . 'games/']);
+        $this->setBreadcrumbs(['title'=>'Personagens', 'url'=>$this->getSite('url')  . 'games/personagens/']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+
+        $games                 = new Games();
+        $series                = $games->getSeries();
+        $plataformas_lista     = $games->getConsolesList();
+        $desenvolvedores_lista = $games->getCompanyByType('desenvolvedores');
+        $publicadores_lista    = $games->getCompanyByType('publicadores');
+        $categorias_lista      = $games->getCategoriesList();
+        $serie_titulo          = '';
+        $_short                = '';
+
+        if(defined('SERIE')){
+            $serie_titulo = $games->getSerieById(SERIE)['title'];
+        }
+
+        if(defined('PLATAFORMA')){
+            $serie_titulo = $games->getConsoleById(PLATAFORMA)['title'];
+            $_short =  $games->getConsoleById(PLATAFORMA)['short_title'];
+        }
+
+        $corpoListaBlock = $this->charactersBuildList();
+        // print_r($corpoListaBlock); die();
+        $corpoLista      = $this->view('games/personagens-lista', compact('categorias_lista', 'publicadores_lista', 'desenvolvedores_lista', 'corpoListaBlock', 'games', 'series', 'serie_titulo', '_short', 'plataformas_lista'));
+        $body['site']    = $this->getSite(true);
+        $body['html']    = $this->view('games/corpo-lista', compact('corpoLista'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
+
+    public function index()
+    {
+        $this->setSite('titulo', 'Final Fantasy Crystal - Games');
+        $this->setSite('descricao', 'Lista completa dos games da série Final Fantasy');
+        $this->setSite('keywords', 'final fantasy, guides, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
+        $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+
+        $games = new Games();
+        $lista = $games->getList();
+        $series = $games->getSeries();
+        $lancamentos  = $games->getGamesNextReleases();
+        $plataformas_lista = $games->getConsolesList();
+        $desenvolvedores_lista = $games->getCompanyByType('desenvolvedores');
+        $publicadores_lista = $games->getCompanyByType('publicadores');
+        $categorias_lista = $games->getCategoriesList();
+        $serie_titulo = '';
+        $_short = '';
+        if(defined('SERIE')){
+            $serie_titulo = (isset($games->getSerieById(SERIE)['title'])) ? $games->getSerieById(SERIE)['title'] : '';
+            $this->setSite('titulo', 'Final Fantasy Crystal - Games - Série - ' . $serie_titulo);
+            $this->setSite('descricao', 'Lista de games da série ' . $serie_titulo );    
+        }
+        if(defined('PLATAFORMA')){
+            $serie_titulo = $games->getConsoleById(PLATAFORMA)['title'];
+            $_short =  $games->getConsoleById(PLATAFORMA)['short_title'];
+            $this->setSite('titulo', 'Final Fantasy Crystal - Games - ' . $serie_titulo);
+            $this->setSite('descricao', 'Lista de games lançados para ' . $serie_titulo );    
+        }
+        
+        if(defined('DESENVOLVEDOR')){
+            $serie_titulo = $games->getCompanyById(DESENVOLVEDOR)['title'];
+            $this->setSite('titulo', 'Final Fantasy Crystal - Games desenvolvidos por ' . $serie_titulo);
+            $this->setSite('descricao', 'Lista de games desenvolvidos por ' . $serie_titulo );    
+        }
+
+        if(defined('PUBLICADOR')){
+            $serie_titulo = $games->getCompanyById(PUBLICADOR)['title'];
+            $this->setSite('titulo', 'Final Fantasy Crystal - Games publicados por ' . $serie_titulo);
+            $this->setSite('descricao', 'Lista de games publicados por ' . $serie_titulo );    
+        }
+
+        if(defined('CATEGORIA')){
+            $serie_titulo = $games->getCategoryById(CATEGORIA)['title'];
+            $this->setSite('titulo', 'Final Fantasy Crystal - Games - ' . $serie_titulo);
+            $this->setSite('descricao', 'Lista de games da categoria ' . $serie_titulo );    
+        }
+
+        $corpoListaBlock = $this->gamesBuildList();
+
+        $corpoLista    = $this->view('games/games-lista', compact('categorias_lista', 'publicadores_lista', 'desenvolvedores_lista', 'lista', 'lancamentos', 'corpoListaBlock', 'games', 'series', 'serie_titulo', '_short', 'plataformas_lista'));
+        $body['site']  = $this->getSite(true);
+        $body['html']  = $this->view('games/corpo-lista', compact('corpoLista'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
+
+
+}

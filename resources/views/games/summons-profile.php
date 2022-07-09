@@ -1,0 +1,296 @@
+<section class="sec-principal corpo-conteudo">
+    <div class="container">
+        <div class="row">
+            <section class="col-md-8 col-principal">
+                <h3 class="margin-neutro">
+                    <?=$profile['name']?>
+                    <span class="subtitulo"></span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12 text-format">
+                        <img alt="<?=$profile['name']?>" class="float-right summon-profile" src="<?=$profile['img_profile_url']?>">
+                        <?=$profile['description']?>
+                        <div class="subtitulo-materia">Onde Encontrar</div>
+                        <?=$profile['acquire']?>
+                    </div>
+                </div>
+                <?php if(count($status) > 0){?>
+                <h3>
+                    Level e Status
+                    <span class="subtitulo">Status separados por level de <?=$profile['name']?>.</span>
+                </h3>
+                <div class="row" style="padding-left: 10px; padding-right:10px">
+                    <?php foreach($status as $stat){?>
+                        <div class="col-lg" style="padding: 0;">   
+                            <div class="container proto-table">
+                                <div class="bloco-tr row">
+                                    <div class="bloco-td destaque col-lg">
+                                        <div class="header">Level</div>
+                                        <div class="conteudo">
+                                            <?=$stat['level']?>
+                                        </div>
+                                    </div>
+                                    <div class="bloco-td col-lg">
+                                        <div class="header">HP</div>
+                                        <div class="conteudo">
+                                            <?=$stat['hp']?>
+                                        </div>
+                                    </div>
+                                    <div class="bloco-td col-lg">
+                                        <div class="header">Str</div>
+                                        <div class="conteudo">
+                                            <?=$stat['str']?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php } ?>
+                </div>           
+                <?php }if(count($personagens) > 0){?>
+                <h3>
+                    Compatibilidade de Summons
+                    <span class="subtitulo">Nível de compatibilidade com personagens. Ordenado do mais compatível para o menos compatível.</span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12 lista-galerias">
+                        <div class="row">
+                            <?php $c=1; foreach($personagens as $personagem){?>
+                            <div class="col-lg col-md-3 col-3 compatibilidade-personagem">
+                                <div class="avatar">
+                                    <a href="<?=$personagem['url']?>" title="<?=$personagem['name']?>">
+                                        <img alt="<?=$personagem['name']?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$personagem['name']?>" src="<?=$personagem['img_mini_url']?>">
+                                    </a>
+                                </div>
+                                <div class="bloco-barra-compatibilidade">
+                                    <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Compatibilidade: </b><?=$personagem['compatibility']?>/1000" data-bs-html="true" class="barra-compabilidade">
+                                        <span style="width: <?=($personagem['compatibility']/10)?>%"></span>
+                                    </span>
+                                </div>
+                            </div>            
+                            <?php }?>                   
+                            
+                        </div>                        
+                    </div>
+                </div>
+                <?php }if(count($skills) > 0){?>
+                <h3>
+                    Habilidades
+                    <span class="subtitulo">Lista de habilidades do summon.</span>
+                </h3>
+                <div class="container proto-table">
+                    <?php $c=0; foreach($skills as $skill){?>
+                    <div class="bloco-tr row primeira-linha">
+                        <div class="bloco-td col-lg-10 titulo-principal">
+                            <?php if($c == 0){?><div class="header ">Habilidade</div><?php }?>
+                            <div class="conteudo titulo-principal <?php if($c > 0){?>no-header<?php }?>">
+                                <div class="conteudo-segundo">
+                                    <a href="<?=$skill['url']?>"><?=$skill['title']?></a>
+                                    <br>
+                                    <span class="descricao"><?=$skill['description']?></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bloco-td col-lg-2">
+                            <?php if($c == 0){?><div class="header">AP</div><?php }?>
+                            <div class="conteudo <?php if($c > 0){?>no-header<?php }?>">
+                                <?=$skill['ap']?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php $c++;}?>                   
+                </div>
+                <?php }?>
+            </section>
+            <aside class="col-lg-4">
+                <section class="bloco-lateral text-format">
+                    <h3>
+                        Menu de Summons
+                        <span class="subtitulo">Selecione um summon</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="bloco-menu-personagens <?php if($config['qtd_characters_per_line'] == 4){echo 'x4';}?>">
+                                <?php foreach($menuLista as $miniatura){?>
+                                    <span class="bloco-menu-personagem <?php if($profile['id'] == $miniatura['id']){echo 'selecionado';} ?>">
+                                        <a href="<?=$miniatura['url']?>" title="<?=$miniatura['name']?>">
+                                            <img src="<?=$miniatura['img_mini_url']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                        </a>
+                                    </span>
+                                <?php }?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php foreach($dc as $content){?>
+                        <h3>
+                            <?=$content['title']?>
+                            <span class="subtitulo"><?=$content['subtitle']?></span>
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="bloco-conteudo-dinamico">
+                                    <?=$this->TextToImage($content['content'])?>
+                                </div>
+                            </div>
+                        </div>
+                    <?php }?>  
+                </section>   
+            </aside>
+        </div>
+    </div>
+</section>
+<script>
+    docReady(function() {  
+        $('video').each(function(index, item){
+            $(item).on('canplaythrough', function(){
+                // console.log(this.currentTime);
+                var timer        = $('#bloco_' + $(this).attr('id') + ' .timer');
+                var timerBar     = $('#bloco_' + $(this).attr('id') + ' .barra-timer span');
+                var timerWrapper = document.querySelector('.barra-timer');
+                this.addEventListener('timeupdate', function(){
+                    let minutes = Math.floor(this.currentTime / 60);
+                    let seconds = Math.floor(this.currentTime - minutes * 60);
+                    let minuteValue;
+                    let secondValue;
+
+                    if (minutes < 10) {
+                        minuteValue = '0' + minutes;
+                    } else {
+                        minuteValue = minutes;
+                    }
+
+                    if (seconds < 10) {
+                        secondValue = '0' + seconds;
+                    } else {
+                        secondValue = seconds;
+                    }
+
+                    let mediaTime = minuteValue + ':' + secondValue;
+                    $(timer).html(mediaTime);
+                    
+                    let barLength = timerWrapper.clientWidth * (this.currentTime/this.duration);
+                    // console.log('barLength', barLength);
+                    $(timerBar).width(barLength + 'px');
+                });
+            }).on('ended', function(){
+                $('#bloco_' + $(this).attr('id')).addClass('on');
+            })
+        });
+
+        new Glider(document.querySelector('.glider'), {
+            slidesToShow: 5,
+            slidesToScroll: 5,
+            draggable: true,
+            dots: '.dots',
+            arrows: {
+                prev: '.glider-prev',
+                next: '.glider-next'
+            }
+        }); 
+       
+    });  
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const ele = document.getElementById('lista-chars');
+        ele.style.cursor = 'grab';
+
+        let pos = { top: 0, left: 0, x: 0, y: 0 };
+
+        const mouseDownHandler = function(e) {
+            ele.style.cursor = 'grabbing';
+            ele.style.userSelect = 'none';
+
+            pos = {
+                left: ele.scrollLeft,
+                top: ele.scrollTop,
+                // Get the current mouse position
+                x: e.clientX,
+                y: e.clientY,
+            };
+
+            document.addEventListener('mousemove', mouseMoveHandler);
+            document.addEventListener('mouseup', mouseUpHandler);
+        };
+
+        const mouseMoveHandler = function(e) {
+            // How far the mouse has been moved
+            const dx = e.clientX - pos.x;
+            const dy = e.clientY - pos.y;
+
+            // Scroll the element
+            ele.scrollTop = pos.top - dy;
+            ele.scrollLeft = pos.left - dx;
+        };
+
+        const mouseUpHandler = function() {
+            ele.style.cursor = 'grab';
+            ele.style.removeProperty('user-select');
+
+            document.removeEventListener('mousemove', mouseMoveHandler);
+            document.removeEventListener('mouseup', mouseUpHandler);
+        };
+
+        // Attach the handler
+        ele.addEventListener('mousedown', mouseDownHandler);
+    });
+
+    function playVideo(id, bloco){
+
+        var media    = document.querySelector(id);
+        
+        if(media.paused) {
+            media.play();
+            $(bloco).removeClass('on');
+        } else if(media.stop) {
+            $(bloco).addClass('on');
+        } else {
+            media.pause();
+            $(bloco).addClass('on');
+        }
+    }
+</script>
+<script>
+
+    // $(".js-range-slider").ionRangeSlider({
+    //     min: 0,
+    //     max: 10,
+    //     from: {USUARIO_GAME_NOTA_JS},
+    //     to: 10,
+    //     grid: true,
+    //     step: 1,
+    //     hide_min_max:true,
+    //     force_edges:true,
+    //     disable:{REV_USU_BLOQUEIA},
+    //     onStart: function(data){
+    //         $(data.slider).addClass('slider-rev-cor-{USUARIO_GAME_NOTA_JS}');
+    //     },
+    //     onChange: function (data) {
+    //         var $inp = $(this);
+    //         $('#nota-slider').html( $('.js-range-slider').val() );
+
+    //         $(data.slider).removeClass('slider-rev-cor-0').val();
+    //         $(data.slider).removeClass('slider-rev-cor-1').val();
+    //         $(data.slider).removeClass('slider-rev-cor-2').val();
+    //         $(data.slider).removeClass('slider-rev-cor-3').val();
+    //         $(data.slider).removeClass('slider-rev-cor-4').val();
+    //         $(data.slider).removeClass('slider-rev-cor-5').val();
+    //         $(data.slider).removeClass('slider-rev-cor-6').val();
+    //         $(data.slider).removeClass('slider-rev-cor-7').val();
+    //         $(data.slider).removeClass('slider-rev-cor-8').val();
+    //         $(data.slider).removeClass('slider-rev-cor-9').val();
+    //         $(data.slider).removeClass('slider-rev-cor-10').val();
+    //         $(data.slider).addClass('slider-rev-cor-' + $('.js-range-slider').val());
+    //     },
+    //     onFinish: function (data) {
+    //         $.ajax({
+    //             type: 'POST',
+    //             url: site_url() + 'controller/games/site_game_usuario_nota.php',
+    //             data: 'game={GAME_ID}&nota=' + $('.js-range-slider').val(),
+    //             dataType: 'json',
+    //             success: function(retorno){
+    //                 oNota = retorno;
+    //             }
+    //         });
+    //     }
+    // });
+</script>

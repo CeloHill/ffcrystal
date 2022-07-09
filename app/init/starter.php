@@ -1,0 +1,14 @@
+<?php
+
+require 'init.php';
+use App\Init\Init;
+
+session_start();
+$_local = 'online';
+if($_SERVER['HTTP_HOST'] == 'localhost'){
+    $_local = 'local';
+}
+
+define('CGV', '376');
+$app = new Init($_local);
+$app->autoload();

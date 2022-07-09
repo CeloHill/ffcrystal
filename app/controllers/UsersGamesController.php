@@ -1,0 +1,47 @@
+<?php
+namespace App\Controllers;
+
+use App\Init\Init;
+use App\Users;
+use App\Games;
+use App\NowPlaying;
+use App\controllers\UsersController;
+
+class UsersGamesController extends UsersController
+{
+
+    public function games($username)
+    {
+        parent::profile($username);
+        $usuario = $this->getUsuario();
+        $jogando = $this->getNowPlaying();
+
+        $this->setSite('titulo', 'Final Fantasy Crystal - Membros - ' . $username);
+        $this->setSite('descricao', 'Membro ' . $username);
+        $this->setSite('keywords', 'membros comunidade, ' . $username);
+
+        $this->setBreadcrumbs(['title'=>'Membros', 'url'=>$this->getSite('url') . 'membros/']);
+
+        $uMod  = new Users();
+        $retorno['listas'] = $uMod->getUsersGamesLists('*', $usuario['id']);
+        foreach($retorno['listas'] as $key => $lista){
+            $retorno['games'][$lista['games_id']]['title']    = $lista['title'];
+            $retorno['games'][$lista['games_id']]['url']      = $lista['url'];
+            $retorno['games'][$lista['games_id']]['id']       = $lista['games_id'];
+            $retorno['games'][$lista['games_id']]['listas'][] = $lista['users_games_lists_id'];
+            $retorno['games'][$lista['games_id']]['capa']     = ($lista['poster'] > 0) ? $this->miniatura($lista['poster'], 200, 280) : '';
+        }
+
+        // print_r($retorno['games']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+        
+        $corpoProfile  = $this->view('users/games', compact('usuario', 'retorno'));
+        $body['site']  = $this->getSite(true);
+        $body['html']  = $this->view('users/corpo-perfil', compact('usuario', 'corpoProfile', 'jogando'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
+
+}

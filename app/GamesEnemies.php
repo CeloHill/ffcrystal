@@ -1,0 +1,271 @@
+<?php
+
+namespace App;
+
+use App\Init\Init;
+
+class GamesEnemies extends Init{
+
+    private $table = 'games_enemies';
+
+    public function getProfile($id){
+        $principal = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+                                                then i.exp
+                                                else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
+                                                end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
+                                            FROM $this->table i
+                                            LEFT JOIN files as icon_f ON i.image = icon_f.id
+                                            WHERE i.id = $id");
+        $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno[0];
+    }
+        
+    public function getList($page = 1, $pageSize = 20, $filter = [])
+    {
+        if($page == 0  || $page == 1){
+            $inicio = 0;
+            $pagina = 1;
+        }else{
+            $pagina = $page;
+            $inicio = (($pageSize * $pagina) - $pageSize);
+        }
+
+        $personagens   = $this->Db()->query("SELECT * FROM $this->table ORDER BY id DESC LIMIT $inicio, $pageSize");
+        $retorno       = $personagens->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getEnemiesByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $id = null){
+
+        if(!defined('PAGINA')){
+            $inicio = 0;
+            define('PAGINA', 1);
+        }else{
+            $inicio = (($pageSize * PAGINA) - $pageSize);
+        }
+        $_WHERE = '';
+        if(!empty($query)){
+            $_WHERE = " AND i.name LIKE '%" . $query . "%'";
+        }
+
+        if($id > 0){
+            $_WHERE = " AND i.id = $id";
+        }
+
+        if(empty($category)){
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+                                                then i.exp
+                                                else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
+                                                end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
+                                            FROM $this->table i
+                                            LEFT JOIN files as icon_f ON i.image = icon_f.id
+                                            WHERE i.games_id = $game
+                                            $_WHERE 
+                                            " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
+                                            LIMIT  $inicio, $pageSize");
+
+            $total    = $this->Db()->query("SELECT COUNT(*) as total
+                                            FROM $this->table i 
+                                            WHERE games_id = $game $_WHERE");
+        }elseif(is_array($category) && $category[0] == 'location'){
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+                                                then i.exp
+                                                else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
+                                                end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
+                                            FROM $this->table i
+                                            LEFT JOIN files as icon_f ON i.image = icon_f.id, games_enemies_locations l
+                                            WHERE i.games_id = $game
+                                            AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
+                                            AND l.games_enemies_id = i.id
+                                            $_WHERE 
+                                            " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
+                                            LIMIT  $inicio, $pageSize");
+
+            $total    = $this->Db()->query("SELECT COUNT(*) as total
+                    FROM $this->table i 
+                    WHERE games_id = $game $_WHERE");
+        }else{
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+                                                then i.exp
+                                                else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
+                                                end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
+                                            FROM $this->table i
+                                            LEFT JOIN files as icon_f ON i.image = icon_f.id
+                                            WHERE i.games_id = $game
+                                            $_WHERE 
+                                            AND i.games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . "
+                                            " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
+                                            LIMIT  $inicio, $pageSize");
+
+            $total    = $this->Db()->query("SELECT COUNT(*) as total
+                                            FROM $this->table i 
+                                            WHERE games_id = $game 
+                                            AND games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
+        }
+
+        $retorno['list']   = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC)[0];
+        return $retorno;
+    }
+
+    private function getOrder($default, $table_sigla = ''){
+        $retorno = '';
+        $_order  = 'asc';
+        $_table  = $this->table;
+        if(!empty($table_sigla)){
+            $_table = $table_sigla;
+        }
+        
+        if(defined('ORDER')){
+            $_order  = ORDER;
+        }
+
+        if(defined('ORDERBY')){
+            if(ORDERBY == 'nome'){
+                $retorno = 'ORDER BY ' . $_table . '.name ' . $_order;
+            }elseif(ORDERBY == 'level'){
+                $retorno = 'ORDER BY ' . $_table . '.level ' . $_order;
+            }elseif(ORDERBY == 'hp'){
+                $retorno = 'ORDER BY ' . $_table . '.hp ' . $_order;
+            }elseif(ORDERBY == 'mp'){
+                $retorno = 'ORDER BY ' . $_table . '.mp ' . $_order;
+            }elseif(ORDERBY == 'destreza'){
+                $retorno = 'ORDER BY ' . $_table . '.dexterity ' . $_order;
+            }elseif(ORDERBY == 'ataque'){
+                $retorno = 'ORDER BY ' . $_table . '.attack ' . $_order;
+            }elseif(ORDERBY == 'ataque_magico'){
+                $retorno = 'ORDER BY ' . $_table . '.magic_attack ' . $_order;
+            }elseif(ORDERBY == 'defesa'){
+                $retorno = 'ORDER BY ' . $_table . '.defense ' . $_order;
+            }elseif(ORDERBY == 'defesa_magica'){
+                $retorno = 'ORDER BY ' . $_table . '.magic_defense ' . $_order;
+            }elseif(ORDERBY == 'defesa_percentual'){
+                $retorno = 'ORDER BY ' . $_table . '.percentual_defense ' . $_order;
+            }elseif(ORDERBY == 'luck'){
+                $retorno = 'ORDER BY ' . $_table . '.luck ' . $_order;
+            }elseif(ORDERBY == 'exp'){
+                $retorno = 'ORDER BY ' . $_table . '.exp ' . $_order;
+            }elseif(ORDERBY == 'ap'){
+                $retorno = 'ORDER BY ' . $_table . '.ap ' . $_order;
+            }elseif(ORDERBY == 'gil'){
+                $retorno = 'ORDER BY ' . $_table . '.gil ' . $_order;
+            }
+            return $retorno;
+        }else{
+            return $default;
+        }
+    }
+    
+
+    public function countByGame($game){
+        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno[0]['total'];
+    }
+
+    public function getFindLocationsByEnemy($enemy){
+        $locations   = $this->Db()->query("SELECT l.title, l.id FROM games_enemies_locations f, games_locations l WHERE f.games_locations_id =  l.id AND f.games_enemies_id = " . $enemy);
+        $retorno     = $locations->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getLevels($enemy){
+        //todo: pegar todos os dados (draws, itens drops, skills list) junto com os levels. Em um foreach filtrar todos que se repetem e em que level começam a se alterar e listar apenas os leveis onde 
+        //existem alterações.
+        $locations   = $this->Db()->query("SELECT l.* 
+                                             FROM games_enemies_level l 
+                                            WHERE l.games_enemies_id = " . $enemy . "
+                                              AND (hp > 0 OR str > 0 OR vit > 0 OR mag > 0 OR spr > 0 OR spd > 0 OR eva > 0)  
+                                         ORDER BY level ASC");
+        $retorno     = $locations->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getLevelsInfos($enemy){
+        //todo: pegar todos os dados (draws, itens drops, skills list) junto com os levels. Em um foreach filtrar todos que se repetem e em que level começam a se alterar e listar apenas os leveis onde 
+        //existem alterações.
+        
+        $locations   = $this->Db()->query("SELECT i_d.title as item_drop, 
+                                                  id.games_itens_id as item_drop_id,
+                                                  i_st.title as item_steal, 
+                                                  ist.games_itens_id as item_steal_id,
+                                                  m.title as magic, 
+                                                  md.games_magics_id as magic_id,
+                                                  s.name as summon, 
+                                                  s.id = sd.games_summons_id as summon_id, l.level
+
+                                            FROM games_enemies_level l 
+                                            LEFT OUTER JOIN games_enemies_level_itens_drop id ON l.id = id.games_enemies_level_id
+                                            LEFT OUTER JOIN games_enemies_level_itens_steal ist ON l.id = ist.games_enemies_level_id
+                                            LEFT OUTER JOIN games_enemies_level_magics_draw md ON l.id = md.games_enemies_level_id
+                                            LEFT OUTER JOIN games_enemies_level_summons_draw sd ON l.id = sd.games_enemies_level_id
+
+                                            LEFT OUTER JOIN games_itens i_d ON i_d.id = id.games_itens_id
+                                            LEFT OUTER JOIN games_itens i_st ON i_st.id = ist.games_itens_id
+                                            LEFT OUTER JOIN games_magics m ON m.id = md.games_magics_id
+                                            LEFT OUTER JOIN games_summons s ON s.id = sd.games_summons_id
+                                            WHERE l.games_enemies_id = " . $enemy . " 
+                                         ORDER BY l.level ASC");
+        $retorno     = $locations->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getDrops($enemy){
+        $sql         = "SELECT e.id, wd.games_weapons_id as weapon_id_drop, w.title as weapon_drop, 
+                               id.games_itens_id as item_id_drop, i.title as item_drop, 
+                               ard.games_armors_id as armor_id_drop, ar.name as armor_drop, 
+                               ad.games_accessories_id as accessory_id_drop, a.title as accessory_drop,
+                               ws.games_weapons_id as weapon_id_steal, w_st.title as weapon_steal, 
+                               ist.games_itens_id as item_id_steal, i_st.title as item_steal, 
+                               ars.games_armors_id as armor_id_steal, ar_st.name as armor_steal, 
+                               ast.games_accessories_id as accessory_id_steal, a_st.title as accessory_steal,
+                               wm.games_weapons_id as weapon_id_morph, w_m.title as weapon_morph, 
+                               im.games_itens_id as item_id_morph, i_m.title as item_morph, 
+                               arm.games_armors_id as armor_id_morph, ar_m.name as armor_morph, 
+                               am.games_accessories_id as accessory_id_morph, a_m.title as accessory_morph
+                            FROM games_enemies e
+                            LEFT OUTER JOIN games_enemies_weapons_drop wd ON wd.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_itens_drop id ON id.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_armors_drop ard ON ard.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_accessories_drop ad ON ad.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_weapons w ON wd.games_weapons_id = w.id
+                            LEFT OUTER JOIN games_itens i ON id.games_itens_id = i.id
+                            LEFT OUTER JOIN games_armors ar ON ard.games_armors_id = ar.id
+                            LEFT OUTER JOIN games_accessories a ON ad.games_accessories_id = a.id
+
+                            LEFT OUTER JOIN games_enemies_weapons_steal ws ON ws.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_itens_steal ist ON ist.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_armors_steal ars ON ars.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_accessories_steal ast ON ast.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_weapons w_st ON ws.games_weapons_id = w_st.id
+                            LEFT OUTER JOIN games_itens i_st ON ist.games_itens_id = i_st.id
+                            LEFT OUTER JOIN games_armors ar_st ON ars.games_armors_id = ar_st.id
+                            LEFT OUTER JOIN games_accessories a_st ON ast.games_accessories_id = a_st.id
+
+                            LEFT OUTER JOIN games_enemies_weapons_morph wm ON wm.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_itens_morph im ON im.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_armors_morph arm ON arm.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_enemies_accessories_morph am ON am.games_enemies_id = e.id
+                            LEFT OUTER JOIN games_weapons w_m ON wm.games_weapons_id = w_m.id
+                            LEFT OUTER JOIN games_itens i_m ON im.games_itens_id = i_m.id
+                            LEFT OUTER JOIN games_armors ar_m ON arm.games_armors_id = ar_m.id
+                            LEFT OUTER JOIN games_accessories a_m ON am.games_accessories_id = a_m.id
+
+                            WHERE e.id = " . $enemy; 
+        $locations   = $this->Db()->query($sql);
+        $retorno     = $locations->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }   
+
+    public function getDataById($id, $fields = '')
+    {
+        if(empty($fields)){
+            $game    = $this->Db()->query("SELECT * FROM $this->table WHERE id = " . $id);
+        }else{
+            $game    = $this->Db()->query("SELECT $fields FROM $this->table WHERE id = " . $id);
+        }
+
+        $retorno = $game->fetchAll(\PDO::FETCH_ASSOC);    
+        return $retorno[0];
+    }
+}
