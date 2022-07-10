@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => ['ffcrystal.com', '*.ffcrystal.com'],
 
     'allowed_origins_patterns' => ['GET', 'POST', 'PUT',  'DELETE'],
 
