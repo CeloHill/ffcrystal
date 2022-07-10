@@ -2,6 +2,15 @@
 /public/build
 /public/hot
 /public/storage
+/public/capas
+/public/games
+/public/guias
+/public/img
+/public/noticias
+/public/tmp
+/public/undefined
+/public/usuarios
+/public/videos
 /storage/*.key
 /vendor
 .env
