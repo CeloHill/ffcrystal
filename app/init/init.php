@@ -43,9 +43,9 @@ class Init
             $this->setSite('url_api', 'http://nibel-api.localhost:8000');
             
             $this->setServer('folder', '/ffcrystal');
-            $this->setServer('path', '/NeoBahamut/www/ffcrystal/');
-            $this->setServer('path_api', '/NeoBahamut/www/nibelApi');
-            $this->setServer('path_api_public', '/NeoBahamut/www/nibelApi/public');
+            $this->setServer('path', '/ifrit/www/ffcrystal/');
+            $this->setServer('path_api', '/ifrit/www/nibelApi');
+            $this->setServer('path_api_public', '/ifrit/www/nibelApi/public');
             
             $this->setDB('localhost', 'localhost');
             $this->setDB('usuario', 'root');

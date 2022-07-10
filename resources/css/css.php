@@ -35,19 +35,19 @@
         $css[] = 'MarkerCluster.css';
         $css[] = 'MarkerCluster.Default.css';
     }
-
+    // print_r($css);
+    // echo '------------------------';
     /*** set the content type header ***/
-    
     $data = '';
 
     if(file_exists('CrystalV-' . $_GET['v'] . (isset($_GET['area']) ? $_GET['area'] : '') . '.css')){
         $data .= file_get_contents('CrystalV-' . $_GET['v'] . (isset($_GET['area']) ? $_GET['area'] : '') . '.css');
     }else{
         foreach ($css as $k => $include){
-            
-            $data .= PHP_EOL . PHP_EOL . '/******************* ' . $include . ' *******************/ ' . PHP_EOL . PHP_EOL ; 
-            $data .= file_get_contents($include);
-            
+            if (!empty($include)) {
+                $data .= PHP_EOL . PHP_EOL . '/******************* ' . $include . ' *******************/ ' . PHP_EOL . PHP_EOL ; 
+                $data .= file_get_contents($include);
+            }
         }
         file_put_contents('CrystalV-' . $_GET['v'] . (isset($_GET['area']) ? $_GET['area'] : '') . '.css', $data);
     }

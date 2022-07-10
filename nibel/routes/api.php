@@ -2,7 +2,54 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\API\user\UserController;
+use App\Http\Controllers\API\games\GamesController;
+use App\Http\Controllers\API\games\GamesLibraryController;
+use App\Http\Controllers\API\games\GamesGuidesChaptersController;
+use App\Http\Controllers\API\games\GamesCharactersRacesController;
+use App\Http\Controllers\API\games\GamesSystemJobsController;
+use App\Http\Controllers\API\games\GamesGuidesPagesController;
+use App\Http\Controllers\API\games\GamesCategoriesController;
+use App\Http\Controllers\API\games\GamesArmorsController;
+use App\Http\Controllers\API\games\GamesItensCategoriesController;
+use App\Http\Controllers\API\games\GamesTypesController;
+use App\Http\Controllers\API\games\GamesSeriesController;
+use App\Http\Controllers\API\games\GamesCompaniesController;
+use App\Http\Controllers\API\games\GamesStatusController;
+use App\Http\Controllers\API\games\GamesConsolesController;
+use App\Http\Controllers\API\games\GamesRegionsController;
+use App\Http\Controllers\API\games\GamesCharactersController;
+use App\Http\Controllers\API\games\GamesCharactersJobsController;
+use App\Http\Controllers\API\games\GamesCharactersCategoriesController;
+use App\Http\Controllers\API\games\GamesWeaponsCategoriesController;
+use App\Http\Controllers\API\games\GamesWeaponsController;
+use App\Http\Controllers\API\games\GamesAccessoriesController;
+use App\Http\Controllers\API\games\GamesItensController;
+use App\Http\Controllers\API\games\GamesMagicsController;
+use App\Http\Controllers\API\games\GamesArmorsCategoriesController;
+use App\Http\Controllers\API\games\GamesFoldersController;
+use App\Http\Controllers\API\games\GamesMagicsCategoriesController;
+use App\Http\Controllers\API\games\GamesMagicsSkillsController;
+use App\Http\Controllers\API\games\GamesSkillsController;
+use App\Http\Controllers\API\games\GamesSkillsTypesController;
+use App\Http\Controllers\API\games\GamesDynamicContentController;
+use App\Http\Controllers\API\games\GamesConfigsController;
+use App\Http\Controllers\API\games\GamesSummonsController;
+use App\Http\Controllers\API\games\GamesElementsController;
+use App\Http\Controllers\API\games\GamesEnemiesController;
+use App\Http\Controllers\API\games\GamesLocationsController;
+use App\Http\Controllers\API\games\GamesReviewsController;
+use App\Http\Controllers\API\games\GamesReviewsExternosController;
+use App\Http\Controllers\API\games\GamesReviewsSitesController;
+use App\Http\Controllers\API\games\GamesPriceController;
+use App\Http\Controllers\API\system\SystemController;
+use App\Http\Controllers\API\news\NewsController;
+use App\Http\Controllers\API\news\NewsCategoriesController;
+use App\Http\Controllers\API\TrophiesTypesController;
+use App\Http\Controllers\API\TrophiesController;
+use App\Http\Controllers\API\banners\BannersController;
+use App\Http\Controllers\API\FormController;
+use App\Http\Controllers\API\ListagemController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -14,413 +61,414 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route::middleware('auth:api')->get('/user', function (Request $request) {
+// Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 //     return $request->user();
 // });
-
-Route::match(['get', 'post'],'login', 'API\user\UserController@login')->name('login');
-Route::post('register', 'API\user\UserController@register');
-Route::get('validateToken', 'API\user\UserController@validateToken')->middleware(['auth:api', 'cors']);
-Route::get('miniatura/{id}/{width}/{height}', 'API\games\GamesLibraryController@miniatura');
+Route::match(['get', 'post'],'login', [UserController::class, 'login'])->name('login');
+Route::post('register', [UserController::class, 'register']);
+Route::get('validateToken', function () {
+    return ['data' => 'Token is valid'];
+})->middleware('auth:api');
+Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
 Route::group(['middleware' => 'auth:api'], function(){
 
     Route::prefix('system')->group(function () {
 
-        Route::get('menu', 'API\system\SystemController@menu');
-        Route::get('menu/{menuAtual}', 'API\system\SystemController@menu');
-        Route::post('menus', 'API\system\SystemController@menus');
-        Route::post('formMenu', 'API\system\SystemController@formMenu');
-        Route::post('formMenu/{id}', 'API\system\SystemController@formMenu');
-        Route::post('formModulos', 'API\system\SystemController@formModulos');
-        Route::post('formModulos/{id}', 'API\system\SystemController@formModulos');
-        Route::post('modulos', 'API\system\SystemController@modulesList');
-        Route::get('modules', 'API\system\SystemController@modules');
-        Route::post('pages', 'API\system\SystemController@pageList');
-        Route::get('pages/{module}/{menu}', 'API\system\SystemController@pages');
-        Route::post('formMenuPages', 'API\system\SystemController@formMenuPages');
-        Route::post('formMenuPages/{id}', 'API\system\SystemController@formMenuPages');
-        Route::post('load_fields/{table}', 'API\system\SystemController@loadFields');
-        Route::post('micropanels_list', 'API\system\SystemController@micropanelsList');
-        Route::post('micropanels_form', 'API\system\SystemController@micropanelsForm');
-        Route::post('micropanels_form/{id}', 'API\system\SystemController@micropanelsForm');
-        Route::get('dashboard', 'API\system\SystemController@dashboard');
-        Route::get('mentions/{query}', 'API\system\SystemController@mentions');
-        Route::get('trophies/{query}', 'API\system\SystemController@trophies');
+        Route::get('menu', [SystemController::class, 'menu']);
+        Route::get('menu/{menuAtual}', [SystemController::class, 'menu']);
+        Route::post('menus', [SystemController::class, 'menus']);
+        Route::post('formMenu', [SystemController::class, 'formMenu']);
+        Route::post('formMenu/{id}', [SystemController::class, 'formMenu']);
+        Route::post('formModulos', [SystemController::class, 'formModulos']);
+        Route::post('formModulos/{id}', [SystemController::class, 'formModulos']);
+        Route::post('modulos', [SystemController::class, 'modulesList']);
+        Route::get('modules', [SystemController::class, 'modules']);
+        Route::post('pages', [SystemController::class, 'pageList']);
+        Route::get('pages/{module}/{menu}', [SystemController::class, 'pages']);
+        Route::post('formMenuPages', [SystemController::class, 'formMenuPages']);
+        Route::post('formMenuPages/{id}', [SystemController::class, 'formMenuPages']);
+        Route::post('load_fields/{table}', [SystemController::class, 'loadFields']);
+        Route::post('micropanels_list', [SystemController::class, 'micropanelsList']);
+        Route::post('micropanels_form', [SystemController::class, 'micropanelsForm']);
+        Route::post('micropanels_form/{id}', [SystemController::class, 'micropanelsForm']);
+        Route::get('dashboard', [SystemController::class, 'dashboard']);
+        Route::get('mentions/{query}', [SystemController::class, 'mentions']);
+        Route::get('trophies/{query}', [SystemController::class, 'trophies']);
 
     });
 
     Route::prefix('news')->group(function () {
-        Route::post('',              'API\news\NewsController@index');
-        Route::post('form',          'API\news\NewsController@form');
-        Route::post('form/{id}',     'API\news\NewsController@form');
-        Route::post('library',       'API\news\NewsController@library');
-        Route::post('library/{id}',  'API\news\NewsController@library');
+        Route::post('',              [NewsController::class, 'index']);
+        Route::post('form',          [NewsController::class, 'form']);
+        Route::post('form/{id}',     [NewsController::class, 'form']);
+        Route::post('library',       [NewsController::class, 'library']);
+        Route::post('library/{id}',  [NewsController::class, 'library']);
     });  
 
     
     Route::prefix('trophiesTypes')->group(function () {
-        Route::post('',             'API\TrophiesTypesController@index');
-        Route::post('autocomplete', 'API\TrophiesTypesController@getForAutocomplete');
-        Route::post('form',         'API\TrophiesTypesController@form');
-        Route::post('form/{id}',    'API\TrophiesTypesController@form');
+        Route::post('',             [TrophiesTypesController::class, 'index']);
+        Route::post('autocomplete', [TrophiesTypesController::class, 'getForAutocomplete']);
+        Route::post('form',         [TrophiesTypesController::class, 'form']);
+        Route::post('form/{id}',    [TrophiesTypesController::class, 'form']);
     }); 
     
     Route::prefix('trophies')->group(function () {
-        Route::post('',             'API\TrophiesController@index');
-        Route::post('autocomplete', 'API\TrophiesController@getForAutocomplete');
-        Route::post('form',         'API\TrophiesController@form');
-        Route::post('form/{id}',    'API\TrophiesController@form');
+        Route::post('',             [TrophiesController::class, 'index']);
+        Route::post('autocomplete', [TrophiesController::class, 'getForAutocomplete']);
+        Route::post('form',         [TrophiesController::class, 'form']);
+        Route::post('form/{id}',    [TrophiesController::class, 'form']);
     }); 
     
     Route::prefix('newsCategories')->group(function () {
-        Route::post('',             'API\news\NewsCategoriesController@index');
-        Route::post('autocomplete', 'API\news\NewsCategoriesController@getCategories');
-        Route::post('form',         'API\news\NewsCategoriesController@form');
-        Route::post('form/{id}',    'API\news\NewsCategoriesController@form');
+        Route::post('',             [NewsCategoriesController::class, 'index']);
+        Route::post('autocomplete', [NewsCategoriesController::class, 'getCategories']);
+        Route::post('form',         [NewsCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [NewsCategoriesController::class, 'form']);
     }); 
 
     Route::prefix('users')->group(function () {
-        Route::get('{user}', 'API\user\UserController@details');
-        Route::get('{user}/avatar', 'API\user\UserController@avatar');
-        Route::post('form', 'API\user\UserController@form');
-        Route::post('form/{id}', 'API\user\UserController@form');
-        Route::post('list', 'API\user\UserController@list');
+        Route::get('{user}', [UserController::class, 'details']);
+        Route::get('{user}/avatar', [UserController::class, 'avatar']);
+        Route::post('form', [UserController::class, 'form']);
+        Route::post('form/{id}', [UserController::class, 'form']);
+        Route::post('list', [UserController::class, 'list']);
     });
 
     Route::prefix('banners')->group(function () {
-        Route::post('',             'API\banners\BannersController@index');
-        Route::post('autocomplete', 'API\banners\BannersController@getForAutocomplete');
-        Route::post('form',         'API\banners\BannersController@form');
-        Route::post('form/{id}',    'API\banners\BannersController@form');
+        Route::post('',             [BannersController::class, 'index']);
+        Route::post('autocomplete', [BannersController::class, 'getForAutocomplete']);
+        Route::post('form',         [BannersController::class, 'form']);
+        Route::post('form/{id}',    [BannersController::class, 'form']);
     });        
 
     Route::prefix('games')->group(function () {
-        Route::post('',             'API\games\GamesController@index');
-        Route::post('autocomplete', 'API\games\GamesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesController@form');
-        Route::post('form/{id}',    'API\games\GamesController@form');
+        Route::post('',             [GamesController::class, 'index']);
+        Route::post('autocomplete', [GamesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesController::class, 'form']);
+        Route::post('form/{id}',    [GamesController::class, 'form']);
     });        
 
     Route::prefix('gamesLibrary')->group(function () {
-        Route::post('',             'API\games\GamesLibraryController@index');
-        Route::post('autocomplete', 'API\games\GamesLibraryController@getGamesForAutocomplete');
-        Route::post('form',         'API\games\GamesLibraryController@form');
-        Route::post('form/{id}',    'API\games\GamesLibraryController@form');
-        Route::post('library/{id}/{galeria}', 'API\games\GamesLibraryController@gameLibrary');
+        Route::post('',             [GamesLibraryController::class, 'index']);
+        Route::post('autocomplete', [GamesLibraryController::class, 'getGamesForAutocomplete']);
+        Route::post('form',         [GamesLibraryController::class, 'form']);
+        Route::post('form/{id}',    [GamesLibraryController::class, 'form']);
+        Route::post('library/{id}/{galeria}', [GamesLibraryController::class, 'gameLibrary']);
     });        
 
     Route::prefix('gamesGuidesChapters')->group(function () {
-        Route::post('',             'API\games\GamesGuidesChaptersController@index');
-        Route::post('autocomplete', 'API\games\GamesGuidesChaptersController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesGuidesChaptersController@form');
-        Route::post('form/{id}',    'API\games\GamesGuidesChaptersController@form');
+        Route::post('',             [GamesGuidesChaptersController::class, 'index']);
+        Route::post('autocomplete', [GamesGuidesChaptersController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesGuidesChaptersController::class, 'form']);
+        Route::post('form/{id}',    [GamesGuidesChaptersController::class, 'form']);
     });        
 
     Route::prefix('gamesCharactersRaces')->group(function () {
-        Route::post('',             'API\games\GamesCharactersRacesController@index');
-        Route::post('autocomplete', 'API\games\GamesCharactersRacesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesCharactersRacesController@form');
-        Route::post('form/{id}',    'API\games\GamesCharactersRacesController@form');
+        Route::post('',             [GamesCharactersRacesController::class, 'index']);
+        Route::post('autocomplete', [GamesCharactersRacesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesCharactersRacesController::class, 'form']);
+        Route::post('form/{id}',    [GamesCharactersRacesController::class, 'form']);
     });        
 
     Route::prefix('gamesSystemJobs')->group(function () {
-        Route::post('',             'API\games\GamesSystemJobsController@index');
-        Route::post('autocomplete', 'API\games\GamesSystemJobsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesSystemJobsController@form');
-        Route::post('form/{id}',    'API\games\GamesSystemJobsController@form');
+        Route::post('',             [GamesSystemJobsController::class, 'index']);
+        Route::post('autocomplete', [GamesSystemJobsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesSystemJobsController::class, 'form']);
+        Route::post('form/{id}',    [GamesSystemJobsController::class, 'form']);
     });        
 
     Route::prefix('gamesGuidesPages')->group(function () {
-        Route::post('',             'API\games\GamesGuidesPagesController@index');
-        Route::post('autocomplete', 'API\games\GamesGuidesPagesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesGuidesPagesController@form');
-        Route::post('form/{id}',    'API\games\GamesGuidesPagesController@form');
+        Route::post('',             [GamesGuidesPagesController::class, 'index']);
+        Route::post('autocomplete', [GamesGuidesPagesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesGuidesPagesController::class, 'form']);
+        Route::post('form/{id}',    [GamesGuidesPagesController::class, 'form']);
     });        
 
     Route::prefix('gamesCategories')->group(function () {
-        Route::post('',             'API\games\GamesCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesCategoriesController@getCategories');
-        Route::post('form',         'API\games\GamesCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesCategoriesController@form');
+        Route::post('',             [GamesCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesCategoriesController::class, 'getCategories']);
+        Route::post('form',         [GamesCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesArmors')->group(function () {
-        Route::post('',             'API\games\GamesArmorsController@index');
-        Route::post('autocomplete', 'API\games\GamesArmorsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesArmorsController@form');
-        Route::post('form/{id}',    'API\games\GamesArmorsController@form');
+        Route::post('',             [GamesArmorsController::class, 'index']);
+        Route::post('autocomplete', [GamesArmorsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesArmorsController::class, 'form']);
+        Route::post('form/{id}',    [GamesArmorsController::class, 'form']);
     });        
 
     Route::prefix('gamesAccessories')->group(function () {
-        Route::post('',             'API\games\GamesAccessoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesAccessoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesAccessoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesAccessoriesController@form');
+        Route::post('',             [GamesAccessoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesAccessoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesAccessoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesAccessoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesItens')->group(function () {
-        Route::post('',             'API\games\GamesItensController@index');
-        Route::post('autocomplete', 'API\games\GamesItensController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesItensController@form');
-        Route::post('form/{id}',    'API\games\GamesItensController@form');
+        Route::post('',             [GamesItensController::class, 'index']);
+        Route::post('autocomplete', [GamesItensController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesItensController::class, 'form']);
+        Route::post('form/{id}',    [GamesItensController::class, 'form']);
     });        
 
     Route::prefix('gamesItensCategories')->group(function () {
-        Route::post('',             'API\games\GamesItensCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesItensCategoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesItensCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesItensCategoriesController@form');
+        Route::post('',             [GamesItensCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesItensCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesItensCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesItensCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesTypes')->group(function () {
-        Route::post('',             'API\games\GamesTypesController@index');
-        Route::post('autocomplete', 'API\games\GamesTypesController@getTypes');
-        Route::post('form',         'API\games\GamesTypesController@form');
-        Route::post('form/{id}',    'API\games\GamesTypesController@form');
+        Route::post('',             [GamesTypesController::class, 'index']);
+        Route::post('autocomplete', [GamesTypesController::class, 'getTypes']);
+        Route::post('form',         [GamesTypesController::class, 'form']);
+        Route::post('form/{id}',    [GamesTypesController::class, 'form']);
     });        
 
     Route::prefix('gamesSeries')->group(function () {
-        Route::post('',             'API\games\GamesSeriesController@index');
-        Route::post('autocomplete', 'API\games\GamesSeriesController@getSeries');
-        Route::post('form',         'API\games\GamesSeriesController@form');
-        Route::post('form/{id}',    'API\games\GamesSeriesController@form');
+        Route::post('',             [GamesSeriesController::class, 'index']);
+        Route::post('autocomplete', [GamesSeriesController::class, 'getSeries']);
+        Route::post('form',         [GamesSeriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesSeriesController::class, 'form']);
     });        
 
     Route::prefix('gamesCompanies')->group(function () {
-        Route::post('',             'API\games\GamesCompaniesController@index');
-        Route::post('autocomplete', 'API\games\GamesCompaniesController@getCompanies');
-        Route::post('form',         'API\games\GamesCompaniesController@form');
-        Route::post('form/{id}',    'API\games\GamesCompaniesController@form');
+        Route::post('',             [GamesCompaniesController::class, 'index']);
+        Route::post('autocomplete', [GamesCompaniesController::class, 'getCompanies']);
+        Route::post('form',         [GamesCompaniesController::class, 'form']);
+        Route::post('form/{id}',    [GamesCompaniesController::class, 'form']);
     });        
 
     Route::prefix('gamesStatus')->group(function () {
-        Route::post('',             'API\games\GamesStatusController@index');
-        Route::post('autocomplete', 'API\games\GamesStatusController@getStatus');
-        Route::post('form',         'API\games\GamesStatusController@form');
-        Route::post('form/{id}',    'API\games\GamesStatusController@form');
+        Route::post('',             [GamesStatusController::class, 'index']);
+        Route::post('autocomplete', [GamesStatusController::class, 'getStatus']);
+        Route::post('form',         [GamesStatusController::class, 'form']);
+        Route::post('form/{id}',    [GamesStatusController::class, 'form']);
     });        
 
     Route::prefix('gamesConsoles')->group(function () {
-        Route::post('',             'API\games\GamesConsolesController@index');
-        Route::post('autocomplete', 'API\games\GamesConsolesController@getConsoles');
-        Route::post('form',         'API\games\GamesConsolesController@form');
-        Route::post('form/{id}',    'API\games\GamesConsolesController@form');
+        Route::post('',             [GamesConsolesController::class, 'index']);
+        Route::post('autocomplete', [GamesConsolesController::class, 'getConsoles']);
+        Route::post('form',         [GamesConsolesController::class, 'form']);
+        Route::post('form/{id}',    [GamesConsolesController::class, 'form']);
     });        
 
     Route::prefix('gamesRegions')->group(function () {
-        Route::post('',             'API\games\GamesRegionsController@index');
-        Route::post('autocomplete', 'API\games\GamesRegionsController@getRegions');
-        Route::post('form',         'API\games\GamesRegionsController@form');
-        Route::post('form/{id}',    'API\games\GamesRegionsController@form');
+        Route::post('',             [GamesRegionsController::class, 'index']);
+        Route::post('autocomplete', [GamesRegionsController::class, 'getRegions']);
+        Route::post('form',         [GamesRegionsController::class, 'form']);
+        Route::post('form/{id}',    [GamesRegionsController::class, 'form']);
     });        
 
     Route::prefix('gamesCharacters')->group(function () {
-        Route::post('',             'API\games\GamesCharactersController@index');
-        Route::post('autocomplete', 'API\games\GamesCharactersController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesCharactersController@form');
-        Route::post('form/{id}',    'API\games\GamesCharactersController@form');
+        Route::post('',             [GamesCharactersController::class, 'index']);
+        Route::post('autocomplete', [GamesCharactersController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesCharactersController::class, 'form']);
+        Route::post('form/{id}',    [GamesCharactersController::class, 'form']);
     });        
 
     Route::prefix('gamesCharactersJobs')->group(function () {
-        Route::post('',             'API\games\GamesCharactersJobsController@index');
-        Route::post('autocomplete', 'API\games\GamesCharactersJobsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesCharactersJobsController@form');
-        Route::post('form/{id}',    'API\games\GamesCharactersJobsController@form');
+        Route::post('',             [GamesCharactersJobsController::class, 'index']);
+        Route::post('autocomplete', [GamesCharactersJobsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesCharactersJobsController::class, 'form']);
+        Route::post('form/{id}',    [GamesCharactersJobsController::class, 'form']);
     });        
 
     Route::prefix('gamesCharactersCategories')->group(function () {
-        Route::post('',             'API\games\GamesCharactersCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesCharactersCategoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesCharactersCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesCharactersCategoriesController@form');
+        Route::post('',             [GamesCharactersCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesCharactersCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesCharactersCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesCharactersCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesWeaponsCategories')->group(function () {
-        Route::post('',             'API\games\GamesWeaponsCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesWeaponsCategoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesWeaponsCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesWeaponsCategoriesController@form');
+        Route::post('',             [GamesWeaponsCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesWeaponsCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesWeaponsCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesWeaponsCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesWeapons')->group(function () {
-        Route::post('',             'API\games\GamesWeaponsController@index');
-        Route::post('autocomplete', 'API\games\GamesWeaponsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesWeaponsController@form');
-        Route::post('form/{id}',    'API\games\GamesWeaponsController@form');
+        Route::post('',             [GamesWeaponsController::class, 'index']);
+        Route::post('autocomplete', [GamesWeaponsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesWeaponsController::class, 'form']);
+        Route::post('form/{id}',    [GamesWeaponsController::class, 'form']);
     });        
 
     Route::prefix('gamesAccessories')->group(function () {
-        Route::post('',             'API\games\GamesAccessoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesAccessoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesAccessoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesAccessoriesController@form');
+        Route::post('',             [GamesAccessoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesAccessoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesAccessoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesAccessoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesFolders')->group(function () {
-        Route::post('',             'API\games\GamesFoldersController@index');
-        Route::post('autocomplete', 'API\games\GamesFoldersController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesFoldersController@form');
-        Route::post('form/{id}',    'API\games\GamesFoldersController@form');
+        Route::post('',             [GamesFoldersController::class, 'index']);
+        Route::post('autocomplete', [GamesFoldersController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesFoldersController::class, 'form']);
+        Route::post('form/{id}',    [GamesFoldersController::class, 'form']);
     });        
 
     Route::prefix('gamesArmors')->group(function () {
-        Route::post('',             'API\games\GamesArmorsController@index');
-        Route::post('autocomplete', 'API\games\GamesArmorsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesArmorsController@form');
-        Route::post('form/{id}',    'API\games\GamesArmorsController@form');
+        Route::post('',             [GamesArmorsController::class, '@index']);
+        Route::post('autocomplete', [GamesArmorsController::class, '@getForAutocomplete']);
+        Route::post('form',         [GamesArmorsController::class, '@form']);
+        Route::post('form/{id}',    [GamesArmorsController::class, '@form']);
     });        
 
     Route::prefix('gamesArmorsCategories')->group(function () {
-        Route::post('',             'API\games\GamesArmorsCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesArmorsCategoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesArmorsCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesArmorsCategoriesController@form');
+        Route::post('',             [GamesArmorsCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesArmorsCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesArmorsCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesArmorsCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesItens')->group(function () {
-        Route::post('',             'API\games\GamesItensController@index');
-        Route::post('autocomplete', 'API\games\GamesItensController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesItensController@form');
-        Route::post('form/{id}',    'API\games\GamesItensController@form');
+        Route::post('',             [GamesItensController::class, 'index']);
+        Route::post('autocomplete', [GamesItensController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesItensController::class, 'form']);
+        Route::post('form/{id}',    [GamesItensController::class, 'form']);
     });        
 
     Route::prefix('gamesMagics')->group(function () {
-        Route::post('',             'API\games\GamesMagicsController@index');
-        Route::post('autocomplete', 'API\games\GamesMagicsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesMagicsController@form');
-        Route::post('form/{id}',    'API\games\GamesMagicsController@form');
+        Route::post('',             [GamesMagicsController::class, 'index']);
+        Route::post('autocomplete', [GamesMagicsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesMagicsController::class, 'form']);
+        Route::post('form/{id}',    [GamesMagicsController::class, 'form']);
     });        
 
     Route::prefix('gamesMagicsCategories')->group(function () {
-        Route::post('',             'API\games\GamesMagicsCategoriesController@index');
-        Route::post('autocomplete', 'API\games\GamesMagicsCategoriesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesMagicsCategoriesController@form');
-        Route::post('form/{id}',    'API\games\GamesMagicsCategoriesController@form');
+        Route::post('',             [GamesMagicsCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesMagicsCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesMagicsCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesMagicsCategoriesController::class, 'form']);
     });        
 
     Route::prefix('gamesMagicsSkills')->group(function () {
-        Route::post('',             'API\games\GamesMagicsSkillsController@index');
-        Route::post('autocomplete', 'API\games\GamesMagicsSkillsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesMagicsSkillsController@form');
-        Route::post('form/{id}',    'API\games\GamesMagicsSkillsController@form');
+        Route::post('',             [GamesMagicsSkillsController::class, 'index']);
+        Route::post('autocomplete', [GamesMagicsSkillsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesMagicsSkillsController::class, 'form']);
+        Route::post('form/{id}',    [GamesMagicsSkillsController::class, 'form']);
     });        
 
     Route::prefix('gamesSkills')->group(function () {
-        Route::post('',             'API\games\GamesSkillsController@index');
-        Route::post('autocomplete', 'API\games\GamesSkillsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesSkillsController@form');
-        Route::post('form/{id}',    'API\games\GamesSkillsController@form');
+        Route::post('',             [GamesSkillsController::class, 'index']);
+        Route::post('autocomplete', [GamesSkillsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesSkillsController::class, 'form']);
+        Route::post('form/{id}',    [GamesSkillsController::class, 'form']);
     });        
 
     Route::prefix('gamesSkillsTypes')->group(function () {
-        Route::post('',             'API\games\GamesSkillsTypesController@index');
-        Route::post('autocomplete', 'API\games\GamesSkillsTypesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesSkillsTypesController@form');
-        Route::post('form/{id}',    'API\games\GamesSkillsTypesController@form');
+        Route::post('',             [GamesSkillsTypesController::class, 'index']);
+        Route::post('autocomplete', [GamesSkillsTypesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesSkillsTypesController::class, 'form']);
+        Route::post('form/{id}',    [GamesSkillsTypesController::class, 'form']);
     });        
 
     Route::prefix('gamesDynamicContent')->group(function () {
-        Route::post('',             'API\games\GamesDynamicContentController@index');
-        Route::post('autocomplete', 'API\games\GamesDynamicContentController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesDynamicContentController@form');
-        Route::post('form/{id}',    'API\games\GamesDynamicContentController@form');
+        Route::post('',             [GamesDynamicContentController::class, 'index']);
+        Route::post('autocomplete', [GamesDynamicContentController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesDynamicContentController::class, 'form']);
+        Route::post('form/{id}',    [GamesDynamicContentController::class, 'form']);
     });        
 
     Route::prefix('gamesConfigs')->group(function () {
-        Route::post('',             'API\games\GamesConfigsController@index');
-        Route::post('autocomplete', 'API\games\GamesConfigsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesConfigsController@form');
-        Route::post('form/{id}',    'API\games\GamesConfigsController@form');
+        Route::post('',             [GamesConfigsController::class, 'index']);
+        Route::post('autocomplete', [GamesConfigsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesConfigsController::class, 'form']);
+        Route::post('form/{id}',    [GamesConfigsController::class, 'form']);
     });        
 
     Route::prefix('gamesSummons')->group(function () {
-        Route::post('',             'API\games\GamesSummonsController@index');
-        Route::post('autocomplete', 'API\games\GamesSummonsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesSummonsController@form');
-        Route::post('form/{id}',    'API\games\GamesSummonsController@form');
+        Route::post('',             [GamesSummonsController::class, 'index']);
+        Route::post('autocomplete', [GamesSummonsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesSummonsController::class, 'form']);
+        Route::post('form/{id}',    [GamesSummonsController::class, 'form']);
     });        
 
     Route::prefix('gamesElements')->group(function () {
-        Route::post('',             'API\games\GamesElementsController@index');
-        Route::post('autocomplete', 'API\games\GamesElementsController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesElementsController@form');
-        Route::post('form/{id}',    'API\games\GamesElementsController@form');
+        Route::post('',             [GamesElementsController::class, 'index']);
+        Route::post('autocomplete', [GamesElementsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesElementsController::class, 'form']);
+        Route::post('form/{id}',    [GamesElementsController::class, 'form']);
     });        
 
     Route::prefix('gamesEnemies')->group(function () {
-        Route::post('',             'API\games\GamesEnemiesController@index');
-        Route::post('autocomplete', 'API\games\GamesEnemiesController@getForAutocomplete');
-        Route::post('form',         'API\games\GamesEnemiesController@form');
-        Route::post('form/{id}',    'API\games\GamesEnemiesController@form');
+        Route::post('',             [GamesEnemiesController::class, 'index']);
+        Route::post('autocomplete', [GamesEnemiesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesEnemiesController::class, 'form']);
+        Route::post('form/{id}',    [GamesEnemiesController::class, 'form']);
     });        
 
     Route::prefix('gamesLocations')->group(function () {
-        Route::post('',             'API\games\GamesLocationsController@index');
-        Route::post('autocomplete', 'API\games\GamesLocationsController@autocomplete');
-        Route::post('autocomplete/{id}', 'API\games\GamesLocationsController@autocomplete');
-        Route::post('form',         'API\games\GamesLocationsController@form');
-        Route::post('form/{id}',    'API\games\GamesLocationsController@form');
+        Route::post('',             [GamesLocationsController::class, 'index']);
+        Route::post('autocomplete', [GamesLocationsController::class, 'autocomplete']);
+        Route::post('autocomplete/{id}', [GamesLocationsController::class, 'autocomplete']);
+        Route::post('form',         [GamesLocationsController::class, 'form']);
+        Route::post('form/{id}',    [GamesLocationsController::class, 'form']);
     });        
 
     Route::prefix('gamesReviews')->group(function () {
-        Route::post('',             'API\games\GamesReviewsController@index');
-        Route::post('autocomplete', 'API\games\GamesReviewsController@getRegions');
-        Route::post('form',         'API\games\GamesReviewsController@form');
-        Route::post('form/{id}',    'API\games\GamesReviewsController@form');
+        Route::post('',             [GamesReviewsController::class, 'index']);
+        Route::post('autocomplete', [GamesReviewsController::class, 'getRegions']);
+        Route::post('form',         [GamesReviewsController::class, 'form']);
+        Route::post('form/{id}',    [GamesReviewsController::class, 'form']);
     });        
 
     Route::prefix('gamesReviewsExternos')->group(function () {
-        Route::post('',             'API\games\GamesReviewsExternosController@index');
-        Route::post('autocomplete', 'API\games\GamesReviewsExternosController@getRegions');
-        Route::post('form',         'API\games\GamesReviewsExternosController@form');
-        Route::post('form/{id}',    'API\games\GamesReviewsExternosController@form');
+        Route::post('',             [GamesReviewsExternosController::class, 'index']);
+        Route::post('autocomplete', [GamesReviewsExternosController::class, 'getRegions']);
+        Route::post('form',         [GamesReviewsExternosController::class, 'form']);
+        Route::post('form/{id}',    [GamesReviewsExternosController::class, 'form']);
     });        
 
     Route::prefix('gamesReviewsSites')->group(function () {
-        Route::post('',             'API\games\GamesReviewsSitesController@index');
-        Route::post('autocomplete', 'API\games\GamesReviewsSitesController@getRegions');
-        Route::post('form',         'API\games\GamesReviewsSitesController@form');
-        Route::post('form/{id}',    'API\games\GamesReviewsSitesController@form');
+        Route::post('',             [GamesReviewsSitesController::class, 'index']);
+        Route::post('autocomplete', [GamesReviewsSitesController::class, 'getRegions']);
+        Route::post('form',         [GamesReviewsSitesController::class, 'form']);
+        Route::post('form/{id}',    [GamesReviewsSitesController::class, 'form']);
     });        
 
     Route::prefix('gamesPriceList')->group(function () {
-        Route::post('',             'API\games\GamesPriceController@index');
-        Route::post('form',         'API\games\GamesPriceController@form');
-        Route::post('form/{id}',    'API\games\GamesPriceController@form');
+        Route::post('',             [GamesPriceController::class, 'index']);
+        Route::post('form',         [GamesPriceController::class, 'form']);
+        Route::post('form/{id}',    [GamesPriceController::class, 'form']);
     });        
 
-    Route::get('logout','API\user\UserController@logout');
+    Route::get('logout', [UserController::class, 'logout']);
 
-    Route::post('fieldEdit',         'API\FormController@fieldEdit');
+    Route::post('fieldEdit',         [FormController::class, 'fieldEdit']);
 
-    Route::post('searchConsole',            'API\SearchConsoleController@index');
-    Route::post('viewConsole',            'API\ViewConsoleController@index');
+    Route::post('searchConsole',            [SearchConsoleController::class, 'index']);
+    Route::post('viewConsole',            [ViewConsoleController::class, 'index']);
 
-    Route::post('upload',            'API\FormController@upload');
-    Route::post('upload/{folderId}', 'API\FormController@upload');
-    Route::delete('upload/{id}',     'API\FormController@fileDelete');
-    Route::get('upload',             'API\FormController@getFiles');
-    Route::get('upload/list',        'API\FormController@getLastUploads');
+    Route::post('upload',            [FormController::class, 'upload']);
+    Route::post('upload/{folderId}', [FormController::class, 'upload']);
+    Route::delete('upload/{id}',     [FormController::class, 'fileDelete']);
+    Route::get('upload',             [FormController::class, 'getFiles']);
+    Route::get('upload/list',        [FormController::class, 'getLastUploads']);
 
-    Route::get('getFile/{id}', 'API\FormController@getFile');
-    Route::get('getFileData/{id}', 'API\FormController@getFileData');
-    Route::post('cropper', 'API\FormController@cropper');
+    Route::get('getFile/{id}', [FormController::class, 'getFile']);
+    Route::get('getFileData/{id}', [FormController::class, 'getFileData']);
+    Route::post('cropper', [FormController::class, 'cropper']);
 
-    Route::post('form/save/{module}/{menu}',      'API\FormController@saveOld');
-    Route::post('form/save/{module}/{menu}/{id}', 'API\FormController@saveOld');
-    Route::post('form/save2/{module}/{menu}',      'API\FormController@save');
-    Route::post('form/save2/{module}/{menu}/{id}', 'API\FormController@save');
-    Route::post('form/micropanel/{table}',        'API\FormController@micropanelForm');
-    Route::post('form/micropanel/{table}/save',   'API\FormController@micropanelFormSave');
-    Route::post('form/images/save',               'API\FormController@imageInfoSave');
-    Route::post('form/{module}/{menu}',           'API\FormController@form');
-    Route::post('form/{module}/{menu}/{id}',      'API\FormController@form');
-    Route::get('form/getNextOrder/{table}/{fk}/{fkValue}',      'API\FormController@getNextOrder');
+    Route::post('form/save/{module}/{menu}',      [FormController::class, 'saveOld']);
+    Route::post('form/save/{module}/{menu}/{id}', [FormController::class, 'saveOld']);
+    Route::post('form/save2/{module}/{menu}',      [FormController::class, 'save']);
+    Route::post('form/save2/{module}/{menu}/{id}', [FormController::class, 'save']);
+    Route::post('form/micropanel/{table}',        [FormController::class, 'micropanelForm']);
+    Route::post('form/micropanel/{table}/save',   [FormController::class, 'micropanelFormSave']);
+    Route::post('form/images/save',               [FormController::class, 'imageInfoSave']);
+    Route::post('form/{module}/{menu}',           [FormController::class, 'form']);
+    Route::post('form/{module}/{menu}/{id}',      [FormController::class, 'form']);
+    Route::get('form/getNextOrder/{table}/{fk}/{fkValue}',      [FormController::class, 'getNextOrder']);
 
-    Route::delete('delete/image/{id}',           'API\games\GamesLibraryController@delete');
-    Route::delete('delete/images/',              'API\games\GamesLibraryController@delete');
-    Route::delete('delete/{modulo}/{menu}/{id}', 'API\ListagemController@delete');
-    Route::delete('delete/{modulo}/{menu}',      'API\ListagemController@delete');
+    Route::delete('delete/image/{id}',           [GamesLibraryController::class, 'delete']);
+    Route::delete('delete/images/',              [GamesLibraryController::class, 'delete']);
+    Route::delete('delete/{modulo}/{menu}/{id}', [ListagemController::class, 'delete']);
+    Route::delete('delete/{modulo}/{menu}',      [ListagemController::class, 'delete']);
 
     // Route::get('logout', function (Request $request) {
 

@@ -1,14 +1,5 @@
 /node_modules
-/public/hot
-/public/capas
-/public/games
-/public/guias
-/public/img
-/public/noticias
-/public/tmp
-/public/undefined
-/public/usuarios
-/public/videos
+/public/build
 /public/hot
 /public/storage
 /storage/*.key
@@ -20,3 +11,5 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
+/.idea
+/.vscode

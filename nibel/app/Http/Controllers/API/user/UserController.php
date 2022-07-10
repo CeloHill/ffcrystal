@@ -10,6 +10,7 @@ use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
 use Illuminate\Support\Facades\DB;
 
+
 class UserController extends Controller 
 {
     // public function __construct()
@@ -39,17 +40,23 @@ class UserController extends Controller
     public function login(Request $request)
     { 
         if($request->isMethod('post')){
-            if(Auth::attempt(['email' => request('email'), 'password' => request('password')])){
-                $user = Auth::user(); 
-                $usuario['id']     =  Auth::id(); 
-                $usuario['email']  =  request('email'); 
-                $usuario['avatar'] =  $this->avatar()->getData()->Avatar;
-                $usuario['name']   =  $user->name;
-                $usuario['token']  =  $user->createToken('LoggedUser')-> accessToken; 
-                return response()->json(['user' => $usuario], $this-> successStatus); 
-            }else{ 
-                return response()->json(['error'=>'Unauthorized'], 401); 
+            $data = $request->validate([
+                'email' => 'email|required',
+                'password' => 'required'
+            ]);
+
+            if (!auth()->attempt($data)) {
+                return response(['error_message' => 'Incorrect Details. Please try again']);
             }
+
+            $user = Auth::user(); 
+            $usuario['id']      = Auth::id(); 
+            $usuario['email']   = request('email'); 
+            $usuario['avatar']  = $this->avatar()->getData()->Avatar;
+            $usuario['name']    = $user->name;
+            $usuario['token']   = auth()->user()->createToken('API Token')->accessToken;
+            $usuario['success'] = Auth::check();
+            return response()->json(['user' => $usuario], $this-> successStatus); 
         } 
 
         if($request->isMethod('get')){
@@ -57,8 +64,10 @@ class UserController extends Controller
         }
     }
 
-    public function validateToken()
+    public function validateToken(Request $request)
     {
+        // $token = $request->bearerToken();
+        
         if (Auth::check()) {
             return response()->json(['message'=>'Valid Token'], 200); 
         }else{
