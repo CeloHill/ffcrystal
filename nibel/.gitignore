@@ -1,5 +1,15 @@
 /node_modules
 /public/hot
+/public/capas
+/public/games
+/public/guias
+/public/img
+/public/noticias
+/public/tmp
+/public/undefined
+/public/usuarios
+/public/videos
+/public/hot
 /public/storage
 /storage/*.key
 /vendor
