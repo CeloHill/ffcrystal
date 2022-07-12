@@ -444,8 +444,8 @@ Route::group(['middleware' => 'auth:api'], function(){
     Route::post('searchConsole',            [SearchConsoleController::class, 'index']);
     Route::post('viewConsole',            [ViewConsoleController::class, 'index']);
 
+    Route::post('uploadWithPath/{folderId}', [FormController::class, 'uploadWithPath']);
     Route::post('upload',            [FormController::class, 'upload']);
-    Route::post('upload/{folderId}', [FormController::class, 'uploadWithPath']);
     Route::delete('upload/{id}',     [FormController::class, 'fileDelete']);
     Route::get('upload',             [FormController::class, 'getFiles']);
     Route::get('upload/list',        [FormController::class, 'getLastUploads']);
