@@ -475,9 +475,115 @@ class FormController extends Controller
         return $options['lowercase'] ? mb_strtolower($str, 'UTF-8') : $str;
     }
 
-    public function upload($path = '', Request $request)
+    public function uploadWithPath($path = '', Request $request)
     {
         $retorno = false;
+        if($request->hasFile('files')){
+
+            if(is_array($request->file('files'))){
+                $files     = $request->file('files');
+            }else{
+                $files[]   = $request->file('files');    
+            }
+
+            $pathId    = $path;
+            $gameTitle = '';
+
+            if($request->post('game') > 0){
+                $gameProfile = new Games;
+                $gProfile    = $gameProfile->getData($request->post('game'));
+                $gameTitle   = $gProfile->title;
+            }
+
+            if(empty($path)){
+                $req_path = $request->post('path');
+                if(!empty($req_path) && strpos($req_path,'{') == false){
+                    $path     = $req_path;
+                }else{
+                    $path     = '/tmp/';
+                }
+            }else{
+                if($path !== 'news'){
+                    $db_path  = new FilesPath();
+                    $_path    = $db_path->getById($path);
+                    if($request->post('pathId') > 0){
+                        $path     = $_path['path'] . '/' . $request->post('pathId') . '/';
+                    }
+                }else{
+                    $path     = '/noticias/materia/';
+                }
+            }
+            // print_r($files);
+            // return false;
+            foreach ($files as $file) {
+
+                $name            = $file->getClientOriginalName();
+                $extension       = $file->getClientOriginalExtension();
+                $destinationPath = public_path($path);
+                $fileSize        = $file->getSize();
+
+
+                $arquivo = new FileModel;
+                $arquivo->users_id       = Auth::user()->id;
+                $arquivo->files_types_id = 1;
+                $arquivo->title          = $name;
+                $arquivo->original_title = $name;
+                $arquivo->folder         = $path;
+                $arquivo->extension      = $extension;
+                $arquivo->description    = '';
+                $arquivo->size           = $fileSize;
+                $arquivo->active         = '1';
+                $arquivo->save(); 
+               
+                $name   = explode('.', $name);
+                if($request->post('game') > 0 && $pathId > 0){
+                    $filesG                = new FilesGames;
+                    $filesG->files_id      = $arquivo->id;
+                    $filesG->files_path_id = $pathId;
+                    $filesG->games_id      = $request->post('game');
+                    $filesG->save();
+
+                    $game = new Games();
+                    $game->autoupdate($filesG);
+
+                    $rename = $this->url_slug($gameTitle) . '_' . $arquivo->id . '.' . end($name);
+                    $arquivo->update(['title' => $rename]);
+
+                }else{
+                    $rename = '';
+                    $count = 1;
+    
+                    foreach ($name as $n){
+    
+                        if($count < count($name)){
+                            $rename .= $n . '_'; 
+                        }
+                        $count++;
+    
+                    }
+                    $rename = $rename . $arquivo->id . '.' . end($name);
+    
+                    $arquivo->update(['title' => $rename]);
+                        
+                }
+
+                $file->move($destinationPath, $rename);
+                $baseUrl   = url('/');
+
+                $retorno[] = array('id'=> $arquivo->id, 'name' => $arquivo->title, 'size' => $arquivo->size, 'url' => $baseUrl . $arquivo->folder . '/' . $arquivo->title);
+            }
+
+            return $retorno;
+        }else{
+            return 'no files found...';
+        }
+
+    }
+
+    public function upload(Request $request)
+    {
+        $retorno = false;
+        $path = '';
         if($request->hasFile('files')){
 
             if(is_array($request->file('files'))){
