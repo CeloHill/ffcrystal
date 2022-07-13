@@ -372,7 +372,7 @@ class FormController extends Controller
 
     public function url_slug($str, $options = array()) {
         // Make sure string is in UTF-8 and strip invalid UTF-8 characters
-        $str = mb_convert_encoding((string)$str, 'UTF-8', mb_list_encodings());
+        // $str = mb_convert_encoding((string)$str, 'UTF-8', mb_list_encodings());
         
         $defaults = array(
             'delimiter' => '_',
@@ -381,6 +381,9 @@ class FormController extends Controller
             'replacements' => array(),
             'transliterate' => false,
         );
+
+        // print_r(mb_list_encodings());
+        // echo $str;
         
         // Merge options
         $options = array_merge($defaults, $options);
@@ -545,7 +548,7 @@ class FormController extends Controller
 
                     $game = new Games();
                     $game->autoupdate($filesG);
-
+                    // echo $this->url_slug($gameTitle);
                     $rename = $this->url_slug($gameTitle) . '_' . $arquivo->id . '.' . end($name);
                     $arquivo->update(['title' => $rename]);
 

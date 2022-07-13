@@ -413,7 +413,36 @@ class GamesLibraryController extends Controller
         return response()->json($files->getFilesByGame($game, $path));
     }
 
-    public function delete($image = 0, Request $images)
+    public function deleteMany(Request $images)
+    {
+
+        $images = request('images');
+        foreach($images as $image){
+            $files                = new FileModel();
+            $image_public         = $files->getFileById($image);
+            $filesGames           = new FilesGames();
+            $filesGamesCharacters = new FilesGamesCharacters();
+            $filesGamesEnemies    = new FilesGamesEnemies();
+            $filesGamesLocations  = new FilesGamesLocations();
+            $filesGamesWeapons    = new FilesGamesWeapons();
+
+            if(File::exists(public_path() . $image_public->folder . $image_public->title)) {
+                File::delete(public_path() . $image_public->folder . $image_public->title);
+                // echo public_path() . $image_public->folder . $image_public->title;
+            }else{
+                echo 'image not found';
+            }
+
+            $files->deleteById($image);
+            $filesGames->deleteByFile($image);
+            $filesGamesCharacters->deleteByFile($image);
+            $filesGamesEnemies->deleteByFile($image);
+            $filesGamesLocations->deleteByFile($image);
+            $filesGamesWeapons->deleteByFile($image);
+        }
+    }
+
+    public function delete($image = 0)
     {
         if($image > 0){
             $files                = new FileModel();
@@ -437,31 +466,6 @@ class GamesLibraryController extends Controller
             $filesGamesEnemies->deleteByFile($image);
             $filesGamesLocations->deleteByFile($image);
             $filesGamesWeapons->deleteByFile($image);
-        }else{
-            $images = request('images');
-            foreach($images as $image){
-                $files                = new FileModel();
-                $image_public         = $files->getFileById($image);
-                $filesGames           = new FilesGames();
-                $filesGamesCharacters = new FilesGamesCharacters();
-                $filesGamesEnemies    = new FilesGamesEnemies();
-                $filesGamesLocations  = new FilesGamesLocations();
-                $filesGamesWeapons    = new FilesGamesWeapons();
-
-                if(File::exists(public_path() . $image_public->folder . $image_public->title)) {
-                    File::delete(public_path() . $image_public->folder . $image_public->title);
-                    // echo public_path() . $image_public->folder . $image_public->title;
-                }else{
-                    echo 'image not found';
-                }
-
-                $files->deleteById($image);
-                $filesGames->deleteByFile($image);
-                $filesGamesCharacters->deleteByFile($image);
-                $filesGamesEnemies->deleteByFile($image);
-                $filesGamesLocations->deleteByFile($image);
-                $filesGamesWeapons->deleteByFile($image);
-            }
         }
     }
 }
