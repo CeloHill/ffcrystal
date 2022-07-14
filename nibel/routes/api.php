@@ -466,7 +466,7 @@ Route::group(['middleware' => 'auth:api'], function(){
     Route::get('form/getNextOrder/{table}/{fk}/{fkValue}',      [FormController::class, 'getNextOrder']);
 
     Route::delete('delete/image/{id}',           [GamesLibraryController::class, 'delete']);
-    Route::post('delete/images/',              [GamesLibraryController::class, 'deleteMany']);
+    Route::post('deleteMany/images/',              [GamesLibraryController::class, 'deleteMany']);
     Route::delete('delete/{modulo}/{menu}/{id}', [ListagemController::class, 'delete']);
     Route::delete('delete/{modulo}/{menu}',      [ListagemController::class, 'delete']);
 

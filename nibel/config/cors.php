@@ -21,7 +21,7 @@ return [
 
     'allowed_origins' => ['*'],
 
-    'allowed_origins_patterns' => ['PUT, POST, DELETE, GET, OPTIONS'],
+    'allowed_origins_patterns' => ['GET', 'POST', 'PUT',  'DELETE',  'OPTIONS'],
 
     'allowed_headers' => ['*'],
 
