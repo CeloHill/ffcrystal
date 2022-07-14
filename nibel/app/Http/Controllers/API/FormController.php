@@ -482,6 +482,7 @@ class FormController extends Controller
     {
         $retorno = false;
         if($request->hasFile('files')){
+            // var_dump($request->file('files'));
 
             if(is_array($request->file('files'))){
                 $files     = $request->file('files');
