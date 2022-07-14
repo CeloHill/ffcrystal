@@ -18,7 +18,7 @@ class Cors
         return $next($request)->header('Access-Control-Allow-Origin', '*')
                               ->header('Access-Control-Allow-Credentials', 'true')
                               ->header('Access-Control-Allow-Methods', 'GET,HEAD,OPTIONS,POST,PUT"')
-                              ->header('Access-Control-Max-Age', '3600')
+                              ->header('Access-Control-Max-Age', '0')
                               ->header('Access-Control-Allow-Headers', 'Origin, Content-Type, Authorization');
     }
 }
