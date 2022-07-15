@@ -415,7 +415,8 @@ class GamesLibraryController extends Controller
 
     public function deleteMany(Request $images)
     {
-        return response()->json('hello');
+        return response()->json('hello'); 
+        //teste
         $images = request('data');
         foreach($images as $image){
             $files                = new FileModel();
