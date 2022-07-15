@@ -230,6 +230,8 @@ class GamesProfileController extends Init
             if($game['img_top'] > 0){
                 // $img_top  = $files->getDataById($game['img_top']);
                 $game['img_top_url'] =  $this->miniatura($game['img_top'], 1920, 600);
+                // echo $game['img_top_url'];
+                // die();
             }
 
             $game['internet_score'] = $is;

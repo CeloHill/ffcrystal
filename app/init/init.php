@@ -44,8 +44,8 @@ class Init
             
             $this->setServer('folder', '/ffcrystal');
             $this->setServer('path', '/ifrit/www/ffcrystal/');
-            $this->setServer('path_api', '/ifrit/www/nibelApi');
-            $this->setServer('path_api_public', '/ifrit/www/nibelApi/public');
+            $this->setServer('path_api', '/ifrit/www/ffcrystal/nibel');
+            $this->setServer('path_api_public', '/ifrit/www/ffcrystal/nibel/public');
             
             $this->setDB('localhost', 'localhost');
             $this->setDB('usuario', 'root');
@@ -640,7 +640,7 @@ class Init
         // echo curl_errno($curl); die();
         // print_r($cPropriedades); die();
         if (!curl_errno($curl)) {
-            $info                     = curl_getinfo($curl);
+            $info = curl_getinfo($curl);
             // print_r($info); die();
             $retorno['http_code']     = $info['http_code'];
             // $retorno['http_code']     = 400;
@@ -760,6 +760,7 @@ class Init
                 $img = $_img[0] . $sufixo . '.' . end($_img);
             }
 
+            // echo $__img;
             // if(class_exists('Imagick')){
             //     $this->optimize($file->folder . $img, 85);
             // }        
