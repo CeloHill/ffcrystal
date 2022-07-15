@@ -142,53 +142,53 @@ class GamesLibraryController extends Controller
         
         switch($ext){
             case "gif":
-                $or_image = imagecreatefromgif(public_path() . $file->folder . $file->title);
-                $rs_image = imagecreatetruecolor($corta_w, $corta_h);
-                imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
+                $or_image = \imagecreatefromgif(public_path() . $file->folder . $file->title);
+                $rs_image = \imagecreatetruecolor($corta_w, $corta_h);
+                \imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
 
-                imagegif($rs_image, public_path() . $file->folder.$img);
+                \imagegif($rs_image, public_path() . $file->folder.$img);
             break;
             case "jpg":
             case "jpeg":
-                $or_image = imagecreatefromjpeg(public_path() . $file->folder . $file->title);
-                $rs_image = imagecreatetruecolor($corta_w, $corta_h);
-                imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
+                $or_image = \imagecreatefromjpeg(public_path() . $file->folder . $file->title);
+                $rs_image = \imagecreatetruecolor($corta_w, $corta_h);
+                \imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
 
                 if(is_array($efeito) && $efeito[0] == 'blur' && $efeito[1] > 0){
                     // for ($x=1; $x <=40; $x++){
-                        imagefilter($or_image, IMG_FILTER_GAUSSIAN_BLUR, $efeito[1]);
+                        \imagefilter($or_image, IMG_FILTER_GAUSSIAN_BLUR, $efeito[1]);
                     // } 
                 
-                    imagefilter($or_image, IMG_FILTER_SMOOTH,99);
-                    imagefilter($or_image, IMG_FILTER_BRIGHTNESS, 10);
+                    \imagefilter($or_image, IMG_FILTER_SMOOTH,99);
+                    \imagefilter($or_image, IMG_FILTER_BRIGHTNESS, 10);
                     
                     // $img = 'blur_' . $efeito[1] . $img;
                 }
 
-                imagejpeg($rs_image, public_path() . $file->folder.$img, $qualidade);
+                \imagejpeg($rs_image, public_path() . $file->folder.$img, $qualidade);
             break;
             case "png":
                 $or_image = @imagecreatefrompng(public_path() . $file->folder . $file->title);
-                imagealphablending($or_image, true);
+                \imagealphablending($or_image, true);
                 
-                $rs_image = imagecreatetruecolor($corta_w, $corta_h);
-                imagealphablending($rs_image, false);
-                imagesavealpha($rs_image, true);  
+                $rs_image = \imagecreatetruecolor($corta_w, $corta_h);
+                \imagealphablending($rs_image, false);
+                \imagesavealpha($rs_image, true);  
 
                 if(is_array($efeito) && $efeito[0] == 'blur' && $efeito[1] > 0){
                     // for ($x=1; $x <=40; $x++){
-                        imagefilter($or_image, IMG_FILTER_GAUSSIAN_BLUR, $efeito[1]);
+                        \imagefilter($or_image, IMG_FILTER_GAUSSIAN_BLUR, $efeito[1]);
                     // } 
                 
-                    imagefilter($or_image, IMG_FILTER_SMOOTH,99);
-                    imagefilter($or_image, IMG_FILTER_BRIGHTNESS, 10); 
+                    \imagefilter($or_image, IMG_FILTER_SMOOTH,99);
+                    \imagefilter($or_image, IMG_FILTER_BRIGHTNESS, 10); 
                     
                     // $img = 'blur_' . $efeito[1] . $img;
                 }
 
-                imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
+                \imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
 
-                imagepng($rs_image, public_path() . $file->folder.$img);         
+                \imagepng($rs_image, public_path() . $file->folder.$img);         
             break;
             case "bmp":
                 $img = $nome_arquivo[0].$sufixo.".jpg";
@@ -196,7 +196,7 @@ class GamesLibraryController extends Controller
                 $rs_image = $this->ImageCreateFromBMP(public_path() . $file->folder . $file->title);
                 //imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $pos_x2, $pos_y2, $width_novo, $height_novo, $width_destino, $height_destino);
 
-                imagejpeg($rs_image, public_path() . $file->folder.$img, $qualidade);
+                \imagejpeg($rs_image, public_path() . $file->folder.$img, $qualidade);
                 
                 $sql='UPDATE arquivo SET arq_extensao = \'jpg\', arq_nome = \'' . $img . '\' WHERE id_arquivo = ' . $imagem['id_arquivo'];
                 $up = $db->prepare($sql);
@@ -211,10 +211,10 @@ class GamesLibraryController extends Controller
     private function ImageCreateFromBMP($filename){
            if (! $f1 = fopen($filename,"rb")) return FALSE;
 
-           $FILE = unpack("vfile_type/Vfile_size/Vreserved/Vbitmap_offset", fread($f1,14));
+           $FILE = \unpack("vfile_type/Vfile_size/Vreserved/Vbitmap_offset", fread($f1,14));
            if ($FILE['file_type'] != 19778) return FALSE;
 
-           $BMP = unpack('Vheader_size/Vwidth/Vheight/vplanes/vbits_per_pixel'.
+           $BMP = \unpack('Vheader_size/Vwidth/Vheight/vplanes/vbits_per_pixel'.
                          '/Vcompression/Vsize_bitmap/Vhoriz_resolution'.
                          '/Vvert_resolution/Vcolors_used/Vcolors_important', fread($f1,40));
            $BMP['colors'] = pow(2,$BMP['bits_per_pixel']);
@@ -232,13 +232,13 @@ class GamesLibraryController extends Controller
 
            $PALETTE = array();
            if ($BMP['colors'] < 16777216){
-                $PALETTE = unpack('V'.$BMP['colors'], fread($f1,$BMP['colors']*4));
+                $PALETTE = \unpack('V'.$BMP['colors'], fread($f1,$BMP['colors']*4));
            }
 
            $IMG = fread($f1,$BMP['size_bitmap']);
            $VIDE = chr(0);
 
-           $res = imagecreatetruecolor($BMP['width'],$BMP['height']);
+           $res = \imagecreatetruecolor($BMP['width'],$BMP['height']);
            $P = 0;
            $Y = $BMP['height']-1;
            while ($Y >= 0)
@@ -247,26 +247,26 @@ class GamesLibraryController extends Controller
             while ($X < $BMP['width'])
             {
              if ($BMP['bits_per_pixel'] == 24)
-                $COLOR = unpack("V",substr($IMG,$P,3).$VIDE);
+                $COLOR = \unpack("V",substr($IMG,$P,3).$VIDE);
              elseif ($BMP['bits_per_pixel'] == 16)
              {  
-                $COLOR = unpack("n",substr($IMG,$P,2));
+                $COLOR = \unpack("n",substr($IMG,$P,2));
                 $COLOR[1] = $PALETTE[$COLOR[1]+1];
              }
              elseif ($BMP['bits_per_pixel'] == 8)
              {  
-                $COLOR = unpack("n",$VIDE.substr($IMG,$P,1));
+                $COLOR = \unpack("n",$VIDE.substr($IMG,$P,1));
                 $COLOR[1] = $PALETTE[$COLOR[1]+1];
              }
              elseif ($BMP['bits_per_pixel'] == 4)
              {
-                $COLOR = unpack("n",$VIDE.substr($IMG,floor($P),1));
+                $COLOR = \unpack("n",$VIDE.substr($IMG,floor($P),1));
                 if (($P*2)%2 == 0) $COLOR[1] = ($COLOR[1] >> 4) ; else $COLOR[1] = ($COLOR[1] & 0x0F);
                 $COLOR[1] = $PALETTE[$COLOR[1]+1];
              }
              elseif ($BMP['bits_per_pixel'] == 1)
              {
-                $COLOR = unpack("n",$VIDE.substr($IMG,floor($P),1));
+                $COLOR = \unpack("n",$VIDE.substr($IMG,floor($P),1));
                 if     (($P*8)%8 == 0) $COLOR[1] =  $COLOR[1]        >>7;
                 elseif (($P*8)%8 == 1) $COLOR[1] = ($COLOR[1] & 0x40)>>6;
                 elseif (($P*8)%8 == 2) $COLOR[1] = ($COLOR[1] & 0x20)>>5;
@@ -279,7 +279,7 @@ class GamesLibraryController extends Controller
              }
              else
                 return FALSE;
-             imagesetpixel($res,$X,$Y,$COLOR[1]);
+             \imagesetpixel($res,$X,$Y,$COLOR[1]);
              $X++;
              $P += $BMP['bytes_per_pixel'];
             }
