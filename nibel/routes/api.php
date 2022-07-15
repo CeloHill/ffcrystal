@@ -68,7 +68,7 @@ Route::match(['get', 'post'],'login', [UserController::class, 'login'])->name('l
 Route::post('register', [UserController::class, 'register']);
 Route::get('validateToken', function () {
     return ['data' => 'Token is valid'];
-})->middleware('auth:api');
+})->middleware('auth:api', 'cors');
 Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
 Route::group(['middleware' => 'auth:api'], function(){
 
