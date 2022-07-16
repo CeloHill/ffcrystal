@@ -311,13 +311,6 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form/{id}',    [GamesFoldersController::class, 'form']);
     });        
 
-    Route::prefix('gamesArmors')->group(function () {
-        Route::post('',             [GamesArmorsController::class, '@index']);
-        Route::post('autocomplete', [GamesArmorsController::class, '@getForAutocomplete']);
-        Route::post('form',         [GamesArmorsController::class, '@form']);
-        Route::post('form/{id}',    [GamesArmorsController::class, '@form']);
-    });        
-
     Route::prefix('gamesArmorsCategories')->group(function () {
         Route::post('',             [GamesArmorsCategoriesController::class, 'index']);
         Route::post('autocomplete', [GamesArmorsCategoriesController::class, 'getForAutocomplete']);
