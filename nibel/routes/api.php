@@ -50,6 +50,8 @@ use App\Http\Controllers\API\TrophiesController;
 use App\Http\Controllers\API\banners\BannersController;
 use App\Http\Controllers\API\FormController;
 use App\Http\Controllers\API\ListagemController;
+use App\Http\Controllers\API\ViewConsoleController;
+use App\Http\Controllers\API\SearchConsoleController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
