@@ -1523,18 +1523,25 @@ docReady(function(event) {
                 const build = async () => {
                     const _json = await info;
                     var html  = ''; 
-                    _json.forEach(function(item){
-                        var img_url = (item.type == 'game' ? `<img src="${site_url()}resources/images/ff-icones/${item.id}.png">` : (item.img !== null && item.img !== 'null') ? `<img src="${item.img}">` : ``);
-                        html += `<a href="${item.url}">
-                                    <figure class="icone-game-titulo">
-                                        ${img_url}
-                                    </figure> 
-                                    <span class="game-titulo-block">
-                                        ${item.title}
-                                        <span class="type">${item.type}</span>
-                                    </span>
-                                </a>`;
-                    });
+                    if(_json.length > 0){
+                        _json.forEach(function(item){
+                            var img_url = (item.type == 'game' ? `<img src="${site_url()}resources/images/ff-icones/${item.id}.png">` : (item.img !== null && item.img !== 'null') ? `<img src="${item.img}">` : ``);
+                            html += `<a href="${item.url}">
+                                        <figure class="icone-game-titulo">
+                                            ${img_url}
+                                        </figure> 
+                                        <span class="game-titulo-block">
+                                            ${item.title}
+                                            <span class="type">${item.type}</span>
+                                        </span>
+                                    </a>`;
+                        });
+                    } else {
+                        html += `<span class="no-results">
+                                    Nenhum resultado encontrado.
+                                 </span>`;
+                                 console.log('shiiit')
+                    }
                     cj('.resposta-pesquisa .lista-resposta-pesquisa').html(html);
                     cj('.resposta-pesquisa').show();
                     cj('.bloco-pesquisa .resposta-pesquisa .bt-resposta-pesquisa').addClass('aberto');
@@ -1551,7 +1558,6 @@ docReady(function(event) {
     
     cj('.side-search-mobile .top-opts .search-bar input').on('keyup', function(e){
         var query = cj(this).val().trim();
-        console.log('keyup?', query);
         digitacao(function(){
             // var area  = $('.dd3-procurar .select .opt-selecionado').attr('data-pesquisa');
             if(query.trim() != ''){
