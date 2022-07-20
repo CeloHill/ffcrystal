@@ -199,7 +199,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesArmorsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesArmorsController::class, 'form']);
         Route::post('form/{id}',    [GamesArmorsController::class, 'form']);
-        Route::post('clone',        [GamesArmorsController::class, 'cloneRegister']);
+        Route::post('clone',        [GamesArmorsController::class, 'clone']);
     });        
 
     Route::prefix('gamesAccessories')->group(function () {
