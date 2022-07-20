@@ -55,6 +55,16 @@ class GamesArmorsController extends Controller
         $retorno  = $listagem->listagem(request('page'), request('pageSize'), request('orderBy'), request('order'));
         return response()->json($retorno);
     }
+
+    public function deleteFiles($armor, $file, $field)
+    {
+        $dbField = explode('.', $field);
+        $armors   = new GamesArmors();  
+        $file = $armors->getData($armor);
+        $file->{$dbField[1]} = '';
+        $file->save(); 
+        return response()->json($dbField);
+    }
     
     public function clone(Request $request)
     {
