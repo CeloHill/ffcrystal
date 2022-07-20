@@ -22,6 +22,12 @@ class GamesArmorsBuy extends Model
                     ->first();
     }
 
+    public function getDataByArmor($armor){
+        return $this->where('games_armors_id', $armor)
+                    ->select($this->fillable)
+                    ->get();
+    }
+
     public function getByArmor($armor){
         return $this->where('games_armors_id', $armor)
                     ->join('games_locations', 'games_locations_id', '=', 'games_locations.id')

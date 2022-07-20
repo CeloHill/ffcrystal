@@ -17,6 +17,7 @@ use App\GamesArmorsCategories;
 use App\GamesCharacters;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
+use Illuminate\Http\Request;
 
 class GamesArmorsController extends Controller
 {
@@ -53,6 +54,98 @@ class GamesArmorsController extends Controller
 
         $retorno  = $listagem->listagem(request('page'), request('pageSize'), request('orderBy'), request('order'));
         return response()->json($retorno);
+    }
+    
+    public function clone(Request $request)
+    {
+        $armors   = new GamesArmors();        
+        $copied = $armors->getData($request['id']);
+
+        $armors->acquire = $copied->acquire;
+        $armors->defense = $copied->defense;
+        $armors->defense_percent = $copied->defense_percent;
+        $armors->description = $copied->description;
+        $armors->description_eng = $copied->description_eng;
+        $armors->effect = $copied->effect;
+        $armors->effect_eng = $copied->effect_eng;
+        $armors->elemental_absorved = $copied->elemental_absorved;
+        $armors->elemental_boost = $copied->elemental_boost;
+        $armors->elemental_halved = $copied->elemental_halved;
+        $armors->elemental_nullify = $copied->elemental_nullify;
+        $armors->evade = $copied->evade;
+        $armors->games_armors_categories_id = $copied->games_armors_categories_id;
+        $armors->games_id = $copied->games_id;
+        $armors->growth = $copied->growth;
+        $armors->icon = 0;
+        $armors->image = 0;
+        $armors->magic = $copied->magic;
+        $armors->magic_defense = $copied->magic_defense;
+        $armors->magic_defense_percent = $copied->magic_defense_percent;
+        $armors->magic_evade = $copied->magic_evade;
+        $armors->materia_slots = $copied->materia_slots;
+        $armors->name = "[Cópia de] " . $copied->name;
+        $armors->price = $copied->price;
+        $armors->purchase_note = $copied->purchase_note;
+        $armors->speed = $copied->speed;
+        $armors->spirit = $copied->spirit;
+        $armors->strength = $copied->strength;
+        $armors->save(); 
+
+        //copia locais de compra
+        $armorsBuy = new GamesArmorsBuy();
+        $copiedBuy = $armorsBuy->getDataByArmor($request['id']);
+        
+        foreach($copiedBuy as $buy){
+            $armorsBuyInsert = new GamesArmorsBuy();
+            $armorsBuyInsert->games_armors_id = $armors->id;
+            $armorsBuyInsert->games_locations_id = $buy->games_locations_id;
+            $armorsBuyInsert->save();
+        }
+
+        //copia personagens compatíveis
+        $armorsCompatibility = new GamesArmorsCompatibility();
+        $copiedCompatibility = $armorsCompatibility->getDataByArmor($request['id']);
+        
+        foreach($copiedCompatibility as $compatibility){
+            $armorsCompatibilityInsert = new GamesArmorsCompatibility();
+            $armorsCompatibilityInsert->games_armors_id = $armors->id;
+            $armorsCompatibilityInsert->games_characters_id = $compatibility->games_characters_id;
+            $armorsCompatibilityInsert->save();
+        }
+
+        //copia skills relacionadas
+        $armorsSkills = new GamesArmorsSkills();
+        $copiedSkills = $armorsSkills->getDataByArmor($request['id']);
+        
+        foreach($copiedSkills as $skill){
+            $armorsSkillsInsert = new GamesArmorsSkills();
+            $armorsSkillsInsert->games_armors_id = $armors->id;
+            $armorsSkillsInsert->games_skills_id = $skill->games_skills_id;
+            $armorsSkillsInsert->save();
+        }
+
+        //copia magias relacionadas
+        $armorsMagics = new GamesArmorsMagics();
+        $copiedMagics = $armorsMagics->getDataByArmor($request['id']);
+        foreach($copiedMagics as $magic){
+            $armorsMagicsInsert = new GamesArmorsMagics();
+            $armorsMagicsInsert->games_armors_id = $armors->id;
+            $armorsMagicsInsert->games_magics_id = $magic->games_magics_id;
+            $armorsMagicsInsert->save();
+        }
+
+        //copia personagens iniciais relacionadas
+        $armorsChars = new GamesArmorsStarters();
+        $copiedChars = $armorsChars->getDataByArmor($request['id']);
+        
+        foreach($copiedChars as $char){
+            $armorsCharsInsert = new GamesArmorsStarters();
+            $armorsCharsInsert->games_armors_id = $armors->id;
+            $armorsCharsInsert->games_characters_id = $char->games_characters_id;
+            $armorsCharsInsert->save();
+        }
+
+        return response()->json();
     }
     
     public function form($id = 0)

@@ -22,6 +22,12 @@ class GamesArmorsCompatibility extends Model
                     ->first();
     }
 
+    public function getDataByArmor($armor){
+        return $this->where('games_armors_id', $armor)
+                    ->select($this->fillable)
+                    ->get();
+    }
+
     public function getByArmor($armor){
         return $this->where('games_armors_id', $armor)
                     ->join('games_characters', 'games_characters_id', '=', 'games_characters.id')
