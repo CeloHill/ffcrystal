@@ -83,7 +83,7 @@ class GamesArmorsController extends Controller
         $armors->magic_defense_percent = $copied->magic_defense_percent;
         $armors->magic_evade = $copied->magic_evade;
         $armors->materia_slots = $copied->materia_slots;
-        $armors->name = "[Cópia de] " . $copied->name;
+        $armors->name = $copied->name . " [Clone]";
         $armors->price = $copied->price;
         $armors->purchase_note = $copied->purchase_note;
         $armors->speed = $copied->speed;
