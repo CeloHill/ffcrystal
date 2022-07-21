@@ -307,6 +307,14 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 10) UNION
                         
+                        (SELECT c.id, CONCAT(c.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, c.title as original_title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(c.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        FROM games_system_jobs c
+                        LEFT JOIN files f ON c.img_mini = f.id, games g
+                        WHERE g.id = c.games_id
+                        AND MATCH(c.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        ORDER BY relevance DESC
+                        LIMIT 0, 10) UNION
+                        
                         (SELECT l.id, CONCAT(l.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, l.title as original_title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(l.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_locations l
                         LEFT JOIN files f ON l.img = f.id, games g
@@ -341,19 +349,21 @@ class Games extends Init{
             }
             
             if($result['type'] == 'personagem'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/personagens/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/personagens' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'magia'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/magias/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/magias' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'habilidade mágica'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/magias/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/magias' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'local'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/locais/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/locais' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'summon'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/summons/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/summons' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'arma'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/armas/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/armas' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'item'){
-                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/itens/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/itens' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+            }elseif($result['type'] == 'job'){
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/jobs' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'game'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/';
             }
