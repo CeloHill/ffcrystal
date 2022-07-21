@@ -139,6 +139,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form', [UserController::class, 'form']);
         Route::post('form/{id}', [UserController::class, 'form']);
         Route::post('list', [UserController::class, 'list']);
+        Route::post('site', [UserController::class, 'listSite']);
         Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });
 

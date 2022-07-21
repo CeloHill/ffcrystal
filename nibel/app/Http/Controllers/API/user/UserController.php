@@ -161,6 +161,7 @@ class UserController extends Controller
                 }
 
                 $info = (object)$obj;
+                $info->files_id = '';
             }
             
         }else{
@@ -231,6 +232,42 @@ class UserController extends Controller
         }
     }
 
+    public function listSite()
+    {
+        $table       = 'users';
+        $filtro      = request('filter');
+        $campos      = [$table . '.id', $table . '.name', $table . '.birthday', $table . '.sex', $table . '.email', $table . '.active', 'users_avatars.files_id', 'files.folder', 'files.title'];
+        $join        = [['users_avatars', 'users_avatars.users_id', '=', 'users.id'], ['files', 'files.id', '=', 'users_avatars.files_id']];
+        $order      = request('orderBy');
+        if(empty(request('orderBy'))){
+            $order = 'id';
+        }
+
+        $listagem    = new ListagemController($table);
+        $listagem->setFields    ($campos);
+        $listagem->setRightJoin ($join);
+        $listagem->setListFields('id', 'Id', 'id', true, '6%');
+        $listagem->setListFields('name', 'Name', ['name', 'email', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
+        $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '210px', false, false,'', 'date');
+        $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '280px');
+        $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
+        $where['search'] = [['where' => [$table . '.users_status_id', 'LIKE', 1]]];
+        if(!empty($filtro)){
+            $where = [];
+            if(isset($filtro['search'])){
+                $where['search'] = [
+                                    ['orWhere'    => [$table . '.name', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'  => [$table . '.email', 'LIKE', $filtro['search'] . '%']],
+                                ];
+            }
+        }
+        $listagem->setWhere($where);
+
+        $retorno  = $listagem->listagem(request('page'), request('pageSize'), $order, request('order'));
+        return response()->json($retorno);        
+    }
+
     public function list()
     {
         $table       = 'users';
@@ -239,28 +276,29 @@ class UserController extends Controller
         $join        = [['users_avatars', 'users_avatars.users_id', '=', 'users.id'], ['files', 'files.id', '=', 'users_avatars.files_id']];
         $order      = request('orderBy');
         if(empty(request('orderBy'))){
-            $order = 'name';
+            $order = 'id';
         }
 
         $listagem    = new ListagemController($table);
         $listagem->setFields    ($campos);
-        $listagem->setJoin      ($join);
+        $listagem->setRightJoin ($join);
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('name', 'Name', ['name', 'email', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
         $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '210px', false, false,'', 'date');
         $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '280px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
         $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
+        $where['search'] = [['where' => [$table . '.users_status_id', 'LIKE', 1]]];
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){
                 $where['search'] = [
-                                    ['where'    => [$table . '.name', 'LIKE', $filtro['search'] . '%']],
+                                    ['orWhere'    => [$table . '.name', 'LIKE', $filtro['search'] . '%']],
                                     ['orWhere'  => [$table . '.email', 'LIKE', $filtro['search'] . '%']],
                                 ];
             }
-            $listagem->setWhere($where);
         }
+        $listagem->setWhere($where);
 
         $retorno  = $listagem->listagem(request('page'), request('pageSize'), $order, request('order'));
         return response()->json($retorno);        

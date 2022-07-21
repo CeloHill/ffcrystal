@@ -196,15 +196,6 @@ class ListagemController extends Controller
             }
         }
         // echo $page; die();
-        $offset = ($page - 1) * $pageSize;
-        // echo $offset . '|' . $pageSize; die();
-        $rows->orderby($this->orderBySpecials($table, $orderBy), $order)
-             ->offset($offset)
-             ->limit($pageSize);
-
-        if(!empty($group)){
-            $rows->groupBy($this->getGroup());
-        }
 
         if(!empty($where)){
             $rows->when($where, function ($q, $where) {
@@ -248,6 +239,16 @@ class ListagemController extends Controller
             }, function ($q) {
                 return $q;
             });
+        }
+
+        $offset = ($page - 1) * $pageSize;
+        // echo $offset . '|' . $pageSize; die();
+        $rows->orderby($this->orderBySpecials($table, $orderBy), $order)
+             ->offset($offset)
+             ->limit($pageSize);
+
+        if(!empty($group)){
+            $rows->groupBy($this->getGroup());
         }
 
         $count = $rows->getCountForPagination();
