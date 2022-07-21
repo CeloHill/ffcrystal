@@ -40,7 +40,7 @@ class Games extends Model
      * @var string
      */
     protected $table = 'games';
-    protected $fillable = ['id', 'title', 'code', 'label'];
+    protected $fillable = ['id', 'users_id', 'games_series_id', 'games_categories_id', 'games_types_id', 'games_status_id', 'games_parent_id', 'title', 'alternative_titles', 'url', 'sinopse', 'img_top', 'main_art', 'poster', 'players', 'online', 'website', 'features', 'views', 'active', 'created_at', 'updated_at', 'deleted_at'];
 
     public function getForAutocomplete($query)
     {
@@ -64,9 +64,9 @@ class Games extends Model
 
     public function getData($id)
     {
-        return DB::table('games')->select('games.title', 'games.games_series_id', 'games.games_parent_id', 'games.img_top', 'games.main_art', 'games.poster', 'games.alternative_titles', 'games.url', 'games.sinopse', 'games.features', 'games.players', 'games.games_types_id', 'games.active')
-                                 ->where('games.id', $id)
-                                 ->first();
+        return $this->select($this->fillable)
+                    ->where('id', $id)
+                    ->first();
     }
 
     public function getByNews($id)

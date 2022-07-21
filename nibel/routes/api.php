@@ -105,7 +105,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form/{id}',     [NewsController::class, 'form']);
         Route::post('library',       [NewsController::class, 'library']);
         Route::post('library/{id}',  [NewsController::class, 'library']);
-        Route::delete('{id}/upload/{file}/{field}',        [NewsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });  
 
     
@@ -114,7 +114,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [TrophiesTypesController::class, 'getForAutocomplete']);
         Route::post('form',         [TrophiesTypesController::class, 'form']);
         Route::post('form/{id}',    [TrophiesTypesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [TrophiesTypesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     }); 
     
     Route::prefix('trophies')->group(function () {
@@ -122,7 +122,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [TrophiesController::class, 'getForAutocomplete']);
         Route::post('form',         [TrophiesController::class, 'form']);
         Route::post('form/{id}',    [TrophiesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [TrophiesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     }); 
     
     Route::prefix('newsCategories')->group(function () {
@@ -130,7 +130,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [NewsCategoriesController::class, 'getCategories']);
         Route::post('form',         [NewsCategoriesController::class, 'form']);
         Route::post('form/{id}',    [NewsCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [NewsCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     }); 
 
     Route::prefix('users')->group(function () {
@@ -139,7 +139,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form', [UserController::class, 'form']);
         Route::post('form/{id}', [UserController::class, 'form']);
         Route::post('list', [UserController::class, 'list']);
-        Route::delete('{id}/upload/{file}/{field}',        [UserController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });
 
     Route::prefix('banners')->group(function () {
@@ -147,7 +147,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [BannersController::class, 'getForAutocomplete']);
         Route::post('form',         [BannersController::class, 'form']);
         Route::post('form/{id}',    [BannersController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [BannersController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('games')->group(function () {
@@ -155,7 +155,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesController::class, 'form']);
         Route::post('form/{id}',    [GamesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesLibrary')->group(function () {
@@ -164,7 +164,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form',         [GamesLibraryController::class, 'form']);
         Route::post('form/{id}',    [GamesLibraryController::class, 'form']);
         Route::post('library/{id}/{galeria}', [GamesLibraryController::class, 'gameLibrary']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesLibraryController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesGuidesChapters')->group(function () {
@@ -172,7 +172,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesGuidesChaptersController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesGuidesChaptersController::class, 'form']);
         Route::post('form/{id}',    [GamesGuidesChaptersController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesGuidesChaptersController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCharactersRaces')->group(function () {
@@ -180,7 +180,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCharactersRacesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesCharactersRacesController::class, 'form']);
         Route::post('form/{id}',    [GamesCharactersRacesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCharactersRacesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesSystemJobs')->group(function () {
@@ -188,7 +188,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesSystemJobsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesSystemJobsController::class, 'form']);
         Route::post('form/{id}',    [GamesSystemJobsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesSystemJobsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesGuidesPages')->group(function () {
@@ -196,7 +196,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesGuidesPagesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesGuidesPagesController::class, 'form']);
         Route::post('form/{id}',    [GamesGuidesPagesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesGuidesPagesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCategories')->group(function () {
@@ -204,7 +204,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCategoriesController::class, 'getCategories']);
         Route::post('form',         [GamesCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesArmors')->group(function () {
@@ -213,7 +213,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('form',         [GamesArmorsController::class, 'form']);
         Route::post('form/{id}',    [GamesArmorsController::class, 'form']);
         Route::post('clone',        [GamesArmorsController::class, 'clone']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesArmorsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesAccessories')->group(function () {
@@ -221,7 +221,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesAccessoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesAccessoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesAccessoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesAccessoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesItens')->group(function () {
@@ -229,7 +229,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesItensController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesItensController::class, 'form']);
         Route::post('form/{id}',    [GamesItensController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesItensController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesItensCategories')->group(function () {
@@ -237,7 +237,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesItensCategoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesItensCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesItensCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesItensCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesTypes')->group(function () {
@@ -245,7 +245,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesTypesController::class, 'getTypes']);
         Route::post('form',         [GamesTypesController::class, 'form']);
         Route::post('form/{id}',    [GamesTypesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesTypesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesSeries')->group(function () {
@@ -253,7 +253,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesSeriesController::class, 'getSeries']);
         Route::post('form',         [GamesSeriesController::class, 'form']);
         Route::post('form/{id}',    [GamesSeriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesSeriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCompanies')->group(function () {
@@ -261,7 +261,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCompaniesController::class, 'getCompanies']);
         Route::post('form',         [GamesCompaniesController::class, 'form']);
         Route::post('form/{id}',    [GamesCompaniesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCompaniesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesStatus')->group(function () {
@@ -269,7 +269,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesStatusController::class, 'getStatus']);
         Route::post('form',         [GamesStatusController::class, 'form']);
         Route::post('form/{id}',    [GamesStatusController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesStatusController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesConsoles')->group(function () {
@@ -277,7 +277,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesConsolesController::class, 'getConsoles']);
         Route::post('form',         [GamesConsolesController::class, 'form']);
         Route::post('form/{id}',    [GamesConsolesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesConsolesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesRegions')->group(function () {
@@ -285,7 +285,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesRegionsController::class, 'getRegions']);
         Route::post('form',         [GamesRegionsController::class, 'form']);
         Route::post('form/{id}',    [GamesRegionsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesRegionsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCharacters')->group(function () {
@@ -293,7 +293,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCharactersController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesCharactersController::class, 'form']);
         Route::post('form/{id}',    [GamesCharactersController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCharactersController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCharactersJobs')->group(function () {
@@ -301,7 +301,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCharactersJobsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesCharactersJobsController::class, 'form']);
         Route::post('form/{id}',    [GamesCharactersJobsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCharactersJobsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesCharactersCategories')->group(function () {
@@ -309,7 +309,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesCharactersCategoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesCharactersCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesCharactersCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesCharactersCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesWeaponsCategories')->group(function () {
@@ -317,7 +317,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesWeaponsCategoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesWeaponsCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesWeaponsCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesWeaponsCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesWeapons')->group(function () {
@@ -325,7 +325,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesWeaponsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesWeaponsController::class, 'form']);
         Route::post('form/{id}',    [GamesWeaponsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesWeaponsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesAccessories')->group(function () {
@@ -333,7 +333,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesAccessoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesAccessoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesAccessoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesAccessoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesFolders')->group(function () {
@@ -341,7 +341,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesFoldersController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesFoldersController::class, 'form']);
         Route::post('form/{id}',    [GamesFoldersController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesFoldersController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesArmorsCategories')->group(function () {
@@ -349,7 +349,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesArmorsCategoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesArmorsCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesArmorsCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesArmorsCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesItens')->group(function () {
@@ -357,7 +357,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesItensController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesItensController::class, 'form']);
         Route::post('form/{id}',    [GamesItensController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesItensController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesMagics')->group(function () {
@@ -365,7 +365,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesMagicsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesMagicsController::class, 'form']);
         Route::post('form/{id}',    [GamesMagicsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesMagicsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesMagicsCategories')->group(function () {
@@ -373,7 +373,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesMagicsCategoriesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesMagicsCategoriesController::class, 'form']);
         Route::post('form/{id}',    [GamesMagicsCategoriesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesMagicsCategoriesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesMagicsSkills')->group(function () {
@@ -381,7 +381,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesMagicsSkillsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesMagicsSkillsController::class, 'form']);
         Route::post('form/{id}',    [GamesMagicsSkillsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesMagicsSkillsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesSkills')->group(function () {
@@ -389,7 +389,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesSkillsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesSkillsController::class, 'form']);
         Route::post('form/{id}',    [GamesSkillsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesSkillsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesSkillsTypes')->group(function () {
@@ -397,7 +397,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesSkillsTypesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesSkillsTypesController::class, 'form']);
         Route::post('form/{id}',    [GamesSkillsTypesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesSkillsTypesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesDynamicContent')->group(function () {
@@ -405,7 +405,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesDynamicContentController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesDynamicContentController::class, 'form']);
         Route::post('form/{id}',    [GamesDynamicContentController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesDynamicContentController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesConfigs')->group(function () {
@@ -413,7 +413,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesConfigsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesConfigsController::class, 'form']);
         Route::post('form/{id}',    [GamesConfigsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesConfigsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesSummons')->group(function () {
@@ -421,7 +421,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesSummonsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesSummonsController::class, 'form']);
         Route::post('form/{id}',    [GamesSummonsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesSummonsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesElements')->group(function () {
@@ -429,7 +429,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesElementsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesElementsController::class, 'form']);
         Route::post('form/{id}',    [GamesElementsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesElementsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesEnemies')->group(function () {
@@ -437,7 +437,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesEnemiesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesEnemiesController::class, 'form']);
         Route::post('form/{id}',    [GamesEnemiesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesEnemiesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesLocations')->group(function () {
@@ -446,7 +446,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete/{id}', [GamesLocationsController::class, 'autocomplete']);
         Route::post('form',         [GamesLocationsController::class, 'form']);
         Route::post('form/{id}',    [GamesLocationsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesLocationsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesReviews')->group(function () {
@@ -454,7 +454,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesReviewsController::class, 'getRegions']);
         Route::post('form',         [GamesReviewsController::class, 'form']);
         Route::post('form/{id}',    [GamesReviewsController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesReviewsController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesReviewsExternos')->group(function () {
@@ -462,7 +462,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesReviewsExternosController::class, 'getRegions']);
         Route::post('form',         [GamesReviewsExternosController::class, 'form']);
         Route::post('form/{id}',    [GamesReviewsExternosController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesReviewsExternosController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesReviewsSites')->group(function () {
@@ -470,14 +470,14 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesReviewsSitesController::class, 'getRegions']);
         Route::post('form',         [GamesReviewsSitesController::class, 'form']);
         Route::post('form/{id}',    [GamesReviewsSitesController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesReviewsSitesController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::prefix('gamesPriceList')->group(function () {
         Route::post('',             [GamesPriceController::class, 'index']);
         Route::post('form',         [GamesPriceController::class, 'form']);
         Route::post('form/{id}',    [GamesPriceController::class, 'form']);
-        Route::delete('{id}/upload/{file}/{field}',        [GamesPriceController::class, 'deleteFiles']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
     Route::get('logout', [UserController::class, 'logout']);

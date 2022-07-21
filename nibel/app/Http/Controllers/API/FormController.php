@@ -22,6 +22,18 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 // use Illuminate\Routing\Url;
+use Illuminate\Support\Facades\Route;
+use App\GamesArmors;
+use App\GamesArmorsCompatibility;
+use App\GamesArmorsStarters;
+use App\GamesArmorsBuy;
+use App\GamesArmorsFind;
+use App\GamesSkills;
+use App\GamesMagics;
+use App\GamesArmorsSkills;
+use App\GamesArmorsMagics;
+use App\GamesArmorsCategories;
+use App\GamesCharacters;
 
 class FormController extends Controller
 {
@@ -781,6 +793,21 @@ class FormController extends Controller
             }
             return response()->json($retorno); 
         }
+    }
+
+    public function deleteFiles($id, $file, $field)
+    {
+        $dbField = explode('.', $field);
+        $route = Route::current();
+        $route = explode('/', $route->action['prefix'])[1];
+        
+        $model = "App\\{$this->findClassModel($route)}";
+        $data  = app($model);
+        $file = $data->getData($id);
+        // echo print_r($file);
+        $file->{$dbField[1]} = '';
+        $file->save(); 
+        return response()->json($file);
     }
 
     public function fileDelete($id)
