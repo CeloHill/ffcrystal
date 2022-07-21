@@ -232,6 +232,7 @@ class GamesController extends Controller
                 "main_art" => '',
                 "poster" => '',
                 "img_top" => '',
+                "icon" => '',
                 "status" => '',
                 "active" => 1,
             ];
@@ -302,10 +303,10 @@ class GamesController extends Controller
         $formulario->setHint("A imagem precisa ter pelo menos 1920x600 pixels.");
         $formulario->setMax(1);
 
-        $formulario->setFields('games.icon', 'Ícone', 'files', [$info->img_top], 4);
+        $formulario->setFields('games.icon', 'Ícone', 'files', [$info->icon], 4);
         $formulario->setPath('/games/topo/');
         $formulario->setAspectRatio(22, 22);
-        $formulario->setHint("A imagem precisa ter pelo menos 1920x600 pixels.");
+        $formulario->setHint("A imagem precisa ter pelo menos 22x22 pixels.");
         $formulario->setMax(1);
         $formulario->createRow();
 
