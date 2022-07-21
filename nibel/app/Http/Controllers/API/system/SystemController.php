@@ -481,7 +481,7 @@ class SystemController extends Controller
         $listagem->setListFields('primary_key', 'Chave Primária', 'primary_key', true, '210px', false);
         $listagem->setListFields('field', 'Campo', 'field', true, '210px', false);
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){
@@ -553,7 +553,7 @@ class SystemController extends Controller
         $listagem->setListFields('title', 'Módulo', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('path', 'Path', 'path', true, '210px', false);
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){
