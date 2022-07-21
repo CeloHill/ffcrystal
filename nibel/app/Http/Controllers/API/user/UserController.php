@@ -236,7 +236,7 @@ class UserController extends Controller
     {
         $table       = 'users';
         $filtro      = request('filter');
-        $campos      = [$table . '.id', $table . '.name', $table . '.birthday', $table . '.sex', $table . '.email', $table . '.active', 'users_avatars.files_id', 'files.folder', 'files.title'];
+        $campos      = [$table . '.id', $table . '.name', $table . '.username', $table . '.birthday', $table . '.sex', $table . '.email', $table . '.active', 'users_avatars.files_id', 'files.folder', 'files.title'];
         $join        = [['users_avatars', 'users_avatars.users_id', '=', 'users.id'], ['files', 'files.id', '=', 'users_avatars.files_id']];
         $order      = request('orderBy');
         if(empty(request('orderBy'))){
@@ -248,7 +248,8 @@ class UserController extends Controller
         $listagem->setRightJoin ($join);
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('name', 'Name', ['name', 'email', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
-        $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '210px', false, false,'', 'date');
+        $listagem->setListFields('username', 'Usuário', 'username', true, '170px');
+        $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '150px', false, false,'', 'date');
         $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '280px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
         $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
@@ -272,7 +273,7 @@ class UserController extends Controller
     {
         $table       = 'users';
         $filtro      = request('filter');
-        $campos      = [$table . '.id', $table . '.name', $table . '.birthday', $table . '.sex', $table . '.email', $table . '.active', 'users_avatars.files_id', 'files.folder', 'files.title'];
+        $campos      = [$table . '.id', $table . '.name', $table . '.username', $table . '.birthday', $table . '.sex', $table . '.email', $table . '.active', 'users_avatars.files_id', 'files.folder', 'files.title'];
         $join        = [['users_avatars', 'users_avatars.users_id', '=', 'users.id'], ['files', 'files.id', '=', 'users_avatars.files_id']];
         $order      = request('orderBy');
         if(empty(request('orderBy'))){
@@ -284,8 +285,9 @@ class UserController extends Controller
         $listagem->setRightJoin ($join);
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('name', 'Name', ['name', 'email', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
-        $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '210px', false, false,'', 'date');
-        $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '280px');
+        $listagem->setListFields('username', 'Usuário', 'username', true, '170px');
+        $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '150px', false, false,'', 'date');
+        $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '110px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
         $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         $where['search'] = [['where' => [$table . '.users_status_id', 'LIKE', 1]]];
