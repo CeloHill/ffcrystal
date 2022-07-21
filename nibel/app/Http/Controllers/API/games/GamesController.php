@@ -286,7 +286,7 @@ class GamesController extends Controller
         $formulario->setHint("A imagem precisa ter pelo menos 400x555 pixels.");
         $formulario->setMax(1);
         $formulario->createRow();
-        $formulario->setFields('games.main_art', 'Logo', 'files', [$info->main_art], 6);
+        $formulario->setFields('games.main_art', 'Logo', 'files', [$info->main_art], 4);
         if($id > 0){
             $formulario->setPath('/games/artes/' . $id . '/');    
         }else{
@@ -296,9 +296,15 @@ class GamesController extends Controller
         $formulario->setHint("A imagem precisa ter pelo menos 400x400 pixels.");
         $formulario->setMax(1);
 
-        $formulario->setFields('games.img_top', 'Imagem Topo', 'files', [$info->img_top], 6);
+        $formulario->setFields('games.img_top', 'Imagem Topo', 'files', [$info->img_top], 4);
         $formulario->setPath('/games/topo/');
         $formulario->setAspectRatio(1920, 600);
+        $formulario->setHint("A imagem precisa ter pelo menos 1920x600 pixels.");
+        $formulario->setMax(1);
+
+        $formulario->setFields('games.icon', 'Ícone', 'files', [$info->img_top], 4);
+        $formulario->setPath('/games/topo/');
+        $formulario->setAspectRatio(22, 22);
         $formulario->setHint("A imagem precisa ter pelo menos 1920x600 pixels.");
         $formulario->setMax(1);
         $formulario->createRow();
