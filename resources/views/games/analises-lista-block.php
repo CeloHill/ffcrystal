@@ -2,7 +2,7 @@
     $plataformas = $games->getConsoles($item['id']); ?>
         <div class="game-block">
             <figure class="icone-game-titulo">
-                <img src="<?=$this->getSite('url')?>resources/images/ff-icones/<?=$item['id']?>.png" alt="<?=$item['title']?>">
+                <img src="<?=$item['icon-url']?>" alt="<?=$item['title']?>">
             </figure>
             <div class="info">
                 <div class="block-info-game">

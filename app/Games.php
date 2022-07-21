@@ -57,9 +57,10 @@ class Games extends Init{
             }
         }
         
-        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, s.title as serie, r.score as scor, (SELECT count(id) as total FROM games_guides_pages WHERE games_id = g.id AND active = 1) as guides_active_pages,  (SELECT count(id) as total FROM games_guides_pages WHERE games_id = g.id AND active = 0) as guides_inactive_pages
+        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as `icon-url`, s.title as serie, r.score as scor, (SELECT count(id) as total FROM games_guides_pages WHERE games_id = g.id AND active = 1) as guides_active_pages,  (SELECT count(id) as total FROM games_guides_pages WHERE games_id = g.id AND active = 0) as guides_inactive_pages
                     FROM $this->table g
                     LEFT JOIN files as f ON g.main_art = f.id
+                    LEFT JOIN files as f2 ON g.icon = f.id
                     LEFT JOIN games_series as s ON g.games_series_id = s.id
                     LEFT JOIN games_reviews as r ON r.games_id = g.id $_WHERE_TABLE
                     WHERE g.active = 1 $_WHERE

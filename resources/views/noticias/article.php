@@ -166,7 +166,7 @@
                                 <article class="bloco-lateral-gr"> 
                                     <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
                                         <figure class="icone-game-titulo">
-                                            <img alt="<?=$game['title']?>" src="<?=$this->getSite('url')?>resources/images/ff-icones/<?=$game['id']?>.png">
+                                            <img alt="<?=$game['title']?>" src="<?=$item['icon-url']?>">
                                         </figure> 
                                         <?=$game['title']?>
                                     </a>
