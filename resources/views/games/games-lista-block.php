@@ -8,7 +8,7 @@
         </a>
         <div class="game-block" itemscope itemtype="https://schema.org/VideoGame">
             <figure class="icone-game-titulo">
-                <img alt="<?=$item['title']?>" src="<?=$item['icon-url']?>">
+                <img alt="<?=$item['title']?>" src="<?=$item['icon']?>">
             </figure>
             <div class="info">
                 <h4>
