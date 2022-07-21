@@ -513,7 +513,7 @@ class SystemController extends Controller
         $listagem->setListFields('api_main_url', 'URL API', 'api_main_url', true, '210px', false);
         $listagem->setListFields('menu', 'Menu', 'menu', true, '210px', false);
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){
