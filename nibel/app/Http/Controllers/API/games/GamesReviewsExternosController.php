@@ -88,7 +88,7 @@ class GamesReviewsExternosController extends Controller
         $listagem->setListFields('game', 'Review', ['game', 'title'], true, false, false, false, 'main-data');
         $listagem->setListFields('site', 'Site', 'site', true, '200px');
         $listagem->setListFields('score', 'Nota', 'score', true, '150px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

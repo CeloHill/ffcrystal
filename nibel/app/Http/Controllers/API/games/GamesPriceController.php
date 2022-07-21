@@ -34,7 +34,7 @@ class GamesPriceController extends Controller
         $listagem->setListFields('game_title', 'Game', 'game_title', true, false, false, false, 'main-data');
         $listagem->setListFields('company_name', 'Loja', 'company_name', true, '210px');
         $listagem->setListFields('price', 'Preço', 'price', true, '230px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

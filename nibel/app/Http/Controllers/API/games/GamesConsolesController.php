@@ -88,7 +88,7 @@ class GamesConsolesController extends Controller
         $listagem->setListFields('company', 'Produtora', 'company', true, '150px');
         $listagem->setListFields('order', 'Ordem', 'order', true, '100px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '150px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

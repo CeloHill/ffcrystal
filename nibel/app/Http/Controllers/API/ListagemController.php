@@ -277,7 +277,7 @@ class ListagemController extends Controller
                 $aux  = [];
                 $line = 0;
                 foreach($fields['structure'] as $k => $structure){
-                    if(!empty($structure)){
+                    if(!empty($structure) && $structure['columnId'] !== 'nibelActions'){
                         foreach($structure as $key => $field){
                             if(!empty($field)){
                                 if(is_array($field)){
@@ -325,6 +325,14 @@ class ListagemController extends Controller
                                 $aux[$line]['editable'] = array_search($structure['columnId'],$this->getEditables(),true);
                             }
                         }
+                    } elseif($structure['columnId'] == 'nibelActions') {
+                        $aux[$line]['columnId'] = $structure['columnId'];
+                        $aux[$line]['css'] = $structure['css'];
+                        $aux[$line]['editable'] = false;
+                        $aux[$line]['reveal'] = $structure['reveal'];
+                        $aux[$line]['title'] = 'Actions';
+                        $aux[$line]['type'] = $structure['type'];
+                        $aux[$line]['nibelActions'] = $structure['title'];
                     }
                     if(!empty($alerta)){
                         $alerta[0]['value']   = $row->{$alerta[0]['campo']};

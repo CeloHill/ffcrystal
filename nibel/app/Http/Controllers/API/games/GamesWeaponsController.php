@@ -40,7 +40,7 @@ class GamesWeaponsController extends Controller
         $listagem->setListFields($table . '.attack', 'Ataque', 'attack', true, '110px');
         $listagem->setListFields($table . '.price', 'Preço', 'price', true, '110px');
         $listagem->setListFields($table . '.order', 'Ordem', 'order', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

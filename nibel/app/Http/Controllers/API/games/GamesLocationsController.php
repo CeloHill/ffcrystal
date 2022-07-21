@@ -28,7 +28,7 @@ class GamesLocationsController extends Controller
         $listagem->setListFields('title', 'Locais', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $locations->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
         $listagem->setListFields('type', 'Tipo', 'type', true, '210px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

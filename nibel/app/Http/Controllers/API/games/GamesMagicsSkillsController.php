@@ -30,7 +30,7 @@ class GamesMagicsSkillsController extends Controller
         $listagem->setListFields('ap', 'AP', 'ap', true, '120px');
         $listagem->setListFields('mp', 'MP', 'mp', true, '120px');
         $listagem->setListFields('order', 'Ordem', 'order', true, '120px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

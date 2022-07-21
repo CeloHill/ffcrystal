@@ -35,7 +35,7 @@ class GamesGuidesPagesController extends Controller
         $listagem->setListFields('active', 'Ativo', 'active', true, '120px');
         $listagem->setListFields($table . '.order', 'Order', 'order', true, '120px');
         $listagem->setListFields($table . '.views', 'Views', 'views', true);
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

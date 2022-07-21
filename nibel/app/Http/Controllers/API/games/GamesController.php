@@ -52,7 +52,7 @@ class GamesController extends Controller
         $listagem->setListFields('serie', 'Seriado', 'serie', true, '210px', ['list' => $series->getSeriesForTable(), 'type' => 'select', 'value' => ''], ['serie' => 'games_series_id']);
         $listagem->setListFields('views', 'Views', 'views', true, '110px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

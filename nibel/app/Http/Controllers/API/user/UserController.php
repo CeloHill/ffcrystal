@@ -250,7 +250,7 @@ class UserController extends Controller
         $listagem->setListFields('birthday', 'Nascimento', 'birthday', true, '210px', false, false,'', 'date');
         $listagem->setListFields('sex', 'Sexo', ['controller' => 'App\Http\Controllers\API\user\UserController', 'method' => 'sex', 'var' => 'sex'], true, '280px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

@@ -37,7 +37,7 @@ class GamesArmorsController extends Controller
         $listagem->setListFields('defense', 'Defesa', 'defense', true);
         $listagem->setListFields('magic_defense', 'Defesa Mágica', 'magic_defense', true);
         $listagem->setListFields('price', 'Preço', 'price', true);
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'clone', 'delete'], false, '140px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

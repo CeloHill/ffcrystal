@@ -71,7 +71,7 @@ class GamesCompaniesController extends Controller
         $listagem->setListFields('title', 'Console', ['title', 'website'], true, false, false, false, 'main-data');
         $listagem->setListFields('website', 'Website', 'website', true, '250px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '150px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

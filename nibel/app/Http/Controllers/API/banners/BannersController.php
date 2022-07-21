@@ -31,7 +31,7 @@ class BannersController extends Controller
         $listagem->setListFields('views', 'Views', 'views', true, '110px');
         $listagem->setListFields('clicks', 'Clicks', 'clicks', true, '110px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

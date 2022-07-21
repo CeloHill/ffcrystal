@@ -133,7 +133,7 @@ class GamesReviewsController extends Controller
         $listagem->setListFields('user', 'Escritor', 'user', true, '150px');
         $listagem->setListFields('views', 'Views', 'views', true, '100px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '150px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

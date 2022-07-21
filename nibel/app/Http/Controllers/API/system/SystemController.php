@@ -72,7 +72,7 @@ class SystemController extends Controller
         $listagem->setListFields('model', 'Model', 'model', true, '200px');
         $listagem->setListFields('order', 'Ordem', 'order', true, '110px', false);
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

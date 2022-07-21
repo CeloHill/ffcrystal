@@ -22,7 +22,7 @@ class GamesConfigsController extends Controller
         $listagem->setLeftJoin      ($leftJoin);
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('game', 'Game', 'game', true, 'auto');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

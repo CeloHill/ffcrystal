@@ -45,7 +45,7 @@ class GamesEnemiesController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('name', 'Inimigo', ['name', 'type'], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $enemies->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

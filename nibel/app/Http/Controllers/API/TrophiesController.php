@@ -31,7 +31,7 @@ class TrophiesController extends Controller
         $listagem->setListFields('trophies_types', 'Tipo', ['controller' => 'App\TrophiesTypes', 'method' => 'getTypesForTableList', 'var' => 'trophies_types_id'], true, '150px', false, false, false, 'multiple');
         // $listagem->setListFields('active', 'Ativo', 'active', true, '120px');
         $listagem->setListFields('order', 'Order', 'order', true, '120px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

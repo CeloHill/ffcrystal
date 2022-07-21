@@ -29,7 +29,7 @@ class GamesSummonsController extends Controller
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $games->getForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
         $listagem->setListFields('order', 'Ordem', 'order', true, '120px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '120px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

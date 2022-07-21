@@ -32,7 +32,7 @@ class GamesMagicsController extends Controller
         $listagem->setListFields('price', 'Valor de Compra', 'price', true);
         $listagem->setListFields('price_sell', 'valor de Venda', 'price_sell', true);
         $listagem->setListFields('order', 'Ordem', 'order', true);
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

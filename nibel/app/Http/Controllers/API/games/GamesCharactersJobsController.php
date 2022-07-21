@@ -19,7 +19,7 @@ class GamesCharactersJobsController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('title', 'Título', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('title_eng', 'Título em inglês', 'title_eng', true);
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

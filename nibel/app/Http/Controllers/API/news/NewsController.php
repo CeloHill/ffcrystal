@@ -41,7 +41,7 @@ class NewsController extends Controller
         $listagem->setListFields('title', 'Título', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('active', 'Ativo', 'active', true, '110px');
         $listagem->setListFields('views', 'Views', 'views', true, '110px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

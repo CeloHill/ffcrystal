@@ -23,7 +23,7 @@ class GamesCharactersRacesController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('title', 'Título', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $races->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
-
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

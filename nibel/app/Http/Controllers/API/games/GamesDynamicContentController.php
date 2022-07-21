@@ -28,7 +28,7 @@ class GamesDynamicContentController extends Controller
         $listagem->setListFields('title', 'Conteúdo', ['title', 'subtitle'], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $dc->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
         $listagem->setListFields('pos', 'Posição', 'pos', true, '200px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

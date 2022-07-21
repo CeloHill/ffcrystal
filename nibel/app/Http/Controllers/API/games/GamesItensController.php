@@ -32,7 +32,7 @@ class GamesItensController extends Controller
         $listagem->setListFields('category', 'Categoria', 'category', true);
         $listagem->setListFields($table . '.price_buy', 'Preço de Compra', 'price_buy', true, '200px');
         $listagem->setListFields($table . '.order', 'Ordem', 'order', true, '100px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

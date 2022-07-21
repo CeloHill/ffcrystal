@@ -24,7 +24,7 @@ class GamesCategoriesController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('title', 'Categoria', 'title', true, false, false, false, 'main-data');
         $listagem->setListFields('active', 'Ativo', 'active', true, '150px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){

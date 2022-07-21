@@ -22,7 +22,7 @@ class GamesMagicsCategoriesController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('title', 'Categoria', ['title', 'title_singular'], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', 'game', true, '250px');
-        
+        $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
         if(!empty($filtro)){
             $where = [];
             if(isset($filtro['search'])){
