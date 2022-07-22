@@ -33,7 +33,7 @@
                     <?php }?>
                 </div>
                 <?php if(!empty($item['serie']) && $item['serie'] !== 'Final Fantasy'){?>
-                    <div><a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a></div>
+                    <div class="category-holder"><a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a></div>
                 <?php }?>
                 <div class="descricao">
                     <div  itemprop="description"><?php if(isset($item['score'])){?>

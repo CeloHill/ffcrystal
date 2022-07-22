@@ -1160,6 +1160,10 @@ h1.margin-neutro{
     z-index: 12;
     top: -125px;
 }
+.category-holder{
+    width: 100%;
+    float: left;
+}
 main.menu-reduzido{
     margin-top: 175px;
 }
