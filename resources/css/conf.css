@@ -9255,7 +9255,9 @@ h3.titulo-artigo{
         margin-left: auto;
     } */
     .topo_site.menu-reduzido{
-        top: -111px;
+        position: fixed;
+        z-index: 12;
+        top: -110px;
     }
 }
 
