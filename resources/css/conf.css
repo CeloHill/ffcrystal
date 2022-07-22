@@ -9146,7 +9146,7 @@ h3.titulo-artigo{
         font-size: 8px;
     }
     .bloco-pesquisa .bloco input{
-        width: 100%;
+        width: 170px;
     }
     .inner-shadow .block-info-grades{
         height: initial;
@@ -9179,7 +9179,7 @@ h3.titulo-artigo{
         width: 158px;
     }
     .barra-menu-global .menu ul li a{
-        padding: 17px 18px;
+        padding: 17px 12px;
     }
     .login .registro-login{
         padding: 16px 15px;
