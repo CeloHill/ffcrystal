@@ -9145,9 +9145,6 @@ h3.titulo-artigo{
         margin-top: 9px;
         font-size: 8px;
     }
-    main.menu-reduzido .bloco-pesquisa{
-        display: none;
-    }
     .bloco-pesquisa .bloco input,
     .bloco-pesquisa.on .bloco.focus input, .table-filter-field input:focus{
         width: 170px;
@@ -9246,6 +9243,9 @@ h3.titulo-artigo{
     .sec-principal .container{
         padding-right: var(--bs-gutter-x,1.25rem);
         padding-left: var(--bs-gutter-x,1.25rem);
+    }
+    .menu-reduzido .bloco-pesquisa{
+        display: none;
     }
     /* .container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
         width: 100%;
