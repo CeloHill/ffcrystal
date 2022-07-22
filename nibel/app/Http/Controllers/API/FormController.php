@@ -1318,7 +1318,7 @@ class FormController extends Controller
         return $bases;
     }
 
-    public function save($module, $menu, $id = '', Request $request)
+    public function save(Request $request, $module, $menu, $id = '')
     {
         $table             = $this->getTable($menu, $module);
         $retorno['status'] = false;
