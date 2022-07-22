@@ -9254,6 +9254,9 @@ h3.titulo-artigo{
         margin-right: auto;
         margin-left: auto;
     } */
+    .topo_site.menu-reduzido{
+        top: -111px;
+    }
 }
 
 @media only screen and (max-width : 768px) {
