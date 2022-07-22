@@ -518,8 +518,9 @@ class Games extends Init{
 
     public function getGamesByNews($news)
     {
-        $sql     = "SELECT g.id, g.title, g.url 
-                    FROM games g, news_games ng 
+        $sql     = "SELECT g.id, g.title, g.url, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl 
+                    FROM games g
+                    LEFT JOIN files as f2 ON g.icon = f2.id, news_games ng 
                     WHERE ng.games_id = g.id 
                     AND ng.news_id = " . $news;
         $game    = $this->Db()->query($sql);
