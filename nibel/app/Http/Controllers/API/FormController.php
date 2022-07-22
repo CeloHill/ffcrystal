@@ -797,16 +797,19 @@ class FormController extends Controller
 
     public function deleteFiles($id, $file, $field)
     {
-        $dbField = explode('.', $field);
-        $route = Route::current();
-        $route = explode('/', $route->action['prefix'])[1];
-        
-        $model = "App\\{$this->findClassModel($route)}";
-        $data  = app($model);
-        $file = $data->getData($id);
-        // echo print_r($file);
-        $file->{$dbField[1]} = '';
-        $file->save(); 
+        // echo $id . '|' . $file  . '|' . $field;
+        if($id !== 'undefined'){
+            $dbField = explode('.', $field);
+            $route = Route::current();
+            $route = explode('/', $route->action['prefix'])[1];
+            
+            $model = "App\\{$this->findClassModel($route)}";
+            $data  = app($model);
+            $file = $data->getData($id);
+            // echo print_r($file);
+            $file->{$dbField[1]} = '';
+            $file->save(); 
+        }
         return response()->json($file);
     }
 
@@ -1462,18 +1465,19 @@ class FormController extends Controller
                                                 $flag_save = true;
                                             }
                                         }else{
-                                            // if(!empty($gField)){
-                                            $_new_content = [];
-                                            $_new_content[$main_table_pk] = $main_table_pk_value;
-                                            $_new_content[$key2] = $field;
-                                            if(isset($__fields['nibel_group'])){
-                                                if(!isset($__fields['nibel_group']['no_name_group'])){
-                                                    $_new_content = array_merge($_new_content, $__fields['nibel_group']);
+                                            if(!empty($field)){
+                                                $_new_content = [];
+                                                $_new_content[$main_table_pk] = $main_table_pk_value;
+                                                $_new_content[$key2] = $field;
+                                                if(isset($__fields['nibel_group'])){
+                                                    if(!isset($__fields['nibel_group']['no_name_group'])){
+                                                        $_new_content = array_merge($_new_content, $__fields['nibel_group']);
+                                                    }
                                                 }
+                                                // echo var_dump($_new_content);
+                                                $data::updateOrCreate($_new_content);
+                                                $flag_save = true;
                                             }
-                                            // return response()->json();
-                                            $data::updateOrCreate($_new_content);
-                                            $flag_save = true;
                                         }
                                     }
                                 }

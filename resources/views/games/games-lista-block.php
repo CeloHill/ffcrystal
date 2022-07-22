@@ -32,7 +32,7 @@
                         <a href="<?=$this->getSite('url') . 'games/plataforma/' . $plataforma['id'] . '/'?>" itemprop="gamePlatform"><?=$plataforma['short_title']?></a><?php if((count($plataformas) - 1) > $key){echo ', ';}?>
                     <?php }?>
                 </div>
-                <?php if(!empty($item['serie']) && $item['serie'] !== 'Final Fantasy'){?>
+                <?php if(!empty($item['serie'])){?>
                     <div class="category-holder"><a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a></div>
                 <?php }?>
                 <div class="descricao">
