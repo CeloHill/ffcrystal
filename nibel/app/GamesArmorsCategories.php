@@ -13,7 +13,7 @@ class GamesArmorsCategories extends Model
      * @var string
      */
     protected $table = 'games_armors_categories';
-    protected $fillable = ['games_armors_categories.id', 'title', 'title_eng'];
+    protected $fillable = ['games_armors_categories.id', 'title', 'title_eng', 'icon'];
     
     public function getForAutocomplete($query)
     {
