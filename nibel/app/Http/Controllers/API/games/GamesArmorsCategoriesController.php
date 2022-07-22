@@ -47,7 +47,7 @@ class GamesArmorsCategoriesController extends Controller
         
         $formulario->setFields($table.'.title', 'Título', 'text', $info->title, 4, true);
         $formulario->setFields($table.'.title_eng', 'Título Inglês', 'text', $info->title_eng, 4, true);
-        $formulario->setFields($table.'.icon', 'Ícone', 'text', $info->title_eng, 4, true);
+        $formulario->setFields($table.'.icon', 'Ícone', 'text', $info->icon, 4, true);
         $formulario->createRow();
 
         $formulario->createPanel('Categoria');
