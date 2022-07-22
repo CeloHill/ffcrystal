@@ -33,8 +33,8 @@
                     <?php }?>
                 </div>
                 <?php if(!empty($item['serie']) && $item['serie'] !== 'Final Fantasy'){?>
-                        <a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a>
-                    <?php }?>
+                    <div><a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a></div>
+                <?php }?>
                 <div class="descricao">
                     <div  itemprop="description"><?php if(isset($item['score'])){?>
                         <div  itemscope itemtype="https://schema.org/AggregateRating" itemprop="aggregateRating class="nota-analise circulo" data-score="<?php $s = explode('.', $item['score']); echo implode('', $s)?>">
