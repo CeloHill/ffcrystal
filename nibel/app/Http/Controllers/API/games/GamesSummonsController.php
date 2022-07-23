@@ -8,6 +8,9 @@ use App\Games;
 use App\GamesSummonsLevel;
 use App\GamesElements;
 use App\GamesSummonsSkills;
+use App\GamesSummonsItens;
+use App\GamesSummonsArmors;
+use App\GamesSummonsWeapons;
 use App\GamesSummonsSkillsStarters;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
@@ -58,6 +61,9 @@ class GamesSummonsController extends Controller
         $summonsSkills   = new GamesSummonsSkills();
         $summonsLevel    = new GamesSummonsLevel();
         $summonsSkillsS  = new GamesSummonsSkillsStarters();
+        $summonsItens    = new GamesSummonsItens();
+        $summonsArmors   = new GamesSummonsArmors();
+        $summonsWeapons  = new GamesSummonsWeapons();
         $formulario      = new FormController();
 
         $infoLvl           = $summonsLevel->getBySummon($id);
@@ -97,6 +103,18 @@ class GamesSummonsController extends Controller
         }else{
             $formulario->setPath('/guias/summons/{id}/');  
         }
+        $formulario->createRow();
+        $formulario->setFields($table.'.ap', 'AP', 'text', $info->ap, 2);
+        $formulario->setFields($table.'.ap_note', 'Nota sobre AP', 'text', $info->ap_note, 3);
+        $formulario->setFields($table.'.mp_original', 'Custo MP', 'text', $info->mp_original, 2);
+        $formulario->setFields($table.'.mp_relearned', 'Custo MP (Reaprendido)', 'text', $info->mp_relearned, 2);
+        $formulario->createRow();
+        $formulario->setFields('games_summons_itens.games_itens_id', 'Ítens Necessários', 'multiple', $summonsItens->getBySummon($info->id), 4);
+        $formulario->setSource('api/gamesItens/autocomplete');
+        $formulario->setFields('games_summons_armors.games_armors_id', 'Armaduras Necessárias', 'multiple', $summonsArmors->getBySummon($info->id), 4);
+        $formulario->setSource('api/gamesArmors/autocomplete');
+        $formulario->setFields('games_summons_weapons.games_weapons_id', 'Armas Necessárias', 'multiple', $summonsItens->getBySummon($info->id), 4);
+        $formulario->setSource('api/gamesWeapons/autocomplete');
         $formulario->createRow();
         $formulario->setFields('games_summons_skills.games_skills_id', 'Habilidades', 'multiple', $summonsSkills->getBySummon($info->id), 12);
         $formulario->setSource('api/gamesSkills/autocomplete');
