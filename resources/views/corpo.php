@@ -80,7 +80,15 @@
         <script src="<?=$this->getSite('url')?>resources/js/bootstrap5/popper.min.js?v=4"></script>
         <script src="<?=$this->getSite('url')?>resources/js/bootstrap5/bootstrap.min.js?v=4"></script>
         <script src="https://apis.google.com/js/api:client.js"></script>
-        <?php if((isset($url[4]) && $url[4] == 'personagens') || (isset($url[3]) && $url[3] == 'personagens') || (isset($url[4]) && $url[4] == 'jobs') || (isset($url[3]) && $url[3] == 'jobs') || (isset($url[4]) && $url[4] == 'mapa') || (isset($url[3]) && $url[3] == 'mapa')){?>
+        <?php if(
+            (isset($url[4]) && $url[4] == 'personagens') || 
+            (isset($url[3]) && $url[3] == 'personagens') || 
+            (isset($url[4]) && $url[4] == 'jobs') || 
+            (isset($url[3]) && $url[3] == 'jobs') || 
+            (isset($url[4]) && $url[4] == 'summons') || 
+            (isset($url[3]) && $url[3] == 'summons') || 
+            (isset($url[4]) && $url[4] == 'mapa') || 
+            (isset($url[3]) && $url[3] == 'mapa')){?>
         <script src="<?=$this->getSite('url')?>resources/js/jquery-3.6.0.min.js"></script>
         <?php }?>
         <?php if((isset($url[2]) && $url[2] == 'games') || (isset($url[1]) && $url[1] == 'games') || (isset($url[3]) && $url[3] == 'games')){?>     
