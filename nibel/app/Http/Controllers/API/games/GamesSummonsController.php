@@ -78,10 +78,25 @@ class GamesSummonsController extends Controller
         $formulario->createRow();  
         $formulario->setFields($table.'.img_mini', 'Mini', 'files', [$info->img_mini], 4);
         $formulario->setMax(1);
+        if($id > 0){
+            $formulario->setPath('/guias/summons/' . $id . '/');    
+        }else{
+            $formulario->setPath('/guias/summons/{id}/');  
+        }
         $formulario->setFields($table.'.img_list', 'Lista', 'files', [$info->img_list], 4);
         $formulario->setMax(1);
+        if($id > 0){
+            $formulario->setPath('/guias/summons/' . $id . '/');    
+        }else{
+            $formulario->setPath('/guias/summons/{id}/');  
+        }
         $formulario->setFields($table.'.img_profile', 'Profile', 'files', [$info->img_profile], 4);
         $formulario->setMax(1);
+        if($id > 0){
+            $formulario->setPath('/guias/summons/' . $id . '/');    
+        }else{
+            $formulario->setPath('/guias/summons/{id}/');  
+        }
         $formulario->createRow();
         $formulario->setFields('games_summons_skills.games_skills_id', 'Habilidades', 'multiple', $summonsSkills->getBySummon($info->id), 12);
         $formulario->setSource('api/gamesSkills/autocomplete');
