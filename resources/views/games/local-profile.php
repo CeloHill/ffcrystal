@@ -265,41 +265,41 @@
 </section>
 <script>
     docReady(function() {  
-        $('video').each(function(index, item){
-            $(item).on('canplaythrough', function(){
-                // console.log(this.currentTime);
-                var timer        = $('#bloco_' + $(this).attr('id') + ' .timer');
-                var timerBar     = $('#bloco_' + $(this).attr('id') + ' .barra-timer span');
-                var timerWrapper = document.querySelector('.barra-timer');
-                this.addEventListener('timeupdate', function(){
-                    let minutes = Math.floor(this.currentTime / 60);
-                    let seconds = Math.floor(this.currentTime - minutes * 60);
-                    let minuteValue;
-                    let secondValue;
+        // $('video').each(function(index, item){
+        //     $(item).on('canplaythrough', function(){
+        //         // console.log(this.currentTime);
+        //         var timer        = $('#bloco_' + $(this).attr('id') + ' .timer');
+        //         var timerBar     = $('#bloco_' + $(this).attr('id') + ' .barra-timer span');
+        //         var timerWrapper = document.querySelector('.barra-timer');
+        //         this.addEventListener('timeupdate', function(){
+        //             let minutes = Math.floor(this.currentTime / 60);
+        //             let seconds = Math.floor(this.currentTime - minutes * 60);
+        //             let minuteValue;
+        //             let secondValue;
 
-                    if (minutes < 10) {
-                        minuteValue = '0' + minutes;
-                    } else {
-                        minuteValue = minutes;
-                    }
+        //             if (minutes < 10) {
+        //                 minuteValue = '0' + minutes;
+        //             } else {
+        //                 minuteValue = minutes;
+        //             }
 
-                    if (seconds < 10) {
-                        secondValue = '0' + seconds;
-                    } else {
-                        secondValue = seconds;
-                    }
+        //             if (seconds < 10) {
+        //                 secondValue = '0' + seconds;
+        //             } else {
+        //                 secondValue = seconds;
+        //             }
 
-                    let mediaTime = minuteValue + ':' + secondValue;
-                    $(timer).html(mediaTime);
+        //             let mediaTime = minuteValue + ':' + secondValue;
+        //             $(timer).html(mediaTime);
                     
-                    let barLength = timerWrapper.clientWidth * (this.currentTime/this.duration);
-                    // console.log('barLength', barLength);
-                    $(timerBar).width(barLength + 'px');
-                });
-            }).on('ended', function(){
-                $('#bloco_' + $(this).attr('id')).addClass('on');
-            })
-        });
+        //             let barLength = timerWrapper.clientWidth * (this.currentTime/this.duration);
+        //             // console.log('barLength', barLength);
+        //             $(timerBar).width(barLength + 'px');
+        //         });
+        //     }).on('ended', function(){
+        //         $('#bloco_' + $(this).attr('id')).addClass('on');
+        //     })
+        // });
 
         $('.menu-contexto .bloco-submenu').on('click', function(){
             if($(this).find('.bloco-holder').hasClass('open')){

@@ -87,6 +87,8 @@
             (isset($url[3]) && $url[3] == 'jobs') || 
             (isset($url[4]) && $url[4] == 'summons') || 
             (isset($url[3]) && $url[3] == 'summons') || 
+            (isset($url[4]) && $url[4] == 'locais') || 
+            (isset($url[3]) && $url[3] == 'locais') || 
             (isset($url[4]) && $url[4] == 'mapa') || 
             (isset($url[3]) && $url[3] == 'mapa')){?>
         <script src="<?=$this->getSite('url')?>resources/js/jquery-3.6.0.min.js"></script>
