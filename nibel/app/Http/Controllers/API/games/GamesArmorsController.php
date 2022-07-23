@@ -155,7 +155,7 @@ class GamesArmorsController extends Controller
             $armorsCharsInsert->save();
         }
 
-        return response()->json();
+        return response()->json($armors);
     }
     
     public function form($id = 0)
