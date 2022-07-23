@@ -723,7 +723,7 @@ class FormController extends Controller
 
     public function getLastUploads()
     {
-        $arquivos = FileModel::latest()->take(30)->get();
+        $arquivos = FileModel::latest()->take(60)->get();
         $retorno  = array();
         foreach($arquivos as $arquivo){
             // echo $arquivo; die();
