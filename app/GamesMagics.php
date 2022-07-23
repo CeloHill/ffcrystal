@@ -84,12 +84,13 @@ class GamesMagics extends Init{
                     LEFT JOIN files as icon_f ON a.image = icon_f.id
                     LEFT JOIN files as icon_f2 ON c.icon = icon_f2.id
                     WHERE a.games_id = $game
-                    AND a.id = " . (is_numeric($category) ? $category[1] : 0) . "
+                    AND a.id = " . (!is_numeric($category) ? $category[1] : 0) . "
                     $_WHERE ";
+            // echo (!is_numeric($category) ? $category[1] : 0); die();
             $magics   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a 
-                                            WHERE games_id = $game AND a.id = " . (is_numeric($category) ? $category[1] : 0) . " $_WHERE");
+                                            WHERE games_id = $game AND a.id = " . (!is_numeric($category) ? $category[1] : 0) . " $_WHERE");
         }else{
             $magics   = $this->Db()->query("SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, c.title as category, CONCAT('equipamentos/', LOWER(c.title)) as link
                                             FROM $this->table a 

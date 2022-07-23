@@ -65,10 +65,10 @@ class GamesArmorsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null){
+    public function buildList($maq, $game, $category = null, $id = null, $query = null){
         $magicsList = new GamesMagics();
         $armorsList = new GamesArmors();
-        $armors     = $armorsList->getArmorsByGame($game, $category, $query);
+        $armors     = $armorsList->getArmorsByGame($game, $category, $query, $id);
         $categorias = $armorsList->getCategories($game);
 
         foreach ($armors['list'] as $key => $armor){
@@ -133,78 +133,91 @@ class GamesArmorsController extends GamesProfileController
         if(!is_numeric($id)){
             $this->redirect($redirectTo);
         }else{
-            $model      = new GamesArmors();
-            $profile    = $model->getProfile($id);
+            // $model      = new GamesArmors();
+            // $profile    = $model->getProfile($id);
+            $_armors  = $this->buildList($maq, $game['id'], null, $id);
+            $armors   = $_armors['armors'];
+            $categorias = $_armors['categorias'];
         }
 
-        if(!isset($profile)){
+        // if(!isset($profile)){
+        if(!isset($armors)){
             $this->redirect($redirectTo);
             exit();
         }else{
 
+            if($game['main_art_url']){
+                $this->setSite('share_img', $game['main_art_url']);
+            }
+    
+            // print_r($armors[$key]['compatibility_list']); die();
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
-            $config['json_list']                = $this->getConfig('json_weapons_list');
+            $config['json_armors_list']         = $this->getConfig('json_armors_list');
             $config['armors_name']              = $this->getConfig('armors_name');
-            $config['magics_name']              = $this->getConfig('magics_name');
             $config['icon_max_width']           = $this->getConfig('icon_max_width');
-
-            $magicModel = new GamesMagics();
-
+    
+            $modelAc    = new GamesAccessories();
+            $acessorios = $modelAc->getAccessoriesByGame($game['id']);
+            
+            $dcList = new GamesDynamicContent();
+            $dc     = $dcList->getContent($game['id'], 4);
+    
+            $_titulo_principal = 'Equipamentos';
+            
 
             $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
             $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
             $this->setBreadcrumbs(['title'=>'Equipamentos', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/']);
-            $this->setBreadcrumbs(['title'=>$profile['name'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/' . $this->url_slug($profile['name']) . '/' . $profile['id'] . '/']);
+            $this->setBreadcrumbs(['title'=>$armors['list'][0]['name'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/' . $this->url_slug($armors['list'][0]['name']) . '/' . $armors['list'][0]['id'] . '/']);
 
-            $this->setSite('titulo', $game['title'] . ' Equipamentos - ' . $profile['name'] . ' - Final Fantasy Crystal');
-            $this->setSite('descricao', 'Conheça mais sobre o equipamento ' . $profile['name'] . ' de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
-            $this->setSite('keywords', 'final fantasy, equipamentos, armors, ' . $profile['name'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
+            $this->setSite('titulo', $game['title'] . ' Equipamentos - ' . $armors['list'][0]['name'] . ' - Final Fantasy Crystal');
+            $this->setSite('descricao', 'Conheça mais sobre o equipamento ' . $armors['list'][0]['name'] . ' de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
+            $this->setSite('keywords', 'final fantasy, equipamentos, armors, ' . $armors['list'][0]['name'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 
 
-            $profile['buy_locations']  = $model->getBuyLocationsByArmor($id);
-            $profile['find_locations'] = $model->getFindLocationsByArmor($id);
-            $profile['link']           = $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($profile['name']) . '/' . $id;
+            // $profile['buy_locations']  = $model->getBuyLocationsByArmor($id);
+            // $profile['find_locations'] = $model->getFindLocationsByArmor($id);
+            // $profile['link']           = $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($profile['name']) . '/' . $id;
 
-            $chars = $model->getCompatibilityByArmor($id);
-            foreach($chars as $keyc => $char){
-                $chars[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
-            }
+            // $chars = $model->getCompatibilityByArmor($id);
+            // foreach($chars as $keyc => $char){
+            //     $chars[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
+            // }
 
-            $charss = $model->getStartersByArmor($id);
-            foreach($charss as $keyc => $char){
-                $charss[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
-            }
+            // $charss = $model->getStartersByArmor($id);
+            // foreach($charss as $keyc => $char){
+            //     $charss[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
+            // }
 
-            $enemiesDrop = $model->getDropEnemyListByArmor($id);
-            foreach($enemiesDrop as $keye => $e){
-                $enemiesDrop[$keye]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
+            // $enemiesDrop = $model->getDropEnemyListByArmor($id);
+            // foreach($enemiesDrop as $keye => $e){
+            //     $enemiesDrop[$keye]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
+            // }
 
-            $enemiesSteal = $model->getStealEnemyListByArmor($id);
-            foreach($enemiesSteal as $keye2 => $e){
-                $enemiesSteal[$keye2]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
+            // $enemiesSteal = $model->getStealEnemyListByArmor($id);
+            // foreach($enemiesSteal as $keye2 => $e){
+            //     $enemiesSteal[$keye2]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
+            // }
 
-            $enemiesMorph = $model->getMorphEnemyListByArmor($id);
-            foreach($enemiesMorph as $keye3 => $e){
-                $enemiesMorph[$keye3]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }            
+            // $enemiesMorph = $model->getMorphEnemyListByArmor($id);
+            // foreach($enemiesMorph as $keye3 => $e){
+            //     $enemiesMorph[$keye3]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
+            // }            
             
-            $profile['compatibility_list'] = $chars;            
-            $profile['starters_list']      = $charss;
-            $profile['enemy_drop']         = $enemiesDrop;  
-            $profile['steal_from']         = $enemiesSteal;  
-            $profile['morph_from']         = $enemiesMorph; 
-            $profile['magics_list']        = $magicModel->getMagicsByArmor($id);
+            // $profile['compatibility_list'] = $chars;            
+            // $profile['starters_list']      = $charss;
+            // $profile['enemy_drop']         = $enemiesDrop;  
+            // $profile['steal_from']         = $enemiesSteal;  
+            // $profile['morph_from']         = $enemiesMorph; 
+            // $profile['magics_list']        = $magicModel->getMagicsByArmor($id);
             
-            $dcList = new GamesDynamicContent();
-            $dc     = $dcList->getContent($game['id'], 4);
-
             $_titulo_principal = 'Armas';
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/armors-profile', compact('profile', 'config', 'game', 'dc'));
+            // $corpo_game = $this->view('games/armors-profile', compact('profile', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/armors', compact('armors', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;

@@ -36,7 +36,7 @@ class GamesArmors extends Init{
         return $retorno;
     }
 
-    public function getArmorsByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA){
+    public function getArmorsByGame($game, $category = null, $query = null, $id = null, $pageSize = QTDPORPAGINA){
         
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -45,6 +45,9 @@ class GamesArmors extends Init{
             $inicio = (($pageSize * PAGINA) - $pageSize);
         }
         $_WHERE = '';
+        if(!empty($id)){
+            $_WHERE = " AND a.id = $id";
+        }
         if(!empty($query)){
             $_WHERE = " AND (a.name LIKE '%" . $query . "%' 
                          OR a.description LIKE '%" . $query . "%' 

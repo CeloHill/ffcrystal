@@ -680,6 +680,7 @@ class Init
             $format = 'd/m/Y';
         }
         if($format == 'extenso'){
+            // date("F d Y", strtotime($date)
             return ucfirst( utf8_encode( strftime("%d de %B de %Y", strtotime($date) ) ) );
         }else{
             if(strpos($date, ':') !== false){

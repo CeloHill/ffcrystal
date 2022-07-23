@@ -109,6 +109,7 @@ class GamesMagicsController extends GamesProfileController
             $_magics  = $this->buildList($maq, $game['id'], ['id', $id]);
             $itens      = $_magics['fullList'];
         }
+        // echo $id; die();
 
         if(!isset($itens['list'][0])){
             $this->redirect($redirectTo);
