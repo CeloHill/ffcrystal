@@ -29,6 +29,14 @@ class GamesSummons extends Model
                     ->first();
     }
 
+    public function getForSelect($summon){
+        return $this->where($this->table.'.id', $summon)
+                    ->join('games', 'games_id', '=', 'games.id')
+                    ->select(DB::raw($this->table.".id as code, CONCAT(name, ' (', games.title, ')') as label"))
+                    ->get();
+    }
+
+
     public function getByIdForTable($id){
         return $this::join('games', 'games_id', '=', 'games.id')
                     ->select(DB::raw("games_summons.id as code, CONCAT(games_summons.title, ' (', games.title, ')') as label"))

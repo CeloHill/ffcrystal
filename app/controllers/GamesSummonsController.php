@@ -71,10 +71,11 @@ class GamesSummonsController extends GamesProfileController
             $this->redirect($redirectTo);
             exit();
         }else{
-            $menuLista   = $model->getMiniatura($game['id']);
-            $status      = $model->getStatusLevel($summonId);
-            $personagens = $model->getCharactersCompatibility($summonId);
-            $skills      = $model->getSkills($summonId);
+            $menuLista     = $model->getMiniatura($game['id']);
+            $status        = $model->getStatusLevel($summonId);
+            $personagens   = $model->getCharactersCompatibility($summonId);
+            $skills        = $model->getSkills($summonId);
+            $specialSkills = $model->getSpecialSkills($summonId);
 
             foreach($menuLista as $key => $summon){
                 $menuLista[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/summons/' . $this->url_slug($summon['name']) . '/' . $summon['id'];
@@ -110,7 +111,7 @@ class GamesSummonsController extends GamesProfileController
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 9, $summonId);
 
-            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
+            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
 
             $_breadcrumbs = $this->getBreadcrumbs();
             $body['site']  = $this->getSite(true);

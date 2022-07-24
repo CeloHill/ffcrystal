@@ -30,6 +30,32 @@ class GamesSummons extends Init{
         return $retorno;
     }
 
+    public function getSpecialSkills($id)
+    {
+        $summons   = $this->Db()->query("SELECT s.*
+                                            FROM games_summons_special_skills s
+                                            WHERE s.games_summons_id = $id
+                                            ORDER BY s.id ASC");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getWeapons($id)
+    {
+        $summons   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+                                            FROM games_weapons w 
+                                            LEFT JOIN files as img_f  ON w.img  = img_f.id
+                                            LEFT JOIN files as icon_f ON w.icon = icon_f.id
+                                            LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id, 
+                                            games_weapons_categories ca 
+                                            games_summons_weapons s
+                                            WHERE s.games_summons_id = $id
+                                            AND s.games_weapons_id = w.id
+                                            AND ca.id = w.games_weapons_categories_id");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function getStatusLevel($id)
     {
         $summons   = $this->Db()->query("SELECT s.*

@@ -13,7 +13,7 @@ class GamesSummonsSpecialSkills extends Model
      * @var string
      */
     protected $table = 'games_summons_special_skills';
-    protected $fillable = ['id', 'games_id', 'files_id', 'title', 'description', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['id', 'games_id', 'files_id', 'games_summons_id', 'title', 'description', 'created_at', 'updated_at', 'deleted_at'];
 
     public function getForAutocomplete($query)
     {

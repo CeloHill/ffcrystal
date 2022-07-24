@@ -55,6 +55,7 @@ class GamesSummonsSpecialSkillsController extends Controller
         $table      = $mTable->getTable();
 
         $game            = new Games();
+        $summons         = new GamesSummons();
         $formulario      = new FormController();
         $formulario->builder(true);
         
@@ -71,6 +72,9 @@ class GamesSummonsSpecialSkillsController extends Controller
             $formulario->setPath('/guias/summons/{id}/');  
         }
         $formulario->createRow();
+        $formulario->setFields($table.'.games_summons_id', 'Summons', 'select', $summons->getForSelect($info->games_summons_id, true), 4, true);
+        $formulario->setSource('api/gamesSummons/autocomplete');
+        $formulario->createRow();  
         $formulario->setFields($table.'.description', 'Descrição', 'editor', $info->description, 12);
         $formulario->setHeight(200);
         $formulario->createRow();  
