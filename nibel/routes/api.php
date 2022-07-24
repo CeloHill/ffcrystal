@@ -37,6 +37,7 @@ use App\Http\Controllers\API\games\GamesConfigsController;
 use App\Http\Controllers\API\games\GamesSummonsController;
 use App\Http\Controllers\API\games\GamesElementsController;
 use App\Http\Controllers\API\games\GamesEnemiesController;
+use App\Http\Controllers\API\games\GamesSummonsSpecialSkillsController;
 use App\Http\Controllers\API\games\GamesLocationsController;
 use App\Http\Controllers\API\games\GamesReviewsController;
 use App\Http\Controllers\API\games\GamesReviewsExternosController;
@@ -417,11 +418,21 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
+    Route::prefix('gamesSummonsSpecialSkills')->group(function () {
+        Route::post('',             [GamesSummonsSpecialSkillsController::class, 'index']);
+        Route::post('autocomplete', [GamesSummonsSpecialSkillsController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesSummonsSpecialSkillsController::class, 'form']);
+        Route::post('form/{id}',    [GamesSummonsSpecialSkillsController::class, 'form']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
+    });        
+
     Route::prefix('gamesSummons')->group(function () {
         Route::post('',             [GamesSummonsController::class, 'index']);
         Route::post('autocomplete', [GamesSummonsController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesSummonsController::class, 'form']);
         Route::post('form/{id}',    [GamesSummonsController::class, 'form']);
+        Route::post('specialSkills/',    [GamesSummonsSpecialSkillsController::class, 'form']);
+        Route::post('specialSkills/{id}',    [GamesSummonsSpecialSkillsController::class, 'form']);
         Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 

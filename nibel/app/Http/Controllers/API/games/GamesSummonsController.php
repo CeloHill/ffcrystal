@@ -10,6 +10,7 @@ use App\GamesElements;
 use App\GamesSummonsSkills;
 use App\GamesSummonsItens;
 use App\GamesSummonsArmors;
+use App\GamesSummonsSpecialSkillsList;
 use App\GamesSummonsWeapons;
 use App\GamesSummonsSkillsStarters;
 use App\Http\Controllers\API\ListagemController;
@@ -59,6 +60,7 @@ class GamesSummonsController extends Controller
         $game            = new Games();
         $elemento        = new GamesElements();
         $summonsSkills   = new GamesSummonsSkills();
+        $summonsSpecialSkills   = new GamesSummonsSpecialSkillsList();
         $summonsLevel    = new GamesSummonsLevel();
         $summonsSkillsS  = new GamesSummonsSkillsStarters();
         $summonsItens    = new GamesSummonsItens();
@@ -113,7 +115,7 @@ class GamesSummonsController extends Controller
         $formulario->setSource('api/gamesItens/autocomplete');
         $formulario->setFields('games_summons_armors.games_armors_id', 'Armaduras Necessárias', 'multiple', $summonsArmors->getBySummon($info->id), 4);
         $formulario->setSource('api/gamesArmors/autocomplete');
-        $formulario->setFields('games_summons_weapons.games_weapons_id', 'Armas Necessárias', 'multiple', $summonsItens->getBySummon($info->id), 4);
+        $formulario->setFields('games_summons_weapons.games_weapons_id', 'Armas Necessárias', 'multiple', $summonsWeapons->getBySummon($info->id), 4);
         $formulario->setSource('api/gamesWeapons/autocomplete');
         $formulario->createRow();
         $formulario->setFields('games_summons_skills.games_skills_id', 'Habilidades', 'multiple', $summonsSkills->getBySummon($info->id), 12);
@@ -122,7 +124,10 @@ class GamesSummonsController extends Controller
         $formulario->setFields('games_summons_skills_starters.games_skills_id', 'Habilidades Iniciais Completas', 'multiple', $summonsSkillsS->getBySummon($info->id), 12);
         $formulario->setSource('api/gamesSkills/autocomplete');
         $formulario->createRow();
-        $formulario->setFields($table.'.order', 'Ordem', 'text', $info->order, 2, true);
+        $formulario->setFields('games_summons_special_skills_list.games_summons_special_skills_id', 'Habilidades Especiais', 'multiple', $summonsSpecialSkills->getBySummon($info->id), 12);
+        $formulario->setSource('api/gamesSummonsSpecialSkills/autocomplete');
+        $formulario->createRow();
+        $formulario->setFields($table.'.order', 'Ordem', 'text', $info->order, 1, true);
         $formulario->createRow();
         $formulario->setFields($table.'.active', '', 'bool', $info->active, 12);
         $formulario->setWidth(90);
