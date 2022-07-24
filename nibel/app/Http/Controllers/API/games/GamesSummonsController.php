@@ -21,7 +21,7 @@ class GamesSummonsController extends Controller
     public function index(){
         $table       = 'games_summons';
         $filtro      = request('filter');
-        $campos      = ['games_summons.id', 'games.title as game', 'games_id', 'games_elements_id', 'name', 'description', 'img_mini', 'img_list', 'img_profile', 'acquire', 'order', 'games_summons.active'];
+        $campos      = ['games_summons.id', 'games.title as game',  'power', 'games_id', 'games_elements_id', 'name', 'description', 'img_mini', 'img_list', 'img_profile', 'acquire', 'order', 'games_summons.active'];
         $leftJoin    = [['games', 'games_id', '=', 'games.id']];
 
         $games   = new Games();
