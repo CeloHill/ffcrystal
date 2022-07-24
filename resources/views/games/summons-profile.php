@@ -180,7 +180,7 @@
                                             <?php if(!empty($profile['boost'])){ ?>
                                                 <div class="bloco-td col-6 ">
                                                     <div class="header">
-                                                        Boost 
+                                                        Boost de até
                                                     </div>
                                                     <div class="conteudo ">
                                                         <?=$profile['boost']?>
@@ -192,7 +192,7 @@
                                                         Tempo de animação (seg.)
                                                     </div>
                                                     <div class="conteudo ">
-                                                        <?=$profile['animation_time']?>
+                                                        <?=$profile['animation_time']?> segundos
                                                     </div>
                                                 </div>
                                             <?php } ?>
