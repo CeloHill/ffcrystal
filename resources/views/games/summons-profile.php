@@ -134,7 +134,7 @@
                             </div>
                         </div>
                     </div>
-                    <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){?>
+                    <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned']) || !empty($itens) || !empty($armors) || !empty($weapons)){?>
                     <h3>
                         Status
                         <span class="subtitulo">Alguns status de <?= $profile['name'] ?>.</span>
@@ -144,6 +144,7 @@
                             <div class="container proto-table">
                                 <div class="row">
                                     <div class="col-md-12">
+                                        <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){ ?>
                                         <div class="bloco-tr row primeira-linha">
                                             <?php if(!empty($profile['ap'])){ ?>
                                                 <div class="bloco-td col-4 ">
@@ -174,36 +175,52 @@
                                                 </div>
                                             <?php } ?>
                                         </div>
+                                        <?php } if(!empty($itens)){ ?>
                                         <div class="bloco-tr row ">
-                                            <div class="bloco-td col-md-12 col-12 destaque ">
+                                            <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Ítens Necessários
                                                 </div>
                                                 <div class="conteudo ">
-                                                    24 MP
+                                                    <?php $html = ''; foreach($itens as $item){
+                                                        $html .= '<a href="' . $this->getSite('url') . 'games/' . $game['url'] . '/itens/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">' . $item['title'] . '</a>, ';
+                                                    }
+                                                    echo substr($html, 0, -2);
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php } if(!empty($weapons)){ ?>
                                         <div class="bloco-tr row ">
-                                            <div class="bloco-td col-md-12 col-12 destaque ">
+                                            <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Armas Necessárias
                                                 </div>
                                                 <div class="conteudo ">
-                                                    24 MP
+                                                    <?php $html = ''; foreach($weapons as $item){
+                                                        $html .= '<a href="' . $this->getSite('url') . 'games/' . $game['url'] . '/armas/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">' . $item['title'] . '</a>, ';
+                                                    }
+                                                    echo substr($html, 0, -2);
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php } if(!empty($armors)){ ?>
                                         <div class="bloco-tr row ">
-                                            <div class="bloco-td col-md-12 col-12 destaque ">
+                                            <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Equipamentos Necessários
                                                 </div>
                                                 <div class="conteudo ">
-                                                    24 MP
+                                                    <?php $html = ''; foreach($armors as $item){
+                                                        $html .= '<a href="' . $this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/' . $this->url_slug($item['name']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
+                                                    }
+                                                    echo substr($html, 0, -2);
+                                                    ?>
                                                 </div>
                                             </div>
                                         </div>
+                                        <?php }?>
                                     </div>
                                 </div>
                             </div>

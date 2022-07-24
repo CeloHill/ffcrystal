@@ -76,6 +76,9 @@ class GamesSummonsController extends GamesProfileController
             $personagens   = $model->getCharactersCompatibility($summonId);
             $skills        = $model->getSkills($summonId);
             $specialSkills = $model->getSpecialSkills($summonId);
+            $weapons       = $model->getWeapons($summonId);
+            $itens         = $model->getItems($summonId);
+            $armors        = $model->getArmors($summonId);
 
             foreach($menuLista as $key => $summon){
                 $menuLista[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/summons/' . $this->url_slug($summon['name']) . '/' . $summon['id'];
@@ -87,6 +90,18 @@ class GamesSummonsController extends GamesProfileController
 
             foreach($skills as $key => $skill){
                 $skills[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/habilidades/' . $this->url_slug($skill['title']) . '/' . $skill['id'];
+            }
+
+            foreach($weapons as $key => $weapon){
+                $weapons[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/armas/' . $this->url_slug($weapon['title']) . '/' . $weapon['id'];
+            }
+
+            foreach($itens as $key => $item){
+                $itens[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/itens/' . $this->url_slug($item['title']) . '/' . $item['id'];
+            }
+
+            foreach($armors as $key => $armor){
+                $armors[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/equipamentos/' . $this->url_slug($armor['name']) . '/' . $armor['id'];
             }
 
             $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Final Fantasy Crystal');
@@ -111,7 +126,7 @@ class GamesSummonsController extends GamesProfileController
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 9, $summonId);
 
-            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
+            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'weapons', 'itens', 'armors', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
 
             $_breadcrumbs = $this->getBreadcrumbs();
             $body['site']  = $this->getSite(true);

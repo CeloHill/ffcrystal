@@ -47,11 +47,31 @@ class GamesSummons extends Init{
                                             LEFT JOIN files as img_f  ON w.img  = img_f.id
                                             LEFT JOIN files as icon_f ON w.icon = icon_f.id
                                             LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id, 
-                                            games_weapons_categories ca 
+                                            games_weapons_categories ca,
                                             games_summons_weapons s
                                             WHERE s.games_summons_id = $id
                                             AND s.games_weapons_id = w.id
                                             AND ca.id = w.games_weapons_categories_id");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getItems($id)
+    {
+        $summons   = $this->Db()->query("SELECT w.*
+                                            FROM games_itens w, games_summons_itens s
+                                            WHERE s.games_summons_id = $id
+                                            AND s.games_itens_id = w.id");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getArmors($id)
+    {
+        $summons   = $this->Db()->query("SELECT w.*
+                                            FROM games_armors w, games_summons_armors s
+                                            WHERE s.games_summons_id = $id
+                                            AND s.games_armors_id = w.id");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
