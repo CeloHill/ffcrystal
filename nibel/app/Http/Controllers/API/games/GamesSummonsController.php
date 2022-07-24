@@ -31,6 +31,7 @@ class GamesSummonsController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setListFields('name', 'Summon', 'name', true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '250px', ['list' => $games->getForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
+        $listagem->setListFields('power', 'Poder', 'power', true, '120px');
         $listagem->setListFields('order', 'Ordem', 'order', true, '120px');
         $listagem->setListFields('active', 'Ativo', 'active', true, '120px');
         $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'delete'], false, '100px');
