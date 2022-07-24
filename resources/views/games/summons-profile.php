@@ -10,12 +10,12 @@
                     <div class="col-md-12 text-format">
                         <img alt="<?=$profile['name']?>" class="float-right summon-profile" src="<?=$profile['img_profile_url']?>">
                         <?=$profile['description']?>
-                        <div class="subtitulo-materia">Onde Encontrar / Como obter</div>
-                        <?=$profile['acquire']?>
                         <?php foreach($specialSkills as $sskill){ ?>
                             <div class="subtitulo-materia"><?=$sskill['title']?> (Ataque especial)</div>
                             <?=$sskill['description']?>
                         <?php }?>
+                        <div class="subtitulo-materia">Onde Encontrar / Como obter</div>
+                        <?=$profile['acquire']?>
                     </div>
                 </div>
                 <?php if(count($status) > 0){?>

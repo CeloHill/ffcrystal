@@ -255,8 +255,10 @@ class SystemController extends Controller
                         // 'style_formats_merge' => false,
                         'min_height' => 100,
                         'max_height' => 1300,
-                        'toolbar_location' => 'bottom',
+                        // 'toolbar_location' => 'bottom',
                         // 'toolbar_mode' => 'floating',
+                        // 'inline' => false,
+                        // 'toolbar_persist' => false,
                         'toolbar_groups' => [
                             'formatgroup' => [
                                 'icon' => 'format',
