@@ -80,6 +80,36 @@
                         </div>
                     </div>
                 <?php }
+                if (count($personagens) > 0) { ?>
+                    <h3>
+                        Os mais poderosos
+                        <span class="subtitulo">Saiba onde <?= $profile['name'] ?> se encontra na lista dos mais poderosos.</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-12 lista-galerias">
+                            <div class="row">
+                                <?php $c = 1;
+                                foreach ($powers as $power) { ?>
+                                    <div class="col-12 os-mais-poderosos">
+                                        <div class="avatar">
+                                            <a href="<?= $power['name'] ?>" title="<?= $power['name'] ?>">
+                                                <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">
+                                            </a>
+                                        </div>
+                                        <div class="bar-holder">
+                                            <div class="bloco-barra-compatibilidade">
+                                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Poder: </b><?= $power['power'] ?>/<?=$power['max']?>" data-bs-html="true" class="barra-compabilidade">
+                                                    <span style="width: <?= (($power['power'] * 100) / $power['max']) ?>%"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+
+                            </div>
+                        </div>
+                    </div>
+                <?php }
                 if (count($skills) > 0) { ?>
                     <h3>
                         Habilidades

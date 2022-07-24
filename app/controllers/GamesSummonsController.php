@@ -72,6 +72,7 @@ class GamesSummonsController extends GamesProfileController
             exit();
         }else{
             $menuLista     = $model->getMiniatura($game['id']);
+            $powers        = $model->getPower($game['id']);
             $status        = $model->getStatusLevel($summonId);
             $personagens   = $model->getCharactersCompatibility($summonId);
             $skills        = $model->getSkills($summonId);
@@ -126,7 +127,7 @@ class GamesSummonsController extends GamesProfileController
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 9, $summonId);
 
-            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'weapons', 'itens', 'armors', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
+            $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'powers', 'weapons', 'itens', 'armors', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
 
             $_breadcrumbs = $this->getBreadcrumbs();
             $body['site']  = $this->getSite(true);

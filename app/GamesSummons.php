@@ -120,6 +120,17 @@ class GamesSummons extends Init{
         return $retorno;
     }
 
+    public function getPower($game)
+    {
+        $summons   = $this->Db()->query("SELECT c.name, c.id, c.power, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url, (select MAX(power) from $this->table) as max
+                                            FROM $this->table c 
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
+                                            WHERE games_id = $game 
+                                            ORDER BY c.power DESC");
+        $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function getSummonCompatibilityByChar($char){
         $summons   = $this->Db()->query("SELECT c.compatibility, s.name, s.img_mini, s.id, CONCAT ('" . $this->getSite('url_api') . "', f.folder, f.title) as img_mini_full_url FROM $this->table s, games_summons_compatibility c, files f WHERE f.id = s.img_mini AND s.id = c.games_summons_id AND c.games_characters_id = $char ORDER BY `compatibility` DESC");
         $retorno   = $summons->fetchAll(\PDO::FETCH_ASSOC);

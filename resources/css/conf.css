@@ -4468,19 +4468,35 @@ footer .copy .social a{
     float: left;
     margin-bottom: 0;
 }
-.compatibilidade-personagem {
+.compatibilidade-personagem, .os-mais-poderosos {
     margin-bottom: 30px;
 }
-.compatibilidade-personagem .avatar img {
+.compatibilidade-personagem .avatar img,
+.os-mais-poderosos .avatar img {
     width: 100%;
     max-width: 100%;
     border-radius: 3px;
     box-shadow: 0 0 0px 1px #dbe6ea;
 }
+.os-mais-poderosos {
+    float:left;
+    width: 100%;
+}
+.os-mais-poderosos .avatar img {
+    width: 30px;
+}
+.os-mais-poderosos .avatar{
+    float:left;
+}
 .bloco-barra-compatibilidade {
     margin-top: 7px;
     float: left;
     width: 100%;
+}
+.bar-holder{
+    float: left;
+    width: calc(100% - 40px);
+    margin-left: 10px;
 }
 .barra-compabilidade, .barra-compabilidade span {
     float: left;
