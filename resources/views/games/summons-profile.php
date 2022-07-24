@@ -134,17 +134,17 @@
                             </div>
                         </div>
                     </div>
-                    <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned']) || !empty($itens) || !empty($armors) || !empty($weapons)){?>
+                    <?php if(!empty($profile['boost']) || !empty($profile['animation_time']) || !empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned']) || !empty($itens) || !empty($armors) || !empty($weapons)){?>
                     <h3>
-                        Status
-                        <span class="subtitulo">Alguns status de <?= $profile['name'] ?>.</span>
+                        Informações & Status
+                        <span class="subtitulo">Informações e status de <?= $profile['name'] ?>.</span>
                     </h3>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="container proto-table">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){ ?>
+                                        <?php $flagHeader = false; if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){ ?>
                                         <div class="bloco-tr row primeira-linha">
                                             <?php if(!empty($profile['ap'])){ ?>
                                                 <div class="bloco-td col-4 ">
@@ -152,7 +152,7 @@
                                                         AP 
                                                     </div>
                                                     <div class="conteudo ">
-                                                        20 AP
+                                                        <?=$profile['ap']?> AP
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['mp_original'])){ ?>
@@ -161,7 +161,7 @@
                                                         MP 
                                                     </div>
                                                     <div class="conteudo ">
-                                                        96 MP
+                                                        <?=$profile['mp_original']?> MP
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['mp_relearned'])){ ?>
@@ -170,13 +170,35 @@
                                                         MP Reaprender 
                                                     </div>
                                                     <div class="conteudo ">
-                                                        24 MP
+                                                        <?=$profile['mp_relearned']?> MP
                                                     </div>
                                                 </div>
                                             <?php } ?>
                                         </div>
-                                        <?php } if(!empty($itens)){ ?>
-                                        <div class="bloco-tr row ">
+                                        <?php $flagHeader = true; } if(!empty($profile['boost']) || !empty($profile['animation_time'])){ ?>
+                                        <div class="bloco-tr row <?php if(!$flagHeader){ echo 'primeira-linha'; }?>">
+                                            <?php if(!empty($profile['boost'])){ ?>
+                                                <div class="bloco-td col-6 ">
+                                                    <div class="header">
+                                                        Boost 
+                                                    </div>
+                                                    <div class="conteudo ">
+                                                        <?=$profile['boost']?>
+                                                    </div>
+                                                </div>
+                                            <?php } if(!empty($profile['animation_time'])){ ?>
+                                                <div class="bloco-td col-6  ">
+                                                    <div class="header">
+                                                        Tempo de animação (seg.)
+                                                    </div>
+                                                    <div class="conteudo ">
+                                                        <?=$profile['animation_time']?>
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                        </div>
+                                        <?php $flagHeader = true; } if(!empty($itens)){ ?>
+                                        <div class="bloco-tr row  <?php if(!$flagHeader){ echo 'primeira-linha'; }?>">
                                             <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Ítens Necessários
@@ -190,8 +212,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <?php } if(!empty($weapons)){ ?>
-                                        <div class="bloco-tr row ">
+                                        <?php $flagHeader = true; } if(!empty($weapons)){ ?>
+                                        <div class="bloco-tr row <?php if(!$flagHeader){ echo 'primeira-linha'; }?> ">
                                             <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Armas Necessárias
@@ -205,8 +227,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <?php } if(!empty($armors)){ ?>
-                                        <div class="bloco-tr row ">
+                                        <?php $flagHeader = true; } if(!empty($armors)){ ?>
+                                        <div class="bloco-tr row <?php if(!$flagHeader){ echo 'primeira-linha'; }?> ">
                                             <div class="bloco-td col-md-12 col-12 ">
                                                 <div class="header">
                                                     Equipamentos Necessários
