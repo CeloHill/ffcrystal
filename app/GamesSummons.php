@@ -126,6 +126,7 @@ class GamesSummons extends Init{
                                             FROM $this->table c 
                                             LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
                                             WHERE games_id = $game 
+                                            AND c.power > 0
                                             ORDER BY c.power DESC");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
