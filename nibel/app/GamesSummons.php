@@ -13,7 +13,7 @@ class GamesSummons extends Model
      * @var string
      */
     protected $table = 'games_summons';
-    protected $fillable = ['games_summons.id', 'games_id',  'boost', 'animation_time', 'games_elements_id', 'ap', 'ap_note', 'mp_original', 'mp_relearned', 'name', 'description', 'img_mini', 'img_list', 'img_profile', 'acquire', 'order', 'active'];
+    protected $fillable = ['games_summons.id', 'power', 'games_id',  'boost', 'animation_time', 'games_elements_id', 'ap', 'ap_note', 'mp_original', 'mp_relearned', 'name', 'description', 'img_mini', 'img_list', 'img_profile', 'acquire', 'order', 'active'];
 
     public function getForAutocomplete($query)
     {

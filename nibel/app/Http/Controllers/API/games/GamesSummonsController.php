@@ -76,12 +76,13 @@ class GamesSummonsController extends Controller
         $formulario->setFields($table.'.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 3, true);
         $formulario->setSource('api/games/autocomplete');
         $formulario->setFields($table.'.name', 'Nome', 'text', $info->name, 3, true);
-        $formulario->setFields($table.'.games_elements_id', 'Elemento', 'select', $elemento->getByIdForTable($info->games_elements_id), 2);
+        $formulario->setFields($table.'.games_elements_id', 'Elemento', 'select', $elemento->getByIdForTable($info->games_elements_id), 3);
         $formulario->setSource('api/gamesElements/autocomplete');
-        $formulario->setFields($table.'.animation_time', 'Tempo de Animação', 'text', $info->animation_time, 2, true);
+        $formulario->setFields($table.'.animation_time', 'Tempo', 'text', $info->animation_time, 1);
         $formulario->setPlaceholder("Em segundos...");
-        $formulario->setFields($table.'.boost', 'Percentual Boost', 'text', $info->boost, 2, true);
+        $formulario->setFields($table.'.boost', 'Boost (%)', 'text', $info->boost, 1);
         $formulario->setPlaceholder("percentual...");
+        $formulario->setFields($table.'.power', 'Poder', 'text', $info->power, 1);
         $formulario->createRow();  
         $formulario->setFields($table.'.description', 'Descrição', 'editor', $info->description, 6);
         $formulario->setHeight(200);
