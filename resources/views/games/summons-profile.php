@@ -146,33 +146,63 @@
                                     <div class="col-md-12">
                                         <div class="bloco-tr row primeira-linha">
                                             <?php if(!empty($profile['ap'])){ ?>
-                                            <div class="bloco-td col-4 ">
-                                                <div class="header">
-                                                    AP 
+                                                <div class="bloco-td col-4 ">
+                                                    <div class="header">
+                                                        AP 
+                                                    </div>
+                                                    <div class="conteudo ">
+                                                        20 AP
+                                                    </div>
                                                 </div>
-                                                <div class="conteudo ">
-                                                    20 AP
-                                                </div>
-                                            </div>
                                             <?php } if(!empty($profile['mp_original'])){ ?>
-                                            <div class="bloco-td col-4  ">
-                                                <div class="header">
-                                                    MP 
+                                                <div class="bloco-td col-4  ">
+                                                    <div class="header">
+                                                        MP 
+                                                    </div>
+                                                    <div class="conteudo ">
+                                                        96 MP
+                                                    </div>
                                                 </div>
-                                                <div class="conteudo ">
-                                                    96 MP
-                                                </div>
-                                            </div>
                                             <?php } if(!empty($profile['mp_relearned'])){ ?>
-                                            <div class="bloco-td col-4  ">
+                                                <div class="bloco-td col-4  ">
+                                                    <div class="header">
+                                                        MP Reaprender 
+                                                    </div>
+                                                    <div class="conteudo ">
+                                                        24 MP
+                                                    </div>
+                                                </div>
+                                            <?php } ?>
+                                        </div>
+                                        <div class="bloco-tr row ">
+                                            <div class="bloco-td col-md-12 col-12 destaque ">
                                                 <div class="header">
-                                                    MP Reaprender 
+                                                    Ítens Necessários
                                                 </div>
                                                 <div class="conteudo ">
                                                     24 MP
                                                 </div>
                                             </div>
-                                            <?php } ?>
+                                        </div>
+                                        <div class="bloco-tr row ">
+                                            <div class="bloco-td col-md-12 col-12 destaque ">
+                                                <div class="header">
+                                                    Armas Necessárias
+                                                </div>
+                                                <div class="conteudo ">
+                                                    24 MP
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="bloco-tr row ">
+                                            <div class="bloco-td col-md-12 col-12 destaque ">
+                                                <div class="header">
+                                                    Equipamentos Necessários
+                                                </div>
+                                                <div class="conteudo ">
+                                                    24 MP
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
