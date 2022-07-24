@@ -3205,6 +3205,9 @@ aside .menu-inside a[data-type="armor"]:hover{
     margin-top: 4px;
     margin-right: 2px;
 }
+.bloco-lateral .bloco-td .header{
+    padding-top: initial;
+}
 .bloco-td .header .fa-sort-down.set-order{
     margin-top: -4px;
     margin-right: -6px;

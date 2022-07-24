@@ -3,108 +3,113 @@
         <div class="row">
             <section class="col-md-8 col-principal">
                 <h3 class="margin-neutro">
-                    <?=$profile['name']?>
+                    <?= $profile['name'] ?>
                     <span class="subtitulo"></span>
                 </h3>
                 <div class="row">
                     <div class="col-md-12 text-format">
-                        <img alt="<?=$profile['name']?>" class="float-right summon-profile" src="<?=$profile['img_profile_url']?>">
-                        <?=$profile['description']?>
-                        <?php foreach($specialSkills as $sskill){ ?>
-                            <div class="subtitulo-materia"><?=$sskill['title']?> (Ataque especial)</div>
-                            <?=$sskill['description']?>
-                        <?php }?>
+                        <img alt="<?= $profile['name'] ?>" class="float-right summon-profile" src="<?= $profile['img_profile_url'] ?>">
+                        <?= $profile['description'] ?>
+                        <?php foreach ($specialSkills as $sskill) { ?>
+                            <div class="subtitulo-materia"><?= $sskill['title'] ?> (Ataque especial)</div>
+                            <?= $sskill['description'] ?>
+                        <?php } ?>
                         <div class="subtitulo-materia">Onde Encontrar / Como obter</div>
-                        <?=$profile['acquire']?>
+                        <?= $profile['acquire'] ?>
                     </div>
                 </div>
-                <?php if(count($status) > 0){?>
-                <h3>
-                    Level e Status
-                    <span class="subtitulo">Status separados por level de <?=$profile['name']?>.</span>
-                </h3>
-                <div class="row" style="padding-left: 10px; padding-right:10px">
-                    <?php foreach($status as $stat){?>
-                        <div class="col-lg" style="padding: 0;">   
-                            <div class="container proto-table">
-                                <div class="bloco-tr row">
-                                    <div class="bloco-td destaque col-lg">
-                                        <div class="header">Level</div>
-                                        <div class="conteudo">
-                                            <?=$stat['level']?>
+                <?php if (count($status) > 0) { ?>
+                    <h3>
+                        Level e Status
+                        <span class="subtitulo">Status separados por level de <?= $profile['name'] ?>.</span>
+                    </h3>
+                    <div class="row" style="padding-left: 10px; padding-right:10px">
+                        <?php foreach ($status as $stat) { ?>
+                            <div class="col-lg" style="padding: 0;">
+                                <div class="container proto-table">
+                                    <div class="bloco-tr row">
+                                        <div class="bloco-td destaque col-lg">
+                                            <div class="header">Level</div>
+                                            <div class="conteudo">
+                                                <?= $stat['level'] ?>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="bloco-td col-lg">
-                                        <div class="header">HP</div>
-                                        <div class="conteudo">
-                                            <?=$stat['hp']?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">HP</div>
+                                            <div class="conteudo">
+                                                <?= $stat['hp'] ?>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="bloco-td col-lg">
-                                        <div class="header">Str</div>
-                                        <div class="conteudo">
-                                            <?=$stat['str']?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Str</div>
+                                            <div class="conteudo">
+                                                <?= $stat['str'] ?>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    <?php } ?>
-                </div>           
-                <?php }if(count($personagens) > 0){?>
-                <h3>
-                    Compatibilidade de Summons
-                    <span class="subtitulo">Nível de compatibilidade com personagens. Ordenado do mais compatível para o menos compatível.</span>
-                </h3>
-                <div class="row">
-                    <div class="col-md-12 lista-galerias">
-                        <div class="row">
-                            <?php $c=1; foreach($personagens as $personagem){?>
-                            <div class="col-lg col-md-3 col-3 compatibilidade-personagem">
-                                <div class="avatar">
-                                    <a href="<?=$personagem['url']?>" title="<?=$personagem['name']?>">
-                                        <img alt="<?=$personagem['name']?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$personagem['name']?>" src="<?=$personagem['img_mini_url']?>">
-                                    </a>
-                                </div>
-                                <div class="bloco-barra-compatibilidade">
-                                    <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Compatibilidade: </b><?=$personagem['compatibility']?>/1000" data-bs-html="true" class="barra-compabilidade">
-                                        <span style="width: <?=($personagem['compatibility']/10)?>%"></span>
-                                    </span>
-                                </div>
-                            </div>            
-                            <?php }?>                   
-                            
-                        </div>                        
+                        <?php } ?>
                     </div>
-                </div>
-                <?php }if(count($skills) > 0){?>
-                <h3>
-                    Habilidades
-                    <span class="subtitulo">Lista de habilidades do summon.</span>
-                </h3>
-                <div class="container proto-table">
-                    <?php $c=0; foreach($skills as $skill){?>
-                    <div class="bloco-tr row primeira-linha">
-                        <div class="bloco-td col-lg-10 titulo-principal">
-                            <?php if($c == 0){?><div class="header ">Habilidade</div><?php }?>
-                            <div class="conteudo titulo-principal <?php if($c > 0){?>no-header<?php }?>">
-                                <div class="conteudo-segundo">
-                                    <a href="<?=$skill['url']?>"><?=$skill['title']?></a>
-                                    <br>
-                                    <span class="descricao"><?=$skill['description']?></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="bloco-td col-lg-2">
-                            <?php if($c == 0){?><div class="header">AP</div><?php }?>
-                            <div class="conteudo <?php if($c > 0){?>no-header<?php }?>">
-                                <?=$skill['ap']?>
+                <?php }
+                if (count($personagens) > 0) { ?>
+                    <h3>
+                        Compatibilidade de Summons
+                        <span class="subtitulo">Nível de compatibilidade com personagens. Ordenado do mais compatível para o menos compatível.</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-12 lista-galerias">
+                            <div class="row">
+                                <?php $c = 1;
+                                foreach ($personagens as $personagem) { ?>
+                                    <div class="col-lg col-md-3 col-3 compatibilidade-personagem">
+                                        <div class="avatar">
+                                            <a href="<?= $personagem['url'] ?>" title="<?= $personagem['name'] ?>">
+                                                <img alt="<?= $personagem['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $personagem['name'] ?>" src="<?= $personagem['img_mini_url'] ?>">
+                                            </a>
+                                        </div>
+                                        <div class="bloco-barra-compatibilidade">
+                                            <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Compatibilidade: </b><?= $personagem['compatibility'] ?>/1000" data-bs-html="true" class="barra-compabilidade">
+                                                <span style="width: <?= ($personagem['compatibility'] / 10) ?>%"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+
                             </div>
                         </div>
                     </div>
-                    <?php $c++;}?>                   
-                </div>
-                <?php }?>
+                <?php }
+                if (count($skills) > 0) { ?>
+                    <h3>
+                        Habilidades
+                        <span class="subtitulo">Lista de habilidades do summon.</span>
+                    </h3>
+                    <div class="container proto-table">
+                        <?php $c = 0;
+                        foreach ($skills as $skill) { ?>
+                            <div class="bloco-tr row primeira-linha">
+                                <div class="bloco-td col-lg-10 titulo-principal">
+                                    <?php if ($c == 0) { ?><div class="header ">Habilidade</div><?php } ?>
+                                    <div class="conteudo titulo-principal <?php if ($c > 0) { ?>no-header<?php } ?>">
+                                        <div class="conteudo-segundo">
+                                            <a href="<?= $skill['url'] ?>"><?= $skill['title'] ?></a>
+                                            <br>
+                                            <span class="descricao"><?= $skill['description'] ?></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bloco-td col-lg-2">
+                                    <?php if ($c == 0) { ?><div class="header">AP</div><?php } ?>
+                                    <div class="conteudo <?php if ($c > 0) { ?>no-header<?php } ?>">
+                                        <?= $skill['ap'] ?>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php $c++;
+                        } ?>
+                    </div>
+                <?php } ?>
             </section>
             <aside class="col-lg-4">
                 <section class="bloco-lateral text-format">
@@ -114,44 +119,93 @@
                     </h3>
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="bloco-menu-personagens <?php if($config['qtd_characters_per_line'] == 4){echo 'x4';}?>">
-                                <?php foreach($menuLista as $miniatura){?>
-                                    <span class="bloco-menu-personagem <?php if($profile['id'] == $miniatura['id']){echo 'selecionado';} ?>">
-                                        <a href="<?=$miniatura['url']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['img_mini_url']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                            <div class="bloco-menu-personagens <?php if ($config['qtd_characters_per_line'] == 4) {
+                                                                    echo 'x4';
+                                                                } ?>">
+                                <?php foreach ($menuLista as $miniatura) { ?>
+                                    <span class="bloco-menu-personagem <?php if ($profile['id'] == $miniatura['id']) {
+                                                                            echo 'selecionado';
+                                                                        } ?>">
+                                        <a href="<?= $miniatura['url'] ?>" title="<?= $miniatura['name'] ?>">
+                                            <img src="<?= $miniatura['img_mini_url'] ?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?= $miniatura['name'] ?>" alt="<?= $miniatura['name'] ?>">
                                         </a>
                                     </span>
-                                <?php }?>
+                                <?php } ?>
                             </div>
                         </div>
                     </div>
-                    <?php foreach($dc as $content){?>
+                    <?php if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){?>
+                    <h3>
+                        Status
+                        <span class="subtitulo">Alguns status de <?= $profile['name'] ?>.</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="container proto-table">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="bloco-tr row primeira-linha">
+                                            <?php if(!empty($profile['ap'])){ ?>
+                                            <div class="bloco-td col-4 ">
+                                                <div class="header">
+                                                    AP 
+                                                </div>
+                                                <div class="conteudo ">
+                                                    20 AP
+                                                </div>
+                                            </div>
+                                            <?php } if(!empty($profile['mp_original'])){ ?>
+                                            <div class="bloco-td col-4  ">
+                                                <div class="header">
+                                                    MP 
+                                                </div>
+                                                <div class="conteudo ">
+                                                    96 MP
+                                                </div>
+                                            </div>
+                                            <?php } if(!empty($profile['mp_relearned'])){ ?>
+                                            <div class="bloco-td col-4  ">
+                                                <div class="header">
+                                                    MP Reaprender 
+                                                </div>
+                                                <div class="conteudo ">
+                                                    24 MP
+                                                </div>
+                                            </div>
+                                            <?php } ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php } foreach ($dc as $content) { ?>
                         <h3>
-                            <?=$content['title']?>
-                            <span class="subtitulo"><?=$content['subtitle']?></span>
+                            <?= $content['title'] ?>
+                            <span class="subtitulo"><?= $content['subtitle'] ?></span>
                         </h3>
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="bloco-conteudo-dinamico">
-                                    <?=$this->TextToImage($content['content'])?>
+                                    <?= $this->TextToImage($content['content']) ?>
                                 </div>
                             </div>
                         </div>
-                    <?php }?>  
-                </section>   
+                    <?php } ?>
+                </section>
             </aside>
         </div>
     </div>
 </section>
 <script>
-    docReady(function() {  
-        $('video').each(function(index, item){
-            $(item).on('canplaythrough', function(){
+    docReady(function() {
+        $('video').each(function(index, item) {
+            $(item).on('canplaythrough', function() {
                 // console.log(this.currentTime);
-                var timer        = $('#bloco_' + $(this).attr('id') + ' .timer');
-                var timerBar     = $('#bloco_' + $(this).attr('id') + ' .barra-timer span');
+                var timer = $('#bloco_' + $(this).attr('id') + ' .timer');
+                var timerBar = $('#bloco_' + $(this).attr('id') + ' .barra-timer span');
                 var timerWrapper = document.querySelector('.barra-timer');
-                this.addEventListener('timeupdate', function(){
+                this.addEventListener('timeupdate', function() {
                     let minutes = Math.floor(this.currentTime / 60);
                     let seconds = Math.floor(this.currentTime - minutes * 60);
                     let minuteValue;
@@ -171,12 +225,12 @@
 
                     let mediaTime = minuteValue + ':' + secondValue;
                     $(timer).html(mediaTime);
-                    
-                    let barLength = timerWrapper.clientWidth * (this.currentTime/this.duration);
+
+                    let barLength = timerWrapper.clientWidth * (this.currentTime / this.duration);
                     // console.log('barLength', barLength);
                     $(timerBar).width(barLength + 'px');
                 });
-            }).on('ended', function(){
+            }).on('ended', function() {
                 $('#bloco_' + $(this).attr('id')).addClass('on');
             })
         });
@@ -191,14 +245,19 @@
         //         next: '.glider-next'
         //     }
         // }); 
-       
-    });  
+
+    });
 
     document.addEventListener('DOMContentLoaded', function() {
         const ele = document.getElementById('lista-chars');
         ele.style.cursor = 'grab';
 
-        let pos = { top: 0, left: 0, x: 0, y: 0 };
+        let pos = {
+            top: 0,
+            left: 0,
+            x: 0,
+            y: 0
+        };
 
         const mouseDownHandler = function(e) {
             ele.style.cursor = 'grabbing';
@@ -238,14 +297,14 @@
         ele.addEventListener('mousedown', mouseDownHandler);
     });
 
-    function playVideo(id, bloco){
+    function playVideo(id, bloco) {
 
-        var media    = document.querySelector(id);
-        
-        if(media.paused) {
+        var media = document.querySelector(id);
+
+        if (media.paused) {
             media.play();
             $(bloco).removeClass('on');
-        } else if(media.stop) {
+        } else if (media.stop) {
             $(bloco).addClass('on');
         } else {
             media.pause();
@@ -254,7 +313,6 @@
     }
 </script>
 <script>
-
     // $(".js-range-slider").ionRangeSlider({
     //     min: 0,
     //     max: 10,
