@@ -4479,7 +4479,7 @@ footer .copy .social a{
     box-shadow: 0 0 0px 1px #dbe6ea;
 }
 .os-mais-poderosos.destaque {
-    border: 1px solid #eab434;
+    border: 1px solid #eab434 !important;
     border-radius: 3px;
     background: #f3f1ec;
 }
