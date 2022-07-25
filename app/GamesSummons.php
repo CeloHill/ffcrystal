@@ -122,7 +122,7 @@ class GamesSummons extends Init{
 
     public function getPower($game)
     {
-        $summons   = $this->Db()->query("SELECT c.name, c.id, c.power, c.boost, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url, (select MAX(power) from $this->table) as max
+        $summons   = $this->Db()->query("SELECT c.name, c.id, c.power, c.boost, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url, (select MAX(power) from $this->table WHERE games_id = $game) as max
                                             FROM $this->table c 
                                             LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
                                             WHERE games_id = $game 
