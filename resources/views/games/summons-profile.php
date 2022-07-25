@@ -183,7 +183,7 @@
                                         <?php $flagHeader = false; if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){ ?>
                                         <div class="bloco-tr row primeira-linha">
                                             <?php if(!empty($profile['ap'])){ ?>
-                                                <div class="bloco-td <?=(!empty($profile['mp_relearned']) ? 'col-4' : 'col-6')?> ">
+                                                <div class="bloco-td col ">
                                                     <div class="header">
                                                         AP 
                                                     </div>
@@ -192,7 +192,7 @@
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['mp_original'])){ ?>
-                                                <div class="bloco-td <?=(!empty($profile['mp_relearned']) ? 'col-4' : 'col-6')?>  ">
+                                                <div class="bloco-td col">
                                                     <div class="header">
                                                         MP <?=(!empty($profile['mp_relearned']) ? 'Original' : '')?>
                                                     </div>
@@ -201,7 +201,7 @@
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['mp_relearned'])){ ?>
-                                                <div class="bloco-td col-4  ">
+                                                <div class="bloco-td col">
                                                     <div class="header">
                                                         MP 
                                                     </div>
@@ -214,7 +214,7 @@
                                         <?php $flagHeader = true; } if(!empty($profile['boost']) || !empty($profile['animation_time'])){ ?>
                                         <div class="bloco-tr row <?php if(!$flagHeader){ echo 'primeira-linha'; }?>">
                                             <?php if(!empty($profile['boost'])){ ?>
-                                                <div class="bloco-td col-6 ">
+                                                <div class="bloco-td col ">
                                                     <div class="header">
                                                         Boost de até
                                                     </div>
@@ -223,7 +223,7 @@
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['animation_time'])){ ?>
-                                                <div class="bloco-td col-6  ">
+                                                <div class="bloco-td col  ">
                                                     <div class="header">
                                                         Tempo de animação (seg.)
                                                     </div>
