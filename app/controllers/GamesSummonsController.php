@@ -127,7 +127,7 @@ class GamesSummonsController extends GamesProfileController
             $dcList = new GamesDynamicContent();
             $dc     = null;
             // $dc     = $dcList->getContent($game['id'], 9, $summonId);
-            $dc     = $dcList->getContent($game['id'], 9);
+            // $dc     = $dcList->getContent($game['id'], 9);
 
             $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'powers', 'weapons', 'itens', 'armors', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
 

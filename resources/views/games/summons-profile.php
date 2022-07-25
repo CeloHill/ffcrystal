@@ -91,6 +91,9 @@
                                 <?php $c = 1;
                                 foreach ($powers as $power) { ?>
                                     <div class="col-12 os-mais-poderosos <?=(($power['id'] == $profile['id']) ? 'destaque' : '')?>">
+                                        <div class="number">
+                                            <?=$c?>
+                                        </div>
                                         <div class="avatar">
                                             <a href="<?= $power['name'] ?>" title="<?= $power['name'] ?>">
                                                 <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">
@@ -104,7 +107,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                <?php } ?>
+                                <?php $c++;} ?>
 
                             </div>
                         </div>
@@ -278,7 +281,8 @@
                             </div>
                         </div>
                     </div>
-                    <?php } foreach ($dc as $content) { ?>
+                    <?php } if($dc !== null) {
+                        foreach ($dc as $content) { ?>
                         <h3>
                             <?= $content['title'] ?>
                             <span class="subtitulo"><?= $content['subtitle'] ?></span>
@@ -290,7 +294,7 @@
                                 </div>
                             </div>
                         </div>
-                    <?php } ?>
+                    <?php }} ?>
                 </section>
             </aside>
         </div>

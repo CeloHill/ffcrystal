@@ -4478,6 +4478,20 @@ footer .copy .social a{
     border-radius: 3px;
     box-shadow: 0 0 0px 1px #dbe6ea;
 }
+.os-mais-poderosos .number{
+    width: 50px;
+    float: left;
+    font-size: 30px;
+    text-align: center;
+    margin-right: 10px;
+    padding-top: 3px;
+}
+.os-mais-poderosos.destaque .number{
+    color: #eab434;
+}
+.os-mais-poderosos.destaque .barra-compabilidade span{
+    background: #eab434;
+}
 .os-mais-poderosos.destaque {
     border: 1px solid #eab434 !important;
     border-radius: 3px;
@@ -4505,9 +4519,9 @@ footer .copy .social a{
     width: 100%;
 }
 .bar-holder{
-    width: calc(100% - 60px);
+    width: calc(100% - 120px);
     margin-left: 30px;
-    top: calc(50% - 11px);
+    top: calc(50% - 13px);
     display: inline-block;
     position: relative;
 }
