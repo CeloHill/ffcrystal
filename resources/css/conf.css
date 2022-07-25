@@ -4408,6 +4408,9 @@ footer .copy .social a{
 {
     border-top-color: #151d28;
 }
+.tooltip-inner .titulo-red{
+    color: #ed6525;
+}
 .tooltip-inner .titulo{
     color: #7af3ff;
     font-weight: 600;
