@@ -107,6 +107,10 @@ class GamesSummonsController extends GamesProfileController
                 $armors[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/equipamentos/' . $this->url_slug($armor['name']) . '/' . $armor['id'];
             }
 
+            foreach($powers as $key => $power){
+                $powers[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/summons/' . $this->url_slug($power['name']) . '/' . $power['id'];
+            }
+
             $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Final Fantasy Crystal');
             $this->setSite('descricao', 'Conheça ' . $profile['name'] . ', summon em ' . $game['title'] . '. Fique por dentro de todos os status, poderes e mais informações.');
             $this->setSite('keywords', 'final fantasy, summon ' . $profile['name'] . ' ' . $game['title'] . ', GF ' . $profile['name'] . ' ' . $game['title'] . ', eidolon ' . $profile['name'] . ' ' . $game['title'] . ',' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');

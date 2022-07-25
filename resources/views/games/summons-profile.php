@@ -95,7 +95,7 @@
                                             <?=$c?>º
                                         </div>
                                         <div class="avatar">
-                                            <a href="<?= $power['name'] ?>" title="<?= $power['name'] ?>">
+                                            <a href="<?= $power['url'] ?>" title="<?= $power['name'] ?>">
                                                 <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">
                                             </a>
                                         </div>
