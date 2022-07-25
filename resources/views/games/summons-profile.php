@@ -11,7 +11,7 @@
                         <img alt="<?= $profile['name'] ?>" class="float-right summon-profile" src="<?= $profile['img_profile_url'] ?>">
                         <?= $profile['description'] ?>
                         <?php foreach ($specialSkills as $sskill) { ?>
-                            <div class="subtitulo-materia"><?= $sskill['title'] ?> (Ataque especial)</div>
+                            <div class="subtitulo-materia"><?= $sskill['title'] ?> (Habilidade especial)</div>
                             <?= $sskill['description'] ?>
                         <?php } ?>
                         <div class="subtitulo-materia">Onde Encontrar / Como obter</div>
@@ -183,7 +183,7 @@
                                         <?php $flagHeader = false; if(!empty($profile['ap']) || !empty($profile['mp_original']) || !empty($profile['mp_relearned'])){ ?>
                                         <div class="bloco-tr row primeira-linha">
                                             <?php if(!empty($profile['ap'])){ ?>
-                                                <div class="bloco-td col-4 ">
+                                                <div class="bloco-td <?=(!empty($profile['mp_relearned']) ? 'col-4' : 'col-6')?> ">
                                                     <div class="header">
                                                         AP 
                                                     </div>
@@ -192,7 +192,7 @@
                                                     </div>
                                                 </div>
                                             <?php } if(!empty($profile['mp_original'])){ ?>
-                                                <div class="bloco-td col-4  ">
+                                                <div class="bloco-td <?=(!empty($profile['mp_relearned']) ? 'col-4' : 'col-6')?>  ">
                                                     <div class="header">
                                                         MP <?=(!empty($profile['mp_relearned']) ? 'Original' : '')?>
                                                     </div>
