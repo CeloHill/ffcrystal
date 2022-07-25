@@ -103,6 +103,9 @@
                                             <div class="bloco-barra-compatibilidade">
                                                 <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Poder: </b><?= (round($power['power'] * 100 / $power['max'], 1)) ?>% / 100%" data-bs-html="true" class="barra-compabilidade">
                                                     <span style="width: <?= (($power['power'] * 100) / $power['max']) ?>%"></span>
+                                                    <?php if(!empty($power['boost'])){ ?>
+                                                    <span class="boost-power" style="width: <?= ((($power['power'] * 100) / $power['max'])*(explode('%', $power['boost'])[0]/100)) ?>%"></span>
+                                                    <?php }?>
                                                 </span>
                                             </div>
                                         </div>

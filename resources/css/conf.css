@@ -4489,6 +4489,16 @@ footer .copy .social a{
 .os-mais-poderosos.destaque .number{
     color: #eab434;
 }
+.os-mais-poderosos .barra-compabilidade .boost-power{
+    position: absolute;
+    width: 100%;
+    max-width: 100%;
+    background: #ed6525 !important;
+    left: 0;
+    height: 2px;
+    border-radius: 10px;
+    margin-top: 3px;
+}
 .os-mais-poderosos.destaque .barra-compabilidade span{
     background: #eab434;
 }
@@ -4517,6 +4527,7 @@ footer .copy .social a{
     margin-top: 7px;
     float: left;
     width: 100%;
+    position: relative;
 }
 .bar-holder{
     width: calc(100% - 120px);
