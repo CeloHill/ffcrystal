@@ -6,13 +6,14 @@
     <head>
         <?php if($_SERVER['HTTP_HOST'] !== 'localhost'){ ?>
         <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-51L66T2BVS"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-51L66T2BVS" crossorigin="anonymous"></script>
         <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
 
-        gtag('config', 'G-51L66T2BVS');
+            gtag('config', 'G-51L66T2BVS');
+            gtag('config', 'UA-198024176-1');
         </script>
         <?php }?>
         <title><?=$site['titulo']?></title>
