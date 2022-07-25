@@ -92,7 +92,7 @@
                                 foreach ($powers as $power) { ?>
                                     <div class="col-12 os-mais-poderosos <?=(($power['id'] == $profile['id']) ? 'destaque' : '')?>">
                                         <div class="number">
-                                            <?=$c?>
+                                            <?=$c?>º
                                         </div>
                                         <div class="avatar">
                                             <a href="<?= $power['name'] ?>" title="<?= $power['name'] ?>">
