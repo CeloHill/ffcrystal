@@ -81,7 +81,7 @@ class GamesSummonsController extends GamesProfileController
             $itens         = $model->getItems($summonId);
             $armors        = $model->getArmors($summonId);
 
-            print_r($powers); die();
+            // print_r($powers); die();
 
             foreach($menuLista as $key => $summon){
                 $menuLista[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/summons/' . $this->url_slug($summon['name']) . '/' . $summon['id'];
