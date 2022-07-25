@@ -76,7 +76,7 @@
             }
         });
 
-        contextSearch(site_url() + 'crystal/context/news/', function(_json, query){
+        contextSearch(site_url() + 'crystal/context/news', function(_json, query){
             if(_json.total > 0){
                 cj('.container-noticias-principal').html(_json.html);
             }else{

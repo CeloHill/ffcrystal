@@ -65,10 +65,10 @@ class GamesArmorsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $id = null, $query = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null){
         $magicsList = new GamesMagics();
         $armorsList = new GamesArmors();
-        $armors     = $armorsList->getArmorsByGame($game, $category, $query, $id);
+        $armors     = $armorsList->getArmorsByGame($game, $category, $query, $id,);
         $categorias = $armorsList->getCategories($game);
 
         foreach ($armors['list'] as $key => $armor){
@@ -135,7 +135,7 @@ class GamesArmorsController extends GamesProfileController
         }else{
             // $model      = new GamesArmors();
             // $profile    = $model->getProfile($id);
-            $_armors  = $this->buildList($maq, $game['id'], null, $id);
+            $_armors  = $this->buildList($maq, $game['id'], null, null, $id);
             $armors   = $_armors['armors'];
             $categorias = $_armors['categorias'];
         }

@@ -102,7 +102,7 @@
             category:'<?=$category?>'
         }
 
-        contextSearch(site_url() + 'crystal/context/weapons/', function(_json, query){
+        contextSearch(site_url() + 'crystal/context/weapons', function(_json, query){
             if(_json.total > 0){
                 cj('#damnList').html(_json.html);
             }else{

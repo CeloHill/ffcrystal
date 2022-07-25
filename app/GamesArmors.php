@@ -76,6 +76,8 @@ class GamesArmors extends Init{
             $_WHERE .= ")";
         }
 
+        // echo $_WHERE;
+
         if(empty($category)){
             $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
                                             FROM $this->table a 
