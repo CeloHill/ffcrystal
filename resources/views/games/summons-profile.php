@@ -194,7 +194,7 @@
                                             <?php } if(!empty($profile['mp_original'])){ ?>
                                                 <div class="bloco-td col-4  ">
                                                     <div class="header">
-                                                        MP 
+                                                        MP <?=(!empty($profile['mp_relearned']) ? 'Original' : '')?>
                                                     </div>
                                                     <div class="conteudo ">
                                                         <?=$profile['mp_original']?> MP
@@ -203,7 +203,7 @@
                                             <?php } if(!empty($profile['mp_relearned'])){ ?>
                                                 <div class="bloco-td col-4  ">
                                                     <div class="header">
-                                                        MP Reaprender 
+                                                        MP 
                                                     </div>
                                                     <div class="conteudo ">
                                                         <?=$profile['mp_relearned']?> MP
