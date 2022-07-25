@@ -80,7 +80,7 @@
                         </div>
                     </div>
                 <?php }
-                if (count($personagens) > 0) { ?>
+                if (count($powers) > 0) { ?>
                     <h3>
                         Os mais poderosos
                         <span class="subtitulo">Saiba onde <?= $profile['name'] ?> se encontra na lista dos mais poderosos.</span>
