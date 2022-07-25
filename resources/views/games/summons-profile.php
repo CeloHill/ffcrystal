@@ -90,7 +90,7 @@
                             <div class="row">
                                 <?php $c = 1;
                                 foreach ($powers as $power) { ?>
-                                    <div class="col-12 os-mais-poderosos">
+                                    <div class="col-12 os-mais-poderosos <?=(($power['id'] == $profile['id']) ? 'destaque' : '')?>">
                                         <div class="avatar">
                                             <a href="<?= $power['name'] ?>" title="<?= $power['name'] ?>">
                                                 <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">

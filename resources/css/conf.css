@@ -4468,7 +4468,7 @@ footer .copy .social a{
     float: left;
     margin-bottom: 0;
 }
-.compatibilidade-personagem, .os-mais-poderosos {
+.compatibilidade-personagem{
     margin-bottom: 30px;
 }
 .compatibilidade-personagem .avatar img,
@@ -4478,9 +4478,20 @@ footer .copy .social a{
     border-radius: 3px;
     box-shadow: 0 0 0px 1px #dbe6ea;
 }
+.os-mais-poderosos.destaque {
+    border: 1px solid #eab434;
+    border-radius: 3px;
+    background: #f3f1ec;
+}
+
+.os-mais-poderosos:first-of-type {
+    border-top: 0;
+}
 .os-mais-poderosos {
-    float:left;
+    float: left;
     width: 100%;
+    padding: 10px;
+    border-top: 1px solid #dbe6ea;
 }
 .os-mais-poderosos .avatar img {
     width: 30px;
@@ -4494,9 +4505,11 @@ footer .copy .social a{
     width: 100%;
 }
 .bar-holder{
-    float: left;
-    width: calc(100% - 40px);
-    margin-left: 10px;
+    width: calc(100% - 60px);
+    margin-left: 30px;
+    top: calc(50% - 11px);
+    display: inline-block;
+    position: relative;
 }
 .barra-compabilidade, .barra-compabilidade span {
     float: left;
