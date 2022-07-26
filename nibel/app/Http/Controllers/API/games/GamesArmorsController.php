@@ -207,15 +207,15 @@ class GamesArmorsController extends Controller
         $formulario->createRow();
         $formulario->setFields('games_armors_buy.games_locations_id', 'Onde Comprar', 'multiple', $armorsBuy->getByArmor($info->id), 6);
         if(!empty($info->games_id)){
-            $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id . '/');
+            $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id);
         }else{
-            $formulario->setSource('api/gamesLocations/autocomplete/');
+            $formulario->setSource('api/gamesLocations/autocomplete');
         }
         $formulario->setFields('games_armors_find.games_locations_id', 'Onde Encontrar', 'multiple', $armorsFind->getByArmor($info->id), 6);
         if(!empty($info->games_id)){
-            $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id . '/');
+            $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id);
         }else{
-            $formulario->setSource('api/gamesLocations/autocomplete/');
+            $formulario->setSource('api/gamesLocations/autocomplete');
         }
         $formulario->createRow();    
         $formulario->setFields($table.'.purchase_note', 'Observações de Compra', 'editor', $info->purchase_note, 6, false);
