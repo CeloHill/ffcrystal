@@ -25,6 +25,15 @@ class GamesAccessories extends Model
                     ->orderby('games_accessories.title', 'asc')->limit(30)->get();
     }
 
+    public function mention($query)
+    {
+        return $this::join('games', $this->table . '.games_id', '=', 'games.id')
+                 ->select($this->table . '.id', DB::raw($this->table . ".title as name, CONCAT(" . $this->table . ".title, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Acessórios" as type'), $this->table . '.image as poster')
+                 ->where($this->table . '.title', 'LIKE',  '%' . $query . '%')
+                 ->limit(20)
+                 ->get();
+    }
+
     public function getData($id){
         return $this->select($this->fillable)
                     ->where('id', $id)

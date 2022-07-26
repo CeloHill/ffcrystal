@@ -18,6 +18,8 @@ use App\SearchConsole;
 use App\Reactions;
 use App\User;
 use App\Games;
+use App\GamesAccessories;
+use App\GamesArmors;
 use App\GamesLocations;
 use App\GamesCharacters;
 use App\GamesWeapons;
@@ -282,7 +284,7 @@ class SystemController extends Controller
         return $retorno;
     }
 
-    public function mentions($query){
+    public function mentions($area, $query){
         $retorno      = [];
         $miniGen      = new NewsController();
         $formulario   = new FormController();
@@ -290,51 +292,76 @@ class SystemController extends Controller
         $mPersonagens = new GamesCharacters();
         $mLocais      = new GamesLocations();
         $mWeapons     = new GamesWeapons();
+        $mAccessories = new GamesAccessories();
+        $mArmors      = new GamesArmors();
         $mItens       = new GamesItens();
         $mInimigos    = new GamesEnemies();
-        $resultado    = $mGames->mention($query);
-        $resultadoP   = $mPersonagens->mention($query);
-        $resultadoL   = $mLocais->mention($query);
-        $resultadoW   = $mWeapons->mention($query);
-        $resultadoI   = $mItens->mention($query);
-        $resultadoE   = $mInimigos->mention($query);
-        
-        foreach($resultadoP as $key => $personagem){
-            if($key < 9){
-                $retorno[] = $personagem;
-            }
+        if($area == 'Tudo' || $area == 'Games'){
+            $resultado    = $mGames->mention($query);
+            foreach($resultado as $key => $game){
+                if($key < 9){
+                    $retorno[] = $game;
+                }
+            }    
         }
-
-        foreach($resultado as $key => $game){
-            if($key < 9){
-                $retorno[] = $game;
+        if($area == 'Tudo' || $area == 'Personagens'){
+            $resultadoP   = $mPersonagens->mention($query);
+            foreach($resultadoP as $key => $personagem){
+                if($key < 9){
+                    $retorno[] = $personagem;
+                }
             }
+    
         }
-        
-        foreach($resultadoL as $key => $local){
-            if($key < 9){
-                $retorno[] = $local;
-            }
+        if($area == 'Tudo' || $area == 'Locais'){
+            $resultadoL   = $mLocais->mention($query);
+            foreach($resultadoL as $key => $local){
+                if($key < 9){
+                    $retorno[] = $local;
+                }
+            }    
         }
-
-        foreach($resultadoW as $key => $weapon){
-            if($key < 9){
-                $retorno[] = $weapon;
-            }
+        if($area == 'Tudo' || $area == 'Armas'){
+            $resultadoW   = $mWeapons->mention($query);
+            foreach($resultadoW as $key => $weapon){
+                if($key < 9){
+                    $retorno[] = $weapon;
+                }
+            }    
         }
-
-        foreach($resultadoI as $key => $item){
-            if($key < 9){
-                $retorno[] = $item;
-            }
+        if($area == 'Tudo' || $area == 'Acessórios'){
+            $resultadoW   = $mAccessories->mention($query);
+            foreach($resultadoW as $key => $accessories){
+                if($key < 9){
+                    $retorno[] = $accessories;
+                }
+            }    
         }
-
-        foreach($resultadoE as $key => $inimigo){
-            if($key < 9){
-                $retorno[] = $inimigo;
-            }
+        if($area == 'Tudo' || $area == 'Equipamentos'){
+            $resultadoW   = $mArmors->mention($query);
+            foreach($resultadoW as $key => $armor){
+                if($key < 9){
+                    $retorno[] = $armor;
+                }
+            }    
         }
-
+        if($area == 'Tudo' || $area == 'Itens'){
+            $resultadoI   = $mItens->mention($query);
+            foreach($resultadoI as $key => $item){
+                if($key < 9){
+                    $retorno[] = $item;
+                }
+            }    
+        }
+        if($area == 'Tudo' || $area == 'Inimigos'){
+            $resultadoE   = $mInimigos->mention($query);
+            foreach($resultadoE as $key => $inimigo){
+                if($key < 9){
+                    $retorno[] = $inimigo;
+                }
+            }    
+        }
+                
         foreach($retorno as $k => $item){
             if($item->poster > 0){
                 $retorno[$k]->img = $miniGen->miniatura($item->poster, 200, 300);
@@ -347,6 +374,12 @@ class SystemController extends Controller
             }
             if($item->type == 'Arma'){
                 $retorno[$k]->url = $item->url . '/armas/' . $formulario->url_slug($item->name) . '/' . $item->id . '/';
+            }
+            if($item->type == 'Acessórios'){
+                $retorno[$k]->url = $item->url . '/acessorios/' . $formulario->url_slug($item->name) . '/' . $item->id . '/';
+            }
+            if($item->type == 'Equipamentos'){
+                $retorno[$k]->url = $item->url . '/equipamentos/' . $formulario->url_slug($item->name) . '/' . $item->id . '/';
             }
             if($item->type == 'Item'){
                 $retorno[$k]->url = $item->url . '/itens/' . $formulario->url_slug($item->name) . '/' . $item->id . '/';
