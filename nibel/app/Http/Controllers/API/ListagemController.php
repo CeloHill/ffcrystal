@@ -289,7 +289,7 @@ class ListagemController extends Controller
                                     }else{
                                         if(isset($field['img'])){
                                             if($key == 'title'){
-                                                $aux[$line][$key] = [$row->{$field[0]}, $row->{$field[1]}, 'img' => \URL::to('/') . $row->{$field['img'][0]} . '/' . $row->{$field['img'][1]}];
+                                                $aux[$line][$key] = [$row->{$field[0]}, ((isset($field[1])) ? $row->{$field[1]} : ''), 'img' => \URL::to('/') . $row->{$field['img'][0]} . '/' . $row->{$field['img'][1]}];
                                             }
                                         }elseif(!isset($field['img']) && isset($field[1])){
                                             if($key == 'title'){

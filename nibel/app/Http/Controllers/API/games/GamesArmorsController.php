@@ -24,18 +24,24 @@ class GamesArmorsController extends Controller
     public function index(){
         $table       = 'games_armors';
         $filtro      = request('filter');
-        $campos      = ['games_armors.id', 'games.title as game', 'games_id', 'name', 'description', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'price'];
-        $leftJoin        = [['games', 'games_id', '=', 'games.id']];
+        $campos      = ['games_armors.id', 'games.title as game', 'files.folder', 'files.title', 'magic_evade', 'games_armors.icon', 'strength', 'magic', 'evade', 'magic_evade', 'games_id', 'name', 'games_armors.description', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'price'];
+        $leftJoin    = [['games', 'games_id', '=', 'games.id']];
+        $join        = [['files', 'files.id', '=', 'games_armors.icon']];
 
         $armors   = new GamesArmors();
         $listagem = new ListagemController($table);
         $listagem->setFields    ($campos);
         $listagem->setLeftJoin      ($leftJoin);
+        $listagem->setRightJoin ($join);
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
-        $listagem->setListFields('name', 'Armadura', 'name', true, false, false, false, 'main-data');
+        $listagem->setEditables ([$table . '.defense', $table . '.evade', $table . '.magic', $table . '.strength', $table . '.price']);
+        // $listagem->setListFields('name', 'Armadura', ['name','description', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
+        $listagem->setListFields('name', 'Armadura', ['name', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '200px', ['list' => $armors->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
-        $listagem->setListFields('defense', 'Defesa', 'defense', true);
-        $listagem->setListFields('magic_defense', 'Defesa Mágica', 'magic_defense', true);
+        $listagem->setListFields('defense', 'Def', 'defense', true);
+        $listagem->setListFields('evade', 'Eva', 'evade', true);
+        $listagem->setListFields('magic', 'Mag', 'magic', true);
+        $listagem->setListFields('strength', 'Str', 'strength', true);
         $listagem->setListFields('price', 'Preço', 'price', true);
         $listagem->setListFields('nibelActions', '<i class="fab fa-buffer"></i>', ['edit', 'clone', 'delete'], false, '140px');
         if(!empty($filtro)){
@@ -176,6 +182,40 @@ class GamesArmorsController extends Controller
         $armorsMagics  = new GamesArmorsMagics();
         $formulario    = new FormController();
         $formulario->builder(true);
+        $elements = [
+            [
+                "code" => '{{IMGELEMENT:HOLY}}',
+                "label" => "Holy"
+            ],
+            [
+                "code" => '{{IMGELEMENT:EARTH}}',
+                "label" => "Earth"
+            ],
+            [
+                "code" => '{{IMGELEMENT:FIRE}}',
+                "label" => "Fire"
+            ],
+            [
+                "code" => '{{IMGELEMENT:WATER}}',
+                "label" => "Water"
+            ],
+            [
+                "code" => '{{IMGELEMENT:ICE}}',
+                "label" => "Ice"
+            ],
+            [
+                "code" => '{{IMGELEMENT:SHADOW}}',
+                "label" => "Shadow"
+            ],
+            [
+                "code" => '{{IMGELEMENT:THUNDER}}',
+                "label" => "Thunder"
+            ],
+            [
+                "code" => '{{IMGELEMENT:WIND}}',
+                "label" => "Wind"
+            ]
+        ];
         
         $info = $formulario->getFieldsTable($id, $table, $mTable);
 
@@ -236,6 +276,7 @@ class GamesArmorsController extends Controller
         $formulario->setFields($table.'.spirit', 'Espírito', 'text', $info->spirit, 2);  
         $formulario->createRow();  
         $formulario->setFields($table.'.elemental_boost', 'Elementos Melhorados', 'text', $info->elemental_boost, 3);
+        $formulario->setList($elements);
         $formulario->setFields($table.'.elemental_halved', 'Elementos Reduzido', 'text', $info->elemental_halved, 3);
         $formulario->setFields($table.'.elemental_nullify', 'Elementos Anulado', 'text', $info->elemental_nullify, 3);
         $formulario->setFields($table.'.elemental_absorved', 'Elementos Absorvidos', 'text', $info->elemental_absorved, 3);  
