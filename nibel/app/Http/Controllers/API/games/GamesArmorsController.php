@@ -38,7 +38,7 @@ class GamesArmorsController extends Controller
         // $listagem->setListFields('name', 'Armadura', ['name','description', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
         $listagem->setListFields('name', 'Armadura', ['name', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '200px', ['list' => $armors->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
-        $listagem->setListFields('defense', 'Def', 'defense', true);
+        $listagem->setListFields('defense', 'Def', 'defense', true); 
         $listagem->setListFields('evade', 'Eva', 'evade', true);
         $listagem->setListFields('magic', 'Mag', 'magic', true);
         $listagem->setListFields('strength', 'Str', 'strength', true);
