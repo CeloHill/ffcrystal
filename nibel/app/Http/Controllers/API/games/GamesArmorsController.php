@@ -275,11 +275,14 @@ class GamesArmorsController extends Controller
         $formulario->setFields($table.'.speed', 'Velocidade', 'text', $info->speed, 2);
         $formulario->setFields($table.'.spirit', 'Espírito', 'text', $info->spirit, 2);  
         $formulario->createRow();  
-        $formulario->setFields($table.'.elemental_boost', 'Elementos Melhorados', 'text', $info->elemental_boost, 3);
+        $formulario->setFields($table.'.elemental_boost', 'Elementos Melhorados', 'autocomplete', $info->elemental_boost, 3);
         $formulario->setList($elements);
-        $formulario->setFields($table.'.elemental_halved', 'Elementos Reduzido', 'text', $info->elemental_halved, 3);
-        $formulario->setFields($table.'.elemental_nullify', 'Elementos Anulado', 'text', $info->elemental_nullify, 3);
-        $formulario->setFields($table.'.elemental_absorved', 'Elementos Absorvidos', 'text', $info->elemental_absorved, 3);  
+        $formulario->setFields($table.'.elemental_halved', 'Elementos Reduzido', 'autocomplete', $info->elemental_halved, 3);
+        $formulario->setList($elements);
+        $formulario->setFields($table.'.elemental_nullify', 'Elementos Anulado', 'autocomplete', $info->elemental_nullify, 3);
+        $formulario->setList($elements);
+        $formulario->setFields($table.'.elemental_absorved', 'Elementos Absorvidos', 'autocomplete', $info->elemental_absorved, 3);  
+        $formulario->setList($elements);
         $formulario->createRow();  
         $formulario->setFields($table.'.icon', 'Ícone', 'files', [$info->icon], 6);
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => $table.'.icon'], 'fas fa-thumbtack');
