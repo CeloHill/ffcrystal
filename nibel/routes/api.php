@@ -53,6 +53,7 @@ use App\Http\Controllers\API\FormController;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\ViewConsoleController;
 use App\Http\Controllers\API\SearchConsoleController;
+use App\Http\Controllers\API\integrations\IgdbController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -73,6 +74,8 @@ Route::get('validateToken', function () {
     return ['data' => 'Token is valid'];
 })->middleware('auth:api', 'cors');
 Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
+Route::match(['get', 'post'],'integrations/igdb', [IgdbController::class, 'search']);
+
 Route::group(['middleware' => 'auth:api'], function(){
 
     Route::prefix('system')->group(function () {

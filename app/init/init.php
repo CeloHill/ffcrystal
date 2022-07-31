@@ -681,7 +681,7 @@ class Init
         }
         if($format == 'extenso'){
             // date("F d Y", strtotime($date)
-            return ucfirst( utf8_encode( strftime("%d de %B de %Y", strtotime($date) ) ) );
+            return ucfirst( utf8_encode( @strftime("%d de %B de %Y", strtotime($date) ) ) );
         }else{
             if(strpos($date, ':') !== false){
                 return (new \DateTime($date))->format($format . ' H:i');

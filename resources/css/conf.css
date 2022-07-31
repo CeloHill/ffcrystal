@@ -2312,7 +2312,6 @@ main.menu-reduzido{
     font-size: 10px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    border: 1px solid #FFFFFF;
     border-radius: 20px;
     padding: 2px 0 2px 0;
     font-weight: 300;
@@ -2323,7 +2322,7 @@ main.menu-reduzido{
     color: #222225;
 }
 .inner-shadow .circulo.big {
-    width: 100px;    
+    width: 80px;    
     margin-top: 0px;
 }
 .inner-shadow .circulo.big canvas{
@@ -2331,7 +2330,7 @@ main.menu-reduzido{
     border-radius: 50%;
 }
 .inner-shadow .circulo.big.midia {
-    width: 80px;
+    width: 60px;
     margin: 0;
     margin-top: 13px;
     margin-left: 30px;
@@ -2453,18 +2452,18 @@ main.menu-reduzido{
     /* box-shadow: 0px 3px 10px 0px rgba(0,0,0,0.3);     */
     /* border-radius: 3px; */
     /* cursor: pointer; */
-    max-height: 245px;
+    max-height: 200px;
     max-width: 250px;
 }
 .inner-shadow .info .box{
     float: initial;
-    width: 255px;
+    /* width: 255px; */
     margin-top: 4px;
     position: relative;
     height: initial;
     display: table-cell;
     vertical-align: middle;
-    padding-left: 30px;
+    /* padding-left: 30px; */
     padding-top: 15px;
 }
 .inner-shadow .info .box .box_game_sem_capa,
@@ -2705,20 +2704,82 @@ main.menu-reduzido{
 }
 .topo-interno.game-profile-header .inner-shadow .info{
     justify-content: center;
+    padding-bottom: 10px;
 }
 .inner-shadow .info{
     float: left;
-    width: calc(100% - 250px);
     position: relative;
-    height: 280px;
+    height: 200px;
     display:flex; 
+    justify-content: space-between;
     align-items: center;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report::before{
+    background-color: rgba(255,255,255,.1);
+    content: '';
+    width: 10px;
+    height: 100%;
+    position: absolute;
+    border-radius: 2px;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report{
+    display: flex;
+}
+.inner-shadow .block-info-grades .report .bar{
+    background-color: #fff;
+    width: 10px;
+    height: 30px;
+    place-self: flex-end;
+    border-radius: 2px;
+    position: relative;
+    border-bottom: 5px solid #e8423f;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(2) .bar{
+    border-bottom: 5px solid #eb6755;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(3) .bar{
+    border-bottom: 5px solid #eb8158;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(4) .bar{
+    border-bottom: 5px solid #eb9653;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(5) .bar{
+    border-bottom: 5px solid #ebaa50;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(6) .bar{
+    border-bottom: 5px solid #ebb844;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(7) .bar{
+    border-bottom: 5px solid #ebcc3a;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(8) .bar{
+    border-bottom: 5px solid #ebd02d;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(9) .bar{
+    border-bottom: 5px solid #ebcd12;
+}
+.inner-shadow .block-info-grades .report .bar-holder-report:nth-child(10) .bar{
+    border-bottom: 5px solid #ebcd12;
+}
+.inner-shadow .block-info-grades .report{
+    color: #fff;
+    padding-right: 30px;
+    border-right: 1px dashed #fff;
+    height: 100px;
+    margin-right: 40px;
+    width: 200px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+
 }
 .inner-shadow .block-info-grades{
     display:flex; 
     justify-content: center;
     align-items: center;
-    height: 280px;
+    flex: 0 1 auto;
+    padding-bottom: 20px;
+    /* flex-direction: column; */
 }
 .inner-shadow .info .box {
     float: initial;
@@ -2728,7 +2789,6 @@ main.menu-reduzido{
     vertical-align: middle;
     margin: 0;
     padding: 0;
-    margin-left: 250px;
 }
 .topo-interno.conteudo-geral .inner-shadow .info {
     height: 160px;
@@ -8683,10 +8743,10 @@ h3.titulo-artigo{
     border-radius: 50%;
 }
 .inner-shadow .circulo.big .circle-progress {
-    width: 100px; 
+    width: 70px; 
 }
 .inner-shadow .circulo.big.midia .circle-progress{
-    width: 80px; 
+    width: 60px; 
 }
 .inner-shadow .circulo.big .circle-progress-value,
 .inner-shadow .circulo.big.midia .circle-progress-value {
@@ -9153,6 +9213,14 @@ h3.titulo-artigo{
 .board.post.in-board {
     margin-bottom: 20px;
 }
+.flex-box{
+    flex-direction: row;
+    display: flex;
+    justify-content: space-between;
+}
+.inner-shadow .block-info-grades .block-scores{
+    display: flex;
+}
 @media only screen and (max-width : 1400px) {
     .menu-ff li{
         width: 82px;
@@ -9214,10 +9282,18 @@ h3.titulo-artigo{
     .bloco-pesquisa.on .bloco.focus input, .table-filter-field input:focus{
         width: 170px;
     }
+
     .inner-shadow .block-info-grades{
         height: initial;
         width: 100%;
         margin-bottom: 30px;
+        flex-direction: column-reverse;
+    }
+    .inner-shadow .block-info-grades .report{
+        padding-right: 0px;
+        border-right: 0;
+        margin-right: 0px;
+        margin-top: 25px;
     }
     .flex-box{
         flex-direction: column;

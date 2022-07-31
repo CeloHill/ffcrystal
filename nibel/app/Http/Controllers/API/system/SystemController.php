@@ -785,7 +785,7 @@ class SystemController extends Controller
         $formulario->setList($Menu->getSystemMenusOnly());
         $formulario->createRow();
 
-        $formulario->setFields($table . ".title", 'Título', 'text', $info->title, 4, true);
+        $formulario->setFields($table . ".title", 'Título', 'text', (!empty($info->title) ? $info->title : ''), 4, true);
         $formulario->setMaxLength(250);
         $formulario->setOnChange('autoLoadInfoPaginas');
         $formulario->setFields($table . ".title_singular", 'Título Singular', 'text', $info->title_singular, 4);

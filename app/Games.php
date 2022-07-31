@@ -77,6 +77,26 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function reportScores($game)
+    {
+        $sql     = "SELECT 
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 1) as '1',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 2) as '2',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 3) as '3',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 4) as '4',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 5) as '5',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 6) as '6',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 7) as '7',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 8) as '8',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 9) as '9',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game  AND rate = 10) as '10',
+                        (SELECT COUNT(id) FROM users_games_rates WHERE games_id = $game) as 'total'
+                    FROM users_games_rates WHERE games_id = $game";
+        $registros   = $this->Db()->query($sql);
+        $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function checkChild($game)
     {
         $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, s.title as serie, r.score as score 

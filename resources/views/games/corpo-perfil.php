@@ -16,6 +16,39 @@
                     </h1>
                 </div>
                 <div class="block-info-grades">
+                    <div class="report"> 
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['1']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['2']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['3']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['4']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['5']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['6']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['7']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['8']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['9']?>;"></div>
+                        </div>
+                        <div class="bar-holder-report">
+                            <div class="bar" style="height: <?=$game['report']['10']?>;"></div>
+                        </div>
+                    </div>
+                    <div class="block-scores">
                     <?php if(isset($game['score'])){?>
                         <div class="nota-analise big circulo" data-score="<?php $s = explode(',', $game['score']); $s = implode('.', $s); echo $s;?>">
                             <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/analise/"><span class="score-type oficial">Oficial</span></a>
@@ -53,6 +86,7 @@
                     <?php  if(isset($game['launch']) && $game['launch'] !== false){?>
                         <div id="clock" data-release="<?=$game['launch']?>" class="contador"></div> 
                     <?php }?>
+                    </div>
                 </div>
             </div>
         </div>

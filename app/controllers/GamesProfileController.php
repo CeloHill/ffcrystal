@@ -213,6 +213,18 @@ class GamesProfileController extends Init
         }else{
             $parents = $this->getParents($game['id']);
             $is      = $this->internetScore($game['id']);
+            $report  = $games->reportScores($game['id']);
+            $game['report'] = $report['lista'][0];
+            // print_r($game['report']);
+            // die();
+
+            foreach($game['report'] as $k => $report){
+                if($report == 0) {
+                    $game['report'][$k] = '0%';
+                } else {
+                    $game['report'][$k] = (($report*100)/$game['report']['total']) . '%';
+                }
+            }
 
             $games->updateViews($game['id']);
             $us = $games->getGamesMediaByUsers($game['id']);
