@@ -2761,12 +2761,22 @@ main.menu-reduzido{
 .inner-shadow .block-info-grades .report .bar-holder-report:nth-child(10) .bar{
     border-bottom: 5px solid #ebcd12;
 }
-.inner-shadow .block-info-grades .report{
-    color: #fff;
+.inner-shadow .block-info-grades .report-total{
+    text-align: center;
+    font-size: 12px;
+    margin-top: 6px;
+}
+.inner-shadow .block-info-grades .report-holder{
+    display: flex;
+    flex-direction: column;
     padding-right: 30px;
     border-right: 1px dashed #fff;
-    height: 100px;
     margin-right: 40px;
+    color: #FFF;
+}
+.inner-shadow .block-info-grades .report{
+    color: #fff;
+    height: 80px;
     width: 200px;
     position: relative;
     display: flex;

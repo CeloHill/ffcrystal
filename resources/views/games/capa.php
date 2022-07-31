@@ -251,7 +251,7 @@
                                 <div class="users-who-rated">
                                     <?php foreach($usersWhoRated as $user_r){?>
                                     <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                        <img src="<?=$user_r['avatar']?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
+                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
                                     </a>
                                     <?php }?>
                                 </div>

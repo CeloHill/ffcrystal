@@ -16,36 +16,41 @@
                     </h1>
                 </div>
                 <div class="block-info-grades">
-                    <div class="report"> 
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['1']?>;"></div>
+                    <div class="report-holder"> 
+                        <div class="report"> 
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['1']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['2']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['3']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['4']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['5']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['6']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['7']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['8']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['9']?>;"></div>
+                            </div>
+                            <div class="bar-holder-report">
+                                <div class="bar" style="height: <?=$game['report']['10']?>;"></div>
+                            </div>
                         </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['2']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['3']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['4']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['5']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['6']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['7']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['8']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['9']?>;"></div>
-                        </div>
-                        <div class="bar-holder-report">
-                            <div class="bar" style="height: <?=$game['report']['10']?>;"></div>
+                        <div class="report-total">
+                            <?=$game['report']['total']?> votos
                         </div>
                     </div>
                     <div class="block-scores">

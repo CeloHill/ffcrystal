@@ -219,10 +219,12 @@ class GamesProfileController extends Init
             // die();
 
             foreach($game['report'] as $k => $report){
-                if($report == 0) {
-                    $game['report'][$k] = '0%';
-                } else {
-                    $game['report'][$k] = (($report*100)/$game['report']['total']) . '%';
+                if($k !== 'total'){
+                    if($report == 0) {
+                        $game['report'][$k] = '0%';
+                    } else {
+                        $game['report'][$k] = (($report*100)/$game['report']['total']) . '%';
+                    }
                 }
             }
 
