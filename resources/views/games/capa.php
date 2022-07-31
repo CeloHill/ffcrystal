@@ -16,7 +16,7 @@
                                         <?=$update['text']?>
                                     </div>
                                     <div class="data">
-                                        <?=(!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['updated_at']))?>
+                                        <?=(!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['created_at']))?>
                                     </div>
                                 </div>
                             </div>
