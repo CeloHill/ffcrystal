@@ -9305,6 +9305,12 @@ h3.titulo-artigo{
         margin-right: 0px;
         margin-top: 25px;
     }
+    .inner-shadow .block-info-grades .report-holder{
+        padding-right: 0px;
+        border-right: 0;
+        margin-right: 0px;
+        margin-top: 25px;
+    }
     .flex-box{
         flex-direction: column;
     }
