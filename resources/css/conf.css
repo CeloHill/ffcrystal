@@ -9292,25 +9292,6 @@ h3.titulo-artigo{
     .bloco-pesquisa.on .bloco.focus input, .table-filter-field input:focus{
         width: 170px;
     }
-
-    .inner-shadow .block-info-grades{
-        height: initial;
-        width: 100%;
-        margin-bottom: 30px;
-        flex-direction: column-reverse;
-    }
-    .inner-shadow .block-info-grades .report{
-        padding-right: 0px;
-        border-right: 0;
-        margin-right: 0px;
-        margin-top: 25px;
-    }
-    .inner-shadow .block-info-grades .report-holder{
-        padding-right: 0px;
-        border-right: 0;
-        margin-right: 0px;
-        margin-top: 25px;
-    }
     .flex-box{
         flex-direction: column;
     }
@@ -9375,6 +9356,9 @@ h3.titulo-artigo{
         max-width: 70%;
         max-height: 180px;
     }
+    .inner-shadow .block-info-grades{
+        margin-bottom: 30px;
+    }
     .inner-shadow .info{
         height: 190px;
     }
@@ -9419,6 +9403,24 @@ h3.titulo-artigo{
 }
 
 @media only screen and (max-width : 768px) {
+    .inner-shadow .block-info-grades{
+        height: initial;
+        width: 100%;
+        margin-bottom: 30px;
+        flex-direction: column-reverse;
+    }
+    .inner-shadow .block-info-grades .report{
+        padding-right: 0px;
+        border-right: 0;
+        margin-right: 0px;
+        margin-top: 25px;
+    }
+    .inner-shadow .block-info-grades .report-holder{
+        padding-right: 0px;
+        border-right: 0;
+        margin-right: 0px;
+        margin-top: 25px;
+    }
     aside .bloco-lateral.lateral-membros .usuario-avatar{
         width: 40px;
     }
