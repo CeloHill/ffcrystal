@@ -9231,6 +9231,38 @@ h3.titulo-artigo{
 .inner-shadow .block-info-grades .block-scores{
     display: flex;
 }
+.container-updates-lista .data{
+    display: flex;
+    opacity: 0.5;
+    flex: 0 1 auto;
+}
+.container-updates-lista .titulo{
+    
+}
+.container-updates-lista .update-holder{
+    display: flex;
+    flex: 0 1 auto;
+    border-top: 1px solid #dbe6ea;
+    justify-content: space-between;
+    background: #eef5f7;
+    padding: 5px 12px;
+    font-size: 13px;
+    width: 100%;
+}
+.container-updates-lista .update-line:last-of-type{
+    border-bottom: 1px solid #dbe6ea;
+}
+.container-updates-lista .update-line{
+    width: 100%;
+}
+.container-updates-lista{
+    display: flex;
+    flex: 0 1 auto;
+    justify-content: space-between;
+    flex-direction: column;
+    overflow: auto;
+    max-height: 215px;
+}
 @media only screen and (max-width : 1400px) {
     .menu-ff li{
         width: 82px;

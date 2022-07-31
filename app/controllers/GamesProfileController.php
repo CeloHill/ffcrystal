@@ -203,6 +203,21 @@ class GamesProfileController extends Init
         return $parents;
     }
 
+    public function formatGameUpdate($updates)
+    {
+        foreach($updates as $k => $update){
+            $updates[$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
+        }
+        return $updates;
+    }
+
+    public function checkGameUpdates($game)
+    {
+        $games   = new Games();
+        $Updates = $this->formatGameUpdate($games->getUpdates($game));
+        return $Updates;
+    }
+
     public function profile($maq){
         $files   = new Files();
         $games   = new Games();
@@ -218,6 +233,9 @@ class GamesProfileController extends Init
             // print_r($game['report']);
             // die();
 
+            $game['updates'] = $this->checkGameUpdates($game['id']);
+            // print_r($game['updates']);
+            // die();
             foreach($game['report'] as $k => $report){
                 if($k !== 'total'){
                     if($report == 0) {

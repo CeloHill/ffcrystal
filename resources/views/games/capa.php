@@ -2,6 +2,28 @@
     <div class="container">
         <div class="row">
             <section class="col-md-8 col-principal">
+                <h3 class="margin-neutro">
+                    Updates
+                    <span class="subtitulo">Últimas atualizações no guia de <?=$game['title']?>.</span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="container-updates-lista">
+                            <?php foreach($game['updates'] as $update) {?>
+                            <div class="update-line">
+                                <div class="update-holder">
+                                    <div class="titulo">
+                                        <?=$update['text']?>
+                                    </div>
+                                    <div class="data">
+                                        <?=(!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['updated_at']))?>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php }?>
+                        </div>
+                    </div>
+                </div>
             <?php if($game['menu']['Artigos']['show']){?>
                 <h3 class="margin-neutro">
                     Artigos
