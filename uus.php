@@ -11,7 +11,7 @@
     // $lang = 'ptbr';
     $type = '0';
     foreach($games as $k => $game){
-      $limit = random_int(3, 16);
+      $limit = random_int(3, 5);
       $sql = "SELECT id FROM users WHERE active = 1 AND username != '' ORDER BY RAND() LIMIT 0, $limit";
       $users_r   = $app->Db()->query($sql);
       $users = $users_r->fetchAll(\PDO::FETCH_ASSOC);
@@ -21,7 +21,7 @@
         $user_s = $user_score_r->fetchAll(\PDO::FETCH_ASSOC);
         if(empty($user_s)){
           $sql_in = "INSERT INTO `users_games_rates`(`users_id`, `games_id`, `rate`) 
-                    VALUES (" . $user['id'] . ", " . $game['id'] . ", " . random_int(7, 10) . ")";
+                    VALUES (" . $user['id'] . ", " . $game['id'] . ", " . random_int(3, 10) . ")";
           $up  = $app->Db()->prepare($sql_in);
           $up->execute();
         }
