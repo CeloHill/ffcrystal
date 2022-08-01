@@ -81,12 +81,12 @@ class Games extends Init{
 
         $_sql = "SELECT id, title, url, type, img, created_at, updated_at FROM(
                         
-                    (SELECT id, title, url, 'game' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, created_at, updated_at
-                    FROM $this->table 
+                    (SELECT g.id, g.title, g.url, 'game' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, g.created_at, g.updated_at
+                    FROM $this->table g
                     LEFT JOIN files f2 ON icon = f2.id
-                    WHERE active = 1 
-                    AND id = $game
-                    ORDER BY updated_at DESC, created_at DESC, id DESC) UNION
+                    WHERE g.active = 1 
+                    AND g.id = $game
+                    ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
 
                     (SELECT m.id, m.title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, m.created_at, m.updated_at
                     FROM games_magics m, games g, games_magics_categories c
