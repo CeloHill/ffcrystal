@@ -81,8 +81,9 @@ class Games extends Init{
 
         $_sql = "SELECT id, title, url, type, img, created_at, updated_at FROM(
                         
-                    (SELECT id, title, url, 'game' as type, icon as img, created_at, updated_at
+                    (SELECT id, title, url, 'game' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, created_at, updated_at
                     FROM $this->table 
+                    LEFT JOIN files f2 ON icon = f2.id
                     WHERE active = 1 
                     AND id = $game
                     ORDER BY updated_at DESC, created_at DESC, id DESC) UNION
