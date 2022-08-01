@@ -206,7 +206,11 @@ class GamesProfileController extends Init
     public function formatGameUpdate($updates)
     {
         foreach($updates as $k => $update){
-            $updates[$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
+            if($update['type'] !== 'game'){
+                $updates[$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
+            }else{
+                $updates[$k]['text'] = 'Informações sobre <b>' . $update['title'] . '</b> foram atualizadas.';
+            }
             $updates[$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['created_at']));
         }
         return $updates;
