@@ -79,68 +79,82 @@ class Games extends Init{
 
     public function getUpdates($game){
 
-        $_sql    = "SELECT id, title, url, type, img, created_at, updated_at FROM(
+        $_sql = "SELECT id, title, url, type, img, created_at, updated_at FROM(
                         
-                        (SELECT id, title, url, 'game' as type, 'null' as img, created_at, updated_at
-                        FROM $this->table 
-                        WHERE active = 1 
-                        AND id = $game
-                        ORDER BY updated_at DESC, created_at DESC, id DESC) UNION
+                    (SELECT id, title, url, 'game' as type, 'null' as img, created_at, updated_at
+                    FROM $this->table 
+                    WHERE active = 1 
+                    AND id = $game
+                    ORDER BY updated_at DESC, created_at DESC, id DESC) UNION
 
-                        (SELECT m.id, m.title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, m.created_at, m.updated_at
-                        FROM games_magics m, games g, games_magics_categories c
-                        LEFT JOIN files f2 ON c.icon = f2.id
-                        WHERE g.id = m.games_id
-                        AND g.id = $game
-                        AND m.games_magics_categories_id = c.id
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
+                    (SELECT m.id, m.title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img, m.created_at, m.updated_at
+                    FROM games_magics m, games g, games_magics_categories c
+                    LEFT JOIN files f2 ON c.icon = f2.id
+                    WHERE g.id = m.games_id
+                    AND g.id = $game
+                    AND m.games_magics_categories_id = c.id
+                    ORDER BY m.updated_at DESC, m.created_at DESC, m.id DESC) UNION
 
-                        (SELECT i.id, i.title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title)) as img, i.created_at, i.updated_at 
-                        FROM games_itens i
-                        LEFT JOIN files f ON i.icon = f.id, games g, games_configs c
-                        LEFT JOIN files f2 ON c.icon_itens = f2.id
-                        WHERE g.id = i.games_id
-                        AND i.games_id = c.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION                    
-                        
-                        (SELECT c.id, name as title, g.url, 'personagem' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, c.created_at, c.updated_at
-                        FROM games_characters c
-                        LEFT JOIN files f ON c.img_mini = f.id, games g
-                        WHERE c.active = 1 
-                        AND g.id = c.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
-                        
-                        (SELECT c.id, c.title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, c.created_at, c.updated_at
-                        FROM games_system_jobs c
-                        LEFT JOIN files f ON c.img_mini = f.id, games g
-                        WHERE g.id = c.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
-                        
-                        (SELECT l.id, l.title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, l.created_at, l.updated_at
-                        FROM games_locations l
-                        LEFT JOIN files f ON l.img = f.id, games g
-                        WHERE g.id = l.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
+                    (SELECT i.id, i.title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title)) as img, i.created_at, i.updated_at 
+                    FROM games_itens i
+                    LEFT JOIN files f ON i.icon = f.id, games g, games_configs c
+                    LEFT JOIN files f2 ON c.icon_itens = f2.id
+                    WHERE g.id = i.games_id
+                    AND i.games_id = c.games_id
+                    AND g.id = $game
+                    ORDER BY i.updated_at DESC, i.created_at DESC, i.id DESC) UNION                    
+                    
+                    (SELECT c.id, name as title, g.url, 'personagem' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, c.created_at, c.updated_at
+                    FROM games_characters c
+                    LEFT JOIN files f ON c.img_mini = f.id, games g
+                    WHERE c.active = 1 
+                    AND g.id = c.games_id
+                    AND g.id = $game
+                    ORDER BY c.updated_at DESC, c.created_at DESC, c.id DESC) UNION
+                    
+                    (SELECT c.id, c.title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, c.created_at, c.updated_at
+                    FROM games_system_jobs c
+                    LEFT JOIN files f ON c.img_mini = f.id, games g
+                    WHERE g.id = c.games_id
+                    AND g.id = $game
+                    ORDER BY c.updated_at DESC, c.created_at DESC, c.id DESC) UNION
+                    
+                    (SELECT l.id, l.title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, l.created_at, l.updated_at
+                    FROM games_locations l
+                    LEFT JOIN files f ON l.img = f.id, games g
+                    WHERE g.id = l.games_id
+                    AND g.id = $game
+                    ORDER BY l.updated_at DESC, l.created_at DESC, l.id DESC) UNION
 
-                        (SELECT s.id, s.name as title, g.url, 'summon' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, s.created_at, s.updated_at
-                        FROM games_summons s
-                        LEFT JOIN files f ON s.img_mini = f.id, games g
-                        WHERE g.id = s.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC) UNION
+                    (SELECT s.id, s.name as title, g.url, 'summon' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, s.created_at, s.updated_at
+                    FROM games_summons s
+                    LEFT JOIN files f ON s.img_mini = f.id, games g
+                    WHERE g.id = s.games_id
+                    AND g.id = $game
+                    ORDER BY s.updated_at DESC, s.created_at DESC, s.id DESC) UNION
 
-                        (SELECT w.id, w.title, g.url, 'arma' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, w.created_at, w.updated_at
-                        FROM games_weapons w
-                        LEFT JOIN files f ON w.img = f.id, games g
-                        WHERE g.id = w.games_id
-                        AND g.id = $game
-                        ORDER BY g.updated_at DESC, g.created_at DESC, g.id DESC)
+                    (SELECT w.id, w.title, g.url, 'arma' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, w.created_at, w.updated_at
+                    FROM games_weapons w
+                    LEFT JOIN files f ON w.img = f.id, games g
+                    WHERE g.id = w.games_id
+                    AND g.id = $game
+                    ORDER BY w.updated_at DESC, w.created_at DESC, w.id DESC) UNION
 
-                    ) as baseview ORDER BY updated_at DESC, created_at DESC, id DESC";
+                    (SELECT t.id, t.name_en as title, g.url, 'troféu' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, t.created_at, t.updated_at
+                    FROM trophies t
+                    LEFT JOIN files f ON t.image = f.id, games g
+                    WHERE g.id = t.games_id
+                    AND g.id = $game
+                    ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC) UNION
+
+                    (SELECT t.id, t.name as title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img, t.created_at, t.updated_at
+                    FROM games_armors t
+                    LEFT JOIN files f ON t.icon = f.id, games g
+                    WHERE g.id = t.games_id
+                    AND g.id = $game
+                    ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC)
+
+                ) as baseview ORDER BY updated_at DESC, created_at DESC, id DESC LIMIT 0, 600";
                     // echo $_sql;
         $sql     = $this->Db()->query($_sql);
         $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
@@ -160,6 +174,10 @@ class Games extends Init{
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/armas/' . $this->url_slug($result['title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'item'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/itens/' . $this->url_slug($result['title']) . '/' . $result['id'] . '/';
+            }elseif($result['type'] == 'troféu'){
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/trofeus/' . $this->url_slug($result['title']) . '/' . $result['id'] . '/';
+            }elseif($result['type'] == 'equipamento'){
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/equipamentos/' . $this->url_slug($result['title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'job'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/jobs/' . $this->url_slug($result['title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'game'){

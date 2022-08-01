@@ -676,6 +676,9 @@ class Init
 
     public function dateFormat($date, $format = null)
     {
+        if($date == null){
+            return '';
+        }
         if($format == null){
             $format = 'd/m/Y';
         }
@@ -683,7 +686,7 @@ class Init
             // date("F d Y", strtotime($date)
             return ucfirst( utf8_encode( @strftime("%d de %B de %Y", strtotime($date) ) ) );
         }else{
-            if(strpos($date, ':') !== false){
+            if(@strpos($date, ':') !== false){
                 return (new \DateTime($date))->format($format . ' H:i');
             }else{
                 return (new \DateTime($date))->format($format);
