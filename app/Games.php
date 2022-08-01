@@ -81,7 +81,7 @@ class Games extends Init{
 
         $_sql = "SELECT id, title, url, type, img, created_at, updated_at FROM(
                         
-                    (SELECT id, title, url, 'game' as type, 'null' as img, created_at, updated_at
+                    (SELECT id, title, url, 'game' as type, icon as img, created_at, updated_at
                     FROM $this->table 
                     WHERE active = 1 
                     AND id = $game
