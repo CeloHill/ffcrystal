@@ -8,19 +8,8 @@
                 </h3>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="container-updates-lista">
-                            <?php foreach($game['updates'] as $update) {?>
-                            <div class="update-line">
-                                <div class="update-holder">
-                                    <div class="titulo">
-                                        <?=$update['text']?>
-                                    </div>
-                                    <div class="data">
-                                        <?=(!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['created_at']))?>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php }?>
+                        <div class="container-updates-lista" id="updateList">
+                            <div class="box-table-loader"><div class="loader"></div></div>
                         </div>
                     </div>
                 </div>
@@ -440,11 +429,49 @@
         cj('.topo_site .login .registro-login.login').on('click');
         cj('.grade-alert').css({'display': 'block'})
     }
+    function getGameUpdates() {
+        var params = {
+            game: <?=$game['id']?>,
+        }
+        const info = fetch(site_url() + 'crystal/context/getGameUpdates/', {
+            method:'POST',
+            body: JSON.stringify( params ) 
+        })
+        .then((response) => response.json())
+        .then((info) => {
+            return info;
+        });
+
+        const build = async () => {
+            const _json = await info;
+            var html = '';
+            _json.forEach(function(item) {
+                html += `<div class="update-line">
+                    <div class="update-holder">
+                        <div class="titulo">
+                            ${item.text}
+                        </div>
+                        <div class="data">
+                            ${item.date}
+                        </div>
+                    </div>
+                </div>`;
+            })
+            cj('#updateList').html(html);
+        };
+        
+        build();
+
+
+
+        console.log('getGameUpdates', info)
+    }
 
     let userRate = <?=(isset($userRate['rate']) ? $userRate['rate'] : 0)?>;
     docReady(function() {
         getRate(userRate)
         tooltipUp()
+        getGameUpdates()
         
         const stars = cj('.star-block-flex').find('i');
         console.log(stars);

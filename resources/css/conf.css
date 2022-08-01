@@ -9262,6 +9262,7 @@ h3.titulo-artigo{
     flex-direction: column;
     overflow: auto;
     max-height: 215px;
+    min-height: 100px;
 }
 @media only screen and (max-width : 1400px) {
     .menu-ff li{

@@ -207,6 +207,7 @@ class GamesProfileController extends Init
     {
         foreach($updates as $k => $update){
             $updates[$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
+            $updates[$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['created_at']));
         }
         return $updates;
     }
@@ -215,7 +216,7 @@ class GamesProfileController extends Init
     {
         $games   = new Games();
         $Updates = $this->formatGameUpdate($games->getUpdates($game));
-        return $Updates;
+        return json_encode($Updates);
     }
 
     public function profile($maq){
@@ -233,7 +234,7 @@ class GamesProfileController extends Init
             // print_r($game['report']);
             // die();
 
-            $game['updates'] = $this->checkGameUpdates($game['id']);
+            // $game['updates'] = $this->checkGameUpdates($game['id']);
             // print_r($game['updates']);
             // die();
             foreach($game['report'] as $k => $report){
