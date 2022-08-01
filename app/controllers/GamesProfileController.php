@@ -211,7 +211,7 @@ class GamesProfileController extends Init
             }else{
                 $updates[$k]['text'] = 'Informações sobre <b>' . $update['title'] . '</b> foram atualizadas.';
             }
-            $updates[$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at']) : $this->dateFormat($update['created_at']));
+            $updates[$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at'], 'd/m/Y', false) : $this->dateFormat($update['created_at'], 'd/m/Y', false));
         }
         return $updates;
     }

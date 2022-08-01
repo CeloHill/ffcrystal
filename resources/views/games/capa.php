@@ -449,6 +449,7 @@
                 html += `<div class="update-line">
                     <div class="update-holder">
                         <div class="titulo">
+                            <div class="icone"><img src="${item.img}"></div>
                             ${item.text}
                         </div>
                         <div class="data">

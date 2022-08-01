@@ -9235,9 +9235,23 @@ h3.titulo-artigo{
     display: flex;
     opacity: 0.5;
     flex: 0 1 auto;
+    width: 70px;
 }
 .container-updates-lista .titulo{
     
+}
+.container-updates-lista .update-holder .icone img{
+    max-width: 100%;
+}
+.container-updates-lista .update-holder .icone{
+    float: left;
+    width: 20px;
+    height: 20px;
+    background-color: #dbe6ea;
+    border-radius: 2px;
+    margin-right: 8px;
+    overflow: hidden;
+    text-align: center;
 }
 .container-updates-lista .update-holder{
     display: flex;
