@@ -164,7 +164,7 @@ class GamesArmorsController extends GamesProfileController
             $dc     = $dcList->getContent($game['id'], 4);
     
             $_titulo_principal = 'Equipamentos';
-            
+            $category = null;
 
             $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
             $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
@@ -216,7 +216,7 @@ class GamesArmorsController extends GamesProfileController
 
             $_breadcrumbs = $this->getBreadcrumbs();
             // $corpo_game = $this->view('games/armors-profile', compact('profile', 'config', 'game', 'dc'));
-            $corpo_game = $this->view('games/armors', compact('armors', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/armors', compact('armors', 'category', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
             
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
