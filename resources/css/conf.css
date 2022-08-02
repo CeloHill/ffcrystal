@@ -1100,9 +1100,31 @@ h1.margin-neutro{
     padding: 5px;
     color: #fff;
 }
+.lista-resposta-pesquisa {
+    scrollbar-width: thin;
+    scrollbar-color: #3f4f58;
+}
+
+/* Works on Chrome, Edge, and Safari */
+.lista-resposta-pesquisa::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.lista-resposta-pesquisa::-webkit-scrollbar-track {
+    background: rgba(0,0,0,.1);
+}
+
+.lista-resposta-pesquisa::-webkit-scrollbar-thumb {
+    background-color: #5f6f78;
+    border-radius: 8px;
+    border: none;
+}
 .lista-resposta-pesquisa{
     float: left;
     width: 100%;
+    overflow: auto;
+    max-height: 400px;
 }
 .lista-resposta-pesquisa a:hover,
 .pesquisaMais:hover{
