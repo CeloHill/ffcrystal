@@ -9292,6 +9292,23 @@ h3.titulo-artigo{
     width: 100%;
 }
 .container-updates-lista{
+    
+}
+.container-updates-lista::-webkit-scrollbar {
+    width: 8px;
+    height: 6px;
+}
+
+.container-updates-lista::-webkit-scrollbar-track {
+    background: rgba(0,0,0,.1);
+}
+
+.container-updates-lista::-webkit-scrollbar-thumb {
+    background-color: #5f6f78;
+    border-radius: 8px;
+    border: none;
+}
+.container-updates-lista{
     display: flex;
     flex: 0 1 auto;
     justify-content: space-between;
