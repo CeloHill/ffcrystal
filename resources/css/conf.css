@@ -9496,6 +9496,9 @@ h3.titulo-artigo{
 }
 
 @media only screen and (max-width : 768px) {
+    .capa .sombra .container .conteudo .nota-analise{
+        padding-bottom: 5px;
+    }
     .inner-shadow .block-info-grades{
         height: initial;
         width: 100%;
