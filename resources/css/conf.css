@@ -1607,7 +1607,7 @@ main.menu-reduzido{
 }
 
 .capa .sombra .container .conteudo .nota-analise .circle-progress-text{
-    color: #FFF;
+    fill: #FFF;
 }
 .capa .sombra .container .conteudo .nota-analise{
     text-align: center;
