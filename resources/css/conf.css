@@ -1609,9 +1609,26 @@ main.menu-reduzido{
 .capa .sombra .container .conteudo .nota-analise .circle-progress-text{
     fill: #FFF;
 }
+.capa .sombra .container .conteudo .nota-analise::after{
+    content: '';
+    width: calc(50% - 30px);
+    position: absolute;
+    border-top: 1px solid #fff;
+    right: 0;
+    top: 36%;
+}
+.capa .sombra .container .conteudo .nota-analise::before{
+    content: '';
+    width: calc(50% - 30px);
+    position: absolute;
+    border-top: 1px solid #fff;
+    left: 0;
+    top: 42%;
+}
 .capa .sombra .container .conteudo .nota-analise{
     text-align: center;
-    padding-bottom: 30px;
+    padding-bottom: 15px;
+    position: relative;
 }
 .capa .sombra .container .conteudo {
     position: absolute;
