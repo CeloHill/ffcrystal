@@ -1606,6 +1606,13 @@ main.menu-reduzido{
     position: relative;
 }
 
+.capa .sombra .container .conteudo .nota-analise .circle-progress-text{
+    color: #FFF;
+}
+.capa .sombra .container .conteudo .nota-analise{
+    text-align: center;
+    padding-bottom: 30px;
+}
 .capa .sombra .container .conteudo {
     position: absolute;
     bottom: 50px;

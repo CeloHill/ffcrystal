@@ -25,7 +25,7 @@ class News extends Init{
 
     public function getDestaques()
     {
-        $sql = "SELECT id, title, created_at, updated_at, type, url, uId, name, img_small, img_feature, description, special FROM(
+        $sql = "SELECT id, title, created_at, updated_at, type, url, uId, name, score, img_small, img_feature, description, special FROM(
                         
             (SELECT n.id, 
                     n.title, 

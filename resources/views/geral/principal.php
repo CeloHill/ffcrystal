@@ -21,6 +21,10 @@
                                     <?php if($destaque['special'] > 0){?>
                                     <span class="especial">Matéria Especial</span>
                                     <?php }?>
+                                    <?php if($destaque['type'] == 'review'){?>
+                                    <div><div class="nota-analise circulo" data-score="<?php $s = explode(',', $destaque['score']); echo implode('.', $s)?>"></div></div>
+                                    <span class="especial">Review</span>
+                                    <?php }?>
                                     <h2><?=$destaque['title']?></h2>
                                     <div class="texto-destaque-principal"><?=$destaque['description']?></div>
                                     <!-- <div class="botao-bloco">
