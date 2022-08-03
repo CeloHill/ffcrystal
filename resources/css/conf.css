@@ -1611,7 +1611,7 @@ main.menu-reduzido{
 }
 .capa .sombra .container .conteudo .nota-analise::after{
     content: '';
-    width: calc(50% - 30px);
+    width: calc(50% - 33px);
     position: absolute;
     border-top: 1px solid #fff;
     right: 0;
@@ -1619,7 +1619,7 @@ main.menu-reduzido{
 }
 .capa .sombra .container .conteudo .nota-analise::before{
     content: '';
-    width: calc(50% - 30px);
+    width: calc(50% - 33px);
     position: absolute;
     border-top: 1px solid #fff;
     left: 0;
@@ -9513,6 +9513,12 @@ h3.titulo-artigo{
 }
 
 @media only screen and (max-width : 768px) {
+    .capa .sombra .container .conteudo .nota-analise::after{
+        top: 45%;
+    }
+    .capa .sombra .container .conteudo .nota-analise::before{
+        top: 45%;
+    }    
     .capa .sombra .container .conteudo .nota-analise{
         padding-bottom: 5px;
     }
@@ -9688,6 +9694,7 @@ h3.titulo-artigo{
     }
     .capa .sombra .container .conteudo{
         bottom: 10px;
+        width: calc(100% - 15px);
     }
     .destaques-principal .boxmenu{
         display: none;
