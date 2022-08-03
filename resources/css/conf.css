@@ -1615,7 +1615,7 @@ main.menu-reduzido{
     position: absolute;
     border-top: 1px solid #fff;
     right: 0;
-    top: 36%;
+    top: 42%;
 }
 .capa .sombra .container .conteudo .nota-analise::before{
     content: '';
