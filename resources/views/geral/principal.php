@@ -1,7 +1,7 @@
     <article itemprop="itemListElement" itemscope itemtype="http://schema.org/NewsArticle">
         <div class="destaque-principal">
         <?php foreach($destaques['lista'] as $k => $destaque){?>
-            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$destaque['id']?>" href="<?=$this->getSite('url') . 'noticias/' . $this->url_slug($destaque['title']) . '/' . $destaque['id'] . '/'?>" class="capa-link">
+            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$destaque['id']?>" href="<?=$destaque['link']?>" class="capa-link">
                 <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['created_at']));?>" />
                 <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['updated_at']));?>>" />
                 <span itemprop="publisher"  itemscope itemtype="https://schema.org/Organization">

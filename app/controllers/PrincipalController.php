@@ -16,6 +16,13 @@ class PrincipalController extends Init
 
         $noticias      = new News();
         $destaques     = $noticias->getDestaques();
+        foreach($destaques['lista'] as $k => $destaque){
+            if($destaque['type'] == 'news'){
+                $destaques['lista'][$k]['link'] = $this->getSite('url') . 'noticias/' . $this->url_slug($destaque['title']) . '/' . $destaque['id'] . '/';
+            }else{
+                $destaques['lista'][$k]['link'] = $this->getSite('url') . 'games/' . $destaque['url'] . '/analise/';
+            }
+        }
         $subDestaques  = $noticias->getSubDestaques();
         $lista         = $noticias->getList('', 17);
         
@@ -24,9 +31,9 @@ class PrincipalController extends Init
         $updates       = $games->getList([], 6, 'updated_at DESC');
         $topNowPlaying = $games->getGameMorePlayedByNowPlaying();
         $topWellRated  = $games->getGamesMoreWellRated();
-        // print_r($updates); die();
-        $reviews      = $games->getReviews([], 5);
-        $games_c      = new GamesController();
+
+        $reviews       = $games->getReviews([], 5);
+        $games_c       = new GamesController();
 
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);

@@ -8,7 +8,7 @@ class News extends Init{
 
     private $table = 'news';
 
-    public function getDestaques()
+    public function getDestaquesOld()
     {
         $sql = "SELECT n.*, u.id as uId, u.name, (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special 
                 FROM news n, users u
@@ -17,6 +17,57 @@ class News extends Init{
                 AND u.id = n.users_id 
                 ORDER BY n.id DESC 
                 LIMIT 0, 4";
+        $registros    = $this->Db()->query($sql);
+
+        $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function getDestaques()
+    {
+        $sql = "SELECT id, title, created_at, updated_at, type, url, uId, name, img_small, img_feature, description, special FROM(
+                        
+            (SELECT n.id, 
+                    n.title, 
+                    n.created_at, 
+                    n.updated_at, 
+                    n.description,
+                    n.img_small,
+                    n.img_feature,
+                    u.id as uId, 
+                    u.name, 
+                    null as url,
+                    'news' as type,
+                    null as score,
+                    (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special 
+                FROM news n, users u
+                WHERE n.feature = 1 
+                AND n.active = 1
+                AND u.id = n.users_id 
+                ORDER BY n.id DESC 
+                LIMIT 0, 4) UNION
+
+            (SELECT n.id, 
+                    n.title, 
+                    n.created_at, 
+                    n.updated_at, 
+                    n.description,
+                    n.featured_img_small as img_small,
+                    n.cover_img as img_feature,                    
+                    u.id as uId, 
+                    u.name, 
+                    g.url, 
+                    'review' as type,
+                    n.score,
+                    null as special 
+                FROM games_reviews n, users u, games g
+                WHERE n.active = 1
+                AND u.id = n.users_id 
+                AND n.games_id = g.id
+                ORDER BY n.id DESC 
+                LIMIT 0, 4)
+
+        ) as baseview ORDER BY created_at DESC LIMIT 0,4";
         $registros    = $this->Db()->query($sql);
 
         $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
