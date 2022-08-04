@@ -100,7 +100,7 @@
                     <section class="bloco-lateral menu-inside">
                         <?php if($game['internet_score'] !== false){?>
                         <h3>
-                            <div class="nota-analise circulo" data-thick="3" data-size="50" data-color="#3c495a" data-score="<?php $s = explode(',', $game['internet_score']); $s = implode('.', $s); echo $s;?>"></div>
+                            <div class="nota-analise circulo" data-thick="3" data-size="50" data-color="#3c495a" data-score="<?php $s = explode(',', $game['internet_score']); $s = implode('.', $s); echo round($s, 1);?>"></div>
                             Críticos
                             <span class="subtitulo">Análises de outros críticos na internet.</span>
                         </h3>
