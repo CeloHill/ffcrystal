@@ -50,6 +50,10 @@
                     </header>
                     <div class="container-noticias-principal texto">
                         <?=$artigo['review']?>
+                        <div class="conclusao-texto">
+                            <span class="col-titulo"><span class="bloco-titulo-inside">Conclusão</span></span>
+                            <?=$artigo['conclusion']?>
+                        </div>
                     </div>
                     <div class="bloco-nota" itemprop="reviewRating" itemscope itemtype="https://schema.org/Rating">
                         <meta itemprop="ratingValue" content="<?=$artigo['score']?>" />
@@ -75,10 +79,6 @@
                                         </li>
                                     </ul>
                                 </div>
-                            </div>
-                            <div class="conclusao-texto">
-                                <span class="col-titulo">Conclusão</span>
-                                <?=$artigo['conclusion']?>
                             </div>
                         </div>  
                     </div>
