@@ -3979,17 +3979,17 @@ footer .copy .social a{
     display: block;
     height: 80px;
     align-items: center;
-    font-size: 42px;
+    font-size: 38px;
     background: #f3f7f9;
     margin-left: 20px;
     margin-right: 20px;
     float: left;
     border-radius: 60px;
-    padding-top: 13px;
+    padding-top: 12px;
     margin-top: 15px;
     color: #22c5d8;
     flex: none;
-    font-weight: bold;
+    font-weight: 700;
 }
 .analise .bloco-nota .conclusao p:last-of-type{
     margin-bottom: 0;
