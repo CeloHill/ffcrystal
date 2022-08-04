@@ -5364,6 +5364,14 @@ aside .bloco-lateral-gr.review-critica{
     font-size: 13px;
     letter-spacing: 1px;
 }
+aside .bloco-lateral-gr.review-critica .description{
+    text-transform: initial;
+    letter-spacing: initial;
+    color: #a8b9c3;
+    line-height: initial;
+    margin-top: 2px;
+    text-align: justify;
+}
 aside .bloco-lateral-gr{
     float: left;
     width: 100%;
@@ -8800,6 +8808,8 @@ h3.titulo-artigo{
 }
 .inner-shadow .circulo.big .circle-progress {
     width: 70px; 
+    display: flex;
+    align-self: center;
 }
 .inner-shadow .circulo.big.midia .circle-progress{
     width: 60px; 

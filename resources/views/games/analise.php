@@ -109,8 +109,9 @@
                                 <?php foreach($criticas as $critica){?>
                                     <a href="<?=$critica['url']?>" target="_blank">
                                         <article class="bloco-lateral-gr review-critica">
-                                            <?=$critica['site']?>
                                             <span class="score"><?=$critica['score']?></span>
+                                            <?=$critica['site']?>
+                                            <div class="description"><?=$critica['description']?></div>
                                         </article>
                                     </a>
                                 <?php }?>

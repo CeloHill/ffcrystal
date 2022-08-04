@@ -285,9 +285,10 @@ class Games extends Init{
             $_WHERE .= " AND g.title LIKE '%" . $query . "%'";
         }
         
-        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, s.title as serie, r.score as score, r.title as rTitle, r.description
+        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, s.title as serie, r.score as score, r.title as rTitle, r.description
                     FROM games_reviews r, $this->table g
                     LEFT JOIN files as f ON g.main_art = f.id
+                    LEFT JOIN files as f2 ON g.icon = f2.id
                     LEFT JOIN games_series as s ON g.games_series_id = s.id $_WHERE_TABLE
                     WHERE g.active = 1
                     AND r.games_id = g.id $_WHERE
