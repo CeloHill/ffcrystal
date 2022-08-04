@@ -74,6 +74,11 @@ class NewsController extends Init
         $noticias->updateViews($id);
         $artigo    = $noticias->getArticle($id)[0];
         $ultArtigo = $this->newsBuildList('', 3, [['where' => ' AND n.id != ' . $id]]);
+        if(!empty($artigo['iconUrl'])){
+            $artigo['avatar'] = $artigo['iconUrl'];
+        }else{
+            $artigo['avatar'] = $artigo['file_url'];
+        }
 
         $games  = new Games();
         $gr     = $games->getGamesByNews($id);

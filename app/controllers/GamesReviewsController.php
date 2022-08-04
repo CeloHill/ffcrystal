@@ -32,6 +32,12 @@ class GamesReviewsController extends GamesProfileController
 
         $_breadcrumbs    = $this->getBreadcrumbs();
         $artigo          = $games->getReviewByGame($game['id']);
+        if(!empty($artigo['iconUrl'])){
+            $artigo['avatar'] = $artigo['iconUrl'];
+        }else{
+            $artigo['avatar'] = $artigo['file_url'];
+        }
+        // if($artigo['iconUrl'])
         $games->updateViewsReviews($artigo['id']);
         $criticas        = $games->getInternetScore($game['id']);
         $corpo_game = $this->view('games/analise', compact('game', 'artigo', 'criticas'));

@@ -89,13 +89,20 @@ class News extends Init{
 
     public function getArticle($id)
     {
-        $sql     = "SELECT n.*, u.id as uId, u.name, u.username, u.system_users_id, (SELECT COUNT(reactions.user_token_id) as reactTotal FROM reactions WHERE fk=$id AND fk_table='news') as reactTotal, GROUP_CONCAT((SELECT GROUP_CONCAT(g.title SEPARATOR ', ') FROM news_spoilers s, games g WHERE s.news_id = n.id AND s.games_id = g.id)) as spoilers
+        $sql     = "SELECT n.*, 
+                           u.id as uId, 
+                           u.name, 
+                           u.username, 
+                           u.system_users_id, 
+                           (SELECT COUNT(reactions.user_token_id) as reactTotal FROM reactions WHERE fk=$id AND fk_table='news') as reactTotal, 
+                           GROUP_CONCAT((SELECT GROUP_CONCAT(g.title SEPARATOR ', ') FROM news_spoilers s, games g WHERE s.news_id = n.id AND s.games_id = g.id)) as spoilers,
+                           a.file_url,
+                           CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl
                     FROM $this->table n, users u
+                    LEFT JOIN users_avatars as a ON u.id = a.users_id 
+                    LEFT JOIN files as f2 ON a.files_id = f2.id
                     WHERE n.id = $id
-                    AND u.id = n.users_id 
-                    -- , files f 
-                    -- WHERE n.img_small = f.id 
-                    ";
+                    AND u.id = n.users_id";
         $rows    = $this->Db()->query($sql);
         $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;

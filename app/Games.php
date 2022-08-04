@@ -227,8 +227,10 @@ class Games extends Init{
 
     public function getReviewByGame($game)
     {
-        $sql     = "SELECT r.*, u.id as uId, u.name, u.username
+        $sql     = "SELECT r.*, u.id as uId, u.name, u.username, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, a.file_url
                     FROM games_reviews r, users u
+                    LEFT JOIN users_avatars as a ON u.id = a.users_id 
+                    LEFT JOIN files as f2 ON a.files_id = f2.id
                     WHERE r.active = 1
                     AND u.id = r.users_id 
                     AND r.games_id = $game";

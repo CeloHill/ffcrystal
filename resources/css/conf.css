@@ -9857,7 +9857,8 @@ h3.titulo-artigo{
     .analise .bloco-nota .nota {
         width: 60px;
         height: 60px;
-        padding-top: 8px;
+        padding-top: 6px;
+        font-size: 34px;
     }
     .analise .bloco-nota .conclusao .pontos .coluna:first-of-type,
     .analise .bloco-nota .conclusao .pontos .coluna:nth-child(2){
