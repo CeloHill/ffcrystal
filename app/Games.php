@@ -738,7 +738,7 @@ class Games extends Init{
             $sql     = "SELECT s.*, COUNT(g.id) AS total
                         FROM games_series s 
                         LEFT JOIN games as g ON g.games_series_id = s.id
-                        WHERE s.active = 1 AND s.id != 1
+                        WHERE s.active = 1
                         GROUP BY s.id
                         HAVING total > 0
                         ORDER BY s.id ASC";
