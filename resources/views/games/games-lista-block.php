@@ -45,6 +45,14 @@
                     <?php }?>
                     </div>    
                     <?=$item['sinopse']?>
+                    <?php if(isset($item['percent'])) {?>
+                    <div class="guide-progress-holder">
+                        <!-- <div>Progresso do guia</div> -->
+                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" title="Progresso do guia em <?=$item['percent']?>%">
+                            <div class="barra-in" style="width: <?=$item['percent']?>%;"></div>
+                        </div>
+                    </div>
+                    <?php }?>
                 </div>
             </div>
             <a class="game-logo" itemprop="url" href="<?=$this->getSite('url') . 'games/' . $item['url'] . '/'?>" title="<?=$item['title']?>">

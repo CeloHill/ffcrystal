@@ -43,6 +43,9 @@ class GamesController extends Init
     {
         $games = new Games();
         $lista = $games->getList($query);
+        foreach($lista['lista'] as $k => $update){
+            $lista['lista'][$k]['percent'] = $this->percentageDevelopment($update['id']);
+        }
         $corpoLista    = $this->view('games/games-lista-block', compact('lista', 'games'));
         $retorno['html'] = $corpoLista;
         $retorno['count']['total'] = $lista['total'];
@@ -56,6 +59,49 @@ class GamesController extends Init
         $corpoLista      = $this->view('games/analises-lista-block', compact('lista', 'games'));
         $retorno['html'] = $corpoLista;
         $retorno['count']['total'] = $lista['total'];
+        return $retorno;
+    }
+
+    public function percentageDevelopment($game)
+    {
+        $games   = new Games();
+        $percent = $games->gamesConfig($game);
+        $retorno = null;
+
+        if(!empty($percent)){
+            $total = $percent['characters'] + 
+                    $percent['enemies'] +
+                    $percent['armors'] +
+                    $percent['skills'] +
+                    $percent['weapons'] +
+                    $percent['accessories'] +
+                    $percent['magics'] +
+                    $percent['summons'] +
+                    $percent['items'] +
+                    $percent['locations'] +
+                    $percent['jobs'] +
+                    $percent['pages'];
+
+            $actualInfo = $games->getPercentTotalDone($game); 
+            $actual = $actualInfo['characters'] + 
+                    $actualInfo['enemies'] +
+                    $actualInfo['armors'] +
+                    $actualInfo['skills'] +
+                    $actualInfo['weapons'] +
+                    $actualInfo['accessories'] +
+                    $actualInfo['magics'] +
+                    $actualInfo['summons'] +
+                    $actualInfo['items'] +
+                    $actualInfo['locations'] +
+                    $actualInfo['jobs'] +
+                    $actualInfo['pages'];
+            // echo $actual . ' / ';
+            // echo $total;
+            $retorno = intval(($actual*100)/$total);
+            if($retorno > 100){
+                $retorno = 100;
+            }
+        }
         return $retorno;
     }
 
@@ -158,6 +204,8 @@ class GamesController extends Init
 
         $games = new Games();
         $lista = $games->getList();
+
+        // print_r($lista); die();
         $series = $games->getSeries();
         $lancamentos  = $games->getGamesNextReleases();
         $plataformas_lista = $games->getConsolesList();

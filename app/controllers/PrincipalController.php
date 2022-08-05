@@ -25,54 +25,18 @@ class PrincipalController extends Init
         }
         $subDestaques  = $noticias->getSubDestaques();
         $lista         = $noticias->getList('', 17);
-        
+        $games_c       = new GamesController();
         $games         = new Games();
         $lancamentos   = $games->getGamesNextReleases();
         $updates       = $games->getList([], 6, 'updated_at DESC');
         foreach($updates['lista'] as $k => $update){
-            $percent = $games->gamesConfig($update['id']);
-
-            if(!empty($percent)){
-                $total = $percent['characters'] + 
-                     $percent['enemies'] +
-                     $percent['armors'] +
-                     $percent['skills'] +
-                     $percent['weapons'] +
-                     $percent['accessories'] +
-                     $percent['magics'] +
-                     $percent['summons'] +
-                     $percent['items'] +
-                     $percent['locations'] +
-                     $percent['jobs'] +
-                     $percent['pages'];
-
-                $actualInfo = $games->getPercentTotalDone($update['id']); 
-                $actual = $actualInfo['characters'] + 
-                        $actualInfo['enemies'] +
-                        $actualInfo['armors'] +
-                        $actualInfo['skills'] +
-                        $actualInfo['weapons'] +
-                        $actualInfo['accessories'] +
-                        $actualInfo['magics'] +
-                        $actualInfo['summons'] +
-                        $actualInfo['items'] +
-                        $actualInfo['locations'] +
-                        $actualInfo['jobs'] +
-                        $actualInfo['pages'];
-                // echo $actual . ' / ';
-                // echo $total;
-                $updates['lista'][$k]['percent'] = intval(($actual*100)/$total);
-                if($updates['lista'][$k]['percent'] > 100){
-                    $updates['lista'][$k]['percent'] = 100;
-                }
-            }
+            $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);
         }
         // print_r($updates['lista']); die();
         $topNowPlaying = $games->getGameMorePlayedByNowPlaying();
         $topWellRated  = $games->getGamesMoreWellRated();
 
         $reviews       = $games->getReviews([], 5);
-        $games_c       = new GamesController();
 
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
