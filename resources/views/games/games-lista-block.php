@@ -48,12 +48,6 @@
                     </div>    
                     <div class="descricao-box"><p><?=(strlen(strip_tags($item['sinopse'])) > 230 ? substr(strip_tags($item['sinopse']),0,230)."..." : strip_tags($item['sinopse']))?></p></div>
                     <?php if(isset($item['percent'])) {?>
-                    <div class="guide-progress-holder">
-                        <!-- <div>Progresso do guia</div> -->
-                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" title="Progresso do guia em <?=$item['percent']?>%">
-                            <div class="barra-in" style="width: <?=$item['percent']?>%;"></div>
-                        </div>
-                    </div>
                     <div class="guide-development-icons">
                         <?php if(isset($item['guide']['characters']) && $item['guide']['characters'] > 0){?>
                         <span data-bs-toggle="tooltip" data-bs-placement="top" title="Personagens">
@@ -105,6 +99,13 @@
                         </span>
                         <?php } ?>
                     </div>
+                    <div class="guide-progress-holder">
+                        <!-- <div>Progresso do guia</div> -->
+                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" title="Progresso do guia em <?=$item['percent']?>%">
+                            <div class="barra-in" style="width: <?=$item['percent']?>%;"></div>
+                        </div>
+                    </div>
+
                     <?php }?>
                 </div>
             </div>

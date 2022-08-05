@@ -2436,6 +2436,7 @@ main.menu-reduzido{
     margin-top: 5px;
     float: left;
     width: 100%;
+    font-size: 12px;
 }
 .guide-development-icons > span{
     float: left;
@@ -9426,6 +9427,7 @@ h3.titulo-artigo{
     letter-spacing: 1px;
     color: #b0c1c7;
     margin-bottom: 5px;
+    margin-top: 7px;
 }
 @media only screen and (max-width : 1400px) {
     .menu-ff li{
