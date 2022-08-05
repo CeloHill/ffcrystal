@@ -39,7 +39,7 @@
                 <?php }?>
                 <div class="descricao">
                     <div  itemprop="description"><?php if(isset($item['scor'])){?>
-                        <div  itemscope itemtype="https://schema.org/AggregateRating" itemprop="aggregateRating" class="nota-analise circulo" data-score="<?php $s = explode('.', $item['scor']); echo implode('', $s)?>">
+                        <div  itemscope itemtype="https://schema.org/AggregateRating" itemprop="aggregateRating" class="nota-analise circulo" data-score="<?=$item['scor']?>">
                             <span class="numero">
                                 <span class="nota_final_valor" itemprop="ratingValue"></span>
                             </span>
