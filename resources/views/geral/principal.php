@@ -73,9 +73,9 @@
                                 <div class="box-profile">
                                     <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 200, 280) : ''?>')">
                                         <span></span>
-                                        <?php if($_game['guides_inactive_pages'] > 0){?>
+                                        <?php if(isset($_game['percent'])){?>
                                             <img alt="<?=$_game['title']?>" class="emdesenvolvimento" src="<?=$this->getSite('url') ?>resources/images/emdesenvolvimento.png">
-                                            <div class="devPercent"><?php echo intval(($_game['guides_active_pages']*100)/($_game['guides_inactive_pages']+$_game['guides_active_pages']))?>%</div>
+                                            <div class="devPercent"><?=$_game['percent']?>%</div>
                                         <?php }?>
                                     </div>
                                     <div class="title"><?=$_game['title']?></div>

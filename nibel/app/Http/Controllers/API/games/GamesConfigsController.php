@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API\games;
 use App\Http\Controllers\Controller;
 use App\GamesConfigs;
 use App\Games;
+use App\GamesConfigsGuide;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
 
@@ -115,10 +116,12 @@ class GamesConfigsController extends Controller
         $table      = $mTable->getTable();
 
         $game          = new Games();
+        $ConfigGuides  = new GamesConfigsGuide();
         $formulario    = new FormController();
         $formulario->builder(true);
         
         $info = $formulario->getFieldsTable($id, $table, $mTable);
+        $infoGuide = $ConfigGuides->getDataByGamesConfigs($id);
 
         $formulario->setFields($table.'.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 3, true);
         $formulario->setSource('api/games/autocomplete');
@@ -209,6 +212,22 @@ class GamesConfigsController extends Controller
         $formulario->createRow();
 
         $formulario->createPanel('Configurações');
+
+        $formulario->setFields('games_configs_guide.characters', 'Personagens', 'text', $infoGuide->characters, 'auto');
+        $formulario->setFields('games_configs_guide.enemies', 'Inimigos', 'text', $infoGuide->enemies, 'auto');
+        $formulario->setFields('games_configs_guide.armors', 'Armaduras', 'text', $infoGuide->armors, 'auto');
+        $formulario->setFields('games_configs_guide.skills', 'NHabilidades', 'text', $infoGuide->skills, 'auto');
+        $formulario->setFields('games_configs_guide.weapons', 'Armas', 'text', $infoGuide->weapons, 'auto');
+        $formulario->setFields('games_configs_guide.accessories', 'Acessórios', 'text', $infoGuide->accessories, 'auto');
+        $formulario->setFields('games_configs_guide.magics', 'Magias', 'text', $infoGuide->magics, 'auto');
+        $formulario->setFields('games_configs_guide.summons', 'Summons', 'text', $infoGuide->summons, 'auto');
+        $formulario->setFields('games_configs_guide.items', 'Itens', 'text', $infoGuide->items, 'auto');
+        $formulario->setFields('games_configs_guide.locations', 'Locais', 'text', $infoGuide->locations, 'auto');
+        $formulario->setFields('games_configs_guide.jobs', 'Jobs', 'text', $infoGuide->jobs, 'auto');
+        $formulario->setFields('games_configs_guide.pages', 'Páginas', 'text', $infoGuide->pages, 'auto');
+        $formulario->createRow();
+
+        $formulario->createPanel('Guia');
         
         return response()->json($formulario->getJson());
     }

@@ -255,6 +255,40 @@ class Games extends Init{
         return $retorno[0];
     }
 
+    public function gamesConfig($game)
+    {
+        $sql     = "SELECT g.*
+                    FROM games_configs_guide g, games_configs c
+                    WHERE g.games_configs_id = c.id
+                    AND c.games_id = $game";
+
+        $registros  = $this->Db()->query($sql);
+
+        $retorno = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        return isset($retorno[0]) ? $retorno[0] : null;
+    }
+
+    public function getPercentTotalDone($game)
+    {
+        $sql    = "SELECT 
+                        (SELECT COUNT(id) FROM games_characters WHERE games_id = $game AND active = 1) as characters,
+                        (SELECT COUNT(id) FROM games_enemies WHERE games_id = $game) as enemies,
+                        (SELECT COUNT(id) FROM games_armors WHERE games_id = $game) as armors,
+                        (SELECT COUNT(id) FROM games_skills WHERE games_id = $game) as skills,
+                        (SELECT COUNT(id) FROM games_weapons WHERE games_id = $game) as weapons,
+                        (SELECT COUNT(id) FROM games_accessories WHERE games_id = $game) as accessories,
+                        (SELECT COUNT(id) FROM games_magics WHERE games_id = $game) as magics,
+                        (SELECT COUNT(id) FROM games_summons WHERE games_id = $game) as summons,
+                        (SELECT COUNT(id) FROM games_itens WHERE games_id = $game) as items,
+                        (SELECT COUNT(id) FROM games_locations WHERE games_id = $game) as locations,
+                        (SELECT COUNT(id) FROM games_system_jobs WHERE games_id = $game) as jobs,
+                        (SELECT COUNT(id) FROM games_guides_pages WHERE games_id = $game AND active = 1) as pages
+                    FROM games_configs_guide";
+        $registros = $this->Db()->query($sql);
+        $retorno = $registros->fetchAll(\PDO::FETCH_ASSOC)[0];
+        return $retorno;
+    }
+
     public function updateViewsReviews($id)
     {
         $sql = "UPDATE games_reviews SET views = (@cur_value := views) + 1 WHERE id = " . $id;
