@@ -2276,9 +2276,10 @@ main.menu-reduzido{
 }
 .game-lista .game-block figure.icone-game-titulo{
     width: 22px;
-    float: left;
+    /* float: left; */
     margin-top: 2px;
     margin-right: 7px;
+    height: 22px;
 }
 .game-lista .game-block .info h4 a:hover{
     color: #31e0f5;
