@@ -9697,7 +9697,7 @@ h3.titulo-artigo{
     .game-lista .game-block-fm .game-logo-mobile{
         /* display: block; */
     }
-    .game-lista .game-block .info .descricao{
+    .game-lista .game-block .info .descricao .descricao-box{
         display: none;
     }
     .plog{

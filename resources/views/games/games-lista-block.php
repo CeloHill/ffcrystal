@@ -44,7 +44,7 @@
                         </div>
                     <?php }?>
                     </div>    
-                    <?=$item['sinopse']?>
+                    <div class="descricao-box"><?=$item['sinopse']?></div>
                     <?php if(isset($item['percent'])) {?>
                     <div class="guide-progress-holder">
                         <!-- <div>Progresso do guia</div> -->
