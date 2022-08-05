@@ -2444,6 +2444,10 @@ main.menu-reduzido{
     border-right: 1px solid #dbe6ea;
     padding-right: 6px;
 }
+.guide-development-icons > span:last-of-type{
+    border-right: 0;
+}
+
 .guide-development-icons .game-icon{
     font-size: 17px;
     float: left;
