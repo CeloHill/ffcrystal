@@ -2508,8 +2508,12 @@ main.menu-reduzido{
     /* display: flex; */
     color: #687276;
 }
+.game-lista .game-block .icon-column .user-list.no-users{
+    background-color: #dbe6ea;
+    color: #afbec5;
+}
 .game-lista .game-block .icon-column{
-
+    margin-right: 7px;
 }
 .game-lista .game-block{
     border-bottom: 1px solid #dbe6ea;

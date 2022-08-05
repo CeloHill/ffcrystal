@@ -748,6 +748,20 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function getTotalUserListsByGame($game)
+    {
+        $sql     = "SELECT COUNT(id) as 'desejo', 
+                           (SELECT COUNT(id) FROM users_games_lists_games WHERE games_id = $game AND users_games_lists_id = 2) as 'tenho',
+                           (SELECT COUNT(id) FROM users_games_lists_games WHERE games_id = $game AND users_games_lists_id = 3) as 'favoritos',
+                           (SELECT COUNT(id) FROM users_games_lists_games WHERE games_id = $game AND users_games_lists_id = 4) as 'finalizei'
+                    FROM users_games_lists_games 
+                    WHERE games_id = $game
+                    AND users_games_lists_id = 1";
+        $game    = $this->Db()->query($sql);
+        $retorno = $game->fetchAll(\PDO::FETCH_ASSOC)[0];
+        return $retorno;
+    }
+
     public function getSerieById($id){
         $sql     = "SELECT s.*
                     FROM games_series s
