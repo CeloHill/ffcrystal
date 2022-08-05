@@ -8,7 +8,9 @@
         </a>
         <div class="game-block" itemscope itemtype="https://schema.org/VideoGame">
             <figure class="icone-game-titulo">
+                <?php if(!empty($item['iconUrl'])){?>
                 <img alt="<?=$item['title']?>" src="<?=$item['iconUrl']?>">
+                <?php }?>
             </figure>
             <div class="info">
                 <h4>
@@ -36,15 +38,15 @@
                     <div class="category-holder"><a href="<?=$this->getSite('url') . 'games/serie/' . $item['games_series_id'] . '/'?>"><span class="game-serie"><?=$item['serie']?></span></a></div>
                 <?php }?>
                 <div class="descricao">
-                    <div  itemprop="description"><?php if(isset($item['score'])){?>
-                        <div  itemscope itemtype="https://schema.org/AggregateRating" itemprop="aggregateRating class="nota-analise circulo" data-score="<?php $s = explode('.', $item['score']); echo implode('', $s)?>">
+                    <div  itemprop="description"><?php if(isset($item['scor'])){?>
+                        <div  itemscope itemtype="https://schema.org/AggregateRating" itemprop="aggregateRating" class="nota-analise circulo" data-score="<?php $s = explode('.', $item['scor']); echo implode('', $s)?>">
                             <span class="numero">
                                 <span class="nota_final_valor" itemprop="ratingValue"></span>
                             </span>
                         </div>
                     <?php }?>
                     </div>    
-                    <div class="descricao-box"><?=$item['sinopse']?></div>
+                    <div class="descricao-box"><p><?=(strlen(strip_tags($item['sinopse'])) > 230 ? substr(strip_tags($item['sinopse']),0,230)."..." : strip_tags($item['sinopse']))?></p></div>
                     <?php if(isset($item['percent'])) {?>
                     <div class="guide-progress-holder">
                         <!-- <div>Progresso do guia</div> -->
