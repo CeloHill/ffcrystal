@@ -2498,6 +2498,18 @@ main.menu-reduzido{
 .game-lista .game-block .icon-column .user-list i{
     vertical-align: middle;
 }
+.game-lista .game-block .icon-column .user-list .lists-ball{
+    background: #e81f59;
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    color: #FFF;
+    font-size: 9px;
+    border-radius: 50%;
+    padding-top: 1px;
+    right: -3px;
+    bottom: -4px;
+}
 .game-lista .game-block .icon-column .user-list{
     width: 22px;
     height: 22px;
@@ -2507,13 +2519,16 @@ main.menu-reduzido{
     text-align: center;
     /* display: flex; */
     color: #687276;
+    position: relative;
 }
 .game-lista .game-block .icon-column .user-list.no-users{
     background-color: #dbe6ea;
     color: #afbec5;
 }
 .game-lista .game-block .icon-column{
-    margin-right: 7px;
+    margin-right: 13px;
+    padding-right: 7px;
+    border-right: 1px solid #dbe6ea;
 }
 .game-lista .game-block{
     border-bottom: 1px solid #dbe6ea;
