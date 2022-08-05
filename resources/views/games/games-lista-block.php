@@ -13,16 +13,16 @@
                     <img alt="<?=$item['title']?>" src="<?=$item['iconUrl']?>">
                     <?php }?>
                 </figure>
-                <div class="user-list <?=($item['lists']['favoritos'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['favoritos'] == 0) ? 'Nenhum usuário adicionou este game na lista de desejos ainda.':$item['lists']['favoritos'] . ' usuários desejam ter esse game.'?>">
+                <div class="user-list <?=($item['lists']['favoritos'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['favoritos'] == 0) ? 'Nenhum usuário adicionou este game na lista de favoritos ainda.':$item['lists']['favoritos'] . ' usuários tem este game como favorito.'?>">
                     <i class="bi bi-heart-fill"></i>
                 </div>
-                <div class="user-list <?=($item['lists']['desejo'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['desejo'] == 0) ? 'Nenhum usuário adicionou este game na coleção ainda.':$item['lists']['desejo'] . ' usuários possuem este na game na coleção.'?>">
+                <div class="user-list <?=($item['lists']['desejo'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['desejo'] == 0) ? 'Nenhum usuário adicionou este game na lista de desejos ainda.':$item['lists']['desejo'] . ' usuários desejam ter esse game.'?>">
                     <i class="bi bi-gift-fill"></i>
                 </div>
-                <div class="user-list <?=($item['lists']['finalizei'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['finalizei'] == 0) ? 'Nenhum usuário adicionou este game na lista de favoritos ainda.':$item['lists']['finalizei'] . ' usuários tem este game como favorito.'?>">
+                <div class="user-list <?=($item['lists']['finalizei'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['finalizei'] == 0) ? 'Nenhum usuário adicionou este game na lista de finalizados ainda.':$item['lists']['finalizei'] . ' usuários finalizaram este game.'?>">
                     <i class="bi bi-flag-fill"></i>
                 </div>
-                <div class="user-list <?=($item['lists']['tenho'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['tenho'] == 0) ? 'Nenhum usuário adicionou este game na lista de finalizados ainda.':$item['lists']['tenho'] . ' usuários finalizaram este game.'?>">
+                <div class="user-list <?=($item['lists']['tenho'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="right" title="<?=($item['lists']['tenho'] == 0) ? 'Nenhum usuário adicionou este game na coleção ainda.':$item['lists']['tenho'] . ' usuários possuem este na game na coleção.'?>">
                     <i class="bi bi-collection-fill"></i>
                 </div>
             </div>
