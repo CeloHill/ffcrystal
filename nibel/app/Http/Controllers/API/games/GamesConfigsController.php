@@ -213,18 +213,18 @@ class GamesConfigsController extends Controller
 
         $formulario->createPanel('Configurações');
 
-        $formulario->setFields('games_configs_guide.characters', 'Personagens', 'text', $infoGuide->characters, 'auto');
-        $formulario->setFields('games_configs_guide.enemies', 'Inimigos', 'text', $infoGuide->enemies, 'auto');
-        $formulario->setFields('games_configs_guide.armors', 'Armaduras', 'text', $infoGuide->armors, 'auto');
-        $formulario->setFields('games_configs_guide.skills', 'NHabilidades', 'text', $infoGuide->skills, 'auto');
-        $formulario->setFields('games_configs_guide.weapons', 'Armas', 'text', $infoGuide->weapons, 'auto');
-        $formulario->setFields('games_configs_guide.accessories', 'Acessórios', 'text', $infoGuide->accessories, 'auto');
-        $formulario->setFields('games_configs_guide.magics', 'Magias', 'text', $infoGuide->magics, 'auto');
-        $formulario->setFields('games_configs_guide.summons', 'Summons', 'text', $infoGuide->summons, 'auto');
-        $formulario->setFields('games_configs_guide.items', 'Itens', 'text', $infoGuide->items, 'auto');
-        $formulario->setFields('games_configs_guide.locations', 'Locais', 'text', $infoGuide->locations, 'auto');
-        $formulario->setFields('games_configs_guide.jobs', 'Jobs', 'text', $infoGuide->jobs, 'auto');
-        $formulario->setFields('games_configs_guide.pages', 'Páginas', 'text', $infoGuide->pages, 'auto');
+        $formulario->setFields('games_configs_guide.characters', 'Personagens', 'text', (!empty($infoGuide->characters)) ? $infoGuide->characters : null, 'auto');
+        $formulario->setFields('games_configs_guide.enemies', 'Inimigos', 'text', (!empty($infoGuide->enemies)) ? $infoGuide->enemies : null, 'auto');
+        $formulario->setFields('games_configs_guide.armors', 'Armaduras', 'text', (!empty($infoGuide->armors)) ? $infoGuide->armors : null, 'auto');
+        $formulario->setFields('games_configs_guide.skills', 'NHabilidades', 'text', (!empty($infoGuide->skills)) ? $infoGuide->skills : null, 'auto');
+        $formulario->setFields('games_configs_guide.weapons', 'Armas', 'text', (!empty($infoGuide->weapons)) ? $infoGuide->weapons : null, 'auto');
+        $formulario->setFields('games_configs_guide.accessories', 'Acessórios', 'text', (!empty($infoGuide->accessories)) ? $infoGuide->accessories : null, 'auto');
+        $formulario->setFields('games_configs_guide.magics', 'Magias', 'text', (!empty($infoGuide->magics)) ? $infoGuide->magics : null, 'auto');
+        $formulario->setFields('games_configs_guide.summons', 'Summons', 'text', (!empty($infoGuide->summons)) ? $infoGuide->summons : null, 'auto');
+        $formulario->setFields('games_configs_guide.items', 'Itens', 'text', (!empty($infoGuide->items)) ? $infoGuide->items : null, 'auto');
+        $formulario->setFields('games_configs_guide.locations', 'Locais', 'text', (!empty($infoGuide->locations)) ? $infoGuide->locations : null, 'auto');
+        $formulario->setFields('games_configs_guide.jobs', 'Jobs', 'text', (!empty($infoGuide->jobs)) ? $infoGuide->jobs : null, 'auto');
+        $formulario->setFields('games_configs_guide.pages', 'Páginas', 'text', (!empty($infoGuide->pages)) ? $infoGuide->pages : null, 'auto');
         $formulario->createRow();
 
         $formulario->createPanel('Guia');
