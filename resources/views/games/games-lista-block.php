@@ -7,11 +7,25 @@
             </figure>
         </a>
         <div class="game-block" itemscope itemtype="https://schema.org/VideoGame">
-            <figure class="icone-game-titulo">
-                <?php if(!empty($item['iconUrl'])){?>
-                <img alt="<?=$item['title']?>" src="<?=$item['iconUrl']?>">
-                <?php }?>
-            </figure>
+            <div class="icon-column">
+                <figure class="icone-game-titulo">
+                    <?php if(!empty($item['iconUrl'])){?>
+                    <img alt="<?=$item['title']?>" src="<?=$item['iconUrl']?>">
+                    <?php }?>
+                </figure>
+                <div class="user-list">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+                <div class="user-list">
+                    <i class="bi bi-gift-fill"></i>
+                </div>
+                <div class="user-list">
+                    <i class="bi bi-flag-fill"></i>
+                </div>
+                <div class="user-list">
+                    <i class="bi bi-collection-fill"></i>
+                </div>
+            </div>
             <div class="info">
                 <h4>
                     <?php if($item['games_types_id'] == 2){?>

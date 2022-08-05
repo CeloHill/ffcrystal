@@ -2425,7 +2425,7 @@ main.menu-reduzido{
 }
 
 .game-lista .game-block .info .descricao .circulo .circle-progress-text{
-    font-size: 45px;
+    font-size: 38px;
     
 }
 .game-lista .game-block .info .descricao .circulo{
@@ -2493,6 +2493,22 @@ main.menu-reduzido{
 .game-lista .game-block-fm:first-of-type{
     padding-top: 20px;
     border-top: 1px solid #dbe6ea;
+}
+.game-lista .game-block .icon-column .user-list i{
+    vertical-align: middle;
+}
+.game-lista .game-block .icon-column .user-list{
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    background-color: #dbe6ea;
+    margin-top: 5px;
+    text-align: center;
+    /* display: flex; */
+    color: #687276;
+}
+.game-lista .game-block .icon-column{
+
 }
 .game-lista .game-block{
     border-bottom: 1px solid #dbe6ea;
