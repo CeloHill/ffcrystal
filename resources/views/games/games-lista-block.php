@@ -54,6 +54,57 @@
                             <div class="barra-in" style="width: <?=$item['percent']?>%;"></div>
                         </div>
                     </div>
+                    <div class="guide-development-icons">
+                        <?php if(isset($item['guide']['characters']) && $item['guide']['characters'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Personagens">
+                            <span class="game-icon game-icon-character"></span><?=$item['guide']['characters']?>
+                        </span>
+                        <?php } if(isset($item['guide']['enemies']) && $item['guide']['enemies'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Inimigos">
+                            <span class="game-icon game-icon-gargoyle"></span><?=$item['guide']['enemies']?>
+                        </span>
+                        <?php } if(isset($item['guide']['armors']) && $item['guide']['armors'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Equipamentos">
+                            <span class="game-icon game-icon-chest-armor"></span><?=$item['guide']['armors']?>
+                        </span>
+                        <?php } if(isset($item['guide']['skills']) && $item['guide']['skills'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Habilidades">
+                            <span class="game-icon game-icon-skills"></span><?=$item['guide']['skills']?>
+                        </span>
+                        <?php } if(isset($item['guide']['weapons']) && $item['guide']['weapons'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Armas">
+                            <span class="game-icon game-icon-sword-wound"></span><?=$item['guide']['weapons']?>
+                        </span>
+                        <?php } if(isset($item['guide']['accessories']) && $item['guide']['accessories'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Acessórios">
+                            <span class="game-icon game-icon-ring"></span><?=$item['guide']['accessories']?>
+                        </span>
+                        <?php } if(isset($item['guide']['magics']) && $item['guide']['magics'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Magias">
+                            <span class="game-icon game-icon-magic-palm"></span><?=$item['guide']['magics']?>
+                        </span>
+                        <?php } if(isset($item['guide']['summons']) && $item['guide']['summons'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Summons">
+                            <span class="game-icon game-icon-black-hole-bolas"></span><?=$item['guide']['summons']?>
+                        </span>
+                        <?php } if(isset($item['guide']['items']) && $item['guide']['items'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Ítens">
+                            <span class="game-icon game-icon-drink-me"></span><?=$item['guide']['items']?>
+                        </span>
+                        <?php } if(isset($item['guide']['locations']) && $item['guide']['locations'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Locais">
+                            <span class="game-icon game-icon-position-marker"></span><?=$item['guide']['locations']?>
+                        </span>
+                        <?php } if(isset($item['guide']['jobs']) && $item['guide']['jobs'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Jobs">
+                            <span class="game-icon game-icon-pointy-hat"></span><?=$item['guide']['jobs']?>
+                        </span>
+                        <?php } if(isset($item['guide']['pages']) && $item['guide']['pages'] > 0){?>
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="Páginas de Guia">
+                            <span class="game-icon game-icon-book-cover"></span><?=$item['guide']['pages']?>
+                        </span>
+                        <?php } ?>
+                    </div>
                     <?php }?>
                 </div>
             </div>

@@ -45,7 +45,9 @@ class GamesController extends Init
         $lista = $games->getList($query);
         foreach($lista['lista'] as $k => $update){
             $lista['lista'][$k]['percent'] = $this->percentageDevelopment($update['id']);
+            $lista['lista'][$k]['guide'] = $this->guideNumbersDone($update['id']);
         }
+        // print_r($lista['lista']); die();
         $corpoLista    = $this->view('games/games-lista-block', compact('lista', 'games'));
         $retorno['html'] = $corpoLista;
         $retorno['count']['total'] = $lista['total'];
@@ -62,10 +64,26 @@ class GamesController extends Init
         return $retorno;
     }
 
+    public function guideNumbers($game)
+    {
+        $games   = new Games();
+        $guide = $games->gamesConfig($game);
+
+        return $guide;
+    }
+
+    public function guideNumbersDone($game)
+    {
+        $games   = new Games();
+        $guide = $games->getPercentTotalDone($game);
+
+        return $guide;
+    }
+
     public function percentageDevelopment($game)
     {
         $games   = new Games();
-        $percent = $games->gamesConfig($game);
+        $percent = $this->guideNumbers($game);
         $retorno = null;
 
         if(!empty($percent)){

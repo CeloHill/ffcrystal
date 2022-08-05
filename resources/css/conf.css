@@ -2432,6 +2432,22 @@ main.menu-reduzido{
     margin-left: 10px;
     margin-top: 3px;
 }
+.guide-development-icons{
+    margin-top: 5px;
+    float: left;
+    width: 100%;
+}
+.guide-development-icons > span{
+    float: left;
+    margin-right: 6px;
+    border-right: 1px solid #dbe6ea;
+    padding-right: 6px;
+}
+.guide-development-icons .game-icon{
+    font-size: 17px;
+    float: left;
+    margin-right: 3px;
+}
 .game-lista .game-block .info .descricao .circulo .circle-progress{
     width: 50px;
 }
