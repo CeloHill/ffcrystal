@@ -22,7 +22,7 @@ use App\GamesConfigs;
 use App\GamesWeapons;
 use App\News;
 use App\Trophies;
-use App\Controllers;
+use App\controllers\GamesController;
 
 class GamesProfileController extends Init
 {
