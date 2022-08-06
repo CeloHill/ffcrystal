@@ -8,9 +8,72 @@
                 </h3>
                 <div class="row">
                     <div class="col-md-12">
+                        <?php if(isset($game['percent'])) {?>
+                            <div class="guide-development-icons">
+                                <?php if(isset($game['guide']['characters']) && $game['guide']['characters'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Personagens">
+                                    <span class="game-icon game-icon-character"></span><?=$game['guide']['characters']?>
+                                </span>
+                                <?php } if(isset($game['guide']['enemies']) && $game['guide']['enemies'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Inimigos">
+                                    <span class="game-icon game-icon-gargoyle"></span><?=$game['guide']['enemies']?>
+                                </span>
+                                <?php } if(isset($game['guide']['armors']) && $game['guide']['armors'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Equipamentos">
+                                    <span class="game-icon game-icon-chest-armor"></span><?=$game['guide']['armors']?>
+                                </span>
+                                <?php } if(isset($game['guide']['skills']) && $game['guide']['skills'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Habilidades">
+                                    <span class="game-icon game-icon-skills"></span><?=$game['guide']['skills']?>
+                                </span>
+                                <?php } if(isset($game['guide']['weapons']) && $game['guide']['weapons'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Armas">
+                                    <span class="game-icon game-icon-sword-wound"></span><?=$game['guide']['weapons']?>
+                                </span>
+                                <?php } if(isset($game['guide']['accessories']) && $game['guide']['accessories'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Acessórios">
+                                    <span class="game-icon game-icon-ring"></span><?=$game['guide']['accessories']?>
+                                </span>
+                                <?php } if(isset($game['guide']['magics']) && $game['guide']['magics'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Magias">
+                                    <span class="game-icon game-icon-magic-palm"></span><?=$game['guide']['magics']?>
+                                </span>
+                                <?php } if(isset($game['guide']['summons']) && $game['guide']['summons'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Summons">
+                                    <span class="game-icon game-icon-black-hole-bolas"></span><?=$game['guide']['summons']?>
+                                </span>
+                                <?php } if(isset($game['guide']['items']) && $game['guide']['items'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Ítens">
+                                    <span class="game-icon game-icon-drink-me"></span><?=$game['guide']['items']?>
+                                </span>
+                                <?php } if(isset($game['guide']['locations']) && $game['guide']['locations'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Locais">
+                                    <span class="game-icon game-icon-position-marker"></span><?=$game['guide']['locations']?>
+                                </span>
+                                <?php } if(isset($game['guide']['jobs']) && $game['guide']['jobs'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Jobs">
+                                    <span class="game-icon game-icon-pointy-hat"></span><?=$game['guide']['jobs']?>
+                                </span>
+                                <?php } if(isset($game['guide']['pages']) && $game['guide']['pages'] > 0){?>
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Páginas de Guia">
+                                    <span class="game-icon game-icon-book-cover"></span><?=$game['guide']['pages']?>
+                                </span>
+                                <?php } ?>
+                            </div>
+                            <div class="guide-progress-holder">
+                                <!-- <div>Progresso do guia</div> -->
+                                <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" title="Progresso do guia em <?=$game['percent']?>%">
+                                    <div class="barra-in" style="width: <?=$game['percent']?>%;"></div>
+                                </div>
+                            </div>
+                        <?php }?>     
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
                         <div class="container-updates-lista" id="updateList">
                             <div class="box-table-loader"><div class="loader"></div></div>
-                        </div>
+                        </div>                       
                     </div>
                 </div>
             <?php if($game['menu']['Artigos']['show']){?>
@@ -186,57 +249,6 @@
                         });
                     </script>                        
                 </div> -->
-
-                <section class="bloco-lateral text-format">
-                    <h3>
-                        Sinopse
-                        <span class="subtitulo">Conheça um pouco sobre o game</span>
-                    </h3>
-                    <div class="row">
-                        <div class="col-md">
-                            <div class="bloco-lat-conteudo" style="padding-bottom: 0;">
-                                <div class="box-sinopse">
-                                    <?php if($game['poster'] > 0){?>
-                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=$this->miniatura($game['poster'], 200, 280)?>"></a>
-                                    <?php }else{ ?>
-                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=(isset($boxes[0])) ? $boxes[0]['boxes']:''?>"></a>
-                                    <?php } ?>
-                                </div>
-                                <?=$game['sinopse']?>
-                                <?php if(count($game['parents']) > 0){?>
-                                
-                                    <div class="reproducao">
-                                        <div class="tipo"><?=$game['type']?></div>
-                                        <div class="game">
-                                            <?php 
-                                                $_parents = ''; 
-                                                foreach($game['parents'] as $parent){
-                                                    $_parents .= '<a href="' . $this->getSite('url') . 'games/' . $parent['url'] . '/' . '">' . $parent['title'] . '</a>, ';
-                                                }
-                                                echo substr($_parents, 0, -2);
-                                            ?>
-                                        </div>
-                                    </div>
-                                </a>
-                                <?php } ?>
-                            </div>
-                            <?php if(count($child['lista']) > 0 && ($child['lista'][0]['games_types_id'] == 6 || $child['lista'][0]['games_types_id'] == 5 || $child['lista'][0]['games_types_id'] == 8 )){?>
-                            <div class="child-game-know">
-                                Conheça <?php echo (($child['lista'][0]['games_types_id'] == 6) ? 'o Remake':''); echo (($child['lista'][0]['games_types_id'] == 5) ? 'o Remaster':''); echo (($child['lista'][0]['games_types_id'] == 8) ? 'o Relançamento':'');?>
-                                <i class="bi bi-caret-down-fill icone-child"></i>
-                            </div>
-                            <div class="child-game">
-                                <a href="<?=$this->getSite('url') . 'games/' . $child['lista'][0]['url'] . '/'?>"><img alt="<?=$game['title']?>" src="<?=$child['lista'][0]['logo']?>"></a>
-                            </div>
-                            <?php }?>
-                            <div class="banner-lateral" style="border-top: 0;">
-                                <div class="box" id="crystal-banner-lateral">
-                                    <i class="bi bi-disc faster-spin"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>  
-                </section>
                 <?php  if(!isset($game['launch']) || !$game['launch']){?>
                 <section class="bloco-lateral text-format">
                     <h3>
@@ -276,8 +288,80 @@
                 <?php }?>
                 <section class="bloco-lateral text-format">
                     <h3>
+                        Sinopse
+                        <span class="subtitulo">Conheça um pouco sobre o game</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md">
+                            <div class="bloco-lat-conteudo" style="padding-bottom: 0;">
+                                <div class="box-sinopse">
+                                    <?php if($game['poster'] > 0){?>
+                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=$this->miniatura($game['poster'], 200, 280)?>"></a>
+                                    <?php }else{ ?>
+                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=(isset($boxes[0])) ? $boxes[0]['boxes']:''?>"></a>
+                                    <?php } ?>
+                                </div>
+                                <?=$game['sinopse']?>
+                                <?php if(count($game['parents']) > 0){?>
+                                
+                                    <div class="reproducao">
+                                        <div class="tipo"><?=$game['type']?> de</div>
+                                        <div class="game">
+                                            <?php 
+                                                $_parents = ''; 
+                                                foreach($game['parents'] as $parent){
+                                                    $_parents .= '<a href="' . $this->getSite('url') . 'games/' . $parent['url'] . '/' . '">' . $parent['title'] . '</a>, ';
+                                                }
+                                                echo substr($_parents, 0, -2);
+                                            ?>
+                                        </div>
+                                    </div>
+                                </a>
+                                <?php } ?>
+                                <div class="crystal-info">
+                                    <i class="bi bi-trophy-fill"></i> Rank: <b><?=$game['rank'];?>º</b>
+                                    <div class="icon-column">
+                                        <figure class="icone-game-titulo">
+                                            <?php if(!empty($game['iconUrl'])){?>
+                                            <img alt="<?=$game['title']?>" src="<?=$game['iconUrl']?>">
+                                            <?php }?>
+                                        </figure>
+                                        <div class="user-list <?=($game['lists']['favoritos'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['favoritos'] == 0) ? 'Nenhum usuário adicionou este game na lista de favoritos ainda.':$game['lists']['favoritos'] . ' usuários tem este game como favorito.'?>">
+                                            <i class="bi bi-heart-fill"></i>
+                                        </div>
+                                        <div class="user-list <?=($game['lists']['desejo'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['desejo'] == 0) ? 'Nenhum usuário adicionou este game na lista de desejos ainda.':$game['lists']['desejo'] . ' usuários desejam ter esse game.'?>">
+                                            <i class="bi bi-gift-fill"></i>
+                                        </div>
+                                        <div class="user-list <?=($game['lists']['finalizei'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['finalizei'] == 0) ? 'Nenhum usuário adicionou este game na lista de finalizados ainda.':$game['lists']['finalizei'] . ' usuários finalizaram este game.'?>">
+                                            <i class="bi bi-flag-fill"></i>
+                                        </div>
+                                        <div class="user-list <?=($game['lists']['tenho'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['tenho'] == 0) ? 'Nenhum usuário adicionou este game na coleção ainda.':$game['lists']['tenho'] . ' usuários possuem este na game na coleção.'?>">
+                                            <i class="bi bi-collection-fill"></i>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                            <?php if(count($child['lista']) > 0 && ($child['lista'][0]['games_types_id'] == 6 || $child['lista'][0]['games_types_id'] == 5 || $child['lista'][0]['games_types_id'] == 8 )){?>
+                            <div class="child-game-know">
+                                Conheça <?php echo (($child['lista'][0]['games_types_id'] == 6) ? 'o Remake':''); echo (($child['lista'][0]['games_types_id'] == 5) ? 'o Remaster':''); echo (($child['lista'][0]['games_types_id'] == 8) ? 'o Relançamento':'');?>
+                                <!-- <i class="bi bi-caret-down-fill icone-child"></i> -->
+                            </div>
+                            <div class="child-game">
+                                <a href="<?=$this->getSite('url') . 'games/' . $child['lista'][0]['url'] . '/'?>"><img alt="<?=$game['title']?>" src="<?=$child['lista'][0]['logo']?>"></a>
+                            </div>
+                            <?php }?>
+                            <div class="banner-lateral" style="border-top: 0;">
+                                <div class="box" id="crystal-banner-lateral">
+                                    <i class="bi bi-disc faster-spin"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>  
+                </section>
+                <section class="bloco-lateral text-format">
+                    <h3>
                         Informações
-                        <span class="subtitulo">Desenvolvedore, publicadores, estilo e consoles</span>
+                        <span class="subtitulo">Desenvolvedores, publicadores, estilo e consoles</span>
                     </h3>
                     <div class="row">
                         <div class="col-md">
@@ -308,7 +392,7 @@
 
                                     </div>
                                 </div>
-                                <?php if($game['games_series_id'] > 1){?>
+                                <?php if($game['games_series_id'] > 0){?>
                                 <div class="line">
                                     <div class="header">Série</div>
                                     <div class="info">
@@ -340,17 +424,19 @@
                                                         <span class="date-info">
                                                             <div class="date-block"><?=$date['release_date']?></div>
                                                             <div class="information">
-                                                                <?php 
-                                                                    $plats = $gamesModel->getReleaseDatesConsoles($date['id']); 
-                                                                    $_plat_count = 1; 
-                                                                    foreach($plats as $plat){ 
-                                                                        echo strtoupper($plat['short_title']);  
-                                                                        if(count($plats) > $_plat_count) {
-                                                                            echo ', ';
-                                                                        } 
-                                                                        $_plat_count++;
-                                                                    }
-                                                                ?>
+                                                                <div class="plataform">
+                                                                    <?php 
+                                                                        $plats = $gamesModel->getReleaseDatesConsoles($date['id']); 
+                                                                        $_plat_count = 1; 
+                                                                        foreach($plats as $plat){ 
+                                                                            echo '<b>' . strtoupper($plat['short_title']) . '</b>';  
+                                                                            if(count($plats) > $_plat_count) {
+                                                                                echo ', ';
+                                                                            } 
+                                                                            $_plat_count++;
+                                                                        }
+                                                                    ?>
+                                                                </div>
                                                                 <div class="companies">
                                                                 <?php 
                                                                     $comps = $gamesModel->getReleaseDatesPublishers($date['id']); 

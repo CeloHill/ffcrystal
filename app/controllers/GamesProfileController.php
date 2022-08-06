@@ -224,8 +224,9 @@ class GamesProfileController extends Init
     }
 
     public function profile($maq){
-        $files   = new Files();
-        $games   = new Games();
+        $files = new Files();
+        $games = new Games();
+        $gamesCon = new GamesController();
 
         $game    = $games->getDataByUrl($maq);
         if(empty($game)){
@@ -234,7 +235,11 @@ class GamesProfileController extends Init
             $parents = $this->getParents($game['id']);
             $is      = $this->internetScore($game['id']);
             $report  = $games->reportScores($game['id']);
+            $game['rank'] = $gamesCon->getRankByViews($game['id']);
             $game['report'] = $report['lista'][0];
+            $game['percent'] = $gamesCon->percentageDevelopment($game['id']);
+            $game['guide'] = $gamesCon->guideNumbersDone($game['id']);
+            $game['lists'] = $gamesCon->getTotalUsersListsByGame($game['id']);            
             // print_r($game['report']);
             // die();
 

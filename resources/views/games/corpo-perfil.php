@@ -16,6 +16,9 @@
                     </h1>
                 </div>
                 <div class="block-info-grades">
+                    <?php if($_SESSION['system_users_id'] == 1){?>
+                        <a href="<?=$this->getSite('backstage') . '/?#/games/games/' . $game['id'] . '/edit/'?>" target="_blank"><i class="backstage-button opt bi bi-grid-1x2-fill"></i></a>
+                    <?php }?>
                     <div class="report-holder"> 
                         <div class="report"> 
                             <div class="bar-holder-report">

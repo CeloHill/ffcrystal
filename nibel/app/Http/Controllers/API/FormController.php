@@ -161,6 +161,11 @@ class FormController extends Controller
         $this->fields[array_key_last($this->fields)]["placeholder"] = $placeholder;
     }
 
+    public function setSameRegister($bool = false)
+    {
+        $this->fields[array_key_last($this->fields)]["sameRegister"] = $bool;
+    }
+
     public function setMicropanel($table)
     {
         $this->setAppend('button', '', ['function' => 'micropanel', 'params' => $table], 'fas fa-plus');
@@ -1151,6 +1156,7 @@ class FormController extends Controller
     {
         $values['single'] = [];
         $values['group']  = [];
+        // print_r($data); die();
         foreach($data as $fields){
             if(strpos($fields['name'], '.') !== false){
 
@@ -1212,7 +1218,11 @@ class FormController extends Controller
                     if(array_key_exists($aux[0], $values)){
                         $values['single'][$aux[0]][0] = $this->processValues($_field_name, $fields, $fields['type'], $values[$aux[0]][0]);
                     }else{
-                        $values['single'][$aux[0]][]  = $this->processValues($_field_name, $fields, $fields['type']);
+                        if($fields['same_register']){
+                            $values['single'][$aux[0]]['same_register'][]  = $this->processValues($_field_name, $fields, $fields['type']);
+                        }else{
+                            $values['single'][$aux[0]][]  = $this->processValues($_field_name, $fields, $fields['type']);
+                        }
                     }
                 }
             }
@@ -1347,6 +1357,7 @@ class FormController extends Controller
             $this->deleteRelatedInfo($obj, $main_table_pk, $main_table_pk_value, $main_table);
 
             foreach($values as $keyT => $tipos){
+                // return response()->json($tipos);
                 foreach($tipos as $key => $fields){
                     if($keyT == 'single'){
                         // return response()->json($key);
@@ -1377,42 +1388,55 @@ class FormController extends Controller
                             $data  = app($model);
                             $data->deleteByFK($main_table_pk, $main_table_pk_value);
                             $content = [];
-
+                            // var_dump($fields);
                             foreach($fields as $key2 => $field){
                                 $flag_save = false;
-                                foreach($field as $key3 => $value){
-                                    if(is_array($value)){
-                                        //save fields with array answer like multi selects...
-                                        $content[$main_table_pk] = $main_table_pk_value;
-                                                
-                                        foreach($value as $val){
-                                            if(is_array($val)){
-                                                // return response()->json($value);
-                                                if(is_array($value['value'])){
-                                                    $_new_content = [];
-                                                    $_new_content[$main_table_pk] = $main_table_pk_value;
-                                                    foreach($value['value'] as $val_in){
-                                                        $_new_content = array_merge($_new_content, $this->executeEK($value));
-                                                        $_new_content[$key3] = $val_in;
-                                                        $data::updateOrCreate($_new_content);
-                                                        $flag_save = true;        
+                                if($key2 == 'same_register'){
+                                    $_new_content = [];
+                                    $_new_content[$main_table_pk] = $main_table_pk_value;
+                                    foreach($field as $aValue){ 
+                                        foreach($aValue as $key4 => $value){ 
+                                            $_new_content[$key4] = $value;
+                                        }
+                                    }
+                                    // return var_dump($_new_content); die();
+                                    $data::updateOrCreate($_new_content);
+                                    $flag_save = true;
+                                }else{
+                                    foreach($field as $key3 => $value){
+                                        if(is_array($value)){
+                                            //save fields with array answer like multi selects...
+                                            $content[$main_table_pk] = $main_table_pk_value;
+                                                    
+                                            foreach($value as $val){
+                                                if(is_array($val)){
+                                                    // return response()->json($value);
+                                                    if(is_array($value['value'])){
+                                                        $_new_content = [];
+                                                        $_new_content[$main_table_pk] = $main_table_pk_value;
+                                                        foreach($value['value'] as $val_in){
+                                                            $_new_content = array_merge($_new_content, $this->executeEK($value));
+                                                            $_new_content[$key3] = $val_in;
+                                                            $data::updateOrCreate($_new_content);
+                                                            $flag_save = true;        
+                                                        }
+                                                    }else{
+                                                        $_new_content[$value['ek']['key']] = $value['ek']['value'];
+                                                        $_new_content[$key3] = $value['value'];
+                                                        $data::updateOrCreate($content);
+                                                        $flag_save = true;
                                                     }
                                                 }else{
-                                                    $_new_content[$value['ek']['key']] = $value['ek']['value'];
-                                                    $_new_content[$key3] = $value['value'];
+                                                    $content[$key3] = $val;
                                                     $data::updateOrCreate($content);
                                                     $flag_save = true;
                                                 }
-                                            }else{
-                                                $content[$key3] = $val;
-                                                $data::updateOrCreate($content);
-                                                $flag_save = true;
                                             }
-                                        }
-                                    }else{
-                                        $content[$key2][$key3] = $value;
-                                    }            
-                                }     
+                                        }else{
+                                            $content[$key2][$key3] = $value;
+                                        }            
+                                    }
+                                }
                                 if(!$flag_save){
                                     // if(is_array($content[$key2])){
                                     $checkVals = false;
@@ -1428,11 +1452,11 @@ class FormController extends Controller
                                     }
                                     // }else{
                                         // echo $content;
-                                    $content[$key2][$main_table_pk] = $main_table_pk_value;
+                                        $content[$key2][$main_table_pk] = $main_table_pk_value;
                                     if($checkVals){
                                         $data::updateOrCreate($content[$key2]);
                                     }
-                                }                   
+                                }
                             }
                         }
                     }else{
@@ -1444,7 +1468,7 @@ class FormController extends Controller
                                 // $data->deleteByFK($main_table_pk, $main_table_pk_value);
 
                                 $flag_save = false;
-                                // return response()->json($__fields);
+                                // return response()->json($fields);
                                 $_new_content = [];
                                 foreach($__fields as $key2 => $field){
                                     if($key2 !== 'ek' && $key2 !== 'nibel_group'){
@@ -1464,6 +1488,7 @@ class FormController extends Controller
                                                 $data::updateOrCreate($_new_content);
                                                 $flag_save = true;
                                             }
+                                            // var_dump($_new_content);
                                         }else{
                                             if(!empty($field)){
                                                 $_new_content = [];
@@ -1474,7 +1499,7 @@ class FormController extends Controller
                                                         $_new_content = array_merge($_new_content, $__fields['nibel_group']);
                                                     }
                                                 }
-                                                // echo var_dump($_new_content);
+                                                // return response()->json($_new_content);
                                                 $data::updateOrCreate($_new_content);
                                                 $flag_save = true;
                                             }

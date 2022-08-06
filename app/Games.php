@@ -570,6 +570,16 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function getRankByViews(){
+        $sql = "SELECT @rank := @rank + 1 AS `rank`, id, title
+                FROM games
+                CROSS JOIN (SELECT @rank := 0) as var
+                ORDER BY views DESC";
+        $game    = $this->Db()->query($sql);
+        $retorno = $game->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function getCategoriesList(){
         $sql     = "SELECT c.* 
                     FROM games_categories_list p, games_categories c, games g 

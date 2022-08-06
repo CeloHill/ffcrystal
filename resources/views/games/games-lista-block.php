@@ -26,6 +26,11 @@
                     <i class="bi bi-collection-fill"></i>
                 </div>
             </div>
+            <?php if(defined('ORDERBY') && (ORDERBY == 'views' || ORDERBY == 'ranking')){?>
+            <div class="ranking">
+                <?=$item['rank'] . 'º '?>
+            </div>
+            <?php }?>
             <div class="info">
                 <h4>
                     <?php if($item['games_types_id'] == 2){?>

@@ -46,7 +46,7 @@
                                 <ul>
                                     <li value="updated:DESC" class="<?=(defined('ORDERBY') && ORDERBY == 'updated') ? 'selected' : ''?>">Recentemente Atualizados</li>
                                     <li value="titles:ASC" class="<?=(defined('ORDERBY') && ORDERBY == 'titles') ? 'selected' : ''?>">Títulos</li>
-                                    <li value="views:DESC" class="<?=(defined('ORDERBY') && ORDERBY == 'views') ? 'selected' : ''?>">Visualizações</li>
+                                    <li value="views:DESC" class="<?=(defined('ORDERBY') && ORDERBY == 'views') ? 'selected' : ''?>">Ranking</li>
                                 </ul>
                             </div>
                         </div>

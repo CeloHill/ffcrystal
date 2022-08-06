@@ -47,6 +47,7 @@ class GamesController extends Init
             $lista['lista'][$k]['percent'] = $this->percentageDevelopment($update['id']);
             $lista['lista'][$k]['guide'] = $this->guideNumbersDone($update['id']);
             $lista['lista'][$k]['lists'] = $this->getTotalUsersListsByGame($update['id']);
+            $lista['lista'][$k]['rank'] = $this->getRankByViews($update['id']);
         }
         // print_r($lista['lista']); die();
         $corpoLista    = $this->view('games/games-lista-block', compact('lista', 'games'));
@@ -180,6 +181,19 @@ class GamesController extends Init
         $body['breadcrumbs'] = $_breadcrumbs;
 
         return $body;
+    }
+
+    public function getRankByViews($game)
+    {
+        $rank = null;
+        $games = new Games();
+        $lista = $games->getRankByViews();
+        foreach($lista as $game_rank){
+            if($game_rank['id'] == $game){
+                $rank = $game_rank['rank'];
+            }
+        }
+        return $rank;
     }
 
     public function characters()

@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class GamesLinks extends Model
 {
     protected $table = 'games_links';
-    protected $fillable = ['id', 'games_id', 'website', 'steam', 'epic', 'apple_iphone', 'apple_ipad', 'android'];
+    protected $fillable = ['id', 'games_id', 'website', 'steam', 'epic', 'apple_iphone', 'apple_ipad', 'android', 'psn', 'xbox_live', 'nintendo'];
 
     public function getLinks($id){
 
-        return $this::where('games_id', $id)->select('website', 'steam', 'epic', 'apple_iphone', 'apple_ipad', 'android')->first();
+        return $this::where('games_id', $id)->select('website', 'steam', 'epic', 'apple_iphone', 'apple_ipad', 'android', 'psn', 'xbox_live', 'nintendo')->first();
 
     }
         

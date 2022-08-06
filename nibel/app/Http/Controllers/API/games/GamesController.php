@@ -404,24 +404,44 @@ class GamesController extends Controller
 
         $formulario->setFields('games_links.website', 'Website Oficial', 'text', (isset($info->links['website'])) ? $info->links['website'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
 
         $formulario->setFields('games_links.steam', 'Steam', 'text', (isset($info->links['steam'])) ? $info->links['steam'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
 
         $formulario->setFields('games_links.epic', 'Epic Store', 'text', (isset($info->links['epic'])) ? $info->links['epic'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
         $formulario->createRow();
 
         $formulario->setFields('games_links.apple_iphone', 'Apple Store (Iphone)', 'text', (isset($info->links['apple_iphone'])) ? $info->links['apple_iphone'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
 
         $formulario->setFields('games_links.apple_ipad', 'Apple Store (Ipad)', 'text', (isset($info->links['apple_ipad'])) ? $info->links['apple_ipad'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
 
         $formulario->setFields('games_links.android', 'Google Play', 'text', (isset($info->links['android'])) ? $info->links['android'] : '', 4);
         $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
         $formulario->createRow();
-        $formulario->createPanel('Sites');
+
+        $formulario->setFields('games_links.psn', 'PSN', 'text', (isset($info->links['psn'])) ? $info->links['psn'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
+
+        $formulario->setFields('games_links.xbox_live', 'Xbox Live', 'text', (isset($info->links['xbox_live'])) ? $info->links['xbox_live'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
+
+        $formulario->setFields('games_links.nintendo', 'Nintendo Store', 'text', (isset($info->links['nintendo'])) ? $info->links['nintendo'] : '', 4);
+        $formulario->setPlaceholder("http://www...");
+        $formulario->setSameRegister(true);
+        $formulario->createRow();
+
+        $formulario->createPanel('Online Stores');
         $formulario->afterSave('Games', 'autoUpdate', $id);
 
         return response()->json($formulario->getJson());

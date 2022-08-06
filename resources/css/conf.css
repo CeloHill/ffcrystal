@@ -658,14 +658,18 @@ h1.margin-neutro{
     margin-bottom: 0;
     padding-bottom: 0;
 }
+.line .info .subline .date-info .information .plataform{
+
+}
 .line .info .subline .date-info .information .companies{
     text-transform: initial;
     float: left;
     width: 100%;
-    margin-top: -8px;
+    margin-top: 5px;
 }
 .line .info .subline .date-info .information{
     font-size: 13px;
+    line-height: initial;
 }
 .line .info .subline:hover .date-info{
     max-height: 236px;
@@ -749,13 +753,13 @@ h1.margin-neutro{
 }
 .line .header{
     float: left;
-    width: 140px;
-    font-weight: 600;
+    width: 130px;
+    font-weight: 300;
     text-align: right;
     padding-right: 20px;
 }
 .line:nth-child(even){
-    background: rgb(73 114 169 / 4%);
+    background: rgb(76 142 149 / 4%);
 }
 .line{
     float: left;
@@ -796,7 +800,7 @@ h1.margin-neutro{
 .bloco-lat-conteudo .reproducao .tipo{
     float: left;
     padding: 2px 14px;
-    width: 120px;
+    width: 123px;
     text-align: center;
 }
 .bloco-lat-conteudo .reproducao{
@@ -808,6 +812,7 @@ h1.margin-neutro{
     background-color: #28323e;
     font-size: 12px;
     margin-bottom: 15px;
+    display: flex;
 }
 .bloco-lat-conteudo.divisor-top {
     border-top: 1px solid #dbe6ea;
@@ -2438,6 +2443,7 @@ main.menu-reduzido{
     float: left;
     width: 100%;
     font-size: 12px;
+    line-height: initial;
 }
 .guide-development-icons > span{
     float: left;
@@ -2495,10 +2501,10 @@ main.menu-reduzido{
     padding-top: 20px;
     border-top: 1px solid #dbe6ea;
 }
-.game-lista .game-block .icon-column .user-list i{
+.icon-column .user-list i{
     vertical-align: middle;
 }
-.game-lista .game-block .icon-column .user-list .lists-ball{
+.icon-column .user-list .lists-ball{
     background: #e81f59;
     width: 16px;
     height: 16px;
@@ -2510,7 +2516,7 @@ main.menu-reduzido{
     right: -3px;
     bottom: -4px;
 }
-.game-lista .game-block .icon-column .user-list{
+.icon-column .user-list{
     width: 22px;
     height: 22px;
     border-radius: 2px;
@@ -2521,14 +2527,20 @@ main.menu-reduzido{
     color: #687276;
     position: relative;
 }
-.game-lista .game-block .icon-column .user-list.no-users{
+.icon-column .user-list.no-users{
     background-color: #dbe6ea;
     color: #afbec5;
 }
-.game-lista .game-block .icon-column{
+.icon-column{
     margin-right: 13px;
     padding-right: 7px;
     border-right: 1px solid #dbe6ea;
+}
+.game-lista .game-block .ranking{
+    margin-right: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8fa0ab;
 }
 .game-lista .game-block{
     border-bottom: 1px solid #dbe6ea;
@@ -2819,7 +2831,7 @@ main.menu-reduzido{
 }
 .topo-interno.game-profile-header .inner-shadow .info{
     justify-content: center;
-    padding-bottom: 10px;
+    padding-bottom: 20px;
 }
 .inner-shadow .info{
     float: left;
@@ -2898,12 +2910,21 @@ main.menu-reduzido{
     justify-content: space-between;
 
 }
+.inner-shadow .block-info-grades a .backstage-button{
+    color: #FFF;
+}
+.inner-shadow .block-info-grades .backstage-button{
+    position: absolute;
+    right: 0px;
+    top: 10px;
+}
 .inner-shadow .block-info-grades{
     display:flex; 
     justify-content: center;
     align-items: center;
     flex: 0 1 auto;
     padding-bottom: 20px;
+    position: relative;
     /* flex-direction: column; */
 }
 .inner-shadow .info .box {
@@ -5278,6 +5299,30 @@ aside .box-sinopse img{
     border-radius: 4px;
     max-width: 100%;
 }
+aside .bloco-lat-conteudo .crystal-info{
+    border-top: 1px solid #dbe6ea;
+    margin-top: 15px;
+    padding-top: 15px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+aside .bloco-lat-conteudo .crystal-info .icon-column .user-list{
+    margin-top: 2px;
+    padding-top: 4px;
+}
+aside .bloco-lat-conteudo .crystal-info .icon-column .user-list i{
+    line-height: initial;
+}
+aside .bloco-lat-conteudo .crystal-info .icon-column{
+    float: right;
+    width: 108px;
+    display: flex;
+    line-height: initial;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+}
 aside .box-sinopse{
     float: right;
     margin-left: 20px;
@@ -6988,7 +7033,7 @@ h3.titulo-artigo{
     text-align: center;
     padding: 20px 0;
     border-top: 1px solid #dbe6ea;
-    background: #ecf1f6;
+    border-bottom: 1px solid #dbe6ea;
 }
 .child-game img{
     max-width: 100%;
@@ -9128,6 +9173,10 @@ h3.titulo-artigo{
 .star-block-flex{
     font-size: 20px;
     display: flex;
+    margin-bottom: 10px;
+}
+.bloco-lat-conteudo.info-table{
+    font-size: 14px;
 }
 .star-block-flex i.full-1{
     color: #E8423F;
@@ -9442,7 +9491,7 @@ h3.titulo-artigo{
     flex-direction: column;
     overflow: auto;
     max-height: 215px;
-    min-height: 100px;
+    min-height: 70px;
 }
 .guide-progress-holder .barra-block .barra-in{
     float: left;

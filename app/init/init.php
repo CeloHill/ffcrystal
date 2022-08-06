@@ -41,6 +41,7 @@ class Init
         if($_local == 'local'){
             $this->setSite('url', 'http://localhost/ffcrystal/');
             $this->setSite('url_api', 'http://nibel-api.localhost:8000');
+            $this->setSite('backstage', 'http://localhost:8080');
             
             $this->setServer('folder', '/ffcrystal');
             $this->setServer('path', '/ifrit/www/ffcrystal/');
@@ -54,6 +55,7 @@ class Init
         }else{
             $this->setSite('url', 'https://www.ffcrystal.com/');
             $this->setSite('url_api', 'https://api.ffcrystal.com');
+            $this->setSite('backstage', 'https://backstage.ffcrystal.com/');
             
             $this->setServer('folder', '/ffcrystal');
             $this->setServer('path', '/home/u861463653/domains/ffcrystal.com/public_html/');
