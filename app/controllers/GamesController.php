@@ -5,6 +5,7 @@ use App\Init\Init;
 use App\Games;
 use App\Files;
 use App\SearchConsole;
+// use App\Controllers\GamesController;
 
 class GamesController extends Init
 {
