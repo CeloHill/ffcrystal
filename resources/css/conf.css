@@ -5305,6 +5305,8 @@ aside .bloco-lat-conteudo .crystal-info{
     padding-top: 15px;
     margin-bottom: 15px;
     font-size: 14px;
+    float: left;
+    width: 100%;
 }
 aside .bloco-lat-conteudo .crystal-info .icon-column .user-list{
     margin-top: 2px;
