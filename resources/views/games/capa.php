@@ -340,6 +340,32 @@
                                         </div>
                                     </div>                                    
                                 </div>
+                                <?php if(!empty($game['psn']) || !empty($game['xbox_live']) || !empty($game['nintendo']) || !empty($game['steam']) || !empty($game['epic']) || !empty($game['android']) || !empty($game['apple_iphone']) || !empty($game['apple_ipad'])){?>
+                                <div class="crystal-info" style="margin-top: 0;">
+                                    <div class="disponivel">
+                                        Disponível digitalmente em:
+                                    </div>
+                                    <div class="stores">
+                                        <?php if(!empty($game['psn'])){?>
+                                        <a target="_blank" href="<?=$game['psn']?>"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na PSN"></i></a>
+                                        <?php } if(!empty($game['xbox_live'])){?>
+                                        <a target="_blank" href="<?=$game['xbox_live']?>"><i class="bi bi-xbox" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Xbox Live"></i></a>
+                                        <?php } if(!empty($game['nintendo'])){?>
+                                        <a target="_blank" href="<?=$game['nintendo']?>"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Nintendo Store"></i></a>
+                                        <?php } if(!empty($game['steam'])){?>
+                                        <a target="_blank" href="<?=$game['steam']?>"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i></a>
+                                        <?php } if(!empty($game['epic'])){?>
+                                        <a target="_blank" href="<?=$game['epic']?>"><i class="bi bi-shop-window" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Epic Store"></i></a>
+                                        <?php } if(!empty($game['android'])){?>
+                                        <a target="_blank" href="<?=$game['android']?>"><i class="bi bi-google-play" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Google Play"></i></a>
+                                        <?php } if(!empty($game['apple_iphone'])){?>
+                                        <a target="_blank" href="<?=$game['apple_iphone']?>"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPhone"></i></a>
+                                        <?php } if(!empty($game['apple_ipad'])){?>
+                                        <a target="_blank" href="<?=$game['apple_ipad']?>"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPad"></i></a>
+                                        <?php }?>
+                                    </div>
+                                </div>
+                                <?php }?>
                             </div>
                             <?php if(count($child['lista']) > 0 && ($child['lista'][0]['games_types_id'] == 6 || $child['lista'][0]['games_types_id'] == 5 || $child['lista'][0]['games_types_id'] == 8 )){?>
                             <div class="child-game-know">

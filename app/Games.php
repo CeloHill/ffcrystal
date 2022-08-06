@@ -848,10 +848,11 @@ class Games extends Init{
 
     public function getDataByUrl($url)
     {
-        $sql     = "SELECT g.*, t.name as type, r.score as score, s.title as serie
+        $sql     = "SELECT g.*, t.name as type, r.score as score, s.title as serie, l.website as weburl, l.steam, l.epic, l.apple_iphone, l.apple_ipad, l.android, l.psn, l.xbox_live, l.nintendo
                     FROM games g
                     LEFT JOIN games_reviews as r ON r.games_id = g.id
-                    LEFT JOIN games_series as s ON s.id = g.games_series_id, games_types t 
+                    LEFT JOIN games_series as s ON s.id = g.games_series_id
+                    LEFT JOIN games_links as l ON l.games_id = g.id, games_types t 
                     WHERE t.id = g.games_types_id 
                     AND g.url LIKE '" . $url . "'";
         $game    = $this->Db()->query($sql);

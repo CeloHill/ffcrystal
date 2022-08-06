@@ -5299,7 +5299,23 @@ aside .box-sinopse img{
     border-radius: 4px;
     max-width: 100%;
 }
-aside .bloco-lat-conteudo .crystal-info{
+aside .bloco-lat-conteudo .crystal-info .disponivel{
+    font-weight: 600;
+} 
+aside .bloco-lat-conteudo .crystal-info .stores i{ 
+    margin-right: 10px;
+}
+aside .bloco-lat-conteudo .crystal-info .stores a{
+    color: #232b36;
+} 
+aside .bloco-lat-conteudo .crystal-info .stores a:hover{
+    color: #31e0f5;
+} 
+aside .bloco-lat-conteudo .crystal-info .stores{ 
+    font-size: 20px;
+    margin-top: 5px;
+}
+aside .bloco-lat-conteudo .crystal-info{ 
     border-top: 1px solid #dbe6ea;
     margin-top: 15px;
     padding-top: 15px;
