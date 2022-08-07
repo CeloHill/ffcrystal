@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class GamesPricingByApis extends Model
 {
     protected $table = 'games_pricing_by_apis';
-    protected $fillable = ['id', 'games_id', 'store', 'currency', 'discount_percent', 'initial', 'final', 'initial_formatted', 'final_formatted', 'created_at'];
+    protected $fillable = ['id', 'games_id', 'store', 'currency', 'subscription', 'discount_percent', 'initial', 'final', 'initial_formatted', 'final_formatted', 'subscription_formatted', 'created_at'];
 
     public function getTypes(){
 
@@ -17,7 +17,7 @@ class GamesPricingByApis extends Model
 
     public function getPrices()
     {
-      
+
     }
 
     public function getTypesById($id = 0){

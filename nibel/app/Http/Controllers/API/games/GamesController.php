@@ -185,30 +185,60 @@ class GamesController extends Controller
         $games = new Games();
         $lista = $games->getAllForApi();
         foreach($lista as $k => $game){
-            $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
-            $retorno[$k]['games_id'] = $game->id;
-            $retorno[$k]['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
-            $retorno[$k]['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
-            $retorno[$k]['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
-            $retorno[$k]['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
-            $retorno[$k]['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
-            $retorno[$k]['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
+            if(!empty($game['steam_id'])){
+                $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
+
+                //steam
+                $retorno[$k]['steam']['games_id'] = $game->id;
+                $retorno[$k]['steam']['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
+                $retorno[$k]['steam']['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
+                $retorno[$k]['steam']['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
+                $retorno[$k]['steam']['subscription'] = null;
+                $retorno[$k]['steam']['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
+                $retorno[$k]['steam']['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
+                $retorno[$k]['steam']['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
+                $retorno[$k]['steam']['subscription_formatted'] = null;
+            }
+            if(!empty($game['psn_id'])){
+                $psn = json_decode(file_get_contents('https://platprices.com/api.php?key=QMXhU9C95wW36ZdO4iBpmd2iBCgCUgLN&psnid=' . $game['psn_id'] . '&region=BR'), true);
+                //psn
+                $initial_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedBasePrice']))));
+                $final_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedSalePrice']))));
+                $subscription_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedPlusPrice']))));
+                $initial = implode('', explode('.', implode('', explode('R$', $psn['formattedBasePrice']))));
+                $final = implode('', explode('.', implode('', explode('R$', $psn['formattedSalePrice']))));
+                $subscription = implode('', explode('.', implode('', explode('R$', $psn['formattedPlusPrice']))));
+
+                $retorno[$k]['psn']['games_id'] = $game->id;
+                $retorno[$k]['psn']['currency'] = 'BRL';
+                $retorno[$k]['psn']['initial'] = $initial;
+                $retorno[$k]['psn']['final'] = $final;
+                $retorno[$k]['psn']['subscription'] = $subscription;
+                $retorno[$k]['psn']['discount_percent'] = 0;
+                $retorno[$k]['psn']['initial_formatted'] = $initial_formatted;
+                $retorno[$k]['psn']['final_formatted'] = $final_formatted;
+                $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
+            }
         }
-        foreach($retorno as $prc){
+        foreach($retorno as $store){
             // print_r($prc);
-            $gamesIn = new GamesPricingByApis();
-            $gamesIn->games_id = $prc['games_id'];
-            $gamesIn->store = 'steam';
-            $gamesIn->currency = $prc['currency'];
-            $gamesIn->discount_percent = $prc['discount_percent'];
-            $gamesIn->initial = $prc['initial'];
-            $gamesIn->final = $prc['final'];
-            $gamesIn->initial_formatted = $prc['initial_formatted'];
-            $gamesIn->final_formatted = $prc['final_formatted'];
-            $gamesIn->save();
+            foreach($store as $k => $prc){
+                $gamesIn = new GamesPricingByApis();
+                $gamesIn->games_id = $prc['games_id'];
+                $gamesIn->store = $k;
+                $gamesIn->currency = $prc['currency'];
+                $gamesIn->discount_percent = $prc['discount_percent'];
+                $gamesIn->initial = $prc['initial'];
+                $gamesIn->final = $prc['final'];
+                $gamesIn->subscription = $prc['subscription'];
+                $gamesIn->initial_formatted = $prc['initial_formatted'];
+                $gamesIn->final_formatted = $prc['final_formatted'];
+                $gamesIn->subscription_formatted = $prc['subscription_formatted'];
+                $gamesIn->save();
+            }
         }
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        // return response()->json();
+        return response()->json($retorno);
     }
     
     //TODO: OTIMIZAR A QUANTIDADE DE CONSULTAS AO DB
@@ -355,6 +385,9 @@ class GamesController extends Controller
         $formulario->createRow();
 
         $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->steam_id)) ? $info->steam_id : '', 2);
+        $formulario->setFields('games.psn_id', 'PSN ID', 'text', (isset($info->psn_id)) ? $info->psn_id : '', 2);
+        $formulario->setFields('games.xbox_id', 'Xbox ID', 'text', (isset($info->xbox_id)) ? $info->xbox_id : '', 2);
+        $formulario->setFields('games.nintendo_id', 'Nintendo ID', 'text', (isset($info->nintendo_id)) ? $info->nintendo_id : '', 2);
         $formulario->createRow();
 
         $formulario->setFields('games.active', '', 'bool', $info->active, 12);
