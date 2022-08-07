@@ -186,26 +186,26 @@ class GamesController extends Controller
         $lista = $games->getAllForApi();
         foreach($lista as $game){
             $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
-            $retorno['games_id'] = $game->id;
-            $retorno['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
-            $retorno['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
-            $retorno['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
-            $retorno['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
-            $retorno['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
-            $retorno['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
+            $retorno[]['games_id'] = $game->id;
+            $retorno[]['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
+            $retorno[]['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
+            $retorno[]['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
+            $retorno[]['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
+            $retorno[]['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
+            $retorno[]['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
         }
-
-        $gamesIn = new GamesPricingByApis();
-        $gamesIn->games_id = $retorno['games_id'];
-        $gamesIn->store = 'steam';
-        $gamesIn->currency = $retorno['currency'];
-        $gamesIn->discount_percent = $retorno['discount_percent'];
-        $gamesIn->initial = $retorno['initial'];
-        $gamesIn->final = $retorno['final'];
-        $gamesIn->initial_formatted = $retorno['initial_formatted'];
-        $gamesIn->final_formatted = $retorno['final_formatted'];
-        $gamesIn->save();
-
+        foreach($retorno as $prc){
+            $gamesIn = new GamesPricingByApis();
+            $gamesIn->games_id = $prc['games_id'];
+            $gamesIn->store = 'steam';
+            $gamesIn->currency = $prc['currency'];
+            $gamesIn->discount_percent = $prc['discount_percent'];
+            $gamesIn->initial = $prc['initial'];
+            $gamesIn->final = $prc['final'];
+            $gamesIn->initial_formatted = $prc['initial_formatted'];
+            $gamesIn->final_formatted = $prc['final_formatted'];
+            $gamesIn->save();
+        }
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
         // return response()->json();
     }
