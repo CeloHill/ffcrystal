@@ -184,17 +184,18 @@ class GamesController extends Controller
         $retorno = [];
         $games = new Games();
         $lista = $games->getAllForApi();
-        foreach($lista as $game){
+        foreach($lista as $k => $game){
             $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
-            $retorno[]['games_id'] = $game->id;
-            $retorno[]['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
-            $retorno[]['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
-            $retorno[]['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
-            $retorno[]['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
-            $retorno[]['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
-            $retorno[]['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
+            $retorno[$k]['games_id'] = $game->id;
+            $retorno[$k]['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
+            $retorno[$k]['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
+            $retorno[$k]['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
+            $retorno[$k]['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
+            $retorno[$k]['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
+            $retorno[$k]['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
         }
         foreach($retorno as $prc){
+            // print_r($prc);
             $gamesIn = new GamesPricingByApis();
             $gamesIn->games_id = $prc['games_id'];
             $gamesIn->store = 'steam';
