@@ -288,7 +288,7 @@
                 <?php }?>
                 <section class="bloco-lateral text-format">
                     <h3>
-                        Sinopse
+                        Apresentação
                         <span class="subtitulo">Conheça um pouco sobre o game</span>
                     </h3>
                     <div class="row">
@@ -366,6 +366,24 @@
                                     </div>
                                 </div>
                                 <?php }?>
+                                <div class="crystal-info" style="margin-top: 0;">
+                                    <div class="disponivel">
+                                        Preços:
+                                    </div>
+                                    <div class="stores-prices">
+                                        <div class="linha">
+                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i> Steam</div>
+                                            <div class="price">R$ 49,90</div>
+                                        </div>
+                                        <div class="linha">
+                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i> Steam</div>
+                                            <div class="price">
+                                                <span class="initial">R$ 199,90</span>
+                                                <span class="promo">R$ 49,90</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <?php if(count($child['lista']) > 0 && ($child['lista'][0]['games_types_id'] == 6 || $child['lista'][0]['games_types_id'] == 5 || $child['lista'][0]['games_types_id'] == 8 )){?>
                             <div class="child-game-know">

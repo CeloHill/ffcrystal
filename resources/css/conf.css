@@ -5315,6 +5315,23 @@ aside .bloco-lat-conteudo .crystal-info .stores{
     font-size: 20px;
     margin-top: 5px;
 }
+aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .store{
+    width: 30%;
+}
+aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price .promo{
+    color: #e81f59;
+}
+aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price .initial{
+    text-decoration: line-through;
+    color: #b1bcbf;
+}
+aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price{
+    width: 70%;
+    padding-left: 10px;
+}
+aside .bloco-lat-conteudo .crystal-info .stores-prices .linha{
+    display: flex;
+} 
 aside .bloco-lat-conteudo .crystal-info{ 
     border-top: 1px solid #dbe6ea;
     margin-top: 15px;

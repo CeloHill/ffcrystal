@@ -178,9 +178,16 @@ class GamesController extends Controller
 
     }
 
-    public function updatePricing(){
-        $retorno = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=1151640&cc=br&filters=price_overview'), true);
-        $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
+    public function updatePricing()
+    {
+        $retorno = [];
+        $games = new Games();
+        $lista = $games->getAllForApi();
+        foreach($lista as $game){
+            $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
+            $retorno[] = $api;
+        }
+        // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
         return response()->json($retorno);
     }
     
@@ -448,6 +455,12 @@ class GamesController extends Controller
         $formulario->createRow();
 
         $formulario->createPanel('Online Stores');
+
+        $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->links['steam_id'])) ? $info->links['steam_id'] : '', 2);
+        $formulario->setSameRegister(true);
+        $formulario->createRow();
+
+        $formulario->createPanel('Preços');
         $formulario->afterSave('Games', 'autoUpdate', $id);
 
         return response()->json($formulario->getJson());

@@ -40,7 +40,7 @@ class Games extends Model
      * @var string
      */
     protected $table = 'games';
-    protected $fillable = ['id', 'users_id', 'icon', 'games_series_id', 'games_categories_id', 'games_types_id', 'games_status_id', 'games_parent_id', 'title', 'alternative_titles', 'url', 'sinopse', 'img_top', 'main_art', 'poster', 'players', 'online', 'website', 'features', 'views', 'active', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['id', 'users_id', 'icon', 'steam_id', 'games_series_id', 'games_categories_id', 'games_types_id', 'games_status_id', 'games_parent_id', 'title', 'alternative_titles', 'url', 'sinopse', 'img_top', 'main_art', 'poster', 'players', 'online', 'website', 'features', 'views', 'active', 'created_at', 'updated_at', 'deleted_at'];
 
     public function getForAutocomplete($query)
     {
@@ -67,6 +67,14 @@ class Games extends Model
         return $this->select($this->fillable)
                     ->where('id', $id)
                     ->first();
+    }
+
+    public function getAllForApi()
+    {
+        return $this->select($this->fillable)
+                    ->where_not_null('steam_id')
+                    ->limit(10000)
+                    ->get();
     }
 
     public function getByNews($id)
