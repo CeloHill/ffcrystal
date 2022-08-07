@@ -215,7 +215,7 @@ class GamesController extends Controller
                     $retorno[$k]['psn']['initial'] = $initial;
                     $retorno[$k]['psn']['final'] = $final;
                     $retorno[$k]['psn']['subscription'] = $subscription;
-                    $retorno[$k]['psn']['discount_percent'] = 0;
+                    $retorno[$k]['psn']['discount_percent'] = (($initial !== $final) ? round(($final*100)/$initial) : 0);
                     $retorno[$k]['psn']['initial_formatted'] = $initial_formatted;
                     $retorno[$k]['psn']['final_formatted'] = $final_formatted;
                     $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
@@ -238,7 +238,7 @@ class GamesController extends Controller
                     $retorno[$k]['iphone']['initial'] = $initial;
                     $retorno[$k]['iphone']['final'] = $final;
                     $retorno[$k]['iphone']['subscription'] = $subscription;
-                    $retorno[$k]['iphone']['discount_percent'] = 0;
+                    $retorno[$k]['iphone']['discount_percent'] = (($initial !== $final) ? round(($final*100)/$initial) : 0);
                     $retorno[$k]['iphone']['initial_formatted'] = $initial_formatted;
                     $retorno[$k]['iphone']['final_formatted'] = $final_formatted;
                     $retorno[$k]['iphone']['subscription_formatted'] = $subscription_formatted;
@@ -262,7 +262,7 @@ class GamesController extends Controller
                     $retorno[$k]['nintendo']['initial'] = $initial;
                     $retorno[$k]['nintendo']['final'] = $final;
                     $retorno[$k]['nintendo']['subscription'] = $subscription;
-                    $retorno[$k]['nintendo']['discount_percent'] = 0;
+                    $retorno[$k]['nintendo']['discount_percent'] = $discount;
                     $retorno[$k]['nintendo']['initial_formatted'] = $initial_formatted;
                     $retorno[$k]['nintendo']['final_formatted'] = $final_formatted;
                     $retorno[$k]['nintendo']['subscription_formatted'] = $subscription_formatted;
