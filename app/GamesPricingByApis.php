@@ -8,11 +8,12 @@ class GamesPricingByApis extends Init{
 
     private $table = 'games_pricing_by_apis';
 
-    public function getDataByGame($game)
+    public function getDataByGame($game, $store)
     {   
-        $sql     = "SELECT *
+        $sql     = "SELECT p.*
                     FROM $this->table p
                     WHERE games_id = $game
+                    AND store = '$store'
                     ORDER BY id DESC LIMIT 0,1";
         $game    = $this->Db()->query($sql);
 

@@ -374,7 +374,9 @@
                                         <?php foreach($price as $k => $prc){?>
                                         <div class="linha">
                                             <?php if($k == 'steam'){?>
-                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
+                                                <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
+                                            <?php }elseif($k == 'psn'){?>
+                                                <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i> PSN</div>
                                             <?php } if($prc['discount_percent'] == 0){?>
                                             <div class="price"><?=$prc['final_formatted']?></div>
                                             <?php }else{?>

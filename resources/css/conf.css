@@ -5331,6 +5331,9 @@ aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price{
 }
 aside .bloco-lat-conteudo .crystal-info .stores-prices .linha{
     display: flex;
+    border-bottom: 1px dashed #dbe6ea;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
 } 
 aside .bloco-lat-conteudo .crystal-info{ 
     border-top: 1px solid #dbe6ea;
