@@ -377,6 +377,8 @@
                                                 <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
                                             <?php }elseif($k == 'psn'){?>
                                                 <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i> PSN</div>
+                                            <?php }elseif($k == 'iphone'){?>
+                                                <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="App Store para iPhone"></i> App Store (iPhone)</div>
                                             <?php } if($prc['initial'] == $prc['final']){?>
                                             <div class="price"><?=$prc['final_formatted']?></div>
                                             <?php }else{?>

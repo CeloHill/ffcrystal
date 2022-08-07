@@ -5316,7 +5316,7 @@ aside .bloco-lat-conteudo .crystal-info .stores{
     margin-top: 5px;
 }
 aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .store{
-    width: 30%;
+    width: 40%;
 }
 aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price .promo{
     color: #e81f59;
@@ -5326,7 +5326,7 @@ aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price .initial{
     color: #b1bcbf;
 }
 aside .bloco-lat-conteudo .crystal-info .stores-prices .linha .price{
-    width: 70%;
+    width: 60%;
     padding-left: 10px;
 }
 aside .bloco-lat-conteudo .crystal-info .stores-prices .linha{

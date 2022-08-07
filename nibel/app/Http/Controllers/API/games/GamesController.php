@@ -221,6 +221,29 @@ class GamesController extends Controller
                     $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
                 }
             }
+            if(!empty($game['iphone_id'])){
+                $iphone = json_decode(file_get_contents('https://itunes.apple.com/lookup?id=' . $game['iphone_id'] . '&country=BR'), true);
+                //psn
+                // print_r($iphone['results'][0]);
+                if(isset($iphone['results'][0]['price'])){
+                    $initial_formatted = $iphone['results'][0]['formattedPrice'];
+                    $final_formatted = $iphone['results'][0]['formattedPrice'];
+                    $subscription_formatted = null;
+                    $initial = implode('', explode('.', $iphone['results'][0]['price']));
+                    $final = implode('', explode('.', $iphone['results'][0]['price']));
+                    $subscription = null;
+
+                    $retorno[$k]['iphone']['games_id'] = $game->id;
+                    $retorno[$k]['iphone']['currency'] = 'BRL';
+                    $retorno[$k]['iphone']['initial'] = $initial;
+                    $retorno[$k]['iphone']['final'] = $final;
+                    $retorno[$k]['iphone']['subscription'] = $subscription;
+                    $retorno[$k]['iphone']['discount_percent'] = 0;
+                    $retorno[$k]['iphone']['initial_formatted'] = $initial_formatted;
+                    $retorno[$k]['iphone']['final_formatted'] = $final_formatted;
+                    $retorno[$k]['iphone']['subscription_formatted'] = $subscription_formatted;
+                }
+            }
         }
         foreach($retorno as $store){
             // print_r($prc);
@@ -386,10 +409,13 @@ class GamesController extends Controller
         $formulario->setFields('games.features', 'Características', 'text', $info->features, 6);
         $formulario->createRow();
 
-        $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->steam_id)) ? $info->steam_id : '', 2);
-        $formulario->setFields('games.psn_id', 'PSN ID', 'text', (isset($info->psn_id)) ? $info->psn_id : '', 2);
-        $formulario->setFields('games.xbox_id', 'Xbox ID', 'text', (isset($info->xbox_id)) ? $info->xbox_id : '', 2);
-        $formulario->setFields('games.nintendo_id', 'Nintendo ID', 'text', (isset($info->nintendo_id)) ? $info->nintendo_id : '', 2);
+        $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->steam_id)) ? $info->steam_id : '', 'auto');
+        $formulario->setFields('games.psn_id', 'PSN ID', 'text', (isset($info->psn_id)) ? $info->psn_id : '', 'auto');
+        $formulario->setFields('games.xbox_id', 'Xbox ID', 'text', (isset($info->xbox_id)) ? $info->xbox_id : '', 'auto');
+        $formulario->setFields('games.nintendo_id', 'Nintendo ID', 'text', (isset($info->nintendo_id)) ? $info->nintendo_id : '', 'auto');
+        $formulario->setFields('games.iphone_id', 'Iphone ID', 'text', (isset($info->iphone_id)) ? $info->iphone_id : '', 'auto');
+        $formulario->setFields('games.ipad_id', 'Ipad ID', 'text', (isset($info->ipad_id)) ? $info->ipad_id : '', 'auto');
+        $formulario->setFields('games.google_play_id', 'G.Play ID', 'text', (isset($info->google_play_id)) ? $info->google_play_id : '', 'auto');
         $formulario->createRow();
 
         $formulario->setFields('games.active', '', 'bool', $info->active, 12);
