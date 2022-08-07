@@ -9,6 +9,7 @@ use App\controllers\GamesProfileController;
 use App\GamesEnemies;
 use App\GamesLibraries;
 use App\News;
+use App\GamesPricingByApis;
 use App\Users;
 
 class GamesFolderController extends GamesProfileController
@@ -64,6 +65,16 @@ class GamesFolderController extends GamesProfileController
         return $retorno;
     }
 
+    public function getPricing($game){
+        $retorno = [];
+        $gamesIn = new GamesPricingByApis();
+        $lista = $gamesIn->getDataByGame($game);
+        foreach($lista as $price){
+            $retorno[$price['store']] = ['discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
+        }
+        return $retorno;
+    }
+
     public function profile($maq){
         parent::profile($maq);
         
@@ -89,6 +100,7 @@ class GamesFolderController extends GamesProfileController
         $galerias     = $libraryModel->getByGame($game['id'], 6);
         $timeline     = $this->timeline($game['id']);
         $child        = $gamesModel->checkChild($game['id']);
+        $price        = $this->getPricing($game['id']);
 
         $newsModel       = new News();
         $lista           = $newsModel->getList('', 5, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
@@ -131,7 +143,7 @@ class GamesFolderController extends GamesProfileController
         }
 
         $_breadcrumbs = $this->getBreadcrumbs();
-        $corpo_game = $this->view('games/capa', compact('child', 'usersWhoRated', 'userRate', 'timeline', 'corpoListaNews', 'folder', 'inimigos', 'galerias', 'produtores', 'plataformas', 'newOrderRelease', 'gamesModel', 'publishers', 'categories', 'miniaturas', 'boxes', 'game', 'counter'));
+        $corpo_game = $this->view('games/capa', compact('child','price', 'usersWhoRated', 'userRate', 'timeline', 'corpoListaNews', 'folder', 'inimigos', 'galerias', 'produtores', 'plataformas', 'newOrderRelease', 'gamesModel', 'publishers', 'categories', 'miniaturas', 'boxes', 'game', 'counter'));
         $body['site']  = $this->getSite(true);
         $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game'));
         $body['breadcrumbs'] = $_breadcrumbs;

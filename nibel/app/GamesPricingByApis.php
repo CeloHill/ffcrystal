@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class GamesPricingByApis extends Model
 {
     protected $table = 'games_pricing_by_apis';
-    protected $fillable = ['id', 'games_id', 'store', 'price', 'discount_percent', 'initial', 'final', 'initial_formatted', 'final_formatted', 'created_at'];
+    protected $fillable = ['id', 'games_id', 'store', 'currency', 'discount_percent', 'initial', 'final', 'initial_formatted', 'final_formatted', 'created_at'];
 
     public function getTypes(){
 
@@ -15,13 +15,9 @@ class GamesPricingByApis extends Model
 
     }    
 
-    public function getParentsByGame($id = 0)
+    public function getPrices()
     {
-        if($id > 0){
-            return $this::join('games', 'games.id', '=', 'games_parents.games_parent_id')
-                        ->where('games_parents.games_id', $id)
-                        ->get(array('games.id as code', 'games.title as label'));
-        }
+      
     }
 
     public function getTypesById($id = 0){

@@ -18,6 +18,7 @@ use App\GamesBoxes;
 use App\GamesParents;
 use App\GamesMainBoxes;
 use App\GamesReleaseDatesConsoles;
+use App\GamesPricingByApis;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
 
@@ -185,10 +186,28 @@ class GamesController extends Controller
         $lista = $games->getAllForApi();
         foreach($lista as $game){
             $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
-            $retorno[] = $api;
+            $retorno['games_id'] = $game->id;
+            $retorno['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
+            $retorno['initial'] = $api[$game['steam_id']]['data']['price_overview']['initial'];
+            $retorno['final'] = $api[$game['steam_id']]['data']['price_overview']['final'];
+            $retorno['discount_percent'] = $api[$game['steam_id']]['data']['price_overview']['discount_percent'];
+            $retorno['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
+            $retorno['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
         }
+
+        $gamesIn = new GamesPricingByApis();
+        $gamesIn->games_id = $retorno['games_id'];
+        $gamesIn->store = 'steam';
+        $gamesIn->currency = $retorno['currency'];
+        $gamesIn->discount_percent = $retorno['discount_percent'];
+        $gamesIn->initial = $retorno['initial'];
+        $gamesIn->final = $retorno['final'];
+        $gamesIn->initial_formatted = $retorno['initial_formatted'];
+        $gamesIn->final_formatted = $retorno['final_formatted'];
+        $gamesIn->save();
+
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        return response()->json($retorno);
+        // return response()->json();
     }
     
     //TODO: OTIMIZAR A QUANTIDADE DE CONSULTAS AO DB
@@ -334,6 +353,9 @@ class GamesController extends Controller
         $formulario->setFields('games.features', 'Características', 'text', $info->features, 6);
         $formulario->createRow();
 
+        $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->steam_id)) ? $info->steam_id : '', 2);
+        $formulario->createRow();
+
         $formulario->setFields('games.active', '', 'bool', $info->active, 12);
         $formulario->setWidth(90);
         $formulario->createRow();
@@ -456,11 +478,7 @@ class GamesController extends Controller
 
         $formulario->createPanel('Online Stores');
 
-        $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->links['steam_id'])) ? $info->links['steam_id'] : '', 2);
-        $formulario->setSameRegister(true);
-        $formulario->createRow();
-
-        $formulario->createPanel('Preços');
+        // $formulario->createPanel('Preços');
         $formulario->afterSave('Games', 'autoUpdate', $id);
 
         return response()->json($formulario->getJson());

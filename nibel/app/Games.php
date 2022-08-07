@@ -72,7 +72,7 @@ class Games extends Model
     public function getAllForApi()
     {
         return $this->select($this->fillable)
-                    ->where_not_null('steam_id')
+                    ->whereRaw('games.steam_id != ""')
                     ->limit(10000)
                     ->get();
     }

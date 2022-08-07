@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "776115c6773021b5404acb875cf0e018",
+    "content-hash": "58f1b164da5b66f897378c74e7914e1b",
     "packages": [
         {
             "name": "brick/math",
@@ -6253,6 +6253,36 @@
                 "source": "https://github.com/tijsverkoyen/CssToInlineStyles/tree/2.2.4"
             },
             "time": "2021-12-08T09:12:39+00:00"
+        },
+        {
+            "name": "tustin/psn-php",
+            "version": "1.2.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Tustin/psn-php.git",
+                "reference": "a829882a11f516d5a82895ca67bacd5ec35560a7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Tustin/psn-php/zipball/a829882a11f516d5a82895ca67bacd5ec35560a7",
+                "reference": "a829882a11f516d5a82895ca67bacd5ec35560a7",
+                "shasum": ""
+            },
+            "type": "library",
+            "autoload": {
+                "classmap": [
+                    "include/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "support": {
+                "issues": "https://github.com/Tustin/psn-php/issues",
+                "source": "https://github.com/Tustin/psn-php/tree/master"
+            },
+            "time": "2018-08-01T17:41:50+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

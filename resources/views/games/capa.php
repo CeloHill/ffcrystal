@@ -365,23 +365,26 @@
                                         <?php }?>
                                     </div>
                                 </div>
-                                <?php } if(!empty($game['steam_id'])){?>
+                                <?php } if(!empty($price)){?>
                                 <div class="crystal-info" style="margin-top: 0;">
                                     <div class="disponivel">
                                         Preços:
                                     </div>
                                     <div class="stores-prices">
+                                        <?php foreach($price as $k => $prc){?>
                                         <div class="linha">
-                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i> Steam</div>
-                                            <div class="price">R$ 49,90</div>
-                                        </div>
-                                        <div class="linha">
-                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i> Steam</div>
+                                            <?php if($k == 'steam'){?>
+                                            <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
+                                            <?php } if($prc['discount_percent'] == 0){?>
+                                            <div class="price"><?=$prc['final_formatted']?></div>
+                                            <?php }else{?>
                                             <div class="price">
-                                                <span class="initial">R$ 199,90</span>
-                                                <span class="promo">R$ 49,90</span>
+                                                <span class="initial"><?=$prc['initial_formatted']?></span>
+                                                <span class="promo"><?=$prc['final_formatted']?></span>
                                             </div>
+                                            <?php }?>
                                         </div>
+                                        <?php }?>
                                     </div>
                                 </div>
                                 <?php }?>
