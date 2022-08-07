@@ -80,6 +80,10 @@ class GamesFolderController extends GamesProfileController
         foreach($lista as $price){
             $retorno[$price['store']] = ['initial' => $price['initial'], 'final' => $price['final'], 'discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
         }
+        $lista = $gamesIn->getDataByGame($game, 'nintendo');
+        foreach($lista as $price){
+            $retorno[$price['store']] = ['initial' => $price['initial'], 'final' => $price['final'], 'discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
+        }
         return $retorno;
     }
 

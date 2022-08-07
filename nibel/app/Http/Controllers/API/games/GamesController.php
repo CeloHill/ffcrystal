@@ -244,6 +244,30 @@ class GamesController extends Controller
                     $retorno[$k]['iphone']['subscription_formatted'] = $subscription_formatted;
                 }
             }
+            if(!empty($game['nintendo_id'])){
+                $nintendo = json_decode(file_get_contents('https://graph.nintendo.com/?operationName=ProductsBySku&variables=%7B%22locale%22%3A%22pt_BR%22%2C%22personalized%22%3Afalse%2C%22skus%22%3A%5B%22' . $game['nintendo_id'] . '%22%5D%7D&extensions=%7B%22persistedQuery%22%3A%7B%22version%22%3A1%2C%22sha256Hash%22%3A%22982a5fdc7168b6788793984bcf812ba74705ea645592d706876bb0c4c35ad205%22%7D%7D'), true);
+                //psn
+                // print_r($nintendo['data']['products'][0]);
+                if(isset($nintendo['data']['products'][0]['prices'])){
+                    $discount = $nintendo['data']['products'][0]['prices']['minimum']['discounted'];
+                    $initial_formatted = 'R$ ' . implode(',', explode('.', number_format(floatval($nintendo['data']['products'][0]['prices']['minimum']['regularPrice']), 2)));
+                    $final_formatted = 'R$ ' . implode(',', explode('.', number_format(floatval($nintendo['data']['products'][0]['prices']['minimum']['finalPrice']), 2)));
+                    $subscription_formatted = null;
+                    $initial = number_format($nintendo['data']['products'][0]['prices']['minimum']['regularPrice'], 2);
+                    $final = number_format($nintendo['data']['products'][0]['prices']['minimum']['finalPrice'], 2);
+                    $subscription = null;
+
+                    $retorno[$k]['nintendo']['games_id'] = $game->id;
+                    $retorno[$k]['nintendo']['currency'] = 'BRL';
+                    $retorno[$k]['nintendo']['initial'] = $initial;
+                    $retorno[$k]['nintendo']['final'] = $final;
+                    $retorno[$k]['nintendo']['subscription'] = $subscription;
+                    $retorno[$k]['nintendo']['discount_percent'] = 0;
+                    $retorno[$k]['nintendo']['initial_formatted'] = $initial_formatted;
+                    $retorno[$k]['nintendo']['final_formatted'] = $final_formatted;
+                    $retorno[$k]['nintendo']['subscription_formatted'] = $subscription_formatted;
+                }
+            }
         }
         foreach($retorno as $store){
             // print_r($prc);
