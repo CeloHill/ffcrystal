@@ -377,7 +377,7 @@
                                                 <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
                                             <?php }elseif($k == 'psn'){?>
                                                 <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i> PSN</div>
-                                            <?php } if($prc['discount_percent'] == 0){?>
+                                            <?php } if($prc['initial'] == $prc['final']){?>
                                             <div class="price"><?=$prc['final_formatted']?></div>
                                             <?php }else{?>
                                             <div class="price">
