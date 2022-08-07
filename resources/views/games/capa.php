@@ -365,7 +365,7 @@
                                         <?php }?>
                                     </div>
                                 </div>
-                                <?php }?>
+                                <?php } if(!empty($game['steam_id'])){?>
                                 <div class="crystal-info" style="margin-top: 0;">
                                     <div class="disponivel">
                                         Preços:
@@ -384,6 +384,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                <?php }?>
                             </div>
                             <?php if(count($child['lista']) > 0 && ($child['lista'][0]['games_types_id'] == 6 || $child['lista'][0]['games_types_id'] == 5 || $child['lista'][0]['games_types_id'] == 8 )){?>
                             <div class="child-game-know">
