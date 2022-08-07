@@ -177,6 +177,12 @@ class GamesController extends Controller
         return $retorno;
 
     }
+
+    public function updatePricing(){
+        $retorno = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=1151640&cc=br&filters=price_overview'), true);
+        $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
+        return response()->json($retorno);
+    }
     
     //TODO: OTIMIZAR A QUANTIDADE DE CONSULTAS AO DB
     public function form($id = 0)

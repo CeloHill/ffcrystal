@@ -75,6 +75,7 @@ Route::get('validateToken', function () {
 })->middleware('auth:api', 'cors');
 Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
 Route::match(['get', 'post'],'integrations/igdb', [IgdbController::class, 'search']);
+Route::get('updatePricing',[GamesController::class, 'updatePricing']);
 
 Route::group(['middleware' => 'auth:api'], function(){
 
