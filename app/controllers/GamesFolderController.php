@@ -70,11 +70,11 @@ class GamesFolderController extends GamesProfileController
         $gamesIn = new GamesPricingByApis();
         $lista = $gamesIn->getDataByGame($game, 'steam');
         foreach($lista as $price){
-            $retorno[$price['store']] = ['discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
+            $retorno[$price['store']] = ['initial' => $price['initial'], 'final' => $price['final'], 'discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
         }
         $lista = $gamesIn->getDataByGame($game, 'psn');
         foreach($lista as $price){
-            $retorno[$price['store']] = ['discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
+            $retorno[$price['store']] = ['initial' => $price['initial'], 'final' => $price['final'], 'discount_percent' => $price['discount_percent'], 'initial_formatted' => $price['initial_formatted'], 'final_formatted' => $price['final_formatted']];
         }
         return $retorno;
     }
