@@ -202,22 +202,24 @@ class GamesController extends Controller
             if(!empty($game['psn_id'])){
                 $psn = json_decode(file_get_contents('https://platprices.com/api.php?key=QMXhU9C95wW36ZdO4iBpmd2iBCgCUgLN&psnid=' . $game['psn_id'] . '&region=BR'), true);
                 //psn
-                $initial_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedBasePrice']))));
-                $final_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedSalePrice']))));
-                $subscription_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedPlusPrice']))));
-                $initial = implode('', explode('.', implode('', explode('R$', $psn['formattedBasePrice']))));
-                $final = implode('', explode('.', implode('', explode('R$', $psn['formattedSalePrice']))));
-                $subscription = implode('', explode('.', implode('', explode('R$', $psn['formattedPlusPrice']))));
+                if(isset($psn['formattedBasePrice'])){
+                    $initial_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedBasePrice']))));
+                    $final_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedSalePrice']))));
+                    $subscription_formatted = implode(',', explode('.', implode('R$ ', explode('R$', $psn['formattedPlusPrice']))));
+                    $initial = implode('', explode('.', implode('', explode('R$', $psn['formattedBasePrice']))));
+                    $final = implode('', explode('.', implode('', explode('R$', $psn['formattedSalePrice']))));
+                    $subscription = implode('', explode('.', implode('', explode('R$', $psn['formattedPlusPrice']))));
 
-                $retorno[$k]['psn']['games_id'] = $game->id;
-                $retorno[$k]['psn']['currency'] = 'BRL';
-                $retorno[$k]['psn']['initial'] = $initial;
-                $retorno[$k]['psn']['final'] = $final;
-                $retorno[$k]['psn']['subscription'] = $subscription;
-                $retorno[$k]['psn']['discount_percent'] = 0;
-                $retorno[$k]['psn']['initial_formatted'] = $initial_formatted;
-                $retorno[$k]['psn']['final_formatted'] = $final_formatted;
-                $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
+                    $retorno[$k]['psn']['games_id'] = $game->id;
+                    $retorno[$k]['psn']['currency'] = 'BRL';
+                    $retorno[$k]['psn']['initial'] = $initial;
+                    $retorno[$k]['psn']['final'] = $final;
+                    $retorno[$k]['psn']['subscription'] = $subscription;
+                    $retorno[$k]['psn']['discount_percent'] = 0;
+                    $retorno[$k]['psn']['initial_formatted'] = $initial_formatted;
+                    $retorno[$k]['psn']['final_formatted'] = $final_formatted;
+                    $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
+                }
             }
         }
         foreach($retorno as $store){
