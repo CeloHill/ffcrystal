@@ -373,22 +373,22 @@
                                     <div class="stores-prices">
                                         <?php foreach($price as $k => $prc){?>
                                         <div class="linha">
-                                            <?php if($k == 'steam'){?>
+                                            <?php if($k == 'steam'){$link = $game['steam'];?>
                                                 <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
-                                            <?php }elseif($k == 'psn'){?>
+                                            <?php }elseif($k == 'psn'){$link = $game['psn'];?>
                                                 <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i> PSN</div>
-                                            <?php }elseif($k == 'iphone'){?>
+                                            <?php }elseif($k == 'iphone'){$link = $game['apple_iphone'];?>
                                                 <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="App Store para iPhone & iPad"></i> App Store</div>
-                                            <?php }elseif($k == 'nintendo'){?>
+                                            <?php }elseif($k == 'nintendo'){$link = $game['nintendo'];?>
                                                 <div class="store"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" title="Nintendo eShop"></i> Nintendo eShop</div>
                                             <?php } if($prc['initial'] == $prc['final']){?>
-                                            <div class="price"><?=$prc['final_formatted']?></div>
+                                            <div class="price"><?=$prc['final_formatted']?><a target="_blank" href="<?=$link?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a></div>
                                             <?php }else{?>
                                             <div class="price">
                                                 <span class="initial"><?=$prc['initial_formatted']?></span>
                                                 <span class="promo"><?=$prc['final_formatted']?></span>
                                                 <?php if($prc['discount_percent'] != 0) {?><span class="discount" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$game['title']?> está com desconto de <?=$prc['discount_percent']?>%.">-<?=$prc['discount_percent']?>%</span><?php }?>
-                                                <!-- <a target="_blank" href="<?=$game['nintendo']?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a> -->
+                                                <a target="_blank" href="<?=$link?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a>
                                             </div>
                                             <?php }?>
                                         </div>
