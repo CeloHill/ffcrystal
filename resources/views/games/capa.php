@@ -388,7 +388,7 @@
                                                 <span class="initial"><?=$prc['initial_formatted']?></span>
                                                 <span class="promo"><?=$prc['final_formatted']?></span>
                                                 <?php if($prc['discount_percent'] != 0) {?><span class="discount" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$game['title']?> está com desconto de <?=$prc['discount_percent']?>%.">-<?=$prc['discount_percent']?>%</span><?php }?>
-                                                <a target="_blank" href="<?=$game['nintendo']?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a>
+                                                <!-- <a target="_blank" href="<?=$game['nintendo']?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a> -->
                                             </div>
                                             <?php }?>
                                         </div>
