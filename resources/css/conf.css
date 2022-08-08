@@ -5305,6 +5305,10 @@ aside .bloco-lat-conteudo .crystal-info .disponivel{
 aside .bloco-lat-conteudo .crystal-info .stores i{ 
     margin-right: 10px;
 }
+aside .bloco-lat-conteudo .crystal-info .stores a .tag-name{
+    font-size: 12px;
+    margin-right: 10px;
+}
 aside .bloco-lat-conteudo .crystal-info .stores a{
     color: #232b36;
 } 

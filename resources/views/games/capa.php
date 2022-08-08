@@ -359,9 +359,15 @@
                                         <?php } if(!empty($game['android'])){?>
                                         <a target="_blank" href="<?=$game['android']?>"><i class="bi bi-google-play" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Google Play"></i></a>
                                         <?php } if(!empty($game['apple_iphone'])){?>
-                                        <a target="_blank" href="<?=$game['apple_iphone']?>"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPhone"></i></a>
+                                        <a target="_blank" href="<?=$game['apple_iphone']?>">
+                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPhone"></i> 
+                                            <span class="tag-name">iPhone</span>
+                                        </a>
                                         <?php } if(!empty($game['apple_ipad'])){?>
-                                        <a target="_blank" href="<?=$game['apple_ipad']?>"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPad"></i></a>
+                                        <a target="_blank" href="<?=$game['apple_ipad']?>">
+                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPad"></i> 
+                                            <span class="tag-name">iPad</span>
+                                        </a>
                                         <?php }?>
                                     </div>
                                 </div>
