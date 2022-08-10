@@ -103,7 +103,44 @@
                     </div>
                 </section>
                 <aside class="col-lg-4">
-                    <?php if(count($lancamentos)){?>
+                    <?php if(isset($poll['question']['question'])){ ?>
+                    <section class="bloco-lateral menu-inside">
+                        <h3>
+                            Enquete
+                            <span class="subtitulo">Enquete Semanal</span>
+                        </h3>
+                        <div class="row">
+                            <div class="col-md">
+                                <div class="polls">
+                                    <div class="block-poll active"><div class="loader"></div></div>
+                                    <div class="title"><?=$poll['question']['question']?></div>
+                                    <?php foreach($poll['answers'] as $answer){?>
+                                    <div class="answer" data-answer="<?=$answer['id']?>">
+                                        <span class="checkbox"><i class="bi bi-check check-icon"></i></span>
+                                        <span class="option-text">
+                                            <?=$answer['text_option']?>
+                                            <div class="barra-block">
+                                                <div class="barra-in" id="progress-bar-<?=$answer['id']?>">
+
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span id="total-<?=$answer['id']?>" class="votes-total">
+                                            <div class="loader"></div>
+                                        </span>
+                                    </div>
+                                    <?php }?>
+                                    <div class="total-all-answers">
+                                        <div class="all-answers-text">Votos Totais</div> 
+                                        <div class="all-answers-number"><div class="loader"></div></div>
+                                    </div>
+                                    <button id="button-vote" onclick="votar(<?=$poll['question']['id']?>)" class="vote">Votar</button>
+                                    <button id="button-voted" class="voted">Você já votou</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>                    
+                    <?php } if(count($lancamentos)){?>
                     <section class="bloco-lateral menu-inside">
                         <h3>
                             Próximos Lançamentos
@@ -264,7 +301,76 @@
     </section>
 
     <script>
+        function loadResults(poll){
+            var params = {
+                poll: poll
+            }
+            const info = fetch(site_url() + 'crystal/context/polls/answers/', {
+                method:'POST',
+                body: JSON.stringify( params ) 
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+            
+            const build = async () => {
+                const _json = await info;
+                cj('.block-poll').removeClass('active');
+                cj('.polls .total-all-answers .all-answers-number').html(_json.total);
+                if(_json.options.length !== 0){
+                    _json.options.forEach(function(item){
+                        cj('#total-' + item.id).html(item.total);
+                        console.log('(item.total*100)/_json.total', (item.total*100)/_json.total + '%')
+                        cj('#progress-bar-' + item.id).css({'width':(item.total*100)/_json.total + '%'});
+                    })
+                }
+            };
+
+            build();
+        }
+        function checkPoll(){
+            var poll = <?=$poll['question']['id']?>;
+            var voted = (localStorage.getItem('poll-' + poll) !== null) ? localStorage.getItem('poll-' + poll) : false;
+            if(voted !== false){
+                loadResults(poll);
+                cj('#button-voted').css({'display': 'block'});
+                cj('#button-vote').css({'display': 'none'});
+                cj('.polls').addClass('done');
+                cj('[data-answer="' + voted + '"]').addClass('voted');
+            }else{
+                cj('.block-poll').removeClass('active');
+            }
+        }
+        function votar(enquete){
+            cj('.block-poll').addClass('active');
+            var answerId = cj('.polls .answer.voted').attr('data-answer');
+            localStorage.setItem('poll-' + enquete, cj('.polls .answer.voted').attr('data-answer'));
+            var params = {
+                poll: enquete,
+                vote: answerId
+            }
+            const info = fetch(site_url() + 'crystal/context/polls/vote/', {
+                method:'POST',
+                body: JSON.stringify( params ) 
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+            
+            const build = async () => {
+                const _json = await info;
+                if(_json.success){
+                    cj('.block-poll').removeClass('active');
+                    checkPoll();
+                }
+            };
+            
+            build();
+        }
         docReady(function() {
+            checkPoll();
             cj('[data-news]').on('click', function(){
                 cj('[data-news]').removeClass('selecionado');
                 cj(this).addClass('selecionado');
@@ -274,6 +380,13 @@
                     'z-index': 1,
                     'height': '100%'
                 });
+            });
+
+            cj('.polls .answer').on('click', function(){
+                if(localStorage.getItem('poll-<?=$poll['question']['id']?>') === null){
+                    cj('.polls .answer').removeClass('voted');
+                    cj(this).addClass('voted');
+                }
             });
 
             //circulos de analises

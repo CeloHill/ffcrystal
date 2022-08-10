@@ -105,6 +105,16 @@ class Router
                                 $controllerMethod = 'GamesItensController@buildList';
                                 $_area = 'crystal';
                                 $vars = [$_REQUEST['maq'],$_REQUEST['game'], $_REQUEST['category'], $_REQUEST['q']];
+                            }elseif($url[3] == 'polls'){
+                                if(isset($url[4]) && $url[4] ==  'vote'){
+                                    $controllerMethod = 'PollsController@vote';
+                                    $_area = 'crystal';
+                                    $vars = [$_REQUEST['poll'], $_REQUEST['vote']];
+                                }elseif($url[4] ==  'answers'){
+                                    $controllerMethod = 'PollsController@answers';
+                                    $_area = 'crystal';
+                                    $vars = [$_REQUEST['poll']];
+                                }
                             }elseif($url[3] == 'locations'){
                                 $controllerMethod = 'GamesLocationsController@buildList';
                                 $_area = 'crystal';

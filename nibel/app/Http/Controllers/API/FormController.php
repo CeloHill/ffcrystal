@@ -1613,7 +1613,9 @@ class FormController extends Controller
                                     if(isset($fields['ek']) && !empty($fields['value'])){
                                         $values[$aux[0]][] = array($aux[1] => array('ek' => $fields['ek'], 'value' => $fields['value']));
                                     }else{
-                                        $values[$aux[0]][] = array($aux[1] => $fields['value']);
+                                        if(!empty($fields['value'])){
+                                            $values[$aux[0]][] = array($aux[1] => $fields['value']);
+                                        }
                                     }
                                 }else{
                                     preg_match("/\\[(.*?)\\]/", $aux[1], $pos);

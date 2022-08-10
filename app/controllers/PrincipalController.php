@@ -5,6 +5,7 @@ use App\Init\Init;
 use App\News;
 use App\Games;
 use App\Users;
+use App\Polls;
 use App\controllers\GamesController;
 use App\controllers\UsersController;
 
@@ -37,6 +38,7 @@ class PrincipalController extends Init
         $topWellRated  = $games->getGamesMoreWellRated();
 
         $reviews       = $games->getReviews([], 5);
+        $reviews       = $games->getReviews([], 5);
 
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
@@ -45,8 +47,14 @@ class PrincipalController extends Init
         $listaUsuarios       = $user->getLastUsers();
         $userProfile = new UsersController();
 
+        $_polls = new Polls();
+        $poll['question'] = $_polls->getLastPoll();
+        if(isset($poll['question']['id'])){
+            $poll['answers'] = $_polls->getAnswers($poll['question']['id']);
+        }
+
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
-        $body['html']        = $this->view('geral/principal', compact('principalNews', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $body['html']        = $this->view('geral/principal', compact('principalNews', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
         return $body;
     }

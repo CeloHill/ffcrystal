@@ -50,6 +50,7 @@ use App\Http\Controllers\API\TrophiesTypesController;
 use App\Http\Controllers\API\TrophiesController;
 use App\Http\Controllers\API\banners\BannersController;
 use App\Http\Controllers\API\FormController;
+use App\Http\Controllers\API\PollsController;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\ViewConsoleController;
 use App\Http\Controllers\API\SearchConsoleController;
@@ -111,6 +112,14 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('library',       [NewsController::class, 'library']);
         Route::post('library/{id}',  [NewsController::class, 'library']);
         Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
+    });  
+
+    Route::prefix('polls')->group(function () {
+        Route::post('',              [PollsController::class, 'index']);
+        Route::post('autocomplete',  [PollsController::class, 'getForAutocomplete']);
+        Route::post('form',          [PollsController::class, 'form']);
+        Route::post('form/{id}',     [PollsController::class, 'form']);
+        Route::delete('{id}/upload/{file}/{field}', [FormController::class, 'deleteFiles']);
     });  
 
     
