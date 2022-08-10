@@ -42,74 +42,14 @@
             <aside class="col-lg-4">
                 <section class="bloco-lateral menu-inside">
                     <h3>
-                        Filtros
-                        <span class="subtitulo">Selecione um filtro abaixo.</span>
+                        Sobre os preços
+                        <span class="subtitulo">Alguns pontos que vale a pena saber.</span>
                     </h3>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="bloco-conteudo-dinamico menu-contexto">
-                                <div class="filtro-block">
-                                    <div class="grupo" data-lista="lista-series">Séries <i class="bi bi-chevron-down icone"></i></div>
-                                    <div class="lista-slide  <?=(defined('SERIE')) ? 'open' : '';?>" id="lista-series">
-                                    <?php foreach($series as $serie){?>
-                                        <a href="<?=(defined('SERIE') && $serie['id'] == SERIE) ? $this->getSite('url') . 'games/' : $this->getSite('url') . 'games/analises/serie/' . $serie['id'] . '/';?>">
-                                            <div class="optGrupo <?=(defined('SERIE') && $serie['id'] == SERIE) ? 'selecionado' : '';?>">
-                                                <?=$serie['title']?><i class="bi bi-circle icone"></i><i class="bi bi-check2-circle icone-checked"></i>
-                                                <span class="total"><?=$serie['total']?></span>
-                                            </div>
-                                        </a>
-                                    <?php }?>
-                                    </div>
-                                </div>
-                                <div class="filtro-block">
-                                    <div class="grupo" data-lista="lista-plataformas">Plataformas <i class="bi bi-chevron-down icone"></i></div>
-                                    <div class="lista-slide <?=(defined('PLATAFORMA')) ? 'open' : '';?>" id="lista-plataformas">
-                                    <?php foreach($plataformas_lista as $plataforma){?>
-                                        <a href="<?=(defined('PLATAFORMA') && $plataforma['id'] == PLATAFORMA) ? $this->getSite('url') . 'games/' : $this->getSite('url') . 'games/analises/plataforma/' . $plataforma['id'] . '/';?>">
-                                            <div class="optGrupo <?=(defined('PLATAFORMA') && $plataforma['id'] == PLATAFORMA) ? 'selecionado' : '';?>">
-                                                <?=$plataforma['title']?><i class="bi bi-circle icone"></i><i class="bi bi-check2-circle icone-checked"></i>
-                                                <span class="total"><?=$plataforma['total']?></span>
-                                            </div>
-                                        </a>
-                                    <?php }?>
-                                    </div>
-                                </div>
-                                <div class="filtro-block">
-                                    <div class="grupo" data-lista="lista-desenvolvedores">Desenvolvedores <i class="bi bi-chevron-down icone"></i></div>
-                                    <div class="lista-slide <?=(defined('DESENVOLVEDOR')) ? 'open' : '';?>" id="lista-desenvolvedores">
-                                    <?php foreach($desenvolvedores_lista as $produtor){?>
-                                        <a href="<?=(defined('DESENVOLVEDOR') && $produtor['id'] == DESENVOLVEDOR) ? $this->getSite('url') . 'games/' : $this->getSite('url') . 'games/desenvolvedor/' . $produtor['id'] . '/';?>">
-                                            <div class="optGrupo <?=(defined('DESENVOLVEDOR') && $produtor['id'] == DESENVOLVEDOR) ? 'selecionado' : '';?>">
-                                                <?=$produtor['title']?><i class="bi bi-circle icone"></i><i class="bi bi-check2-circle icone-checked"></i>
-                                            </div>
-                                        </a>
-                                    <?php }?>
-                                    </div>
-                                </div>
-                                <div class="filtro-block">
-                                    <div class="grupo" data-lista="lista-publicadores">Publicadores <i class="bi bi-chevron-down icone"></i></div>
-                                    <div class="lista-slide <?=(defined('PUBLICADOR')) ? 'open' : '';?>" id="lista-publicadores">
-                                    <?php foreach($publicadores_lista as $produtor){?>
-                                        <a href="<?=(defined('PUBLICADOR') && $produtor['id'] == PUBLICADOR) ? $this->getSite('url') . 'games/' : $this->getSite('url') . 'games/desenvolvedor/' . $produtor['id'] . '/';?>">
-                                            <div class="optGrupo <?=(defined('PUBLICADOR') && $produtor['id'] == PUBLICADOR) ? 'selecionado' : '';?>">
-                                                <?=$produtor['title']?><i class="bi bi-circle icone"></i><i class="bi bi-check2-circle icone-checked"></i>
-                                            </div>
-                                        </a>
-                                    <?php }?>
-                                    </div>
-                                </div>
-                                <div class="filtro-block">
-                                    <div class="grupo" data-lista="lista-categorias">Categorias <i class="bi bi-chevron-down icone"></i></div>
-                                    <div class="lista-slide <?=(defined('CATEGORIA')) ? 'open' : '';?>" id="lista-categorias">
-                                    <?php foreach($categorias_lista as $produtor){?>
-                                        <a href="<?=(defined('CATEGORIA') && $produtor['id'] == CATEGORIA) ? $this->getSite('url') . 'games/' : $this->getSite('url') . 'games/categoria/' . $produtor['id'] . '/';?>">
-                                            <div class="optGrupo <?=(defined('CATEGORIA') && $produtor['id'] == CATEGORIA) ? 'selecionado' : '';?>">
-                                                <?=$produtor['title']?><i class="bi bi-circle icone"></i><i class="bi bi-check2-circle icone-checked"></i>
-                                            </div>
-                                        </a>
-                                    <?php }?>
-                                    </div>
-                                </div>
+                                <p>A Final Fantasy Crystal captura dinamicamente os preços dos games, informando se está em promoção ou não e se estiver, mostramos o percentual de desconto (somente no perfil do game).</p>
+                                <p>Os preços possuem uma variação de tempo de até 6 horas. </p>
                             </div>
                         </div>
                     </div>
