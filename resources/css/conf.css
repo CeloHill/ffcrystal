@@ -5518,7 +5518,7 @@ footer .copy .social a{
     color: #232b36;
 }
 .game-precos .title{
-    width: calc(100% - 480px);
+    width: calc(100% - 320px);
     border-right: 1px solid #dbe6ea;
     border-left: 1px solid #dbe6ea;
     padding-left: 10px;
@@ -5534,7 +5534,7 @@ footer .copy .social a{
     margin-right: 10px;
 }
 .game-precos .store{
-    width: 120px;
+    width: 80px;
     border-right: 1px solid #dbe6ea;
     padding-left: 10px;
     padding-right: 10px;
