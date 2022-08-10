@@ -5,7 +5,7 @@ use App\Init\Init;
 use App\Games;
 use App\Files;
 use App\SearchConsole;
-// use App\Controllers\GamesController;
+use App\controllers\GamesFolderController;
 
 class GamesController extends Init
 {
@@ -62,6 +62,21 @@ class GamesController extends Init
         $games           = new Games();
         $lista           = $games->getReviews($query);
         $corpoLista      = $this->view('games/analises-lista-block', compact('lista', 'games'));
+        $retorno['html'] = $corpoLista;
+        $retorno['count']['total'] = $lista['total'];
+        return $retorno;
+    }
+
+    public function pricingBuildList($query = null)
+    {
+        $games           = new Games();
+        $pricing         = new GamesFolderController();
+        $lista           = $games->getPricing($query);
+        foreach($lista['lista'] as $k => $game){
+            $lista['lista'][$k]['price'] = $pricing->getPricing($game['id']);
+        }
+        // print_r($lista); die();
+        $corpoLista      = $this->view('games/precos-lista-block', compact('lista', 'games'));
         $retorno['html'] = $corpoLista;
         $retorno['count']['total'] = $lista['total'];
         return $retorno;
@@ -177,6 +192,45 @@ class GamesController extends Init
         $corpoListaBlock = $this->reviewsBuildList();
         // print_r($corpoListaBlock); die();
         $corpoLista      = $this->view('games/analises-lista', compact('categorias_lista', 'publicadores_lista', 'desenvolvedores_lista', 'corpoListaBlock', 'games', 'series', 'serie_titulo', '_short', 'plataformas_lista'));
+        $body['site']    = $this->getSite(true);
+        $body['html']    = $this->view('games/corpo-lista', compact('corpoLista'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
+
+    public function pricing()
+    {
+        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Preços');
+        $this->setSite('descricao', 'Lista de preços dos games em várias stores online.');
+        $this->setSite('keywords', 'final fantasy, guides, análises, preços, promoção, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
+
+        $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url')  . 'games/']);
+        $this->setBreadcrumbs(['title'=>'Preços', 'url'=>$this->getSite('url')  . 'games/precos/']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+
+        $games                 = new Games();
+        $series                = $games->getSeries();
+        $plataformas_lista     = $games->getConsolesList();
+        $desenvolvedores_lista = $games->getCompanyByType('desenvolvedores');
+        $publicadores_lista    = $games->getCompanyByType('publicadores');
+        $categorias_lista      = $games->getCategoriesList();
+        $serie_titulo          = '';
+        $_short                = '';
+
+        if(defined('SERIE')){
+            $serie_titulo = $games->getSerieById(SERIE)['title'];
+        }
+
+        if(defined('PLATAFORMA')){
+            $serie_titulo = $games->getConsoleById(PLATAFORMA)['title'];
+            $_short =  $games->getConsoleById(PLATAFORMA)['short_title'];
+        }
+
+        $corpoListaBlock = $this->pricingBuildList();
+        // print_r($corpoListaBlock); die();
+        $corpoLista      = $this->view('games/precos-lista', compact('categorias_lista', 'publicadores_lista', 'desenvolvedores_lista', 'corpoListaBlock', 'games', 'series', 'serie_titulo', '_short', 'plataformas_lista'));
         $body['site']    = $this->getSite(true);
         $body['html']    = $this->view('games/corpo-lista', compact('corpoLista'));
         $body['breadcrumbs'] = $_breadcrumbs;

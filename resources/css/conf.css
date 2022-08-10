@@ -5500,6 +5500,53 @@ footer .copy .social a{
 .polls.done .vote:hover{
     border: 1px solid #cbd9df;
 }
+.game-precos.header .title{
+    font-size: 12px;
+    padding-top: 3px;
+    letter-spacing: 1px;
+}
+.game-precos.header .store{
+    font-size: 16px;
+    padding-top: 0;
+}
+.game-precos .title a:hover,
+.game-precos .store a:hover{
+    color: #00b0eb;
+}
+.game-precos .title a,
+.game-precos .store a{
+    color: #232b36;
+}
+.game-precos .title{
+    width: calc(100% - 480px);
+    border-right: 1px solid #dbe6ea;
+    border-left: 1px solid #dbe6ea;
+    padding-left: 10px;
+    padding-right: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.game-precos .icone-game-titulo{
+    width: 22px;
+    height: 22px;
+    margin: 0;
+}
+.game-precos .store{
+    width: 120px;
+    border-right: 1px solid #dbe6ea;
+    padding-left: 10px;
+    padding-right: 10px;
+    text-align: center;
+    font-size: 12px;
+    padding-top: 3px;
+} 
+.game-precos{ 
+    display: flex;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    border-bottom: 1px solid #dbe6ea;    
+}
 aside .box-sinopse img{
     border-radius: 4px;
     max-width: 100%;

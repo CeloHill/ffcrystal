@@ -274,6 +274,16 @@ class Router
                     if(isset($url[3]) && $url[3] == 'serie'){
                         define('SERIE', $url[4]);
                     }
+                }elseif($url[2] == 'precos' ){
+                    $controllerMethod = 'GamesController@pricing';
+                    $_area = 'Preços';
+                    $vars = []; 
+                    if(isset($url[3]) && $url[3] == 'plataforma'){
+                        define('PLATAFORMA', $url[4]);
+                    }
+                    if(isset($url[3]) && $url[3] == 'serie'){
+                        define('SERIE', $url[4]);
+                    }
                 }elseif($url[2] == 'personagens' ){
                     $controllerMethod = 'GamesController@characters';
                     $_area = 'Personagens';

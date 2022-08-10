@@ -343,6 +343,54 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function getPricing($query = [], $pageSize = 20)
+    {
+        if(!defined('PAGINA')){
+            $inicio = 0;
+            define('PAGINA', 1);
+        }else{
+            $inicio = (($pageSize * PAGINA) - $pageSize);
+        }
+        
+        $_WHERE = '';
+        $_WHERE_TABLE = '';
+
+        if(defined('SERIE')){
+            $_WHERE .= ' AND g.games_series_id = ' . SERIE;
+        }
+
+        if(defined('PLATAFORMA')){
+            $_WHERE_TABLE = ', games_consoles_list c';
+            $_WHERE .= ' AND g.id = c.games_id AND c.games_consoles_id = ' . PLATAFORMA;
+        }
+
+        if(!empty($query)){
+            $_WHERE .= " AND g.title LIKE '%" . $query . "%'";
+        }
+        
+        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl
+                    FROM games g
+                    LEFT JOIN files as f ON g.main_art = f.id
+                    LEFT JOIN files as f2 ON g.icon = f2.id,
+                    games_pricing_by_apis p
+                    WHERE g.active = 1
+                    AND p.games_id = g.id $_WHERE
+                    GROUP BY p.games_id
+                    ORDER BY g.title ASC 
+                    LIMIT $inicio, $pageSize";
+        $registros  = $this->Db()->query($sql);
+
+        $total      = $this->Db()->query("SELECT COUNT(DISTINCT(g.id)) as total
+                                        FROM $this->table g, games_pricing_by_apis p
+                                        WHERE g.active = 1
+                                        AND p.games_id = g.id $_WHERE
+                                        GROUP BY p.games_id");
+
+        $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
+        return $retorno;
+    }
+
     public function getExpansions($game){
         $sql     = "SELECT g.id, g.url, g.title 
                     FROM $this->table g

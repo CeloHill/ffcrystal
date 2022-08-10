@@ -21,6 +21,7 @@
                             <li class="menu-principal-game-p <?=(AREA == 'Games') ? 'selecionado' : ''?>"><a title="Games" href="<?=$this->getSite('url')?>games/">Games</a></li>
                             <li class="menu-principal-game-p <?=(AREA == 'Analises') ? 'selecionado' : ''?>"><a title="Análise" href="<?=$this->getSite('url')?>games/analises/">Análises</a></li>
                             <li class="menu-principal-game-p <?=(AREA == 'Personagens') ? 'selecionado' : ''?>"><a title="Personagens" href="<?=$this->getSite('url')?>games/personagens/">Personagens</a></li>
+                            <li class="menu-principal-game-p <?=(AREA == 'Preços') ? 'selecionado' : ''?>"><a title="Preços" href="<?=$this->getSite('url')?>games/precos/">Preços</a></li>
                         </ul>
                     </nav>
                 </div>
