@@ -5295,7 +5295,19 @@ footer .copy .social a{
     border-right: 1px solid #f3f7f9;
     border-bottom: 1px solid #f3f7f9;
 }
-
+.polls .seePollResults:hover{
+    color: #00b0eb;
+}
+.polls .seePollResults{
+    font-size: 10px;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease; 
+}
 .polls .answer .option-text{
     -webkit-transition: all 0.3s ease;
     -moz-transition: all 0.3s ease;

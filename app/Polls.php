@@ -29,7 +29,7 @@ class Polls extends Init{
 
       $sql     = $this->Db()->query($_sql);
       $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
-      return (isset($retorno) ? $retorno[0] : null);
+      return (isset($retorno[0]) ? $retorno[0] : null);
 
     }
 

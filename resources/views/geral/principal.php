@@ -135,6 +135,7 @@
                                         <div class="all-answers-number"><div class="loader"></div></div>
                                     </div>
                                     <button id="button-vote" onclick="votar(<?=$poll['question']['id']?>)" class="vote">Votar</button>
+                                    <span class="seePollResults">Ver Resultados</span>
                                     <button id="button-voted" class="voted">Você já votou</button>
                                 </div>
                             </div>
@@ -302,6 +303,8 @@
 
     <script>
         function loadResults(poll){
+            cj('.block-poll').addClass('active');
+            cj('.seePollResults').css({'display': 'none'});
             var params = {
                 poll: poll
             }
@@ -328,6 +331,11 @@
             };
 
             build();
+        }
+        function seePollResults(){
+            localStorage.setItem('poll-<?=$poll['question']['id']?>', cj('.polls .answer.voted').attr('data-answer'));
+            cj('.block-poll').removeClass('active');
+            checkPoll();
         }
         function checkPoll(){
             var poll = <?=$poll['question']['id']?>;
@@ -371,6 +379,9 @@
         }
         docReady(function() {
             checkPoll();
+            cj('.seePollResults').on('click', function(){
+                seePollResults();
+            });
             cj('[data-news]').on('click', function(){
                 cj('[data-news]').removeClass('selecionado');
                 cj(this).addClass('selecionado');
