@@ -109,7 +109,7 @@
                         <span class="opt-menu-mobile"><i class="bi bi-list"></i>Menu Game</span>
                         <ul class="-primary box-shadow">
                             <?php if(!isset($_SESSION['users_id'])){?>
-                                <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" title="Faça Login">
+                                <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Faça Login">
                                     <span class="selecionado">
                                         <span class="bloco"> 
                                             <i class="bi bi-controller"></i>

@@ -399,11 +399,11 @@
                                                 <a href="<?=$this->getSite('url') . 'membros/' . $_SESSION['username'].'/'?>"><?=$_SESSION['username']?></a>
                                                 <div class="list-opts">
                                                     <?php if($_SESSION['system_users_id'] == 1){?>
-                                                    <i data-opt="backstage" class="opt bi bi-grid-1x2-fill" data-bs-toggle="tooltip" data-bs-placement="top" title="Backstage"></i>
+                                                    <i data-opt="backstage" class="opt bi bi-grid-1x2-fill" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Backstage"></i>
                                                     <?php }?>
-                                                    <i data-opt="edit" data-bs-toggle="tooltip" data-bs-placement="top" title="Editar Perfil" class="bi opt bi-pencil-square"></i>
-                                                    <i data-opt="config" data-bs-toggle="tooltip" data-bs-placement="top" title="Configurações" class="bi opt bi-gear-wide"></i>
-                                                    <a href="<?=$this->getSite('url')?>logout/"><i class="bi opt bi-x" data-bs-toggle="tooltip" data-bs-placement="top" title="Sair (Logout)" ></i></a>
+                                                    <i data-opt="edit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Editar Perfil" class="bi opt bi-pencil-square"></i>
+                                                    <i data-opt="config" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Configurações" class="bi opt bi-gear-wide"></i>
+                                                    <a href="<?=$this->getSite('url')?>logout/"><i class="bi opt bi-x" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sair (Logout)" ></i></a>
                                                 </div>
                                             </div>
                                             <div class="lvl">

@@ -65,11 +65,11 @@
                                     <div class="col-lg col-md-3 col-3 compatibilidade-personagem">
                                         <div class="avatar">
                                             <a href="<?= $personagem['url'] ?>" title="<?= $personagem['name'] ?>">
-                                                <img alt="<?= $personagem['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $personagem['name'] ?>" src="<?= $personagem['img_mini_url'] ?>">
+                                                <img alt="<?= $personagem['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?= $personagem['name'] ?>" src="<?= $personagem['img_mini_url'] ?>">
                                             </a>
                                         </div>
                                         <div class="bloco-barra-compatibilidade">
-                                            <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Compatibilidade: </b><?= $personagem['compatibility'] ?>/1000" data-bs-html="true" class="barra-compabilidade">
+                                            <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<b class='titulo'>Compatibilidade: </b><?= $personagem['compatibility'] ?>/1000" data-bs-html="true" class="barra-compabilidade">
                                                 <span style="width: <?= ($personagem['compatibility'] / 10) ?>%"></span>
                                             </span>
                                         </div>
@@ -96,12 +96,12 @@
                                         </div>
                                         <div class="avatar">
                                             <a href="<?= $power['url'] ?>" title="<?= $power['name'] ?>">
-                                                <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">
+                                                <img alt="<?= $power['name'] ?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?= $power['name'] ?>" src="<?= $power['img_mini_url'] ?>">
                                             </a>
                                         </div>
                                         <div class="bar-holder">
                                             <div class="bloco-barra-compatibilidade">
-                                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Poder Normal: </b><?= (round($power['power'] * 100 / $power['max'], 1)) ?>% / 100% <?php if(!empty($power['boost'])){?><br> <b class='titulo-red'>Boost Máx.: </b><?= round(((($power['power'] * 100) / $power['max'])*(explode('%', $power['boost'])[0]/100)), 1) ?>% / 100% <?php }?>" data-bs-html="true" class="barra-compabilidade">
+                                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<b class='titulo'>Poder Normal: </b><?= (round($power['power'] * 100 / $power['max'], 1)) ?>% / 100% <?php if(!empty($power['boost'])){?><br> <b class='titulo-red'>Boost Máx.: </b><?= round(((($power['power'] * 100) / $power['max'])*(explode('%', $power['boost'])[0]/100)), 1) ?>% / 100% <?php }?>" data-bs-html="true" class="barra-compabilidade">
                                                     <span style="width: <?= (($power['power'] * 100) / $power['max']) ?>%"></span>
                                                     <?php if(!empty($power['boost'])){ ?>
                                                     <span class="boost-power" style="width: <?= ((($power['power'] * 100) / $power['max'])*(explode('%', $power['boost'])[0]/100)) ?>%"></span>
@@ -163,7 +163,7 @@
                                                                             echo 'selecionado';
                                                                         } ?>">
                                         <a href="<?= $miniatura['url'] ?>" title="<?= $miniatura['name'] ?>">
-                                            <img src="<?= $miniatura['img_mini_url'] ?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?= $miniatura['name'] ?>" alt="<?= $miniatura['name'] ?>">
+                                            <img src="<?= $miniatura['img_mini_url'] ?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?= $miniatura['name'] ?>" alt="<?= $miniatura['name'] ?>">
                                         </a>
                                     </span>
                                 <?php } ?>

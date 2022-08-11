@@ -164,7 +164,7 @@
                                 <?php foreach($profile['compatibility_list'] as $miniatura){?>
                                     <span class="bloco-menu-personagem">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                         </a>
                                     </span>
                                 <?php }?>                        
@@ -182,7 +182,7 @@
                                 <?php foreach($profile['starters_list'] as $miniatura){?>
                                     <span class="bloco-menu-personagem">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                         </a>
                                     </span>
                                 <?php }?>                        

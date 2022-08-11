@@ -219,19 +219,19 @@
                                     <div class="usuario-capsula">
                                         <figure class="usuario-avatar">
                                             <a href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/'?>"><img src="<?=(!empty($usuario['avatar']) ? $usuario['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>"></a>
-                                            <span class="avatar-level" data-bs-toggle="tooltip" data-bs-placement="top" alt="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%" title="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%"><?=$usuario['level']?></span>
+                                            <span class="avatar-level" data-bs-toggle="tooltip" data-bs-placement="top" alt="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%" data-bs-title="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%"><?=$usuario['level']?></span>
                                         </figure>
                                         <div class="block-user-info">
                                             <div class="name">
                                                 <a href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/'?>">
                                                     <?=(!empty($usuario['name']) ? $usuario['name'] : '<span class="no-name">Usuário sem nome</span>')?>
-                                                    <?php if($usuario['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado"></i><?php }?>
+                                                    <?php if($usuario['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" data-bs-title="Usuário verificado"></i><?php }?>
                                                 </a>
                                             </div>
                                             <div class="usuario">@<?=$usuario['username']?></div>
                                             <div class="lvl">
                                                 <!-- <div class="num"><?=$usuario['level']?></div> -->
-                                                <div class="barra" data-bs-toggle="tooltip" data-bs-placement="top" title="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%"><div class="barra-atual" style="width: <?=$usuario['level_perc']?>%;"></div></div>
+                                                <div class="barra" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Level: <?=$usuario['level']?> / <?=$usuario['level_perc']?>%"><div class="barra-atual" style="width: <?=$usuario['level_perc']?>%;"></div></div>
                                             </div>
                                         </div>
                                     </div>
@@ -257,7 +257,7 @@
                                             <div class="users-who-rated">
                                                 <?php foreach($usersWhoPlayed as $user_r){?>
                                                     <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?='@' . $user_r['username'] ?>">
+                                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] ?>">
                                                     </a>
                                                 <?php }?>
                                             </div>
@@ -286,7 +286,7 @@
                                             <div class="users-who-rated">
                                                 <?php foreach($usersWhoRated as $user_r){?>
                                                     <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
+                                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
                                                     </a>
                                                 <?php }?>
                                             </div>

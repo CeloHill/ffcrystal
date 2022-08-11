@@ -34,47 +34,47 @@
                         <div class="tabela-atributos">
                             <div class="in-table-title">Atributos Essenciais</div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Capacidade de movimentação do job em campo."></i>Move</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Capacidade de movimentação do job em campo."></i>Move</div>
                                 <div class="td"><?=$personagem['move_rate']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top"  title="Capacidade de pulo do job em campo."></i>Jump</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-title="Capacidade de pulo do job em campo."></i>Jump</div>
                                 <div class="td"><?=$personagem['jump_rate']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Velocidade."></i>Speed</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Velocidade."></i>Speed</div>
                                 <div class="td"><?=$personagem['speed']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Evasão de ataques físicos."></i>C-EV Physical</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Evasão de ataques físicos."></i>C-EV Physical</div>
                                 <div class="td"><?=$personagem['physical_evasion_rate']?>%</div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Evasão de ataques mágicos."></i>C-EV Magic</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Evasão de ataques mágicos."></i>C-EV Magic</div>
                                 <div class="td"><?=$personagem['magical_evasion_rate']?>%</div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Hit Points: Vida do job."></i>HP</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Hit Points: Vida do job."></i>HP</div>
                                 <div class="td"><?=$personagem['base_HP']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Magic Points: Capacidade mágica."></i>MP</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Magic Points: Capacidade mágica."></i>MP</div>
                                 <div class="td"><?=$personagem['base_MP']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Poder de ataque físico."></i>Physical AT</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Poder de ataque físico."></i>Physical AT</div>
                                 <div class="td"><?=$personagem['base_attack']?></div>
                             </div>
                             <div class="tr">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Poder de ataque mágico."></i>Magic AT</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Poder de ataque mágico."></i>Magic AT</div>
                                 <div class="td"><?=$personagem['base_magic']?></div>
                             </div>
                             <div class="tr original">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="JP (Job Points) necessários para masterizar este job no game original (PlayStation)."></i>Masteriza com</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="JP (Job Points) necessários para masterizar este job no game original (PlayStation)."></i>Masteriza com</div>
                                 <div class="td"><?=$personagem['jp_master']?> JP</div>
                             </div>
                             <div class="tr remaster">
-                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="JP (Job Points) necessários para masterizar este job no remaster (PlayStation Portable - PSP)."></i>Masteriza com</div>
+                                <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="JP (Job Points) necessários para masterizar este job no remaster (PlayStation Portable - PSP)."></i>Masteriza com</div>
                                 <div class="td"><?=$personagem['jp_master']?> JP</div>
                             </div>
                         </div>
@@ -152,54 +152,54 @@
                                 <span class="portraits">
                                     <?php $i=0; foreach($portraits as $port){
                                         if($i < 3){
-                                            echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $port['description'] . '" alt="' . $port['description'] . '">';
+                                            echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $port['description'] . '" alt="' . $port['description'] . '">';
                                         }
                                         $i++;
                                     }?>
                                 </span>
                                 <div class="in-table-title"><?=$personagem['title']?></div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Capacidade de movimentação do job em campo."></i>Move</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Capacidade de movimentação do job em campo."></i>Move</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['move_rate']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top"  title="Capacidade de pulo do job em campo."></i>Jump</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-title="Capacidade de pulo do job em campo."></i>Jump</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['jump_rate']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Velocidade."></i>Speed</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Velocidade."></i>Speed</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['speed']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Evasão de ataques físicos."></i>C-EV Physical</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Evasão de ataques físicos."></i>C-EV Physical</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['physical_evasion_rate']?>%</div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Evasão de ataques mágicos."></i>C-EV Magic</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Evasão de ataques mágicos."></i>C-EV Magic</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['magical_evasion_rate']?>%</div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Hit Points: Vida do job."></i>HP</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Hit Points: Vida do job."></i>HP</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['base_HP']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Magic Points: Capacidade mágica."></i>MP</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Magic Points: Capacidade mágica."></i>MP</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['base_MP']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Poder de ataque físico."></i>Physical AT</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Poder de ataque físico."></i>Physical AT</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['base_attack']?></div>
                                 </div>
                                 <div class="tr">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="Poder de ataque mágico."></i>Magic AT</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Poder de ataque mágico."></i>Magic AT</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['base_magic']?></div>
                                 </div>
                                 <div class="tr original">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="JP (Job Points) necessários para masterizar este job no game original (PlayStation)."></i>Masteriza com</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="JP (Job Points) necessários para masterizar este job no game original (PlayStation)."></i>Masteriza com</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['jp_master']?> JP</div>
                                 </div>
                                 <div class="tr remaster">
-                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" title="JP (Job Points) necessários para masterizar este job no remaster (PlayStation Portable - PSP)."></i>Masteriza com</div>
+                                    <div class="td main"><i class="bi bi-question-circle" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="JP (Job Points) necessários para masterizar este job no remaster (PlayStation Portable - PSP)."></i>Masteriza com</div>
                                     <div class="td" style="text-align: right;"><?=$personagem['jp_master_remake']?> JP</div>
                                 </div>
                             </div>
@@ -211,31 +211,31 @@
                                     </span>
                                     <div class="in-table-title"><?=$miniatura['title']?></div>
                                     <div class="tr">
-                                        <div class="td <?=($personagem['move_rate'] > $miniatura['move_rate'] ? 'red' : '')?> <?=($personagem['move_rate'] < $miniatura['move_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['move_rate'])) ? $miniatura['move_rate']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=($personagem['move_rate'] > $miniatura['move_rate'] ? 'red' : '')?> <?=($personagem['move_rate'] < $miniatura['move_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['move_rate'])) ? $miniatura['move_rate']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=($personagem['jump_rate'] > $miniatura['jump_rate'] ? 'red' : '')?> <?=($personagem['jump_rate'] < $miniatura['jump_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['jump_rate'])) ? $miniatura['jump_rate']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=($personagem['jump_rate'] > $miniatura['jump_rate'] ? 'red' : '')?> <?=($personagem['jump_rate'] < $miniatura['jump_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['jump_rate'])) ? $miniatura['jump_rate']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=($personagem['speed'] > $miniatura['speed'] ? 'red' : '')?> <?=($personagem['speed'] < $miniatura['speed'] ? 'green' : '')?>"><?=(!empty($miniatura['speed'])) ? $miniatura['speed']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=($personagem['speed'] > $miniatura['speed'] ? 'red' : '')?> <?=($personagem['speed'] < $miniatura['speed'] ? 'green' : '')?>"><?=(!empty($miniatura['speed'])) ? $miniatura['speed']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=($personagem['physical_evasion_rate'] > $miniatura['physical_evasion_rate'] ? 'red' : '')?> <?=($personagem['physical_evasion_rate'] < $miniatura['physical_evasion_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['physical_evasion_rate']) || $miniatura['physical_evasion_rate'] == 0) ? $miniatura['physical_evasion_rate'] . '%':'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=($personagem['physical_evasion_rate'] > $miniatura['physical_evasion_rate'] ? 'red' : '')?> <?=($personagem['physical_evasion_rate'] < $miniatura['physical_evasion_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['physical_evasion_rate']) || $miniatura['physical_evasion_rate'] == 0) ? $miniatura['physical_evasion_rate'] . '%':'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=($personagem['magical_evasion_rate'] > $miniatura['magical_evasion_rate'] ? 'red' : '')?> <?=($personagem['magical_evasion_rate'] < $miniatura['magical_evasion_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['magical_evasion_rate']) || $miniatura['magical_evasion_rate'] == 0) ? $miniatura['magical_evasion_rate'] . '%':'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=($personagem['magical_evasion_rate'] > $miniatura['magical_evasion_rate'] ? 'red' : '')?> <?=($personagem['magical_evasion_rate'] < $miniatura['magical_evasion_rate'] ? 'green' : '')?>"><?=(!empty($miniatura['magical_evasion_rate']) || $miniatura['magical_evasion_rate'] == 0) ? $miniatura['magical_evasion_rate'] . '%':'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=cssLinhaComparacao($personagem['base_HP'], $miniatura['base_HP'])?>"><?=(!empty($miniatura['base_HP'])) ? $miniatura['base_HP']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=cssLinhaComparacao($personagem['base_HP'], $miniatura['base_HP'])?>"><?=(!empty($miniatura['base_HP'])) ? $miniatura['base_HP']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=cssLinhaComparacao($personagem['base_MP'], $miniatura['base_MP'])?>"><?=(!empty($miniatura['base_MP'])) ? $miniatura['base_MP']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=cssLinhaComparacao($personagem['base_MP'], $miniatura['base_MP'])?>"><?=(!empty($miniatura['base_MP'])) ? $miniatura['base_MP']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=cssLinhaComparacao($personagem['base_attack'], $miniatura['base_attack'])?>"><?=(!empty($miniatura['base_attack'])) ? $miniatura['base_attack']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=cssLinhaComparacao($personagem['base_attack'], $miniatura['base_attack'])?>"><?=(!empty($miniatura['base_attack'])) ? $miniatura['base_attack']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr">
-                                        <div class="td <?=cssLinhaComparacao($personagem['base_magic'], $miniatura['base_magic'])?>"><?=(!empty($miniatura['base_magic'])) ? $miniatura['base_magic']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
+                                        <div class="td <?=cssLinhaComparacao($personagem['base_magic'], $miniatura['base_magic'])?>"><?=(!empty($miniatura['base_magic'])) ? $miniatura['base_magic']:'<span class="no-data">Sem dados</span>'?><i class="bi bi-arrow-up icone-up" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo superior ao do <?=$personagem['title']?>"></i><i class="bi bi-arrow-down icone-down" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Atributo inferior ao do <?=$personagem['title']?>"></i></div>
                                     </div>
                                     <div class="tr original">
                                         <div class="td"><?=(!empty($miniatura['jp_master'])) ? $miniatura['jp_master'] . ' JP':'<span class="no-data">Sem dados</span>'?></div>
@@ -260,7 +260,7 @@
                         <?php if(!empty($portraits)){?>
                             <span class="portraits">
                                 <?php foreach($portraits as $port){
-                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $port['description'] . '" alt="' . $port['description'] . '">';
+                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $port['description'] . '" alt="' . $port['description'] . '">';
                                 }?>
                             </span>
                         <?php }?>
@@ -268,7 +268,7 @@
                         <?php if(!empty($sprites)){?>
                             <span class="portraits">
                                 <?php foreach($sprites as $port){
-                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $port['description'] . '" alt="' . $port['description'] . '">';
+                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $port['description'] . '" alt="' . $port['description'] . '">';
                                 }?>
                             </span>
                         <?php }?>
@@ -319,7 +319,7 @@
                                 <?php foreach($miniaturas as $miniatura){?>
                                     <span class="bloco-menu-personagem <?php if($personagem['games_system_jobs_id'] == $miniatura['id']){echo 'selecionado';} ?>">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['title']?>">
-                                            <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-min-game="<?=$miniatura['games_id']?>" title="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['title'] : $miniatura['title'] . ' (' . $miniatura['game'] . ')' ?>" alt="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['title'] : $miniatura['title'] . ' (' . $miniatura['game'] . ')' ?>">
+                                            <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-min-game="<?=$miniatura['games_id']?>" data-bs-title="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['title'] : $miniatura['title'] . ' (' . $miniatura['game'] . ')' ?>" alt="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['title'] : $miniatura['title'] . ' (' . $miniatura['game'] . ')' ?>">
                                         </a>
                                     </span>
                                 <?php }?>

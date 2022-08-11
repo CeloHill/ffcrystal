@@ -41,7 +41,6 @@
                     }
                 }else{
                     if(typeof selector === 'object'){
-                        console.log('hmmm...', selector, selector.length);
                         if(selector.length === undefined || selector.length == 0){
                             selector.addEventListener(event, fn);
                         }else{
@@ -341,7 +340,7 @@
 
             append( html ) {
                 var appendCode = html;
-                console.log(appendCode);
+                // console.log(appendCode);
                 if(typeof appendCode == 'string'){
                     var parser = new DOMParser();
                     var doc = parser.parseFromString(appendCode, 'text/html');
@@ -422,7 +421,7 @@
                         found_elements = found_elements.concat(elements_in_outer);
                     }
                 }else{
-                    console.log('outers', outers);
+                    // console.log('outers', outers);
                     found_elements = outers.querySelectorAll(find_selector);
                 }
 
@@ -546,7 +545,6 @@
                 }else{
                     const list = document.querySelectorAll(selector);
                     const matched = [];
-                    console.log('wow');
                     if( parent_selector == undefined ){
                         list.forEach(v => {
                             matched.push( v.closest(selector).parentNode );
@@ -695,10 +693,9 @@ function Crystalize(){
 }
 
 function tooltipUp(){
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl)
-    });
+    console.log('tooltip fucked')
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
 }
 
 var digitacao = (function(){
@@ -710,7 +707,6 @@ var digitacao = (function(){
 })();
 
 function reloadSearch(val){
-    console.log('reloaded!...')
     cj('.bloco-pesquisa .bloco input').focus();
     cj('.bloco-pesquisa .bloco input').val(val);
     cj('.bloco-pesquisa .bloco input').on('keyup');
@@ -731,7 +727,6 @@ function pegaLocal(pos){
 }
 
 function salvarPesquisaLocal(value){
-    console.log('save?');
     var pesquisa = pegaLocal('pesquisas');
 
     if(pesquisa != false && pesquisa != null){
@@ -761,7 +756,6 @@ function salvarPesquisaLocal(value){
 }
 
 function carregaPesquisasLocais(){
-    // console.log('activated?');
     var lista = pegaLocal('pesquisas');
     var html  = '';
     lista = JSON.parse(lista);
@@ -973,7 +967,6 @@ function updateReactionCounter(reaction, action){
     }
     cj('.reaction-box .reacoes-counter .block-inside .opt[data-vote-reaction="' + reaction + '"]').attr('data-votes', newValue)
     var find  = cj('.reaction-box .reacoes-counter .block-inside .opt[data-vote-reaction="' + reaction + '"]').find('.counter');
-    console.log('updateReactionCounter', find, newValue)
     cj(find).html(newValue);
     controlReactionCounter();
 }
@@ -1221,7 +1214,6 @@ function ScrollTopoSite(){
 
 //Countdown
 function countdown(){
-    // console.log('ok')
     var all = cj(".contador").all();
     if(all !== undefined){
         all.forEach(function(item){
@@ -1380,7 +1372,6 @@ docReady(function(event) {
         var id        = cj(this).attr('data-id');
         var reacaoUrl = cj(this).attr('src');
 
-        console.log('reaction box', reacao, area, id, reacaoUrl)
         cj('.reaction-box').removeClass('open');
         setReaction(reacao, area, id, true);
         cj('#selected-reaction-img').attr('src', reacaoUrl);
@@ -1465,7 +1456,6 @@ docReady(function(event) {
     });
 
     cj('.bloco-pesquisa .bloco input').on('blur', function(){
-        console.log('focusout...')
         setTimeout(function(){
             cj('.bloco-pesquisa').removeClass('on');
             cj('.bloco-pesquisa .bloco').removeClass('focus');
@@ -1540,7 +1530,6 @@ docReady(function(event) {
                         html += `<span class="no-results">
                                     Nenhum resultado encontrado.
                                  </span>`;
-                                 console.log('shiiit')
                     }
                     cj('.resposta-pesquisa .lista-resposta-pesquisa').html(html);
                     cj('.resposta-pesquisa').show();

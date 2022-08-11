@@ -25,12 +25,12 @@
                                 <div class="por">Por </div>
                                 <a class="bloco-usuario" href="<?=$this->getSite('url') . 'membros/' . $artigo['username'].'/'?>" itemprop="author" itemscope itemtype="https://schema.org/Person">
                                     <figure class="usuario-avatar">
-                                        <img src="<?=(!empty($artigo['avatar']) ? $artigo['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$artigo['username']?>" title="<?=$artigo['username']?>">
+                                        <img src="<?=(!empty($artigo['avatar']) ? $artigo['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$artigo['username']?>" data-bs-title="<?=$artigo['username']?>">
                                     </figure>
                                     <div class="block-user-info">
                                         <span itemprop="name" class="name">
                                             <span class="f-name"><?=$artigo['name']?></span>
-                                            <i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado" ></i>
+                                            <i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" data-bs-title="Usuário verificado" ></i>
                                         </span>
                                         <div class="username">@<?=$artigo['username']?></div>
                                     </div>

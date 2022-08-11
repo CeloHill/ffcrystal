@@ -415,7 +415,7 @@ class Init
                 // echo print_r($_var); die();
                 $_in = explode(':', $_var);
                 if($_in[0] == 'IMGELEMENT'){
-                    $texto = str_replace('{{' . $_var . '}}','<a href="' . $this->getSite('url') . 'games/' . $game_url . '/insearch/' . strtolower($_in[0]) . '/' . $_in[1] . '/"><img  data-bs-toggle="tooltip" data-bs-placement="top" title="' . trim($_in[1]) . '" class="icon-element" src="' . $this->getSite('url') . '/resources/images/elements/' . trim(strtolower($_in[1])) . '.png"></a>', $texto); 
+                    $texto = str_replace('{{' . $_var . '}}','<a href="' . $this->getSite('url') . 'games/' . $game_url . '/insearch/' . strtolower($_in[0]) . '/' . $_in[1] . '/"><img  data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . trim($_in[1]) . '" class="icon-element" src="' . $this->getSite('url') . '/resources/images/elements/' . trim(strtolower($_in[1])) . '.png"></a>', $texto); 
                 }else{
                     $texto = str_replace('{{' . $_var . '}}','<a href="' . $this->getSite('url') . 'games/' . $game_url . '/insearch/' . strtolower($_in[0]) . '/' . trim($_in[1]) . '/">' . trim($_in[1]) . '</a>', $texto); 
                 }
@@ -494,28 +494,28 @@ class Init
         $_texto_formatado = str_replace('{PC:Enter}','<span class="bt-pc">Enter</span>', $_texto_formatado);
         
         //ESPECÍFICO GAME: FINAL FANTASY VIII
-        $_texto_formatado = str_replace('{junction:berserk}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-berserk.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Berserk">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:beserk}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-berserk.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Berserk">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:confuse}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-confuse.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Confuso (Confuse)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:curse}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-curse.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Maldição (Curse)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:blind}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-blind.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Cegueira (Blind)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:darkness}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-darkness.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Escuridão (Darkness)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:drain}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-drain.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Drenar (Drain)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:death}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-death.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Morte (Death)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:earth}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-earth.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Terra (Earth)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:fire}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-fire.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Fire (Fogo)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:holy}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-holy.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Sagrado (Holy)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:ice}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-ice.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Gelo (Ice)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:petrify}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-petrify.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Petrificação (Petrify)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:poison}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-poison.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Veneno (Poison)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:silence}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-silence.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Silêncio (Silence)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:sleep}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-sleep.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Dormir (Sleep)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:slow}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-slow.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Lento (Slow)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:stop}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-stop.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Parado (Stop)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:lightning}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-thunder.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Trovão (Thunder)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:water}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-water.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Água (Water)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:wind}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-wind.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Vento (Wind)">', $_texto_formatado);
-        $_texto_formatado = str_replace('{junction:zombie}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-zombie.gif" data-bs-toggle="tooltip" data-bs-placement="top" title="Zumbi (Zombie)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:berserk}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-berserk.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Berserk">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:beserk}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-berserk.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Berserk">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:confuse}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-confuse.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Confuso (Confuse)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:curse}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-curse.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Maldição (Curse)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:blind}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-blind.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Cegueira (Blind)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:darkness}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-darkness.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Escuridão (Darkness)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:drain}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-drain.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Drenar (Drain)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:death}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-death.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Morte (Death)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:earth}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-earth.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Terra (Earth)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:fire}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-fire.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Fire (Fogo)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:holy}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-holy.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sagrado (Holy)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:ice}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-ice.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Gelo (Ice)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:petrify}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-petrify.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Petrificação (Petrify)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:poison}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-poison.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Veneno (Poison)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:silence}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-silence.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Silêncio (Silence)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:sleep}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-sleep.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Dormir (Sleep)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:slow}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-slow.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Lento (Slow)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:stop}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-stop.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Parado (Stop)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:lightning}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-thunder.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Trovão (Thunder)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:water}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-water.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Água (Water)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:wind}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-wind.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Vento (Wind)">', $_texto_formatado);
+        $_texto_formatado = str_replace('{junction:zombie}','<img src="' . $this->getSite('url') . 'resources/images/guias/icon-zombie.gif" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Zumbi (Zombie)">', $_texto_formatado);
         return $_texto_formatado;
     }
 
@@ -915,10 +915,10 @@ class Init
                                                 <?=$td->titulo?>
                                                 <?php if(isset($td->order)){?>
                                                 <a href="<?=(!empty($_css_order_by) && $_css_order == 'desc') ? explode('order/', $actual_link)[0] : explode('order/', $actual_link)[0] . 'order/' . $td->order->var . '/desc'?>">
-                                                    <i class="bi bi-caret-down-fill set-order <?=(!empty($_css_order_by) && $_css_order == 'desc') ? 'order-destaque' : ''?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$td->order->title?> (do maior para o menor)"></i>
+                                                    <i class="bi bi-caret-down-fill set-order <?=(!empty($_css_order_by) && $_css_order == 'desc') ? 'order-destaque' : ''?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$td->order->title?> (do maior para o menor)"></i>
                                                 </a>
                                                 <a href="<?=(!empty($_css_order_by) && $_css_order == 'asc') ? explode('order/', $actual_link)[0] : explode('order/', $actual_link)[0] . 'order/' . $td->order->var . '/asc'?>">
-                                                    <i class="bi bi-caret-up-fill set-order <?=(!empty($_css_order_by) && $_css_order == 'asc') ? 'order-destaque' : ''?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$td->order->title?> (do menor para o maior)"></i>
+                                                    <i class="bi bi-caret-up-fill set-order <?=(!empty($_css_order_by) && $_css_order == 'asc') ? 'order-destaque' : ''?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$td->order->title?> (do menor para o maior)"></i>
                                                 </a>
                                                 <?php }?>
                                             </div>
@@ -993,7 +993,7 @@ class Init
 
                                                                 $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/habilidades/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">';
                                                                 if(isset($item['url_icon'])){
-                                                                    $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" title="' . $item['title'] . '" src="' . $item['url_icon'] . '">';
+                                                                    $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" data-bs-title="' . $item['title'] . '" src="' . $item['url_icon'] . '">';
                                                                 }
                                                                 $str_itens .= $item['title'] . '</a>, ';
                                                             }
@@ -1014,19 +1014,19 @@ class Init
                                                         }elseif($td->campo[0] == 'compatibility_list' || $td->campo[1] == 'compatibility_list'){
                                                             foreach($lista['compatibility_list'] as $characters){
                                                                 if(!empty($slot)){
-                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $characters['name'] . '"></a>';
+                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $characters['name'] . '"></a>';
                                                                 }
                                                             }
                                                         }elseif($td->campo[0] == 'starters_list' || $td->campo[1] == 'starters_list'){
                                                             foreach($lista['starters_list'] as $characters){
                                                                 if(!empty($slot)){
-                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $characters['name'] . '"></a>';
+                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $characters['name'] . '"></a>';
                                                                 }
                                                             }
                                                         }elseif($td->campo[0] == 'sphere_grid' || $td->campo[1] == 'sphere_grid'){
                                                             foreach($lista['sphere_grid'] as $characters){
                                                                 if(!empty($slot)){
-                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $characters['name'] . '"></a>';
+                                                                    echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $characters['name'] . '"></a>';
                                                                 }
                                                             }
                                                         }else{
@@ -1099,7 +1099,7 @@ class Init
 
                                                             $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/magias/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">';
                                                             if(isset($item['url_icon'])){
-                                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" src="' . $item['url_icon'] . '">';
+                                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" data-bs-title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" src="' . $item['url_icon'] . '">';
                                                             }
                                                             $str_itens .= $item['title'] . '</a>, ';
 
@@ -1115,7 +1115,7 @@ class Init
 
                                                             $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/habilidades/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">';
                                                             if(isset($item['url_icon'])){
-                                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" title="' . $item['title'] . '" src="' . $item['url_icon'] . '">';
+                                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" data-bs-title="' . $item['title'] . '" src="' . $item['url_icon'] . '">';
                                                             }
                                                             $str_itens .= $item['title'] . '</a>, ';
 
@@ -1142,7 +1142,7 @@ class Init
                                                         }
                                                     }elseif($td->campo == 'compatibility_list'){
                                                         foreach($lista['compatibility_list'] as $characters){
-                                                            echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $characters['name'] . '"></a>';
+                                                            echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $characters['name'] . '"></a>';
                                                         }
                                                     }elseif($td->campo == 'url_image' && !empty($lista['url_image'])){
                                                         $imgTable = '';
@@ -1162,7 +1162,7 @@ class Init
                                                             echo '<span class="empty-val">' . $td->empty . '</span>';
                                                         }else{
                                                             foreach($lista['starters_list'] as $characters){
-                                                                echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $characters['name'] . '"></a>';
+                                                                echo '<a href="' . $characters['url_char'] . '"><img src="' . $characters['url_avatar'] . '" class="char-lista" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $characters['name'] . '"></a>';
                                                             }
                                                         }
                                                     }else{

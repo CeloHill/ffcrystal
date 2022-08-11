@@ -11,58 +11,58 @@
                         <?php if(isset($game['percent'])) {?>
                             <div class="guide-development-icons">
                                 <?php if(isset($game['guide']['characters']) && $game['guide']['characters'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Personagens">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Personagens">
                                     <span class="game-icon game-icon-character"></span><?=$game['guide']['characters']?>
                                 </span>
                                 <?php } if(isset($game['guide']['enemies']) && $game['guide']['enemies'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Inimigos">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Inimigos">
                                     <span class="game-icon game-icon-gargoyle"></span><?=$game['guide']['enemies']?>
                                 </span>
                                 <?php } if(isset($game['guide']['armors']) && $game['guide']['armors'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Equipamentos">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Equipamentos">
                                     <span class="game-icon game-icon-chest-armor"></span><?=$game['guide']['armors']?>
                                 </span>
                                 <?php } if(isset($game['guide']['skills']) && $game['guide']['skills'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Habilidades">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Habilidades">
                                     <span class="game-icon game-icon-skills"></span><?=$game['guide']['skills']?>
                                 </span>
                                 <?php } if(isset($game['guide']['weapons']) && $game['guide']['weapons'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Armas">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Armas">
                                     <span class="game-icon game-icon-sword-wound"></span><?=$game['guide']['weapons']?>
                                 </span>
                                 <?php } if(isset($game['guide']['accessories']) && $game['guide']['accessories'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Acessórios">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Acessórios">
                                     <span class="game-icon game-icon-ring"></span><?=$game['guide']['accessories']?>
                                 </span>
                                 <?php } if(isset($game['guide']['magics']) && $game['guide']['magics'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Magias">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Magias">
                                     <span class="game-icon game-icon-magic-palm"></span><?=$game['guide']['magics']?>
                                 </span>
                                 <?php } if(isset($game['guide']['summons']) && $game['guide']['summons'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Summons">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Summons">
                                     <span class="game-icon game-icon-black-hole-bolas"></span><?=$game['guide']['summons']?>
                                 </span>
                                 <?php } if(isset($game['guide']['items']) && $game['guide']['items'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Ítens">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Ítens">
                                     <span class="game-icon game-icon-drink-me"></span><?=$game['guide']['items']?>
                                 </span>
                                 <?php } if(isset($game['guide']['locations']) && $game['guide']['locations'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Locais">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Locais">
                                     <span class="game-icon game-icon-position-marker"></span><?=$game['guide']['locations']?>
                                 </span>
                                 <?php } if(isset($game['guide']['jobs']) && $game['guide']['jobs'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Jobs">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Jobs">
                                     <span class="game-icon game-icon-pointy-hat"></span><?=$game['guide']['jobs']?>
                                 </span>
                                 <?php } if(isset($game['guide']['pages']) && $game['guide']['pages'] > 0){?>
-                                <span data-bs-toggle="tooltip" data-bs-placement="top" title="Páginas de Guia">
+                                <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Páginas de Guia">
                                     <span class="game-icon game-icon-book-cover"></span><?=$game['guide']['pages']?>
                                 </span>
                                 <?php } ?>
                             </div>
                             <div class="guide-progress-holder">
                                 <!-- <div>Progresso do guia</div> -->
-                                <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" title="Progresso do guia em <?=$game['percent']?>%">
+                                <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em <?=$game['percent']?>%">
                                     <div class="barra-in" style="width: <?=$game['percent']?>%;"></div>
                                 </div>
                             </div>
@@ -112,7 +112,7 @@
                                         <?php foreach($miniaturas as $miniatura){?>
                                             <span class="bloco-menu-personagem">
                                                 <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                                    <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                                    <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                                 </a>
                                             </span>
                                         <?php }?>
@@ -146,7 +146,7 @@
                                         <?php foreach($inimigos['list'] as $miniatura){?>
                                             <span class="bloco-menu-personagem inimigo">
                                                 <a href="<?=$miniatura['link']?>" title="<?=$miniatura['name']?>">
-                                                    <img src="<?=$miniatura['url_image']?>" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                                    <img src="<?=$miniatura['url_image']?>" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                                 </a>
                                             </span>
                                         <?php }?>
@@ -259,22 +259,22 @@
                         <div class="col-md">
                             <div class="star-block">
                                 <div class="star-block-flex">
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="1" data-rate="1"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="2" data-rate="2"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="3" data-rate="3"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="4" data-rate="4"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="5" data-rate="5"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="6" data-rate="6"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="7" data-rate="7"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="8" data-rate="8"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="9" data-rate="9"></i>
-                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" title="10" data-rate="10"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="1" data-rate="1"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="2" data-rate="2"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="3" data-rate="3"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="4" data-rate="4"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="5" data-rate="5"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="6" data-rate="6"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="7" data-rate="7"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="8" data-rate="8"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="9" data-rate="9"></i>
+                                    <i class="bi bi-star" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="10" data-rate="10"></i>
                                     <span class="userGradeFromRate"><span id="userGradeFromRate">0</span></span>
                                 </div>
                                 <div class="users-who-rated">
                                     <?php foreach($usersWhoRated as $user_r){?>
                                     <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
+                                        <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
                                     </a>
                                     <?php }?>
                                 </div>
@@ -326,16 +326,16 @@
                                             <img alt="<?=$game['title']?>" src="<?=$game['iconUrl']?>">
                                             <?php }?>
                                         </figure>
-                                        <div class="user-list <?=($game['lists']['favoritos'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['favoritos'] == 0) ? 'Nenhum usuário adicionou este game na lista de favoritos ainda.':$game['lists']['favoritos'] . ' usuários tem este game como favorito.'?>">
+                                        <div class="user-list <?=($game['lists']['favoritos'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<?=($game['lists']['favoritos'] == 0) ? 'Nenhum usuário adicionou este game na lista de favoritos ainda.':$game['lists']['favoritos'] . ' usuários tem este game como favorito.'?>">
                                             <i class="bi bi-heart-fill"></i>
                                         </div>
-                                        <div class="user-list <?=($game['lists']['desejo'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['desejo'] == 0) ? 'Nenhum usuário adicionou este game na lista de desejos ainda.':$game['lists']['desejo'] . ' usuários desejam ter esse game.'?>">
+                                        <div class="user-list <?=($game['lists']['desejo'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<?=($game['lists']['desejo'] == 0) ? 'Nenhum usuário adicionou este game na lista de desejos ainda.':$game['lists']['desejo'] . ' usuários desejam ter esse game.'?>">
                                             <i class="bi bi-gift-fill"></i>
                                         </div>
-                                        <div class="user-list <?=($game['lists']['finalizei'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['finalizei'] == 0) ? 'Nenhum usuário adicionou este game na lista de finalizados ainda.':$game['lists']['finalizei'] . ' usuários finalizaram este game.'?>">
+                                        <div class="user-list <?=($game['lists']['finalizei'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<?=($game['lists']['finalizei'] == 0) ? 'Nenhum usuário adicionou este game na lista de finalizados ainda.':$game['lists']['finalizei'] . ' usuários finalizaram este game.'?>">
                                             <i class="bi bi-flag-fill"></i>
                                         </div>
-                                        <div class="user-list <?=($game['lists']['tenho'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=($game['lists']['tenho'] == 0) ? 'Nenhum usuário adicionou este game na coleção ainda.':$game['lists']['tenho'] . ' usuários possuem este na game na coleção.'?>">
+                                        <div class="user-list <?=($game['lists']['tenho'] == 0) ? 'no-users':''?>" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<?=($game['lists']['tenho'] == 0) ? 'Nenhum usuário adicionou este game na coleção ainda.':$game['lists']['tenho'] . ' usuários possuem este na game na coleção.'?>">
                                             <i class="bi bi-collection-fill"></i>
                                         </div>
                                     </div>                                    
@@ -347,25 +347,25 @@
                                     </div>
                                     <div class="stores">
                                         <?php if(!empty($game['psn'])){?>
-                                        <a target="_blank" href="<?=$game['psn']?>"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na PSN"></i></a>
+                                        <a target="_blank" href="<?=$game['psn']?>"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível na PSN"></i></a>
                                         <?php } if(!empty($game['xbox_live'])){?>
-                                        <a target="_blank" href="<?=$game['xbox_live']?>"><i class="bi bi-xbox" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Xbox Live"></i></a>
+                                        <a target="_blank" href="<?=$game['xbox_live']?>"><i class="bi bi-xbox" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível na Xbox Live"></i></a>
                                         <?php } if(!empty($game['nintendo'])){?>
-                                        <a target="_blank" href="<?=$game['nintendo']?>"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Nintendo Store"></i></a>
+                                        <a target="_blank" href="<?=$game['nintendo']?>"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível na Nintendo Store"></i></a>
                                         <?php } if(!empty($game['steam'])){?>
-                                        <a target="_blank" href="<?=$game['steam']?>"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Steam"></i></a>
+                                        <a target="_blank" href="<?=$game['steam']?>"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível na Steam"></i></a>
                                         <?php } if(!empty($game['epic'])){?>
-                                        <a target="_blank" href="<?=$game['epic']?>"><i class="bi bi-shop-window" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível na Epic Store"></i></a>
+                                        <a target="_blank" href="<?=$game['epic']?>"><i class="bi bi-shop-window" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível na Epic Store"></i></a>
                                         <?php } if(!empty($game['android'])){?>
-                                        <a target="_blank" href="<?=$game['android']?>"><i class="bi bi-google-play" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Google Play"></i></a>
+                                        <a target="_blank" href="<?=$game['android']?>"><i class="bi bi-google-play" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível no Google Play"></i></a>
                                         <?php } if(!empty($game['apple_iphone'])){?>
                                         <a target="_blank" href="<?=$game['apple_iphone']?>">
-                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPhone"></i> 
+                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível no Apple Store para iPhone"></i> 
                                             <span class="tag-name">iPhone</span>
                                         </a>
                                         <?php } if(!empty($game['apple_ipad'])){?>
                                         <a target="_blank" href="<?=$game['apple_ipad']?>">
-                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" title="Disponível no Apple Store para iPad"></i> 
+                                            <i class="bi bi-apple" style="margin-right:0" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Disponível no Apple Store para iPad"></i> 
                                             <span class="tag-name">iPad</span>
                                         </a>
                                         <?php }?>
@@ -380,20 +380,20 @@
                                         <?php foreach($price as $k => $prc){?>
                                         <div class="linha">
                                             <?php if($k == 'steam'){$link = $game['steam'];?>
-                                                <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i> Steam</div>
+                                                <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Steam"></i> Steam</div>
                                             <?php }elseif($k == 'psn'){$link = $game['psn'];?>
-                                                <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i> PSN</div>
+                                                <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="PlayStation Network"></i> PSN</div>
                                             <?php }elseif($k == 'iphone'){$link = $game['apple_iphone'];?>
-                                                <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="App Store para iPhone & iPad"></i> App Store</div>
+                                                <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="App Store para iPhone & iPad"></i> App Store</div>
                                             <?php }elseif($k == 'nintendo'){$link = $game['nintendo'];?>
-                                                <div class="store"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" title="Nintendo eShop"></i> Nintendo eShop</div>
+                                                <div class="store"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Nintendo eShop"></i> Nintendo eShop</div>
                                             <?php } if($prc['initial'] == $prc['final']){?>
                                             <div class="price"><?=$prc['final_formatted']?><a target="_blank" href="<?=$link?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a></div>
                                             <?php }else{?>
                                             <div class="price">
                                                 <span class="initial"><?=$prc['initial_formatted']?></span>
                                                 <span class="promo"><?=$prc['final_formatted']?></span>
-                                                <?php if($prc['discount_percent'] != 0) {?><span class="discount" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$game['title']?> está com desconto de <?=$prc['discount_percent']?>%.">-<?=$prc['discount_percent']?>%</span><?php }?>
+                                                <?php if($prc['discount_percent'] != 0) {?><span class="discount" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$game['title']?> está com desconto de <?=$prc['discount_percent']?>%.">-<?=$prc['discount_percent']?>%</span><?php }?>
                                                 <a target="_blank" href="<?=$link?>" class="open-link"><i class="bi bi-box-arrow-up-right"></i></a>
                                             </div>
                                             <?php }?>

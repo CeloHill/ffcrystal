@@ -38,7 +38,7 @@
                                         <?php foreach($miniaturas as $miniatura){?>
                                             <span class="bloco-menu-personagem">
                                                 <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                                    <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                                    <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                                 </a>
                                             </span>
                                         <?php }?>
@@ -72,7 +72,7 @@
                                         <?php foreach($inimigos['list'] as $miniatura){?>
                                             <span class="bloco-menu-personagem inimigo">
                                                 <a href="<?=$miniatura['link']?>" title="<?=$miniatura['name']?>">
-                                                    <img src="<?=$miniatura['url_image']?>" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                                    <img src="<?=$miniatura['url_image']?>" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                                 </a>
                                             </span>
                                         <?php }?>
@@ -271,7 +271,7 @@
                                     <div class="info">
                                         <?php foreach($releaseDates as $key => $date){?>
                                             <div class="subline">
-                                                <span class="region" data-bs-toggle="tooltip" data-bs-placement="left" title="<?=$date['region']?>"><?=$date['abreviation']?></span>
+                                                <span class="region" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="<?=$date['region']?>"><?=$date['abreviation']?></span>
                                                 <span class="date-info">
                                                     <?=$date['release_date']?>
                                                     <div class="information">

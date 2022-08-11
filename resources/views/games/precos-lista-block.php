@@ -7,7 +7,7 @@
                      (isset($item['price']['psn']) && $item['price']['psn']['discount_percent'] > 0) || 
                      (isset($item['price']['iphone']) && $item['price']['iphone']['discount_percent'] > 0) || 
                      (isset($item['price']['nintendo']) && $item['price']['nintendo']['discount_percent'] > 0)){?>
-                <span class="discount-alert" data-bs-toggle="tooltip" data-bs-placement="top" title="Game com desconto"><i class="bi bi-exclamation-octagon-fill"></i></span>
+                <span class="discount-alert" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Game com desconto"><i class="bi bi-exclamation-octagon-fill"></i></span>
                 <?php }?>
         </figure>
         <div class="title">

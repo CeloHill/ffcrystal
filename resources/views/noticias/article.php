@@ -29,12 +29,12 @@
                                 <div class="por">Por </div>
                                 <a class="bloco-usuario" href="<?=$this->getSite('url') . 'membros/' . $artigo['username'].'/'?>" itemprop="author" itemscope itemtype="https://schema.org/Person">
                                     <figure class="usuario-avatar">
-                                        <img src="<?=(!empty($artigo['avatar']) ? $artigo['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$artigo['username']?>" title="<?=$artigo['username']?>">
+                                        <img src="<?=(!empty($artigo['avatar']) ? $artigo['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$artigo['username']?>" data-bs-title="<?=$artigo['username']?>">
                                     </figure>
                                     <div class="block-user-info">
                                         <span itemprop="name" class="name">
                                             <span class="f-name"><?=$artigo['name']?></span>
-                                            <?php if($artigo['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado"></i><?php }?>
+                                            <?php if($artigo['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" data-bs-title="Usuário verificado"></i><?php }?>
                                         </span>
                                         <div class="username">@<?=$artigo['username']?></div>
                                     </div>
@@ -65,22 +65,22 @@
                                 <span class="reacoes">
                                     <div class="block-inside">
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/thumbs-up.png'?>" data-reaction="1" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Curtir" alt="Curtir">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/thumbs-up.png'?>" data-reaction="1" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Curtir" alt="Curtir">
                                         </span>
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/red-heart.png'?>" data-reaction="2" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Amei" alt="Amei">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/red-heart.png'?>" data-reaction="2" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Amei" alt="Amei">
                                         </span>
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/astonished-face.png'?>" data-reaction="3" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Espantado" alt="Espantado">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/astonished-face.png'?>" data-reaction="3" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Espantado" alt="Espantado">
                                         </span>
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/crying-face.png'?>" data-reaction="4" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Triste" alt="Triste">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/crying-face.png'?>" data-reaction="4" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Triste" alt="Triste">
                                         </span>
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/face-with-monocle.png'?>" data-reaction="5" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Pensativo" alt="Pensativo">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/face-with-monocle.png'?>" data-reaction="5" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Pensativo" alt="Pensativo">
                                         </span>
                                         <span class="opt">
-                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/pouting-face.png'?>" data-reaction="6" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" title="Irritado" alt="Irritado">
+                                            <img src="<?=$this->getSite('url') . 'resources/images/reactions/pouting-face.png'?>" data-reaction="6" data-id="<?=$artigo['id']?>" data-area="news" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Irritado" alt="Irritado">
                                         </span>
                                         <span class="opt remove" data-reaction="remove" data-id="<?=$artigo['id']?>" data-area="news">
                                             <i class="bi bi-x"></i>
@@ -100,27 +100,27 @@
                                     <span class="reacoes-counter">
                                         <div class="block-inside">
                                             <span class="opt" data-votes="<?=$reactions_list['reaction1']?>" data-vote-reaction="1">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/thumbs-up.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Curtir" alt="Curtir">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/thumbs-up.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Curtir" alt="Curtir">
                                                 <span class="counter"><?=$reactions_list['reaction1']?></span>
                                             </span>
                                             <span class="opt" data-votes="<?=$reactions_list['reaction2']?>" data-vote-reaction="2">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/red-heart.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Amei" alt="Amei">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/red-heart.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Amei" alt="Amei">
                                                 <span class="counter"><?=$reactions_list['reaction2']?></span>
                                             </span>
                                             <span class="opt" data-votes="<?=$reactions_list['reaction3']?>" data-vote-reaction="3">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/astonished-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Espantado" alt="Espantado">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/astonished-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Espantado" alt="Espantado">
                                                 <span class="counter"><?=$reactions_list['reaction3']?></span>
                                             </span>
                                             <span class="opt" data-votes="<?=$reactions_list['reaction4']?>" data-vote-reaction="4">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/crying-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Triste" alt="Triste">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/crying-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Triste" alt="Triste">
                                                 <span class="counter"><?=$reactions_list['reaction4']?></span>
                                             </span>
                                             <span class="opt" data-votes="<?=$reactions_list['reaction5']?>" data-vote-reaction="5">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/face-with-monocle.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Pensativo" alt="Pensativo">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/face-with-monocle.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Pensativo" alt="Pensativo">
                                                 <span class="counter"><?=$reactions_list['reaction5']?></span>
                                             </span>
                                             <span class="opt" data-votes="<?=$reactions_list['reaction6']?>" data-vote-reaction="6">
-                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/pouting-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" title="Irritado" alt="Irritado">
+                                                <img src="<?=$this->getSite('url') . 'resources/images/reactions/pouting-face.png'?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Irritado" alt="Irritado">
                                                 <span class="counter"><?=$reactions_list['reaction6']?></span>
                                             </span>
                                         </div>

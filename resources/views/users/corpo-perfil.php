@@ -8,11 +8,11 @@
                             <img src="<?=(!empty($usuario['avatar']) ? $usuario['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" alt="<?=$usuario['username']?>">
                         </figure>
                         <?php if(isset($jogando['id'])){?>
-                        <span class="gamer-playing" data-bs-toggle="tooltip" data-bs-placement="top" title="Jogando <?=$jogando['title']?>"><i class="bi bi-controller"></i></span>
+                        <span class="gamer-playing" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Jogando <?=$jogando['title']?>"><i class="bi bi-controller"></i></span>
                         <?php }?>
                     </div>
                     <div class="usuario-info">
-                        <h1><?=(!empty($usuario['name']) ? $usuario['name'] : '<span class="no-name">Usuário sem nome</span>')?><?php if($usuario['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified"  data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado"></i><?php }?></h1>
+                        <h1><?=(!empty($usuario['name']) ? $usuario['name'] : '<span class="no-name">Usuário sem nome</span>')?><?php if($usuario['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified"  data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" data-bs-title="Usuário verificado"></i><?php }?></h1>
                         <div class="nome-completo">@<?=$usuario['username']?></div>
                         <!-- <div class="linha-info">Data de Nascimento: <i>Data de Nascimento não definida</i></div> -->
                         <!-- <div class="linha-info">Sexo: Masculino</div> -->
@@ -35,7 +35,7 @@
                         <span class="opt-menu-mobile"><i class="bi bi-list"></i>Menu Game</span>
                         <ul class="-primary box-shadow">
                             <?php if(!isset($_SESSION['users_id'])){?>
-                            <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" title="Faça Login para se Conectar">
+                            <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Faça Login para se Conectar">
                                 <span class="selecionado">
                                     <span class="bloco"> 
                                         <i class="bi bi-tropical-storm"></i>
@@ -44,7 +44,7 @@
                                 </span>
                             </li>
                             <?php }else{?>
-                            <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" title="Sistema de conexão ainda em desenvolvimento">
+                            <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sistema de conexão ainda em desenvolvimento">
                                 <span class="selecionado">
                                     <span class="bloco"> 
                                         <i class="bi bi-tropical-storm"></i>

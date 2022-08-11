@@ -117,7 +117,7 @@
 
                                             $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game['url'] . '/magias/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">';
                                             if(isset($item['url_icon'])){
-                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" alt="'. $item['title'] . '" src="' . $item['url_icon'] . '">';
+                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" data-bs-title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" alt="'. $item['title'] . '" src="' . $item['url_icon'] . '">';
                                             }
                                             $str_itens .= $item['title'] . '</a>, ';
 
@@ -185,7 +185,7 @@
                                 <?php foreach($profile['compatibility_list'] as $miniatura){?>
                                     <span class="bloco-menu-personagem">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                         </a>
                                     </span>
                                 <?php }?>                        
@@ -203,7 +203,7 @@
                                 <?php foreach($profile['starters_list'] as $miniatura){?>
                                     <span class="bloco-menu-personagem">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
+                                            <img src="<?=$miniatura['url_avatar']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="<?=$miniatura['name']?>" alt="<?=$miniatura['name']?>">
                                         </a>
                                     </span>
                                 <?php }?>                        

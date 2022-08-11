@@ -25,10 +25,10 @@
                               <div class="title">
                                 GAME
                               </div>
-                              <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam"></i></div>
-                              <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation Network"></i></div>
-                              <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" title="App Store para iPhone & iPad"></i></div>
-                              <div class="store"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" title="Nintendo eShop"></i></div>
+                              <div class="store"><i class="bi bi-steam" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Steam"></i></div>
+                              <div class="store"><i class="bi bi-playstation" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="PlayStation Network"></i></div>
+                              <div class="store"><i class="bi bi-apple" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="App Store para iPhone & iPad"></i></div>
+                              <div class="store"><i class="bi bi-nintendo-switch" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Nintendo eShop"></i></div>
                           </div>
                           <?=$corpoListaBlock['html']?>
                         </div>

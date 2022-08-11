@@ -74,7 +74,7 @@ class GamesMagicsController extends GamesProfileController
             $lista['list'][$key]['link']               = $this->getSite('url') . 'games/' . $maq . '/magias/' . $this->url_slug($item['title']) . '/' . $item['id'];
             $_skills                                   = $magicsList->getMagicSkillsByMagic($item['id']);
             foreach($_skills as $keys => $skill){
-                $lista['list'][$key]['skills_list'][$keys]['skill_name'][] = ($skill['name'] != '[]') ? ['title' => '<i class="bi bi-sticky-fill habilidade-magia-descricao-icone" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" title="<b class=\'titulo\'>' . $skill['name'] . ': </b>' . $skill['effect'] . '"></i>' . $skill['name']] : ['title' => '---'];
+                $lista['list'][$key]['skills_list'][$keys]['skill_name'][] = ($skill['name'] != '[]') ? ['title' => '<i class="bi bi-sticky-fill habilidade-magia-descricao-icone" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-html="true" data-bs-title="<b class=\'titulo\'>' . $skill['name'] . ': </b>' . $skill['effect'] . '"></i>' . $skill['name']] : ['title' => '---'];
                 $lista['list'][$key]['skills_list'][$keys]['skill_ap'][]   = ['title' =>'<img class="ap_icon" src="' . $skill['ap_icon'] . '">' . $skill['ap']];
                 $lista['list'][$key]['skills_list'][$keys]['skill_mp'][]   = ['title' => $skill['mp'] . ' MP'];
             }

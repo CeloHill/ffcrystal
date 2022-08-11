@@ -26,10 +26,10 @@
                                 <div class="capa-game-user">
                                     <div class="degrade">
                                         <div class="icones">
-                                            <i class="bi bi-gift-fill <?php if(in_array(1, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" title="Desejo comprar" data-bs-placement="top"></i>
-                                            <i class="bi bi-collection-fill <?php if(in_array(2, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" title="Na minha coleção" data-bs-placement="top"></i>
-                                            <i class="bi bi-heart-fill <?php if(in_array(3, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" title="Um dos meus favoritos" data-bs-placement="top"></i>
-                                            <i class="bi bi-flag-fill <?php if(in_array(4, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" title="um dos games que zerei" data-bs-placement="top"></i>
+                                            <i class="bi bi-gift-fill <?php if(in_array(1, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" data-bs-title="Desejo comprar" data-bs-placement="top"></i>
+                                            <i class="bi bi-collection-fill <?php if(in_array(2, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" data-bs-title="Na minha coleção" data-bs-placement="top"></i>
+                                            <i class="bi bi-heart-fill <?php if(in_array(3, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" data-bs-title="Um dos meus favoritos" data-bs-placement="top"></i>
+                                            <i class="bi bi-flag-fill <?php if(in_array(4, $game['listas'])){echo 'selecionado';} ?>" data-bs-toggle="tooltip" data-bs-title="um dos games que zerei" data-bs-placement="top"></i>
                                         </div>
                                     </div>
                                     <?php if(empty($game['capa'])){?>
@@ -110,25 +110,25 @@
                                 <div class="row">
                                     <?php if(isset($usuario['social']['playstation']) && !empty($usuario['social']['playstation'])){?>
                                         <div class="col-md-6 col-12">
-                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" title="PlayStation ID de <?=$usuario['username']?>"><i class="bi bi-playstation"></i></span>
+                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="PlayStation ID de <?=$usuario['username']?>"><i class="bi bi-playstation"></i></span>
                                             <span class="texto-plat"><?=$usuario['social']['playstation']?></span>
                                         </div>
                                     <?php }?>
                                     <?php if(isset($usuario['social']['xbox']) && !empty($usuario['social']['xbox'])){?>
                                         <div class="col-md-6 col-12">
-                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" title="Xbox ID de <?=$usuario['username']?>"><i class="bi bi-xbox"></i></span>
+                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Xbox ID de <?=$usuario['username']?>"><i class="bi bi-xbox"></i></span>
                                             <span class="texto-plat"><?=$usuario['social']['xbox']?></span>
                                         </div>
                                     <?php }?>
                                     <?php if(isset($usuario['social']['nintendo']) && !empty($usuario['social']['nintendo'])){?>
                                         <div class="col-md-6 col-12">
-                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" title="Nintendo Friend Code de <?=$usuario['username']?>"><i class="bi bi-nintendo-switch"></i></span>
+                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Nintendo Friend Code de <?=$usuario['username']?>"><i class="bi bi-nintendo-switch"></i></span>
                                             <span class="texto-plat"><?=$usuario['social']['nintendo']?></span>
                                         </div>
                                     <?php }?>
                                     <?php if(isset($usuario['social']['steam']) && !empty($usuario['social']['steam'])){?>
                                         <div class="col-md-6 col-12">
-                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" title="Steam ID de <?=$usuario['username']?>"><i class="bi bi-steam"></i></span>
+                                            <span class="icone" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Steam ID de <?=$usuario['username']?>"><i class="bi bi-steam"></i></span>
                                             <span class="texto-plat"><?=$usuario['social']['steam']?></span>
                                         </div>
                                     <?php }?>
@@ -155,12 +155,12 @@
                         <div class="col-md-12">
                             <div class="bloco-lat-conteudo social-net">
                                 <div class="block-of-nets">
-                                    <?php if(isset($usuario['social']['facebook']) && !empty($usuario['social']['facebook'])){?><a href="<?=$usuario['social']['facebook']?>" class="facebook" data-bs-toggle="tooltip" data-bs-placement="top" title="Facebook de <?=$usuario['username']?>"><i class="bi bi-facebook"></i></a><?php }?>
-                                    <?php if(isset($usuario['social']['twitter']) && !empty($usuario['social']['twitter'])){?><a href="<?=$usuario['social']['twitter']?>" class="twitter" data-bs-toggle="tooltip" data-bs-placement="top" title="Twitter de <?=$usuario['username']?>"><i class="bi bi-twitter"></i></a><?php }?>
-                                    <?php if(isset($usuario['social']['instagram']) && !empty($usuario['social']['instagram'])){?><a href="<?=$usuario['social']['instagram']?>" class="instagram" data-bs-toggle="tooltip" data-bs-placement="top" title="Instagram de <?=$usuario['username']?>"><i class="bi bi-instagram"></i></a><?php }?>
-                                    <?php if(isset($usuario['social']['youtube']) && !empty($usuario['social']['youtube'])){?><a href="<?=$usuario['social']['youtube']?>" class="youtube" data-bs-toggle="tooltip" data-bs-placement="top" title="Youtube de <?=$usuario['username']?>"><i class="bi bi-youtube"></i></a><?php }?>
-                                    <?php if(isset($usuario['social']['twitch']) && !empty($usuario['social']['twitch'])){?><a href="<?=$usuario['social']['twitch']?>" class="twitch" data-bs-toggle="tooltip" data-bs-placement="top" title="Twitch de <?=$usuario['username']?>"><i class="bi bi-twitch"></i></a><?php }?>
-                                    <?php if(isset($usuario['social']['site']) && !empty($usuario['social']['site'])){?><a href="<?=$usuario['social']['site']?>" class="site" data-bs-toggle="tooltip" data-bs-placement="top" title="Site/Blog de <?=$usuario['username']?>"><i class="bi bi-link-45deg"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['facebook']) && !empty($usuario['social']['facebook'])){?><a href="<?=$usuario['social']['facebook']?>" class="facebook" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Facebook de <?=$usuario['username']?>"><i class="bi bi-facebook"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['twitter']) && !empty($usuario['social']['twitter'])){?><a href="<?=$usuario['social']['twitter']?>" class="twitter" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Twitter de <?=$usuario['username']?>"><i class="bi bi-twitter"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['instagram']) && !empty($usuario['social']['instagram'])){?><a href="<?=$usuario['social']['instagram']?>" class="instagram" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Instagram de <?=$usuario['username']?>"><i class="bi bi-instagram"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['youtube']) && !empty($usuario['social']['youtube'])){?><a href="<?=$usuario['social']['youtube']?>" class="youtube" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Youtube de <?=$usuario['username']?>"><i class="bi bi-youtube"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['twitch']) && !empty($usuario['social']['twitch'])){?><a href="<?=$usuario['social']['twitch']?>" class="twitch" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Twitch de <?=$usuario['username']?>"><i class="bi bi-twitch"></i></a><?php }?>
+                                    <?php if(isset($usuario['social']['site']) && !empty($usuario['social']['site'])){?><a href="<?=$usuario['social']['site']?>" class="site" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Site/Blog de <?=$usuario['username']?>"><i class="bi bi-link-45deg"></i></a><?php }?>
                                 </div>
                             </div>
                         </div>

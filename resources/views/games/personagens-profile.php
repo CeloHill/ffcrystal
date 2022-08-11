@@ -80,7 +80,7 @@
                         <?php if(!empty($portraits)){?>
                             <span class="portraits">
                                 <?php foreach($portraits as $port){
-                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $port['description'] . '" alt="' . $port['description'] . '">';
+                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $port['description'] . '" alt="' . $port['description'] . '">';
                                 }?>
                             </span>
                         <?php }?>
@@ -88,7 +88,7 @@
                         <?php if(!empty($sprites)){?>
                             <span class="portraits">
                                 <?php foreach($sprites as $port){
-                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $port['description'] . '" alt="' . $port['description'] . '">';
+                                    echo '<img src="' . $port['port'] . '" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="' . $port['description'] . '" alt="' . $port['description'] . '">';
                                 }?>
                             </span>
                         <?php }?>
@@ -104,13 +104,13 @@
                         <div class="altura-comparar">
                             <div class="char char-principal" style="height:<?=$personagem['height']*2?>px">
                                 <span class="metros"><?=($personagem['height'] / 100)?>m</span>
-                                <img class="silhouette" src="<?=$this->getSite('url')?>resources/images/sample-si-principal.png" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$personagem['name']?>" title="<?=$personagem['name']?>">
+                                <img class="silhouette" src="<?=$this->getSite('url')?>resources/images/sample-si-principal.png" data-bs-toggle="tooltip" data-bs-placement="top" alt="<?=$personagem['name']?>" data-bs-title="<?=$personagem['name']?>">
                                 <img class="avatar-char" alt="<?=$personagem['name']?>" src="<?=(isset($personagem['img_mini_url'])) ? $personagem['img_mini_url'] : '' ?>" width="84">
                             </div>
                             <div class="lista-chars glider" id="lista-chars">
                                 <?php foreach($miniaturas as $miniatura){ if($personagem['id'] !== $miniatura['id'] && $miniatura['height'] > 0){?>
                                     <div class="glider-el">
-                                        <div class="char" style="height:<?=$miniatura['height']*2?>px"  width="84" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$miniatura['name']?>">
+                                        <div class="char" style="height:<?=$miniatura['height']*2?>px"  width="84" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$miniatura['name']?>">
                                             <span class="metros"><?=($miniatura['height'] / 100)?>m</span>
                                             <img class="silhouette" alt="<?=$personagem['name']?>" src="<?=$this->getSite('url')?>resources/images/sample-si.png">
                                             <img class="avatar-char" alt="<?=$personagem['name']?>" src="<?=$miniatura['img_principal']?>">
@@ -160,11 +160,11 @@
                             <div class="col compatibilidade-personagem">
                                 <div class="avatar">
                                     <a href="<?=$summon['url']?>" title="<?=$summon['name']?>">
-                                        <img alt="<?=$summon['name']?>" data-bs-toggle="tooltip" data-bs-placement="top" title="<?=$summon['name']?>" src="<?=$summon['img_mini_full_url']?>">
+                                        <img alt="<?=$summon['name']?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$summon['name']?>" src="<?=$summon['img_mini_full_url']?>">
                                     </a>
                                 </div>
                                 <div class="bloco-barra-compatibilidade">
-                                    <span data-bs-toggle="tooltip" data-bs-placement="top" title="<b class='titulo'>Compatibilidade: </b><?=$summon['compatibility']?>/1000" data-bs-html="true" class="barra-compabilidade">
+                                    <span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<b class='titulo'>Compatibilidade: </b><?=$summon['compatibility']?>/1000" data-bs-html="true" class="barra-compabilidade">
                                         <span style="width: <?=($summon['compatibility']/10)?>%"></span>
                                     </span>
                                 </div>
@@ -236,7 +236,7 @@
                                 <?php foreach($miniaturas as $miniatura){?>
                                     <span class="bloco-menu-personagem <?php if($personagem['id'] == $miniatura['id']){echo 'selecionado';} ?>">
                                         <a href="<?=$miniatura['url_char']?>" title="<?=$miniatura['name']?>">
-                                            <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-min-game1="<?=$miniatura['gId']?>" data-min-game="<?=$miniatura['games_id']?>" alt="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>" title="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>">
+                                            <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-min-game1="<?=$miniatura['gId']?>" data-min-game="<?=$miniatura['games_id']?>" alt="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>" data-bs-title="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>">
                                         </a>
                                     </span>
                                 <?php }?>

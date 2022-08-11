@@ -199,7 +199,7 @@
 
                                             $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game['url'] . '/magias/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">';
                                             if(isset($item['url_icon'])){
-                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" src="' . $item['url_icon'] . '">';
+                                                $str_itens .= '<img class="icone-skill" data-bs-toggle="tooltip" data-bs-placement="top"  data-bs-html="true" data-bs-title="<b class=titulo >' . $item['category'] . ':</b> ' . $item['title'] . '" src="' . $item['url_icon'] . '">';
                                             }
                                             $str_itens .= $item['title'] . '</a>, ';
 
