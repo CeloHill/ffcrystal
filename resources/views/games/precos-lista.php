@@ -66,7 +66,7 @@
 <script>
   function forcePriceLoader(){
     cj('.bt-force-price-load').html('<div class="loader"></div>');
-    const info = fetch('<?=$this->getSite('url_api')?>/api/updatePricing/', {
+    const info = fetch('<?=$this->getSite('url_api')?>/api/updatePricing', {
         method:'GET'
     })
     .then((response) => response.json())
