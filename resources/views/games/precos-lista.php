@@ -85,28 +85,6 @@
       cj('.bt-force-price-load').on('click', function(){
         forcePriceLoader();
       });
-        contextSearch(site_url() + 'crystal/context/analises/', function(_json, query){
-            if(_json.total > 0){
-                cj('.game-lista').html(_json.html);
-            }else{
-                cj('.game-lista').html('<div class="alerta">Nenhum resultado encontrado.</div>');
-            }
-            cj('.paginacao-bloco .total .num-total').html((_json.total == 1) ? '1 item encontrado.' : _json.total + ' resultados.');
-            Crystalize();
-            tooltipUp();
-            ativarNota();
-            if(query.q.trim() == ''){
-                cj('#paginacao-mostrar').show();
-                paginacao.init({
-                    elemento: '#paginacao-mostrar', 
-                    qtdTotal:  <?=$corpoListaBlock['count']['total']?>, 
-                    selecionado: 1,
-                    qtdNumeros: 5,
-                    link: true,
-                    qtdPorPagina:<?=QTDPORPAGINA?>
-                });
-            }
-        });
         paginacao.init({
             elemento: '#paginacao-mostrar', 
             qtdTotal: <?=$corpoListaBlock['count']['total']?>, 
