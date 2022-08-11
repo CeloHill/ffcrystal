@@ -34,7 +34,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="paginacao-bloco">
+                <div class="paginacao-bloco" style="margin-top: 14px;">
                     <div class="total"><i class="bi bi-border-style"></i> <span class="num-total"><?=$corpoListaBlock['count']['total']?> resultados.</span></div>
                     <span id="paginacao-mostrar"></span>
                 </div>
