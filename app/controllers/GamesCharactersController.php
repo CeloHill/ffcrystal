@@ -84,6 +84,7 @@ class GamesCharactersController extends GamesProfileController
             $this->redirect($redirectTo);
             exit();
         }else{
+            // echo var_dump($personagem); die();
             $magicsList = new GamesMagics();
             $weapons_list = new GamesWeapons();
             $weapons      = $weapons_list->getWeaponsByCharacter($charId);

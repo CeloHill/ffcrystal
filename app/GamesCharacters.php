@@ -47,7 +47,7 @@ class GamesCharacters extends Init{
                                             AND c.id = " . $id . " 
                                             AND f.id = c.img_profile ");
         $retorno       = $personagem->fetchAll(\PDO::FETCH_ASSOC);
-        return isset($retorno[0]) ? $retorno[0] : '';
+        return isset($retorno[0]) ? $retorno[0] : null;
     }
 
     public function getPortraitsByCharacter($character){
