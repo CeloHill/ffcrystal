@@ -5512,6 +5512,9 @@ footer .copy .social a{
 .polls.done .vote:hover{
     border: 1px solid #cbd9df;
 }
+.game-precos .discount{
+    color: #e81f59
+}
 .game-precos .discount-alert{
     position: absolute;
     left: -7px;
