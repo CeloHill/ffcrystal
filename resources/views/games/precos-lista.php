@@ -82,6 +82,7 @@
     build();
   }
     docReady(function() {
+        tooltipUp();  
       cj('.bt-force-price-load').on('click', function(){
         forcePriceLoader();
       });

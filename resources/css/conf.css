@@ -5512,6 +5512,11 @@ footer .copy .social a{
 .polls.done .vote:hover{
     border: 1px solid #cbd9df;
 }
+.game-precos .discount-alert{
+    position: absolute;
+    left: -7px;
+    color: #e81f59;
+}
 .game-precos.header .title{
     font-size: 12px;
     padding-top: 3px;
@@ -5560,6 +5565,7 @@ footer .copy .social a{
     height: 22px;
     margin: 0;
     margin-right: 10px;
+    position: relative;
 }
 .game-precos .store:last-of-type{
     border-right: 0;

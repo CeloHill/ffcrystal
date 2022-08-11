@@ -41,7 +41,7 @@ class GamesCharacters extends Init{
                                             FROM $this->table c
                                             LEFT JOIN games_system_jobs sj ON sj.id = c.games_system_jobs_id, files f, games_characters_jobs j, games_weapons_categories cat, games_characters_categories chat, people p
                                             WHERE cat.id = c.games_weapons_categories_id 
-                                            AND j.id = c.games_characters_jobs_id 
+                                            AND j.id = c.games_characters_jobs_id
                                             AND chat.id = c.games_characters_categories_id
                                             AND p.id = c.people_id
                                             AND c.id = " . $id . " 
