@@ -105,6 +105,10 @@ class Router
                                 $controllerMethod = 'GamesItensController@buildList';
                                 $_area = 'crystal';
                                 $vars = [$_REQUEST['maq'],$_REQUEST['game'], $_REQUEST['category'], $_REQUEST['q']];
+                            }elseif($url[3] == 'forcePriceLoader'){
+                                $controllerMethod = 'GamesController@updatePricing';
+                                $_area = 'crystal';
+                                $vars = [];
                             }elseif($url[3] == 'polls'){
                                 if(isset($url[4]) && $url[4] ==  'vote'){
                                     $controllerMethod = 'PollsController@vote';

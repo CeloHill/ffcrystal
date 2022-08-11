@@ -50,6 +50,9 @@
                             <div class="bloco-conteudo-dinamico menu-contexto">
                                 <p>A Final Fantasy Crystal captura dinamicamente os preços dos games, informando se está em promoção ou não e se estiver, mostramos o percentual de desconto (somente no perfil do game).</p>
                                 <p>Os preços possuem uma variação de tempo de até 6 horas. </p>
+                                <?php if(isset($_SESSION['system_users_id']) && $_SESSION['system_users_id'] == 1){?>
+                                  <p><span class="bt-force-price-load">Forçar atualização de preços</span></p>
+                                <?php }?>
                             </div>
                         </div>
                     </div>
@@ -61,7 +64,27 @@
 <script src="<?=$this->getSite('url')?>resources/js/ffc-game-lista.js<?='?v=' . CGV?>"></script>
 
 <script>
+  function forcePriceLoader(){
+    cj('.bt-force-price-load').html('<div class="loader"></div>');
+    const info = fetch('<?=$this->getSite('url_api')?>/api/updatePricing/', {
+        method:'GET'
+    })
+    .then((response) => response.json())
+    .then((info) => {
+        return info;
+    });
+    
+    const build = async () => {
+      const _json = await info;
+      cj('.bt-force-price-load').addClass('delete');
+    };
+
+    build();
+  }
     docReady(function() {
+      cj('.bt-force-price-load').on('click', function(){
+        forcePriceLoader();
+      });
         contextSearch(site_url() + 'crystal/context/analises/', function(_json, query){
             if(_json.total > 0){
                 cj('.game-lista').html(_json.html);

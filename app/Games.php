@@ -381,14 +381,15 @@ class Games extends Init{
                     LIMIT $inicio, $pageSize";
         $registros  = $this->Db()->query($sql);
 
-        $total      = $this->Db()->query("SELECT COUNT(DISTINCT(g.id)) as total
+        $_total      = $this->Db()->query("SELECT COUNT(p.games_id) as total
                                         FROM $this->table g, games_pricing_by_apis p
                                         WHERE g.active = 1
                                         AND p.games_id = g.id $_WHERE
                                         GROUP BY p.games_id");
-
+                                        
+        $total = $_total->fetchAll(\PDO::FETCH_ASSOC);
         $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
-        $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
+        $retorno['total'] = count($total);
         return $retorno;
     }
 
