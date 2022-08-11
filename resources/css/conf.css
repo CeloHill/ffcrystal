@@ -5513,7 +5513,7 @@ footer .copy .social a{
     border: 1px solid #cbd9df;
 }
 .game-precos .discount{
-    color: #e81f59
+    color: #e81f59 !important;
 }
 .game-precos .discount-alert{
     position: absolute;
