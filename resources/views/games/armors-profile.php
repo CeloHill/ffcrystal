@@ -1,4 +1,4 @@
-<section class="sec-principal corpo-conteudo" itemscope itemtype="http://schema.org/Review">
+<section class="sec-principal corpo-conteudo">
 
     <div class="container">
         <div class="row">
