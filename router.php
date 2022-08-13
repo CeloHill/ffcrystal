@@ -210,16 +210,21 @@ class Router
                 $vars = [];
                 break;
             case 'membros':
-                if(isset($url[3]) && $url[3] ==  'games'){
-                    $controllerMethod = 'UsersGamesController@games';
-                    $_area = 'games';
-                }elseif(isset($url[3]) && $url[3] ==  'posts'){
-                    $controllerMethod = 'UsersPostsController@index';
-                    $_area = 'comunidade';
+                if(!isset($url[2])){
+                    $controllerMethod = 'UsersController@list';
+                    $vars = [];
                 }else{
-                    $controllerMethod = 'UsersCapaController@capa';
+                    if(isset($url[3]) && $url[3] ==  'games'){
+                        $controllerMethod = 'UsersGamesController@games';
+                        $_area = 'games';
+                    }elseif(isset($url[3]) && $url[3] ==  'posts'){
+                        $controllerMethod = 'UsersPostsController@index';
+                        $_area = 'comunidade';
+                    }else{
+                        $controllerMethod = 'UsersCapaController@capa';
+                    }
+                    $vars = [isset($url[2]) ? $url[2] : ''];
                 }
-                $vars = [isset($url[2]) ? $url[2] : ''];
                 break;
             case 'politica':
                 $controllerMethod = 'PrincipalController@privacy';

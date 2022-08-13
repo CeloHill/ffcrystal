@@ -240,7 +240,10 @@ class GamesProfileController extends Init
             $game['report'] = $report['lista'][0];
             $game['percent'] = $gamesCon->percentageDevelopment($game['id']);
             $game['guide'] = $gamesCon->guideNumbersDone($game['id']);
-            $game['lists'] = $gamesCon->getTotalUsersListsByGame($game['id']);            
+            $game['lists'] = $gamesCon->getTotalUsersListsByGame($game['id']);    
+            $game['usersReviews'] = $games->getGamersReviews($game['id']);
+            // $game['usersReviews']
+
             // print_r($game['report']);
             // die();
 

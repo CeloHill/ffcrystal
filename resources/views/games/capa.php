@@ -80,7 +80,24 @@
                         </div>
                     </div>
                 </div>
-            <?php if($game['menu']['Artigos']['show']){?>
+                <?php if(isset($game['usersReviews']['lista'])){?>
+                <h3 class="margin-neutro">
+                    Análise dos usuários
+                    <span class="subtitulo">Pensamentos e análises da nossa comunidade sobre <?=$game['title']?>.</span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <?php foreach($game['usersReviews']['lista'] as $review)?>
+                        <div class="user-review-box">
+                            <figure>
+                                <img src="<?=$review['avatar']?>" id="avatar-corpo">
+                            </figure>
+                            <div class="review-text"><?=(strlen(strip_tags($review['review'])) > 250 ? substr(strip_tags($review['review']),0,250)."..." : strip_tags($review['review']))?></div>
+                        </div>
+
+                    </div>
+                </div>
+            <?php } if($game['menu']['Artigos']['show']){?>
                 <h3 class="margin-neutro">
                     Artigos
                     <span class="subtitulo">Notícias e artigos especiais relacionados.</span>

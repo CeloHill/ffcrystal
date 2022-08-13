@@ -488,6 +488,24 @@ class Games extends Init{
         $up->execute([strip_tags($review), $game, $_SESSION['users_id']]);
     }
 
+    public function getGamersReviews($game)
+    {
+        $sql = "SELECT r.*, u.username, (
+                    SELECT IF(a.files_id > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), a.file_url) as avatar 
+                    FROM users_avatars a, files f 
+                    WHERE u.id = a.users_id AND IF(a.files_id > 0, a.files_id = f.id, 1=1) 
+                    ORDER BY a.id DESC LIMIT 0, 1) as avatar
+                FROM users_games_rates r, users u
+                WHERE r.games_id = $game
+                AND r.users_id = u.id
+                AND r.review != ''
+                ORDER BY r.id DESC 
+                LIMIT 0,6";
+        $registros   = $this->Db()->query($sql);
+        $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function getExpansions($game){
         $sql     = "SELECT g.id, g.url, g.title 
                     FROM $this->table g

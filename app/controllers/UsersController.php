@@ -4,6 +4,7 @@ namespace App\Controllers;
 use App\Init\Init;
 use App\Users;
 use App\NowPlaying;
+use App\Games;
 
 class UsersController extends Init
 {
@@ -152,4 +153,24 @@ class UsersController extends Init
         }
     }
 
+    public function list(){
+        $this->setSite('titulo', 'Final Fantasy Crystal - Membros');
+        $this->setSite('descricao', 'Lista de membros da comunicadade da Final Fantasy Crystal.');
+        $this->setSite('keywords', 'final fantasy, guides, análises, preços, promoção, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
+
+        $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url')  . 'games/']);
+        $this->setBreadcrumbs(['title'=>'Membros', 'url'=>$this->getSite('url')  . 'games/membros/']);
+
+        $_breadcrumbs = $this->getBreadcrumbs();
+
+        $users_model = new Users();
+        $users = $users_model->getUsers();
+
+        // print_r($corpoListaBlock); die();
+        $body['site']    = $this->getSite(true);
+        $body['html']    = $this->view('users/corpo-lista', compact('users', 'users_model'));
+        $body['breadcrumbs'] = $_breadcrumbs;
+
+        return $body;
+    }
 }

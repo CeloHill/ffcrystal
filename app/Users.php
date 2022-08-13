@@ -380,6 +380,37 @@ class Users extends Init{
         return (isset($retorno[0])) ? $retorno[0] : [];
     }
 
+    public function getUsers ($query = [], $pageSize = 20) 
+    {
+        if(!defined('PAGINA')){
+            $inicio = 0;
+            define('PAGINA', 1);
+        }else{
+            $inicio = (($pageSize * PAGINA) - $pageSize);
+        }
+
+        $sql = "SELECT id, email, active, system_users_id, username, name, google_avatar, city, biografy, sex, birthday, exp, (
+                        SELECT IF(a.files_id > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), a.file_url) as avatar 
+                        FROM users_avatars a, files f 
+                        WHERE u.id = a.users_id AND IF(a.files_id > 0, a.files_id = f.id, 1=1) 
+                        ORDER BY a.id DESC LIMIT 0, 1
+                    ) as avatar
+                FROM $this->table u
+                WHERE active = 1
+                AND username != ''
+                ORDER BY u.username ASC
+                LIMIT $inicio, $pageSize";
+        $registros  = $this->Db()->query($sql);
+
+        $total      = $this->Db()->query("SELECT COUNT(*) as total
+                                        FROM users r
+                                        WHERE r.active = 1");
+
+        $retorno['lista'] = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
+        return $retorno;
+    }
+
     public function setUsersGamesRates ($usuario, $game, $rate) 
     {
         $this->deleteUsersGamesRates($usuario, $game);

@@ -2742,7 +2742,8 @@ main.menu-reduzido{
     font-family: 'Roboto Condensed', Arial;
 }
 .block-user-info .barra .barra-atual,
-.inner-shadow .info .usuario-info .lvl .barra .barra-atual {
+.inner-shadow .info .usuario-info .lvl .barra .barra-atual,
+.user-bloco .info .lvl .barra .barra-atual {
     float: left;
     width: 0%;
     height: 100%;
@@ -2751,7 +2752,8 @@ main.menu-reduzido{
     max-width: 100%;
 }
 .block-user-info .barra,
-.inner-shadow .info .usuario-info .lvl .barra {
+.inner-shadow .info .usuario-info .lvl .barra,
+.user-bloco .info .lvl .barra {
     float: left;
     width: 100%;
     height: 4px;
@@ -2798,7 +2800,7 @@ main.menu-reduzido{
 .inner-shadow .info .usuario-info{
     float: left;
     margin-left: 30px;
-    margin-top: 84px;
+    margin-top: 4px;
     color: #FFF;
     width: calc(100% - 200px);
 }
@@ -2823,8 +2825,8 @@ main.menu-reduzido{
 }
 .inner-shadow .info .avatar{
     float: left;
-    width: 170px;
-    height: 170px;
+    width: 130px;
+    height: 130px;
     z-index: 2;
     margin-top: 9px;
     position: relative;
@@ -5712,16 +5714,58 @@ aside .bloco-lateral .review-error .error-close-icon{
     margin-right: -10px;
     cursor: pointer;
 }
-aside .user-review-box figure img{
+.user-bloco .avatar img{
+    width: 100%;
+    border-radius: 100%;
+    border: 2px solid #dbe6ea;
+}
+.user-bloco .avatar{
+    width: 60px;
+    height: 60px;
+    margin: 0;
+    position: relative;
+}
+.user-bloco .info .username{
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+.user-bloco .info .nome a{
+    font-weight: 600;
+}
+.user-bloco .info{
+    width: calc(100% - 80px);
+    margin-left: 20px;
+}
+.user-bloco{
+    display: flex;
+    border-bottom: 1px solid #dbe6ea;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.user-bloco .avatar-level{
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background-color: #01e4ff;
+    border-radius: 50%;
+    border: 2px solid #f3f7f9;
+    text-align: center;
+    font-size: 11px;
+    color: #f3f7f9;
+    bottom: -5px;
+    right: -3px;
+    padding-top: 2px;
+}
+.user-review-box figure img{
     max-width: 100%;
     border-radius: 50%;
     border: 1px solid #dce6ea;
 }
-aside .user-review-box figure{
+.user-review-box figure{
     width: 60px;
     margin: 0;
 }
-aside .user-review-box .review-text::after{
+.user-review-box .review-text::after{
     position: absolute;
     width: 12px;
     height: 12px;
@@ -5735,7 +5779,7 @@ aside .user-review-box .review-text::after{
     border-top: 0;
     top: 13px;
 }
-aside .user-review-box .review-text{
+.user-review-box .review-text{
     border: 1px solid #dbe6ea;
     background: #FFF;
     width: calc(100% - 80px);
@@ -5745,7 +5789,7 @@ aside .user-review-box .review-text{
     border-radius: 3px;
     position: relative;
 }
-aside .user-review-box{
+.user-review-box{
     display: flex;
     width: 100%;
 }
