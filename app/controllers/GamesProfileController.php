@@ -206,21 +206,21 @@ class GamesProfileController extends Init
 
     public function formatGameUpdate($updates)
     {
-        foreach($updates as $k => $update){
+        foreach($updates['lista'] as $k => $update){
             if($update['type'] !== 'game'){
-                $updates[$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
+                $updates['lista'][$k]['text'] = 'Adicionado ' . $update['type'] . ' <a href="' . $update['url'] . '"><b>' . $update['title'] . '</b></a>';
             }else{
-                $updates[$k]['text'] = 'Informações sobre <b>' . $update['title'] . '</b> foram atualizadas.';
+                $updates['lista'][$k]['text'] = 'Informações sobre <b>' . $update['title'] . '</b> foram atualizadas.';
             }
-            $updates[$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at'], 'd/m/Y', false) : $this->dateFormat($update['created_at'], 'd/m/Y', false));
+            $updates['lista'][$k]['date'] = (!empty($update['updated_at']) ? $this->dateFormat($update['updated_at'], 'd/m/Y', false) : $this->dateFormat($update['created_at'], 'd/m/Y', false));
         }
         return $updates;
     }
 
-    public function checkGameUpdates($game)
+    public function checkGameUpdates($game, $page)
     {
         $games   = new Games();
-        $Updates = $this->formatGameUpdate($games->getUpdates($game));
+        $Updates = $this->formatGameUpdate($games->getUpdates($game, $page));
         return json_encode($Updates);
     }
 

@@ -5701,6 +5701,122 @@ aside .box-sinopse::before{
     -ms-transform: rotate(-3deg);
     transform: rotate(-3deg);
 }
+aside .bloco-lateral .review-box.open{
+    display: block;
+}
+aside .bloco-lateral .review-error.open{
+    display: block;
+}
+aside .bloco-lateral .review-error .error-close-icon{
+    float:right;
+    margin-right: -10px;
+    cursor: pointer;
+}
+aside .user-review-box figure img{
+    max-width: 100%;
+    border-radius: 50%;
+    border: 1px solid #dce6ea;
+}
+aside .user-review-box figure{
+    width: 60px;
+    margin: 0;
+}
+aside .user-review-box .review-text::after{
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    content: '';
+    background-color: #fff;
+    transform: rotate(45deg);
+    left: -6px;
+    border-radius: 2px;
+    border: 1px solid #dbe6ea;
+    border-right: 0;
+    border-top: 0;
+    top: 13px;
+}
+aside .user-review-box .review-text{
+    border: 1px solid #dbe6ea;
+    background: #FFF;
+    width: calc(100% - 80px);
+    margin-left: 20px;
+    font-size: 14px;
+    padding: 6px 15px;
+    border-radius: 3px;
+    position: relative;
+}
+aside .user-review-box{
+    display: flex;
+    width: 100%;
+}
+aside .bloco-lateral .review-error{
+    color: #e81f59;
+    background: #fdeef2;
+    padding: 2px 18px;
+    border-radius: 3px;
+    display: none;
+}
+aside .bloco-lateral .review-box{
+    width: 100%;
+    border: 1px solid #dbe6ea;
+    font-size: 13px;
+    padding: 10px 13px;
+    border-radius: 3px;
+    background: #FFF;
+    display: none;
+}
+aside .bloco-lateral .review-box textarea{
+    border: 0;
+    background-color: transparent;
+    resize: none;
+    width: 100%;
+    min-height: 100px;
+    max-height: 280px;
+}
+aside .write-review-button:hover,
+aside .write-review-button.cancelar:hover{
+    border: 1px solid #00b0eb;
+    color: #00b0eb;
+}
+aside .users-who-rated{
+    margin-bottom: 14px;
+}
+aside .max-char{
+    float: left;
+    margin-top: 13px;
+    font-size: 11px;
+    color: #d0d7d9;
+}
+aside .write-review-button.cancelar{
+    float: right;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+    margin-right: 10px;
+    border: 1px solid #c5d1d5;
+    color: #c5d1d5;
+    margin-bottom: 0;
+}
+aside .write-review-button.enviar{
+    float: right;
+    margin-top: 10px;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+}
+aside .write-review-button{
+    border: 1px solid #161e2a;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 3px 30px;
+    cursor: pointer;
+    margin-bottom: 7px;
+    -webkit-transition: all 0.3s ease;
+    -moz-transition: all 0.3s ease;
+    -ms-transition: all 0.3s ease;
+    -o-transition: all 0.3s ease;
+    transition: all 0.3s ease; 
+}
 aside .box-sinopse::after{
     -webkit-transform: rotate(3deg);
     -moz-transform: rotate(3deg);
@@ -9817,7 +9933,7 @@ h3.titulo-artigo{
     width: 100%;
 }
 .container-updates-lista{
-    
+
 }
 .container-updates-lista::-webkit-scrollbar {
     width: 8px;
@@ -9839,7 +9955,7 @@ h3.titulo-artigo{
     justify-content: space-between;
     flex-direction: column;
     overflow: auto;
-    max-height: 215px;
+    max-height: 311px;
     min-height: 70px;
 }
 .guide-progress-holder .barra-block .barra-in{
@@ -9866,6 +9982,9 @@ h3.titulo-artigo{
     color: #b0c1c7;
     margin-bottom: 5px;
     margin-top: 7px;
+}
+.lista-update-block .paginacao-bloco{
+    margin-top: 14px;
 }
 @media only screen and (max-width : 1400px) {
     .menu-ff li{

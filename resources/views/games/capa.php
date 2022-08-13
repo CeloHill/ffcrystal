@@ -70,10 +70,14 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-12 lista-update-block">
                         <div class="container-updates-lista" id="updateList">
                             <div class="box-table-loader"><div class="loader"></div></div>
-                        </div>                       
+                        </div>
+                        <div class="paginacao-bloco">
+                            <div class="total"><i class="bi bi-border-style"></i> <span class="num-total"></span></div>
+                            <span id="paginacao-mostrar"></span>
+                        </div>
                     </div>
                 </div>
             <?php if($game['menu']['Artigos']['show']){?>
@@ -278,9 +282,26 @@
                                     </a>
                                     <?php }?>
                                 </div>
-                                <div class="grade-alert">
-                                    É necessário estar logado para dar nota.
+                                <?php if(empty($userRate['review'])){?>
+                                <span class="write-review-button" id="writeButton">Escreva sua análise</span>
+                                <div class="review-box">
+                                    <div class="review-error"></div>
+                                    <textarea oninput="auto_grow(this)" maxlength="5000" id="reviewContent"></textarea>
+                                    <span class="max-char"><span class="total-chars" id="counterSpan">0 de 5000</span> caracteres</span>
+                                    <span class="write-review-button enviar">Enviar</span>
+                                    <span class="write-review-button cancelar" id="cancelWriteButton">Cancelar</span>
                                 </div>
+                                <div class="grade-alert">
+                                    É necessário estar logado para dar nota ou escrever uma análise.
+                                </div>
+                                <?php }else{?>
+                                <div class="user-review-box">
+                                    <figure>
+                                        <img src="<?=$_SESSION['avatar']?>" id="avatar-corpo">
+                                    </figure>
+                                    <div class="review-text"><?=(strlen(strip_tags($userRate['review'])) > 150 ? substr(strip_tags($userRate['review']),0,150)."..." : strip_tags($userRate['review']))?></div>
+                                </div>
+                                <?php }?>
                             </div>
                         </div>
                     </div>  
@@ -529,8 +550,10 @@
     </div>
 </section>
 <script>
+    var userScore = 0;
     <?php if(isset($_SESSION['users_id'])){?>
     function setRate(rate){
+        userScore = rate;
         userRate = rate
         cj('#userGradeFromRate').html(rate)
         const info = fetch(crystalApi() + 'crystal/rate/', {
@@ -543,6 +566,10 @@
         });
     }
     <?php }?>
+    function auto_grow(element) {
+        element.style.height = "5px";
+        element.style.height = (element.scrollHeight)+"px";
+    }
     function getRate(rate){
         let stars = cj('.star-block-flex').find('i');
         cleanStars();
@@ -577,9 +604,62 @@
         cj('.topo_site .login .registro-login.login').on('click');
         cj('.grade-alert').css({'display': 'block'})
     }
-    function getGameUpdates() {
+    function closeReviewError(){
+        cj('.review-error').hide();
+    }
+    function sendReview(){
+        //review-error
+        var userRate = <?=(isset($userRate['rate']) ? $userRate['rate'] : 0)?>;
+        if((userRate == 0 && userScore == 0)) {
+            cj('.review-error').html('Selecione sua nota primeiro.' + '<i onclick="closeReviewError()" class="bi bi-x error-close-icon"></i>')
+            cj('.review-error').show();
+        } else if(cj('aside .bloco-lateral .review-box textarea').val().trim().length < 50){
+            cj('.review-error').html('Necessário mínimo de 50 characteres.' + '<i onclick="closeReviewError()" class="bi bi-x error-close-icon"></i>')
+            cj('.review-error').show();
+        }else{
+            const info = fetch(crystalApi() + 'crystal/context/review-game/', {
+                method:'POST',
+                body: JSON.stringify({'game': '<?=$game['id']?>', review: cj('aside .bloco-lateral .review-box textarea').val()}) 
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+
+            const build = async () => {
+                const _json = await info;
+                var html = '';
+                if(_json.success){
+                    cancelWriteReview();
+                    cj('#writeButton').hide();
+                }else{
+                    console.log('erro no registro do review');
+                }         
+            };
+            
+            build();
+        }
+    }
+    function writeReview(){
+        var user = <?=(isset($_SESSION['users_id']) ? $_SESSION['users_id'] : 0)?>;
+        console.log('log', user)
+        if(user == 0){
+            notLoggedIn()
+        }else{
+            cj('.users-who-rated').hide()
+            cj('aside .bloco-lateral .review-box').addClass('open')
+            cj('#writeButton').hide()
+        }
+    }
+    function cancelWriteReview(){
+        cj('.users-who-rated').show();
+        cj('aside .bloco-lateral .review-box').removeClass('open');
+        cj('#writeButton').show();
+    }
+    function getGameUpdates(page) {
         var params = {
             game: <?=$game['id']?>,
+            page: page
         }
         const info = fetch(site_url() + 'crystal/context/getGameUpdates/', {
             method:'POST',
@@ -593,7 +673,7 @@
         const build = async () => {
             const _json = await info;
             var html = '';
-            _json.forEach(function(item) {
+            _json.lista.forEach(function(item) {
                 html += `<div class="update-line">
                     <div class="update-holder">
                         <div class="titulo">
@@ -607,20 +687,53 @@
                 </div>`;
             })
             cj('#updateList').html(html);
+            cj('#paginacao-mostrar').show();
+            cj('.paginacao-bloco .total .num-total').html(_json.total + ' registros');
+            paginacao.init({
+                elemento: '#paginacao-mostrar', 
+                qtdTotal:  _json.total, 
+                selecionado: page,
+                qtdNumeros: 5,
+                link: false,
+                qtdPorPagina:10,
+                callBack: getGameUpdates
+            });
+            cj()
         };
         
         build();
-
-
-
         console.log('getGameUpdates', info)
+    }
+
+    function countTextArea(textearea, counterSpan){
+        cj('#' + textearea).on('keyup', function() {
+            var characterCount = cj(this).val().length,
+                current = cj('#' + counterSpan),
+                maximum = cj('#' + textearea).attr('maxlength');
+                // theCount = $('#the-count');
+            
+            current.text(characterCount + ' de ' + maximum);
+        });
     }
 
     let userRate = <?=(isset($userRate['rate']) ? $userRate['rate'] : 0)?>;
     docReady(function() {
+        <?php if(empty($userRate['review'])){?>
+        countTextArea('reviewContent', 'counterSpan')
+        <?php }?>
         getRate(userRate)
         tooltipUp()
-        getGameUpdates()
+        getGameUpdates(1)
+        cj('.write-review-button.enviar').on('click', function(){
+            sendReview()
+        })
+
+        cj('#writeButton').on('click', function(){
+            writeReview();
+        });
+        cj('#cancelWriteButton').on('click', function(){
+            cancelWriteReview();
+        });
         
         const stars = cj('.star-block-flex').find('i');
         console.log(stars);

@@ -100,7 +100,11 @@ class Router
                             }elseif($url[3] == 'getGameUpdates'){
                                 $controllerMethod = 'GamesProfileController@checkGameUpdates';
                                 $_area = 'crystal';
-                                $vars = [$_REQUEST['game']];
+                                $vars = [$_REQUEST['game'], $_REQUEST['page']];
+                            }elseif($url[3] == 'review-game'){
+                                $controllerMethod = 'GamesReviewsController@reviewUser';
+                                $_area = 'crystal';
+                                $vars = [$_REQUEST['game'], $_REQUEST['review']];
                             }elseif($url[3] == 'itens'){
                                 $controllerMethod = 'GamesItensController@buildList';
                                 $_area = 'crystal';

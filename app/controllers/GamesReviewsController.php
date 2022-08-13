@@ -48,5 +48,19 @@ class GamesReviewsController extends GamesProfileController
 
     }
 
+    function reviewUser()
+    {
+        $retorno['success'] = false;
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $post    = json_decode(file_get_contents('php://input'), true);
+            $uMod    = new Games();
+            $uMod->addGamerReview($post['game'], $post['review']);
+            // $info    = $uMod->removeReaction($post['params']['id'], $post['params']['area'], $post['params']['userToken']);
+            
+            $retorno['success'] = true;
+        }
+        return json_encode($retorno);
+    }
+
 
 }

@@ -373,7 +373,7 @@ class Users extends Init{
 
     public function getUsersGamesRates ($game) 
     {
-        $sql = "SELECT rate FROM users_games_rates WHERE users_id = " . $_SESSION['users_id'] . " AND games_id = $game";
+        $sql = "SELECT rate, review FROM users_games_rates WHERE users_id = " . $_SESSION['users_id'] . " AND games_id = $game";
         $rows    = $this->Db()->query($sql);
         $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
         // echo $sql; die

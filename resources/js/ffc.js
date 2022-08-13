@@ -999,6 +999,7 @@ function ScrollTopoSite(){
     var qtdPorPagina      = 20;
     var disable           = false;
     var link              = false;
+    var callBack          = false;
     var loader            = '<div  class="lds-ripple loader-paginacao"><div></div><div></div></div>';
     var disableWithLoader = false;
 
@@ -1023,6 +1024,10 @@ function ScrollTopoSite(){
                 
                 if( key == 'link'){
                     link = value;
+                }
+                
+                if( key == 'callBack'){
+                    callBack = value;
                 }
                 
                 if( key == 'qtdPorPagina'){
@@ -1087,16 +1092,17 @@ function ScrollTopoSite(){
                     inicio = parseInt(selecionado - nc);
                 }
 
-                if( parseInt(selecionado + nc) < qtdNumeros ){
+                if( parseInt(parseInt(selecionado) + parseInt(nc)) < qtdNumeros ){
                     fim = qtdNumeros;
                 }else{
-                    if( parseInt(selecionado + nc) <= parseInt(qtdTotal / qtdPorPagina) ){
-                        fim = parseInt(selecionado + nc);
+                    if( parseInt(parseInt(selecionado) + parseInt(nc)) <= parseInt(qtdTotal / qtdPorPagina) ){
+                        fim = parseInt(parseInt(selecionado) + parseInt(nc));
                     }else{
                         inicio = parseInt( ( max_pag - parseInt( qtdNumeros ) + 1 ) );
                         fim    = max_pag;
                     }
                 }
+                console.log('inicio/fim/qtdNumeros/parseInt(selecionado + nc)', inicio, fim, qtdNumeros, parseInt(selecionado + nc))
 
                 if(inicio <= 0){
                     inicio = 1;
@@ -1114,15 +1120,9 @@ function ScrollTopoSite(){
                     classSetaE = 'inactive';
                 }
                 
-                if(link){
-                    html += `<li class="pag-left ` + classSetaE + `"> 
-                        <span><i class="bi bi-chevron-left"></i></span> 
-                    </li>`; 
-                }else{
-                    html += `<li class="pag-left ` + classSetaE + `"> 
-                        <span><i class="bi bi-chevron-left"></i></span> 
-                    </li>`; 
-                }
+                html += `<li class="pag-left ` + classSetaE + `"> 
+                    <span><i class="bi bi-chevron-left"></i></span> 
+                </li>`; 
 
                 for (var i = inicio; i <= fim; i++) {
                     className = '';
@@ -1143,15 +1143,9 @@ function ScrollTopoSite(){
                                 </li>`;
                     }
                 }
-                if(link){
-                    html += `<li class="pag-right ` + classSetaD + `"> 
-                                <span><i class="bi bi-chevron-right"></i></span> 
-                            </li>`; 
-                }else{
-                    html += `<li class="pag-right ` + classSetaD + `"> 
-                                <span><i class="bi bi-chevron-right"></i></span> 
-                            </li>`;                     
-                }
+                html += `<li class="pag-right ` + classSetaD + `"> 
+                            <span><i class="bi bi-chevron-right"></i></span> 
+                        </li>`;                     
                 html += `</ul>`;
 
                 cj(elemento).html( html );
@@ -1168,9 +1162,11 @@ function ScrollTopoSite(){
                                 selecionado = parseInt( parseInt(cj('.pagination li.active').text().trim()) + 1 );
                             }
                             
-                            paginacao.init({
-                                selecionado: selecionado
-                            });
+                            // paginacao.init({
+                            //     selecionado: selecionado,
+                            //     qtdTotal:  qtdTotal,
+                            //     qtdNumeros: 5
+                            // });
                         }else{
                             e.stopPropagation();
                             return false;
@@ -1194,12 +1190,15 @@ function ScrollTopoSite(){
                             if( cj(el).hasClass('pag-right') ){
                                 selecionado = parseInt( parseInt(cj('.pagination li.active').text().trim()) + 1 );
                             }
-                
-                            if(paginaIndex > -1){
-                                url[parseInt(paginaIndex + 1)] = selecionado;
-                                window.location.href = url.join('/');
+                            if(link){
+                                if(paginaIndex > -1){
+                                    url[parseInt(paginaIndex + 1)] = selecionado;
+                                    window.location.href = url.join('/');
+                                }else{
+                                    window.location.href = window.location.href + 'pagina/' + selecionado + '/';
+                                }
                             }else{
-                                window.location.href = window.location.href + 'pagina/' + selecionado + '/';
+                                callBack(selecionado)
                             }
                         }
                     });                    
