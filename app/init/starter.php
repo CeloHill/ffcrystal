@@ -9,6 +9,6 @@ if($_SERVER['HTTP_HOST'] == 'localhost'){
     $_local = 'local';
 }
 
-define('CGV', '444');
+define('CGV', '445');
 $app = new Init($_local);
 $app->autoload();
