@@ -31,8 +31,9 @@ class PrincipalController extends Init
         $games         = new Games();
         $lancamentos   = $games->getGamesNextReleases();
         $updates       = $games->getList([], 6, 'updated_at DESC');
-        $system        = new System();
-        $views         = $system->allViews();
+        // $system        = new System();
+        // $views         = $system->allViews();
+        $views         = 0;
         foreach($updates['lista'] as $k => $update){
             $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);
         }

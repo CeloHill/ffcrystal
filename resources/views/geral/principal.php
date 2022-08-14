@@ -296,9 +296,9 @@
                             </div>
                         </div>
                     </section>   
-                    <section class="bloco-lateral views menu-inside">
+                    <!-- <section class="bloco-lateral views menu-inside">
                         <?=$views?>                 
-                    </section>                    
+                    </section>                     -->
                 </aside>
             </div>
         </div>    
