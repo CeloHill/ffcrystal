@@ -184,16 +184,34 @@ class GamesController extends Controller
         $games = new Games();
         $update = $games->getData($game);
         // print_r($api); die();
-        $update->trophies_platinum = (isset($api['Platinum']) ? $api['Platinum'] : null);
-        $update->trophies_bronze = (isset($api['Bronze']) ? $api['Bronze'] : null);
-        $update->trophies_gold = (isset($api['Gold']) ? $api['Gold'] : null);
-        $update->trophies_silver = (isset($api['Silver']) ? $api['Silver'] : null);
+        if(empty($update->trophies_platinum)){
+            $update->trophies_platinum = (isset($api['Platinum']) ? $api['Platinum'] : null);
+        }
+        if(empty($update->trophies_bronze)){
+            $update->trophies_bronze = (isset($api['Bronze']) ? $api['Bronze'] : null);
+        }
+        if(empty($update->trophies_gold)){
+            $update->trophies_gold = (isset($api['Gold']) ? $api['Gold'] : null);
+        }
+        if(empty($update->trophies_silver)){
+            $update->trophies_silver = (isset($api['Silver']) ? $api['Silver'] : null);
+        }
         
-        $update->subtitle_lang = (isset($api['SubtitleLang']) ? $api['SubtitleLang'] : null);
-        $update->voice_lang = (isset($api['VoiceLang']) ? $api['VoiceLang'] : null);
-        $update->min_hours = (isset($api['HoursLow']) ? $api['HoursLow'] : null);
-        $update->max_hours = (isset($api['HoursHigh']) ? $api['HoursHigh'] : null);
-        $update->completion_hours = (isset($api['HoursCompletion']) ? $api['HoursCompletion'] : null);
+        if(empty($update->subtitle_lang)){
+            $update->subtitle_lang = (isset($api['SubtitleLang']) ? $api['SubtitleLang'] : null);
+        }
+        if(empty($update->voice_lang)){
+            $update->voice_lang = (isset($api['VoiceLang']) ? $api['VoiceLang'] : null);
+        }
+        if(empty($update->min_hours)){
+            $update->min_hours = (isset($api['HoursLow']) ? $api['HoursLow'] : null);
+        }
+        if(empty($update->max_hours)){
+            $update->max_hours = (isset($api['HoursHigh']) ? $api['HoursHigh'] : null);
+        }
+        if(empty($update->completion_hours)){
+            $update->completion_hours = (isset($api['HoursCompletion']) ? $api['HoursCompletion'] : null);
+        }
         $update->save();
 
     }
