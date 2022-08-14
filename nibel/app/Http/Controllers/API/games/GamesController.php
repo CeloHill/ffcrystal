@@ -239,7 +239,7 @@ class GamesController extends Controller
                 $retorno[$k]['steam']['subscription_formatted'] = null;
                 
                 $extra = [];
-                $extra['subtitle_lang'] = $api[$game['steam_id']]['data']['supported_languages'];
+                $extra['SubtitleLang'] = $api[$game['steam_id']]['data']['supported_languages'];
                 $this->updateExtraGameInfo($extra, $game['id']);
             }
             if(!empty($game['psn_id'])){
