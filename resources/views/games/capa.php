@@ -80,7 +80,7 @@
                         </div>
                     </div>
                 </div>
-                <?php if(isset($game['usersReviews']['lista'])){?>
+                <?php if(isset($game['usersReviews']['lista']) && count($game['usersReviews']['lista']) > 0){?>
                 <h3 class="margin-neutro">
                     Análise dos usuários
                     <span class="subtitulo">Pensamentos e análises da nossa comunidade sobre <?=$game['title']?>.</span>
