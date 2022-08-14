@@ -378,7 +378,40 @@
                                         </div>
                                     </div>                                    
                                 </div>
-                                <?php if(!empty($game['trophies_platinum']) || !empty($game['trophies_bronze']) || !empty($game['trophies_silver']) || !empty($game['trophies_gold'])){?>
+                                <?php if(isset($game['languages'])){?>
+                                <div class="crystal-info" style="margin-top: 0;">
+                                    <div class="languages">
+                                        <div class="lang-line">
+                                            <div class="language header">
+                                                Idioma
+                                            </div>
+                                            <div class="lang-icon header">
+                                                Legendas
+                                            </div>
+                                            <div class="lang-icon header">
+                                                Vozes
+                                            </div>
+                                        </div>
+                                        <?php foreach($game['languages'] as $key => $language){?>
+                                        <div class="lang-line">
+                                            <div class="language">
+                                                <?=$key?>
+                                            </div>
+                                            <div class="lang-icon">
+                                                <?php if($language['subtitle']){?><i class="bi bi-check2-circle"></i> <?php }?>
+                                            </div>
+                                            <div class="lang-icon">
+                                                <?php if($language['voice']){?><i class="bi bi-check2-circle"></i><?php }?>
+                                            </div>
+                                        </div>
+                                        <?php } if(count($game['languages']) > 2){ ?>
+                                            <div class="language-warning">
+                                                É possível que alguns idiomas não estejam disponíveis para algumas plataformas.
+                                            </div>
+                                        <?php }?>
+                                    </div>
+                                </div>
+                                <?php } if(!empty($game['trophies_platinum']) || !empty($game['trophies_bronze']) || !empty($game['trophies_silver']) || !empty($game['trophies_gold'])){?>
                                 <div class="crystal-info" style="margin-top: 0;">
                                     <div class="disponivel">
                                         Troféus:

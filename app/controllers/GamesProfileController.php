@@ -242,6 +242,16 @@ class GamesProfileController extends Init
             $game['guide'] = $gamesCon->guideNumbersDone($game['id']);
             $game['lists'] = $gamesCon->getTotalUsersListsByGame($game['id']);    
             $game['usersReviews'] = $games->getGamersReviews($game['id']);
+
+            if(!empty($game['subtitle_lang'])){
+                $lang = explode(',', $game['subtitle_lang']);
+                if(count($lang) > 0){
+                    foreach($lang as $language){
+                        $language = trim($language);
+                        $game['languages'][$language] = ['subtitle' => true, 'voice' => str_contains($game['voice_lang'], $language)];
+                    }
+                }
+            }
             // $game['usersReviews']
 
             // print_r($game['report']);

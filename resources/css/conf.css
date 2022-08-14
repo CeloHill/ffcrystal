@@ -5606,6 +5606,40 @@ aside .box-sinopse img{
     border-radius: 4px;
     max-width: 100%;
 }
+aside .bloco-lat-conteudo .crystal-info .languages .language-warning{
+    background: rgb(76 142 149 / 4%);
+    padding: 10px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    text-align: center;
+    line-height: initial;
+    color: #9ca6a9;
+}
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line .language{
+    width: calc(100% - 160px);
+}
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line .lang-icon.header,
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line .language.header{
+    /* font-size: 12px; */
+    font-weight: 600;
+}
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line .lang-icon{
+    width: 80px;
+    text-align: center;
+    /* border-left: 1px solid #dbe6ea */
+}
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line:last-of-type{
+    border-bottom: 0;
+}
+aside .bloco-lat-conteudo .crystal-info .languages .lang-line{
+    display: flex;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #dbe6ea;
+}
+aside .bloco-lat-conteudo .crystal-info .languages{
+    
+}
 aside .bloco-lat-conteudo .crystal-info .trophies img{
     height: 20px;
     margin-right: 5px;
