@@ -179,15 +179,36 @@ class GamesController extends Controller
 
     }
 
+    public function updateExtraGameInfo($api, $game)
+    {
+        $games = new Games();
+        $update = $games->getData($game);
+        // print_r($api); die();
+        $update->trophies_platinum = (isset($api['Platinum']) ? $api['Platinum'] : null);
+        $update->trophies_bronze = (isset($api['Bronze']) ? $api['Bronze'] : null);
+        $update->trophies_gold = (isset($api['Gold']) ? $api['Gold'] : null);
+        $update->trophies_silver = (isset($api['Silver']) ? $api['Silver'] : null);
+        
+        $update->subtitle_lang = (isset($api['SubtitleLang']) ? $api['SubtitleLang'] : null);
+        $update->voice_lang = (isset($api['VoiceLang']) ? $api['VoiceLang'] : null);
+        $update->min_hours = (isset($api['HoursLow']) ? $api['HoursLow'] : null);
+        $update->max_hours = (isset($api['HoursHigh']) ? $api['HoursHigh'] : null);
+        $update->completion_hours = (isset($api['HoursCompletion']) ? $api['HoursCompletion'] : null);
+        $update->save();
+
+    }
+
     public function updatePricing()
     {
         $retorno = [];
         $games = new Games();
         $lista = $games->getAllForApi();
+        // $api = json_decode(file_get_contents('https://platprices.com/api.php?key=QMXhU9C95wW36ZdO4iBpmd2iBCgCUgLN&psnid=UP0082-CUSA23910_00-CHRONOCROSS00000&region=BR'), true);
+        // return response()->json($api);
         foreach($lista as $k => $game){
             if(!empty($game['steam_id'])){
                 $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
-
+                // echo $retorno[$k];
                 //steam
                 $retorno[$k]['steam']['games_id'] = $game->id;
                 $retorno[$k]['steam']['currency'] = $api[$game['steam_id']]['data']['price_overview']['currency'];
@@ -219,6 +240,7 @@ class GamesController extends Controller
                     $retorno[$k]['psn']['initial_formatted'] = $initial_formatted;
                     $retorno[$k]['psn']['final_formatted'] = $final_formatted;
                     $retorno[$k]['psn']['subscription_formatted'] = $subscription_formatted;
+                    $this->updateExtraGameInfo($psn, $game['id']);
                 }
             }
             if(!empty($game['iphone_id'])){
@@ -346,6 +368,15 @@ class GamesController extends Controller
                 "img_top" => '',
                 "icon" => '',
                 "status" => '',
+                "min_hours" => '',
+                "max_hours" => '',
+                "completion_hours" => '',
+                "subtitle_lang" => '',
+                "voice_lang" => '',
+                "trophies_platinum" => '',
+                "trophies_silver" => '',
+                "trophies_bronze" => '',
+                "trophies_gold" => '',
                 "active" => 1,
             ];
         }
@@ -433,6 +464,10 @@ class GamesController extends Controller
         $formulario->setFields('games.features', 'Características', 'text', $info->features, 6);
         $formulario->createRow();
 
+        $formulario->setFields('games.subtitle_lang', 'Idiomas das legendas', 'text', (isset($info->min_hours)) ? $info->subtitle_lang : '', 6);
+        $formulario->setFields('games.voice_lang', 'Idiomas das vozes', 'text', (isset($info->max_hours)) ? $info->voice_lang : '', 6);
+        $formulario->createRow();
+
         $formulario->setFields('games.steam_id', 'Steam ID', 'text', (isset($info->steam_id)) ? $info->steam_id : '', 'auto');
         $formulario->setFields('games.psn_id', 'PSN ID', 'text', (isset($info->psn_id)) ? $info->psn_id : '', 'auto');
         $formulario->setFields('games.xbox_id', 'Xbox ID', 'text', (isset($info->xbox_id)) ? $info->xbox_id : '', 'auto');
@@ -440,6 +475,11 @@ class GamesController extends Controller
         $formulario->setFields('games.iphone_id', 'Iphone ID', 'text', (isset($info->iphone_id)) ? $info->iphone_id : '', 'auto');
         $formulario->setFields('games.ipad_id', 'Ipad ID', 'text', (isset($info->ipad_id)) ? $info->ipad_id : '', 'auto');
         $formulario->setFields('games.google_play_id', 'G.Play ID', 'text', (isset($info->google_play_id)) ? $info->google_play_id : '', 'auto');
+        $formulario->createRow();
+
+        $formulario->setFields('games.min_hours', 'Horas mínimas', 'text', (isset($info->min_hours)) ? $info->min_hours : '', 2);
+        $formulario->setFields('games.max_hours', 'Horas máximas', 'text', (isset($info->max_hours)) ? $info->max_hours : '', 2);
+        $formulario->setFields('games.completion_hours', 'Horas para completar', 'text', (isset($info->completion_hours)) ? $info->completion_hours : '', 2);
         $formulario->createRow();
 
         $formulario->setFields('games.active', '', 'bool', $info->active, 12);
