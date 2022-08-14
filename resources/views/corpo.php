@@ -168,7 +168,7 @@
                     <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
                     <li><a href="<?=$this->getSite('url')?>games/" class="" title="Games">Games</a></li>
                     <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Artigos</a></li>
-                    <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Mognet Central">Comunidade</a></li>
+                    <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Fóruns">Fóruns</a></li>
                     <li><a href="<?=$this->getSite('url')?>membros/" class="" title="Membros">Membros</a></li>
                     <?php if(!isset($_SESSION['users_id'])){?>
                         <li class="registro"><a href="<?=$this->getSite('url')?>registro/" class="" title="Registre-se"><span>Registre-se</a></li>
@@ -307,7 +307,7 @@
                                     <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
                                     <li><a href="<?=$this->getSite('url')?>games/" class="" title="Games">Games</a></li>
                                     <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Artigos</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Mognet Central">Comunidade</a></li>
+                                    <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Fóruns">Fóruns</a></li>
                                     <li><a href="<?=$this->getSite('url')?>membros/" class="" title="Membros">Membros</a></li>
                                     <!-- <li><img src="<?=$this->getSite('url')?>resources/images/mognet-central.gif" class="mognet-central-gif"><a href="<?=$this->getSite('url')?>mognet/" class="" style="padding-left: 50px;" title="Mognet Central">Comunidade</a></li> -->
                                     <!-- <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Trilhas Sonoras</a></li>
