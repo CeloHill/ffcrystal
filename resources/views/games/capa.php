@@ -378,7 +378,42 @@
                                         </div>
                                     </div>                                    
                                 </div>
-                                <?php if(!empty($game['psn']) || !empty($game['xbox_live']) || !empty($game['nintendo']) || !empty($game['steam']) || !empty($game['epic']) || !empty($game['android']) || !empty($game['apple_iphone']) || !empty($game['apple_ipad'])){?>
+                                <?php if(!empty($game['trophies_platinum']) || !empty($game['trophies_bronze']) || !empty($game['trophies_silver']) || !empty($game['trophies_gold'])){?>
+                                <div class="crystal-info" style="margin-top: 0;">
+                                    <div class="disponivel">
+                                        Troféus:
+                                    </div>
+                                    <div class="trophies">
+                                        <div class="bloco-trofeu"><img alt="Bronze" src="https://www.ffcrystal.com/resources/images/psn-trophies/Bronze.png"><?=$game['trophies_bronze']?></div>
+                                        <div class="bloco-trofeu"><img alt="Prata" src="https://www.ffcrystal.com/resources/images/psn-trophies/Prata.png"><?=$game['trophies_silver']?></div>
+                                        <div class="bloco-trofeu"><img alt="Ouro" src="https://www.ffcrystal.com/resources/images/psn-trophies/Ouro.png"><?=$game['trophies_gold']?></div>
+                                        <div class="bloco-trofeu"><img alt="Platina" src="https://www.ffcrystal.com/resources/images/psn-trophies/Platina.png"><?=$game['trophies_platinum']?></div>
+                                    </div>
+                                </div>
+                                <?php }if(!empty($game['min_hours']) || !empty($game['max_hours']) || !empty($game['completion_hours'])){?>
+                                <div class="crystal-info" style="margin-top: 0;">
+                                    <div class="row">
+                                        <div class="col-md-6 col">
+                                            <div class="disponivel">
+                                                Tempo de jogo:
+                                            </div>
+                                            <div class="hours">
+                                                Entre <b><?=$game['min_hours']?></b> e <b><?=$game['max_hours']?></b> horas.
+                                            </div>
+                                        </div>
+                                        <?php if(!empty($game['completion_hours']) && $game['completion_hours'] > 0){?>
+                                        <div class="col-md-6 col">
+                                            <div class="disponivel">
+                                                Tempo para completar:
+                                            </div>
+                                            <div class="hours">
+                                                Próximo de <b><?=$game['completion_hours']?></b> horas.
+                                            </div>
+                                        </div>
+                                        <?php }?>  
+                                    </div>                                        
+                                </div>
+                                <?php } if(!empty($game['psn']) || !empty($game['xbox_live']) || !empty($game['nintendo']) || !empty($game['steam']) || !empty($game['epic']) || !empty($game['android']) || !empty($game['apple_iphone']) || !empty($game['apple_ipad'])){?>
                                 <div class="crystal-info" style="margin-top: 0;">
                                     <div class="disponivel">
                                         Disponível digitalmente em:

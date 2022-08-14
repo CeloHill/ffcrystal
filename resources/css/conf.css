@@ -5606,6 +5606,21 @@ aside .box-sinopse img{
     border-radius: 4px;
     max-width: 100%;
 }
+aside .bloco-lat-conteudo .crystal-info .trophies img{
+    height: 20px;
+    margin-right: 5px;
+}
+aside .bloco-lat-conteudo .crystal-info .trophies .bloco-trofeu:last-of-type{
+    border: 0;
+}
+aside .bloco-lat-conteudo .crystal-info .trophies .bloco-trofeu{
+    padding-right: 10px;
+    margin-right: 10px;
+    border-right: 1px solid #dbe6ea;
+}
+aside .bloco-lat-conteudo .crystal-info .trophies{
+    display: flex;
+}
 aside .bloco-lat-conteudo .crystal-info .disponivel{
     font-weight: 600;
 } 
