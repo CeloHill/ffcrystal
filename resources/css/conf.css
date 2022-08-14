@@ -35,6 +35,13 @@
     font-style: normal;
     font-display: swap;
 }
+@font-face {
+    font-family: 'Pixel';
+    src: url('../../resources/fonts/EightBitDragon-anqx.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
 
 ::placeholder {
     color: #6E828F;
@@ -3083,6 +3090,11 @@ aside .menu-inside a[data-type="item"]::before {
 }
 aside .menu-inside a[data-type="boss"]:hover {
     background: #ce9f3c;
+}
+aside .bloco-lateral.views{
+    font-family: 'Pixel';
+    text-align: center;
+    padding-top: 15px;
 }
 aside .bloco-lateral.lateral-membros .block-user-info .usuario{
     font-size: 13px;

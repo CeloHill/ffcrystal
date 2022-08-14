@@ -5,6 +5,7 @@ use App\Init\Init;
 use App\News;
 use App\Games;
 use App\Users;
+use App\System;
 use App\Polls;
 use App\controllers\GamesController;
 use App\controllers\UsersController;
@@ -30,6 +31,8 @@ class PrincipalController extends Init
         $games         = new Games();
         $lancamentos   = $games->getGamesNextReleases();
         $updates       = $games->getList([], 6, 'updated_at DESC');
+        $system        = new System();
+        $views         = $system->allViews();
         foreach($updates['lista'] as $k => $update){
             $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);
         }
@@ -54,7 +57,7 @@ class PrincipalController extends Init
         }
 
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
-        $body['html']        = $this->view('geral/principal', compact('principalNews', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $body['html']        = $this->view('geral/principal', compact('principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
         return $body;
     }

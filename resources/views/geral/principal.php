@@ -295,6 +295,9 @@
                                 <?php $count++;}?>
                             </div>
                         </div>
+                    </section>   
+                    <section class="bloco-lateral views menu-inside">
+                        <?=$views?>                 
                     </section>                    
                 </aside>
             </div>
