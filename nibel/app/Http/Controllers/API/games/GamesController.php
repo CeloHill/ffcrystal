@@ -477,6 +477,12 @@ class GamesController extends Controller
         $formulario->setFields('games.google_play_id', 'G.Play ID', 'text', (isset($info->google_play_id)) ? $info->google_play_id : '', 'auto');
         $formulario->createRow();
 
+        $formulario->setFields('games.trophies_platinum', 'Troféus de Platina', 'text', (isset($info->trophies_platinum)) ? $info->trophies_platinum : '', 2);
+        $formulario->setFields('games.trophies_gold', 'Troféus de Ouro', 'text', (isset($info->trophies_gold)) ? $info->trophies_gold : '', 2);
+        $formulario->setFields('games.trophies_silver', 'Troféus de Prata', 'text', (isset($info->trophies_silver)) ? $info->trophies_silver : '', 2);
+        $formulario->setFields('games.trophies_bronze', 'Troféus de Bronze', 'text', (isset($info->trophies_bronze)) ? $info->trophies_bronze : '', 2);
+        $formulario->createRow();
+
         $formulario->setFields('games.min_hours', 'Horas mínimas', 'text', (isset($info->min_hours)) ? $info->min_hours : '', 2);
         $formulario->setFields('games.max_hours', 'Horas máximas', 'text', (isset($info->max_hours)) ? $info->max_hours : '', 2);
         $formulario->setFields('games.completion_hours', 'Horas para completar', 'text', (isset($info->completion_hours)) ? $info->completion_hours : '', 2);
