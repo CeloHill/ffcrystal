@@ -224,7 +224,7 @@
                                         <div class="block-user-info">
                                             <div class="name">
                                                 <a href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/'?>">
-                                                    <?=(!empty($usuario['name']) ? $usuario['name'] : '<span class="no-name">Usuário sem nome</span>')?>
+                                                    <?=(!empty($usuario['name']) ? $usuario['name'] : $usuario['username'])?>
                                                     <?php if($usuario['system_users_id'] > 0){?><i class="bi bi-patch-check-fill icon-verified" data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" data-bs-title="Usuário verificado"></i><?php }?>
                                                 </a>
                                             </div>
