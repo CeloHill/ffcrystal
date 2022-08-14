@@ -225,7 +225,7 @@ class GamesController extends Controller
         // return response()->json($api);
         foreach($lista as $k => $game){
             if(!empty($game['steam_id'])){
-                $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br&filters=price_overview'), true);
+                $api = json_decode(file_get_contents('https://store.steampowered.com/api/appdetails?appids=' . $game['steam_id'] . '&cc=br'), true);
                 // echo $retorno[$k];
                 //steam
                 $retorno[$k]['steam']['games_id'] = $game->id;
@@ -237,6 +237,10 @@ class GamesController extends Controller
                 $retorno[$k]['steam']['initial_formatted'] = $api[$game['steam_id']]['data']['price_overview']['initial_formatted'];
                 $retorno[$k]['steam']['final_formatted'] = $api[$game['steam_id']]['data']['price_overview']['final_formatted'];
                 $retorno[$k]['steam']['subscription_formatted'] = null;
+                
+                $extra = [];
+                $extra['subtitle_lang'] = $api[$game['steam_id']]['data']['supported_languages'];
+                $this->updateExtraGameInfo($extra, $game['id']);
             }
             if(!empty($game['psn_id'])){
                 $psn = json_decode(file_get_contents('https://platprices.com/api.php?key=QMXhU9C95wW36ZdO4iBpmd2iBCgCUgLN&psnid=' . $game['psn_id'] . '&region=BR'), true);
