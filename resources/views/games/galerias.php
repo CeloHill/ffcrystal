@@ -12,7 +12,7 @@
                             <?php foreach($imagens['lista'] as $imagem){?>
                             <figure class="col-lg-4 col-6">
                                 <a title="Galeria Image" href="<?=$imagem['img_url_full']?>" rel="shadowbox" id="<?=$imagem['id']?>">
-                                    <img src="<?=$this->miniatura($imagem['id']);?>" alt="<?=$imagem['description']?>">
+                                    <img src="<?=$this->miniatura($imagem['id'], 250, 140);?>" alt="<?=$imagem['description']?>">
                                     <?php if(!empty($imagem['description'])){?>
                                         <figcaption><?=$imagem['description']?></figcaption>
                                     <?php }?>
