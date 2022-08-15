@@ -202,7 +202,7 @@
                                             <?php foreach($galerias as $imagem){?>
                                                 <figure class="col-4" itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
                                                     <a href="<?=$imagem['url']?>"  rel="shadowbox" itemprop="contentUrl" data-size="600x400">
-                                                        <img src="<?=$this->miniatura($imagem['id']);?>" itemprop="thumbnail" alt="<?=$imagem['description']?>" />
+                                                        <img src="<?=$this->miniatura($imagem['id'], 250, 140, true, true);?>" itemprop="thumbnail" alt="<?=$imagem['description']?>" />
                                                     </a>
                                                     <figcaption itemprop="caption description"><?=$imagem['description']?></figcaption>
                                                 </figure>

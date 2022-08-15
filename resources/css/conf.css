@@ -3503,7 +3503,7 @@ aside .menu-inside a[data-type="armor"]:hover{
     margin-left: -74px;
     z-index: 0
 }
-aside .menu-inside .top-games .nota-analise.circulo{
+.lista-6 .top-games .nota-analise.circulo{
     z-index: 1;
 }
 .top-games .game-title{
@@ -5946,7 +5946,7 @@ aside .img-sinopse{
     background-repeat: no-repeat;
     background-size: cover;
 }
-aside .menu-inside .nota-analise.circulo .numero{
+.lista-6 .nota-analise.circulo .numero{
     position: absolute;
     width: 100%;
     text-align: center;
@@ -5954,14 +5954,14 @@ aside .menu-inside .nota-analise.circulo .numero{
     top: 13px;
     font-size: 18px;
 }
-aside .menu-inside h3 .nota-analise.circulo .numero{
+.lista-6 h3 .nota-analise.circulo .numero{
     top: 16px;
 }
-aside .menu-inside .nota-analise.circulo{
+.lista-6 .nota-analise.circulo{
     position: absolute;
     right: 2px;
 }
-aside .menu-inside .nota-analise.circulo .circle-progress{
+.lista-6 .nota-analise.circulo .circle-progress{
     width: 45px !important;
 }
 aside .menu-inside{
