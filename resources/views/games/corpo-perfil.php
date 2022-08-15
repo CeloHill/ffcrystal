@@ -18,7 +18,7 @@
                 <div class="block-info-grades">
                     <?php if(isset($_SESSION['system_users_id']) && $_SESSION['system_users_id'] == 1){?>
                         <a href="<?=$this->getSite('backstage') . '/?#/games/games/' . $game['id'] . '/edit/'?>" target="_blank"><i class="backstage-button opt bi bi-grid-1x2-fill"></i></a>
-                    <?php }?>
+                    <?php } if(!isset($game['launch']) || (isset($game['launch']) && !$game['launch'])){?>
                     <div class="report-holder"> 
                         <div class="report"> 
                             <div class="bar-holder-report">
@@ -56,6 +56,7 @@
                             <?=$game['report']['total']?> votos
                         </div>
                     </div>
+                    <?php }?>
                     <div class="block-scores">
                     <?php if(isset($game['score'])){?>
                         <div class="nota-analise big circulo" data-score="<?php $s = explode(',', $game['score']); $s = implode('.', $s); echo $s;?>">
