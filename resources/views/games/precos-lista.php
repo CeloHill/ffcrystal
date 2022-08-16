@@ -49,6 +49,8 @@
                         <div class="col-md-12">
                             <div class="bloco-conteudo-dinamico menu-contexto">
                                 <p>A Final Fantasy Crystal captura dinamicamente os preços dos games, informando se está em promoção ou não e se estiver, mostramos o percentual de desconto (somente no perfil do game).</p>
+                                <p>Se você está procurando preços do Xbox ou Google Play (para Android), infelizmente no momento não conseguimos mostrar estes valores, pois nossas APIs não contemplam os preços dessas stores. </p>
+                                <p>Caso você queira saber o valor para Xbox e sistemas com Android, visite o perfil do jogo e lá clique no link onde mostra a disponbilidade digital. Esse link levará você diretamente para o perfil do game dentro dessas stores. Lá você poderá se informar e até mesmo executar a compra do game, se assim o quiser. </p>
                                 <p>Os preços possuem uma variação de tempo de até 6 horas. </p>
                                 <?php if(isset($_SESSION['system_users_id']) && $_SESSION['system_users_id'] == 1){?>
                                   <p><span class="bt-force-price-load">Forçar atualização de preços</span></p>
