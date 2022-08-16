@@ -3500,16 +3500,17 @@ aside .menu-inside a[data-type="armor"]:hover{
     position: relative;
     min-width: 120px;
     float: right;
-    margin-left: -74px;
+    margin-right: 34px;
     z-index: 0
 }
 .lista-6 .top-games .nota-analise.circulo{
     z-index: 1;
 }
 .top-games .game-title{
-    display: flex;
-    width: 100%;
+    width: calc(100% - 100px);
     align-items: center;
+    float: left;
+    padding-top: 7px;
 }
 .top-games .rate{
     font-weight: 400;
@@ -3517,9 +3518,9 @@ aside .menu-inside a[data-type="armor"]:hover{
     font-size: 13px;
     margin-top: 2px;
     margin-left: 20px;
-    width: 158px;
+    width: 40px;
     position: relative;
-    display: flex;
+    float: left;
     align-items: center;
 }
 .top-games.played .users-who-rated{
@@ -3530,8 +3531,9 @@ aside .menu-inside a[data-type="armor"]:hover{
     margin-bottom: 4px;
     border-bottom: 1px solid #dbe6ea;
     font-weight: 600;
-    display: flex;
+    float: left;
     font-family: 'Roboto Condensed',Arial;
+    width: 100%;
 }
 .top-games .number img{
     position: absolute;
@@ -3544,11 +3546,12 @@ aside .menu-inside a[data-type="armor"]:hover{
     border-right: 1px solid #dbe6ea;
     margin-right: 10px;
     position: relative;
-    display: flex;
+    /* display: flex; */
     align-items: center;
-    /* flex-basis: 30px;
-    flex-grow: 0;
-    flex-shrink: 0; */
+    float: left;
+    height: 36px;
+    padding-top: 7px;
+    text-align: center;
 }
 .list-two-blocks.first {
     border-right: 1px solid #dbe6ea;
@@ -10300,6 +10303,12 @@ h3.titulo-artigo{
 }
 
 @media only screen and (max-width : 768px) {
+    .list-two-blocks.first{
+        border-right: 0;
+        width: 100%;
+        margin-right: 0px;
+        padding-right: 15px;
+    }
     .capa .sombra .container .conteudo .nota-analise::after{
         top: 45%;
     }
