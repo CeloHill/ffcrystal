@@ -1909,6 +1909,8 @@ main.menu-reduzido{
     font-family: 'Roboto Condensed', Arial;
     font-size: 12px;
     overflow: hidden;
+    width: 100%;
+    text-align: center;
 }
 /* .boxmenu a::after{
     content: '';
@@ -2058,8 +2060,8 @@ main.menu-reduzido{
 
     background: rgb(243 247 249);
     border-radius: 3px;
-    border: 2px solid #f3f7f9;
-    box-shadow: 0px -9px 10px 0px rgb(0 0 0 / 13%);
+    border: 3px solid #f3f7f9;
+    box-shadow: 0 -8px 10px 0 rgb(0 0 0 / 17%);
 }
 .destaques-principal .boxmenu .-primary{
     width: 100%;
