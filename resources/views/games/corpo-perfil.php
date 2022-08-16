@@ -108,7 +108,7 @@
                 <div class="col-md-12">
                     <nav class="boxmenu tabs">
                         <span class="opt-menu-mobile"><i class="bi bi-list"></i>Menu Game</span>
-                        <ul class="-primary box-shadow">
+                        <ul class="-primary box-shadow <?=$game['menu']['total'] > 5 ? 'menu-full': ''?> ">
                             <?php if(!isset($_SESSION['users_id'])){?>
                                 <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Faça Login">
                                     <span class="selecionado">

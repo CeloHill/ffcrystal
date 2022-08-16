@@ -61,6 +61,7 @@ class GamesProfileController extends Init
     }
 
     private function updateMenu($menu){
+        $total = 0;
         $game = $this->getGame();
         $configs = new GamesConfigs();
 
@@ -74,25 +75,29 @@ class GamesProfileController extends Init
         $personagem = new GamesCharacters();
         // echo print_r($personagem->countByGame($game['id'])); die();
         if ($personagem->countByGame($game['id']) > 0){
-            $menu['Personagens']['show'] = true;    
+            $menu['Personagens']['show'] = true;  
+            $total++;  
         }
 
         $jobs = new GamesCharactersJobs();
         // echo print_r($personagem->countByGame($game['id'])); die();
         if ($jobs->countByGame($game['id']) > 0){
             $menu['Jobs']['show'] = true;    
+            $total++;
         }
 
         $GameModel = new Games();
         if (count($GameModel->getExpansions($game['id'])['lista']) > 0){
             $menu['Expansoes']['show'] = true;    
             $menu['Expansoes']['lista'] = $GameModel->getExpansions($game['id'])['lista'];    
+            $total++;
         }
 
         $GameModel = new Games();
         if (count($GameModel->getDLCs($game['id'])['lista']) > 0){
             $menu['DLCs']['show'] = true;    
             $menu['DLCs']['lista'] = $GameModel->getDLCs($game['id'])['lista'];    
+            $total++;
         }
 
         $summons = new GamesSummons();
@@ -101,6 +106,7 @@ class GamesProfileController extends Init
             if(!empty($config)){
                 $menu['Summons']['name'] = $config['summons_name'];
             }
+            $total++;
         }
 
         $accessories = new GamesAccessories();
@@ -119,6 +125,7 @@ class GamesProfileController extends Init
             $menu['Equipamentos']['accessories'] = $accessories->countByGame($game['id']);
             $menu['Equipamentos']['armors']      = $armors->countByGame($game['id']);
             $menu['Equipamentos']['weapons']     = $weapons->countByGame($game['id']);
+            $total++;
         }
 
         $skills = new GamesSkills();
@@ -127,16 +134,19 @@ class GamesProfileController extends Init
             if(!empty($config)){
                 $menu['Habilidades']['name'] = $config['skills_name'];
             } 
+            $total++;
         }
 
         $itens = new GamesItens();
         if ($itens->countByGame($game['id']) > 0){
             $menu['Itens']['show'] = true;    
+            $total++;
         }
 
         $inimigos = new GamesEnemies();
         if ($inimigos->countByGame($game['id']) > 0){
             $menu['Inimigos']['show'] = true;    
+            $total++;
         }
 
         // $soundtracks = new GamesSoundtracks();
@@ -147,11 +157,13 @@ class GamesProfileController extends Init
         $detonado = new GamesGuidesPages();
         if ($detonado->countByGame($game['id']) > 0){
             $menu['Detonado']['show'] = true;    
+            $total++;
         }
 
         $trophies = new Trophies();
         if ($trophies->countByGame($game['id']) > 0){
             $menu['Trofeus']['show'] = true;    
+            $total++;
         }
 
         $magics = new GamesMagics();
@@ -160,26 +172,31 @@ class GamesProfileController extends Init
             if(!empty($config)){
                 $menu['Magias']['name'] = $config['magics_name'];
             }                
+            $total++;
         }
 
         $locations = new GamesLocations();
         if ($locations->countByGame($game['id']) > 0){
             $menu['Locais']['show'] = true;    
+            $total++;
         }
         if ($locations->countByGame($game['id']) > 0 && $this->getConfig('map') > 0){
-            $menu['Mapa']['show'] = true;    
+            $menu['Mapa']['show'] = true; 
+            $total++;   
         }
 
         $libraries = new GamesLibraries();
         if ($libraries->countByGame($game['id']) > 0){
             $menu['Galerias']['show'] = true;    
+            $total++;
         }
 
         $news = new News();
         if ($news->countByGame($game['id']) > 0){
             $menu['Artigos']['show'] = true;    
+            $total++;
         }
-
+        $menu['total'] = $total;
         return $menu;
     }
 

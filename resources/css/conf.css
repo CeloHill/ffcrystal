@@ -2035,6 +2035,7 @@ main.menu-reduzido{
     position: relative;
     margin-top: 0px;
 }
+
 .boxmenu .-primary{
     float: left;
     list-style: none;
@@ -2043,13 +2044,16 @@ main.menu-reduzido{
     display: flex;
     max-width: 100%;
 }
+.boxmenu .-primary.menu-full{
+    width: 100%;
+}
 .boxmenu{
     float: left;
     margin-top: -22px;
     position: relative;
     z-index: 6;
     width: 100%;
-    background: rgb(21 29 40 / 90%);
+    background: rgb(21 29 40);
     border-radius: 3px;
 }
 .boxmenu .-primary li:last-of-type a,

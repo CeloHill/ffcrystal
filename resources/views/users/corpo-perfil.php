@@ -54,7 +54,7 @@
                             <?php }?>
                             <li class="menu-principal-game-p <?=(AREA == '') ? 'selecionado' : ''?>"><a title="Capa" href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/'?>">Profile</a></li>
                             <li class="menu-principal-game-p <?=(AREA == 'games') ? 'selecionado' : ''?>"><a title="Games" href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/games/'?>">Games</a></li>
-                            <li class="menu-principal-game-p <?=(AREA == 'comunidade') ? 'selecionado' : ''?>"><a title="Games" href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/posts/'?>">Posts</a></li>
+                            <li class="menu-principal-game-p <?=(AREA == 'comunidade') ? 'selecionado' : ''?>"><a title="Posts" href="<?=$this->getSite('url') . 'membros/' . $usuario['username'] . '/posts/'?>">Posts</a></li>
                         </ul>
                     </nav>
                 </div>
