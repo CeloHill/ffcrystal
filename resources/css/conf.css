@@ -2055,6 +2055,18 @@ main.menu-reduzido{
     width: 100%;
     background: rgb(21 29 40);
     border-radius: 3px;
+
+    background: rgb(243 247 249);
+    border-radius: 3px;
+    border: 3px solid #f3f7f9;
+    box-shadow: 0px -9px 10px 0px rgb(0 0 0 / 13%);
+}
+.destaques-principal .boxmenu .-primary{
+    width: 100%;
+}
+.destaques-principal .boxmenu{
+    background: rgb(231 241 245);
+    border: 3px solid #e7f1f5;
 }
 .boxmenu .-primary li:last-of-type a,
 .boxmenu .-primary li:last-of-type span{
@@ -10566,6 +10578,9 @@ h3.titulo-artigo{
     }
     .menu-corpo.principal .boxmenu .-primary{
         display: block;
+    }
+    .boxmenu .-primary{
+        width: 100%;
     }
     .menu-corpo.principal .boxmenu .-primary .menu-principal-game-p.selecionado span.fake-a,
     .menu-corpo.principal .boxmenu .-primary li.menu-principal-game-p:not(.-more):not(.addbt),

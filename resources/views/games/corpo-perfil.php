@@ -190,6 +190,7 @@
         const LastItem       = allItems[(allItems.length-1)]
         const moreLi         = primary.querySelector('.-more')
         const moreBtn        = moreLi.querySelector('button')
+        // console.log('moreBtn', moreBtn.offsetWidth, '57')
     
         moreBtn.addEventListener('click', (e) => {
             e.preventDefault()
@@ -212,7 +213,7 @@
             let hiddenItems = []
             const primaryWidth = container.offsetWidth
             primaryItems.forEach((item, i) => {
-                if(primaryWidth >= stopWidth + item.offsetWidth) {
+                if(primaryWidth >= stopWidth + item.offsetWidth + 57) {
                     stopWidth += item.offsetWidth
                 } else {
                     item.classList.add('--hidden')
