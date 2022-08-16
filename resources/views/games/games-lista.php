@@ -200,6 +200,7 @@
             qtdNumeros: 5,
             qtdPorPagina:<?=QTDPORPAGINA?>
         });
+        setInterval(countdown, 1000);
     });  
     
 
