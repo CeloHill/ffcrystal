@@ -2066,7 +2066,7 @@ main.menu-reduzido{
 }
 .destaques-principal .boxmenu{
     background: rgb(231 241 245);
-    border: 3px solid #e7f1f5;
+    border: 2px solid #e7f1f5;
 }
 .boxmenu .-primary li:last-of-type a,
 .boxmenu .-primary li:last-of-type span{
