@@ -2061,7 +2061,7 @@ main.menu-reduzido{
     background: rgb(243 247 249);
     border-radius: 3px;
     border: 3px solid #f3f7f9;
-    box-shadow: 0 -8px 10px 0 rgb(0 0 0 / 17%);
+    box-shadow: 0 -9px 10px 0 rgb(0 0 0 / 17%);
 }
 .destaques-principal .boxmenu .-primary{
     width: 100%;
