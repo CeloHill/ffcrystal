@@ -147,8 +147,8 @@
                                 <article class="bloco-lateral-lancamentos"> 
                                     <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
                                         <figure class="box">
-                                            <img alt="<?=$game['title']?>" src="<?=$games->getBoxes($game['id'])[0]['boxes'];?>">
-                                        </figure> 
+                                            <img alt="<?=$game['title']?>" src="<?php if($game['poster'] > 0){echo $this->miniatura($game['poster'], 100,150); }else{echo $games->getBoxes($game['id'])[0]['boxes'];}?>">
+                                        </figure>
                                         <div class="info" style="background-image:url(--http://localhost/gamerscafe/resources/games/topo/stretched-1920-1080-90820_778_700x200.jpg)"> 
                                             <div class="info-dark"> 
                                                 <h3><?=$game['title']?></h3> 
