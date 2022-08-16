@@ -26,7 +26,7 @@ class PrincipalController extends Init
             }
         }
         $subDestaques  = $noticias->getSubDestaques();
-        $lista         = $noticias->getList('', 17);
+        $lista         = $noticias->getList('', 12);
         $games_c       = new GamesController();
         $games         = new Games();
         $lancamentos   = $games->getGamesNextReleases();
