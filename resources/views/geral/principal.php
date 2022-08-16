@@ -156,7 +156,7 @@
                         </div>
                     </div>
                     <header>
-                        <h1 class="margin-neutro">
+                        <h1>
                             Últimos Artigos
                             <span class="subtitulo">Nossos artigos e notícias mais recentes.</span>
                         </h1>
