@@ -3467,10 +3467,10 @@ aside .menu-inside a[data-type="armor"]:hover{
     color: #00e4ff
 }
 .top-games .game-title .game-title-block{
-    /* white-space: nowrap;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%; */
+    max-width: 100%; 
 }
 .top-games .users-who-rated img{
     float: right;
@@ -5963,6 +5963,9 @@ aside .img-sinopse{
 }
 .lista-6 .nota-analise.circulo .circle-progress{
     width: 45px !important;
+}
+.lista-6 h3{
+    margin-top: 20px;
 }
 aside .menu-inside{
     border-bottom: 0;

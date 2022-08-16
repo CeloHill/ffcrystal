@@ -104,7 +104,7 @@
                                         <?php $count = 1; foreach($topNowPlaying as $top){
                                             $usersWhoPlayed = $games->getUsersWhoPlayed($top['game_id']);?>
                                             <div class="top-games played">
-                                                <div class="number"><?=($count == 1 ? '<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar-2.gif">' : $count . '.')?></div>
+                                                <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar-2.gif">-->' : $count . '.')?></div>
                                                 <div class="game-title">
                                                     <div class="game-title-block"><a href="<?=$this->getSite('url') . 'games/' . $top['url'] . '/'?>"><?=$top['title']?></a></div>
                                                 </div>
@@ -132,9 +132,9 @@
                                 <div class="row">
                                     <div class="col-md">
                                         <?php $count = 1; foreach($topWellRated as $top){
-                                            $usersWhoRated = $games->getUsersWhoRated($top['id']);?>
+                                            $usersWhoRated = $games->getUsersWhoRated($top['id'], 3);?>
                                             <div class="top-games">
-                                                <div class="number"><?=($count == 1 ? '<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar.gif">' : $count . '.')?></div>
+                                                <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar.gif">-->' : $count . '.')?></div>
                                                 <div class="game-title">
                                                     <div class="game-title-block"><a href="<?=$this->getSite('url') . 'games/' . $top['url'] . '/'?>"><?=$top['title']?></a></div>
                                                 </div>
