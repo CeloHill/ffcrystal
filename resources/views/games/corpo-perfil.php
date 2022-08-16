@@ -237,7 +237,7 @@
             }
         }
 
-        doAdapt() // adapt immediately on load
+        setTimeout(function(){doAdapt()}, 500) // adapt immediately on load
         window.addEventListener('resize', doAdapt) // adapt on window resize
 
         // hide Secondary on the outside click
