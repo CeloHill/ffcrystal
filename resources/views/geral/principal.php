@@ -93,7 +93,7 @@
             <div class="row">
                 <section class="col-lg-8 col-md-12 col-principal lista-noticias">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-6 first list-two-blocks">
                             <section class="lista-6">
                                 <h3>
                                     Os mais jogados
@@ -123,7 +123,7 @@
                                 </div>
                             </section>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-6 list-two-blocks">
                             <section class="lista-6">
                                 <h3>
                                     Os mais bem avaliados
@@ -139,11 +139,11 @@
                                                     <div class="game-title-block"><a href="<?=$this->getSite('url') . 'games/' . $top['url'] . '/'?>"><?=$top['title']?></a></div>
                                                 </div>
                                                 <div class="rate">
-                                                    <div class="nota-analise circulo" data-score="<?php $s = explode(',', $top['media']); echo implode('.', $s)?>"></div>
+                                                    <div class="nota-analise circulo" data-score="<?php $s = explode(',', $top['media']); echo number_format(implode('.', $s), 1)?>"></div>
                                                     <div class="users-who-rated">
                                                         <?php foreach($usersWhoRated as $user_r){?>
                                                             <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                                                <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>" data-rate="<?='@' . $user_r['username'] . ': ' . $user_r['rate']?>">
+                                                                <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] . ': ' . number_format($user_r['rate'], 1)?>" data-rate="<?='@' . $user_r['username'] . ': ' . number_format($user_r['rate'], 1)?>">
                                                             </a>
                                                         <?php }?>
                                                     </div>

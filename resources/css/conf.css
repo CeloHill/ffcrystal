@@ -3526,8 +3526,8 @@ aside .menu-inside a[data-type="armor"]:hover{
     margin-left: -40px;
 }
 .top-games{
-    padding-bottom: 7px;
-    margin-bottom: 7px;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
     border-bottom: 1px solid #dbe6ea;
     font-weight: 600;
     display: flex;
@@ -3546,6 +3546,15 @@ aside .menu-inside a[data-type="armor"]:hover{
     position: relative;
     display: flex;
     align-items: center;
+    /* flex-basis: 30px;
+    flex-grow: 0;
+    flex-shrink: 0; */
+}
+.list-two-blocks.first {
+    border-right: 1px solid #dbe6ea;
+    width: calc(50% - 15px);
+    padding-right: 22px;
+    margin-right: 13px;
 }
 .top-games .circle-progress-circle{
     stroke: rgb(243 247 249 / 60%);
@@ -5961,8 +5970,17 @@ aside .img-sinopse{
     position: absolute;
     right: 2px;
 }
+.lista-6 .circle-progress-text{
+    font-size: 38px !important;
+}
 .lista-6 .nota-analise.circulo .circle-progress{
-    width: 45px !important;
+    width: 35px !important;
+}
+.lista-6.first {
+    border-right: 1px solid #000;
+}
+.lista-6 {
+    width: 100%
 }
 .lista-6 h3{
     margin-top: 20px;
@@ -9732,6 +9750,9 @@ h3.titulo-artigo{
 }
 .users-who-rated img:hover{
     border: 1px solid #26d8ed;
+}
+.list-two-blocks .users-who-rated img{
+    width: 33px;
 }
 .users-who-rated img{
     width: 39px;
