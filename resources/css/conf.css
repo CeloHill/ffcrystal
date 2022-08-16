@@ -1982,7 +1982,7 @@ main.menu-reduzido{
     margin: 0;
     flex-grow: 1;
     position: relative;
-    background-color: #151d28;
+    background-color: #243040;
     /* background: linear-gradient(0deg, rgb(35 43 54) 0%, rgb(47 58 72) 100%);  
     border-top: 1px solid #3d4652;
     border-bottom: 1px solid #0f141b;
@@ -2049,6 +2049,8 @@ main.menu-reduzido{
     position: relative;
     z-index: 6;
     width: 100%;
+    background: rgb(21 29 40 / 90%);
+    border-radius: 3px;
 }
 .boxmenu .-primary li:last-of-type a,
 .boxmenu .-primary li:last-of-type span{
