@@ -171,6 +171,7 @@
 <script src="<?=$this->getSite('url')?>resources/js/ffc-game-lista.js<?='?v=' . CGV?>"></script>
 <script>
     docReady(function() {
+        setInterval(countdown, 1000);
         contextSearch(site_url() + 'crystal/context/games/', function(_json, query){
             if(_json.total > 0){
                 cj('.game-lista').html(_json.html);
@@ -200,7 +201,6 @@
             qtdNumeros: 5,
             qtdPorPagina:<?=QTDPORPAGINA?>
         });
-        setInterval(countdown, 1000);
     });  
     
 
