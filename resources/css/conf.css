@@ -1192,7 +1192,7 @@ h1.margin-neutro{
 .topo_site.menu-reduzido{
     position: fixed;
     z-index: 12;
-    top: -125px;
+    top: -130px;
 }
 .category-holder{
     width: 100%;
@@ -1302,7 +1302,7 @@ main.menu-reduzido{
     /* border-left: 1px solid #535d6b;
     border-right: 1px solid #3b434e; */
     float: left;
-    padding: 15px 23px;
+    padding: 15px 13px;
     position: relative;
     margin-top: -1px;
     font-family: 'Roboto Condensed', Arial;
@@ -1896,7 +1896,7 @@ main.menu-reduzido{
 .boxmenu a,
 .boxmenu span.fake-a{
     height: 100%;
-    padding: 20px 24px;
+    padding: 20px 20px;
     padding-top: 22px;
     color: #FFF;
     float: left;
@@ -2076,7 +2076,7 @@ main.menu-reduzido{
 }
 
 .boxmenu.tabs:not(.--jsfied) {
-    overflow-x: auto;
+    /* overflow-x: auto; */
     -webkit-overflow-scrolling: touch;
 }
 .boxmenu.tabs .-secondary {
@@ -10184,6 +10184,10 @@ h3.titulo-artigo{
 }
 
 @media only screen and (max-width : 992px) {
+    .atualizacoes,
+    .now-playing{
+        margin-left: 5px;
+    }
     .sec-principal.lista-games-updates .box-game .emdesenvolvimento .devPercent{
         transform: scale(0.8);
         right: 2px;

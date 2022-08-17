@@ -119,7 +119,7 @@
                                     </span>
                                 </li>
                             <?php }else{?>
-                                <crystal-add-game-list game="<?=$game['id']?>" id="crystalAddGameList"></crystal-add-game-list>
+                                <crystal-add-game-list game="<?=$game['id']?>" id="crystalAddGameList" style="width:57px"></crystal-add-game-list>
                             <?php }?>
                                                                               <li class="menu-principal-game-p <?=(AREA == 'capa') ? 'selecionado' : ''?>"><a title="Capa" href="<?=$this->getSite('url') . 'games/' . $game['url']?>/">Capa</a></li>
                             <?php if($game['menu']['Analise']['show']){?>     <li class="menu-principal-game-p <?=(AREA == 'analise') ? 'selecionado' : ''?>"><a title="Análise" href="<?=$this->getSite('url') . 'games/' . $game['url']?>/analise/">Análise</a></li><?php }?>
@@ -171,7 +171,6 @@
     const container    = document.querySelector('.tabs')
     const primary      = container.querySelector('.-primary')
     const primaryItems = container.querySelectorAll('.-primary > li:not(.-more):not(.menu-expansao):not(.menu-expansao-in)')
-          container.classList.add('--jsfied')
     if(primaryItems.length > 0){
         primary.insertAdjacentHTML('beforeend', `
         <li class="-more">
@@ -211,11 +210,12 @@
             // hide items that won't fit in the Primary
             let stopWidth = moreBtn.offsetWidth
             let hiddenItems = []
-            const primaryWidth = container.offsetWidth
+            const primaryWidth = container.offsetWidth - 57
             primaryItems.forEach((item, i) => {
-                if(primaryWidth >= stopWidth + item.offsetWidth + 57) {
+                if(primaryWidth >= stopWidth + item.offsetWidth) {
                     stopWidth += item.offsetWidth
                 } else {
+                    console.log('doAdapt', primaryWidth, item.width, stopWidth, stopWidth + item.offsetWidth, item)
                     item.classList.add('--hidden')
                     LastItem.classList.remove('--last')
                     hiddenItems.push(i)
@@ -243,15 +243,15 @@
         // hide Secondary on the outside click
 
         document.addEventListener('click', (e) => {
-        let el = e.target
-        while(el) {
-            if(el === secondary || el === moreBtn) {
-                return;
+            let el = e.target
+            while(el) {
+                if(el === secondary || el === moreBtn) {
+                    return;
+                }
+                el = el.parentNode
             }
-            el = el.parentNode
-        }
-        container.classList.remove('--show-secondary')
-        moreBtn.setAttribute('aria-expanded', false)
+            container.classList.remove('--show-secondary')
+            moreBtn.setAttribute('aria-expanded', false)
         })
     }
 
