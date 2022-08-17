@@ -1911,6 +1911,7 @@ main.menu-reduzido{
     overflow: hidden;
     width: 100%;
     text-align: center;
+    white-space: nowrap;
 }
 /* .boxmenu a::after{
     content: '';
@@ -2166,6 +2167,7 @@ main.menu-reduzido{
     padding: 15px 24px;
     padding-top: 13px;
     max-width: 330px;    
+    white-space: initial;
 }
 .destaque-principal .capa-link{
     position: absolute;
