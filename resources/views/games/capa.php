@@ -4,7 +4,7 @@
             <section class="col-md-8 col-principal">
                 <?php if($reviewOficial['total'] > 0){?>
                 <h3 class="margin-neutro">
-                    Review Ofiial
+                    Review Oficial
                     <span class="subtitulo">Nossa opinião final sobre <?=$game['title']?>.</span>
                 </h3>
                 <div class="row">
