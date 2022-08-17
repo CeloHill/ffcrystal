@@ -44,8 +44,12 @@ class GamesLibraries extends Init{
         return $retorno;
     }
 
-    public function countByGame($game){
-        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+    public function countByGame($game, $path = null){
+        if(!empty($path)){
+            $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE files_path_id = $path AND games_id = $game");
+        }else{
+            $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        }
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }

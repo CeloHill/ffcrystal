@@ -2090,6 +2090,7 @@ main.menu-reduzido{
     padding: 15px 22px;
     height: initial;
     background: #151d28;
+    text-align: left;
 }
 .boxmenu.tabs.--show-secondary .-secondary li {
     width: 100%;

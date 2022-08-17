@@ -187,7 +187,22 @@ class GamesProfileController extends Init
 
         $libraries = new GamesLibraries();
         if ($libraries->countByGame($game['id']) > 0){
-            $menu['Galerias']['show'] = true;    
+            $menu['Galerias']['show'] = false;    
+            $total++;
+        }
+
+        if ($libraries->countByGame($game['id'], 1) > 0){
+            $menu['Imagens']['show'] = true;    
+            $total++;
+        }
+
+        if ($libraries->countByGame($game['id'], 2) > 0){
+            $menu['Artworks']['show'] = true;    
+            $total++;
+        }
+
+        if ($libraries->countByGame($game['id'], 3) > 0){
+            $menu['Logos']['show'] = true;    
             $total++;
         }
 
@@ -345,6 +360,9 @@ class GamesProfileController extends Init
                 'Guias'         => ['show' => false], 
                 'Videos'        => ['show' => false], 
                 'Galerias'      => ['show' => false], 
+                'Imagens'       => ['show' => false], 
+                'Artworks'      => ['show' => false], 
+                'Logos'         => ['show' => false], 
                 'Detonado'      => ['show' => false], 
                 'Artigos'       => ['show' => false]];
             
