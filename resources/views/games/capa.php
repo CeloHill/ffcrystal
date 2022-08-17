@@ -2,6 +2,7 @@
     <div class="container">
         <div class="row">
             <section class="col-md-8 col-principal">
+                <?php if($reviewOficial['total'] > 0){?>
                 <h3 class="margin-neutro">
                     Review Ofiial
                     <span class="subtitulo">Nossa opinião final sobre <?=$game['title']?>.</span>
@@ -30,6 +31,7 @@
                         </div>
                     </div>
                 </div>
+                <?php }?>
                 <h3 class="margin-neutro">
                     Updates
                     <span class="subtitulo">Últimas atualizações no guia de <?=$game['title']?>.</span>
