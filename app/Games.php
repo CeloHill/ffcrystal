@@ -431,6 +431,32 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function getReviewOficial($id)
+    {
+        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, s.title as serie, r.score as score, r.title as rTitle, r.description
+                    FROM games_reviews r, $this->table g
+                    LEFT JOIN files as f ON g.main_art = f.id
+                    LEFT JOIN files as f2 ON g.icon = f2.id
+                    LEFT JOIN games_series as s ON g.games_series_id = s.id
+                    WHERE g.active = 1
+                    AND r.games_id = g.id
+                    AND r.games_id = $id
+                    ORDER BY r.id DESC";
+
+        $registros  = $this->Db()->query($sql);
+
+        $total      = $this->Db()->query("SELECT COUNT(*) as total
+                                        FROM games_reviews r, $this->table g
+                                        WHERE g.active = 1
+                                        AND r.games_id = g.id
+                                        AND r.games_id = $id");
+        
+        $_results = $registros->fetchAll(\PDO::FETCH_ASSOC)[0];
+        $retorno['lista'] = (isset($_results) ? $_results : null);
+        $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
+        return $retorno;
+    }
+
     public function getPricing($query = [], $pageSize = 20)
     {
         if(!defined('PAGINA')){

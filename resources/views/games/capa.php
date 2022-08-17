@@ -3,6 +3,34 @@
         <div class="row">
             <section class="col-md-8 col-principal">
                 <h3 class="margin-neutro">
+                    Review Ofiial
+                    <span class="subtitulo">Nossa opinião final sobre <?=$game['title']?>.</span>
+                </h3>
+                <div class="row">
+                    <div class="game-lista">
+                        <div class="game-block">
+                            <figure class="icone-game-titulo">
+                                <img src="<?=$reviewOficial['lista']['iconUrl']?>" alt="<?=$reviewOficial['lista']['title']?>">
+                            </figure>
+                            <div class="info">
+                                <div class="block-info-game">
+                                    <h4><a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/analise/'?>"><?=$reviewOficial['lista']['rTitle']?></a></h4>
+                                    <div class="game">
+                                        <a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/'?>"><?=$reviewOficial['lista']['title']?></a>
+                                    </div>
+                                </div>
+                                <div class="descricao">
+                                    <?=$reviewOficial['lista']['description']?>
+                                </div>
+                            </div>
+                            <?php if(isset($reviewOficial['lista']['score'])){?>
+                                <div class="nota-analise big circulo" data-score="<?php $s = explode(',', $reviewOficial['lista']['score']); echo implode('.', $s)?>">
+                                </div>    
+                            <?php }?>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="margin-neutro">
                     Updates
                     <span class="subtitulo">Últimas atualizações no guia de <?=$game['title']?>.</span>
                 </h3>

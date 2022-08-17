@@ -114,6 +114,8 @@ class GamesFolderController extends GamesProfileController
         $child        = $gamesModel->checkChild($game['id']);
         $price        = $this->getPricing($game['id']);
 
+        $reviewOficial = $gamesModel->getReviewOficial($game['id']);
+
         $newsModel       = new News();
         $lista           = $newsModel->getList('', 5, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
         $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel'));
@@ -155,7 +157,7 @@ class GamesFolderController extends GamesProfileController
         }
 
         $_breadcrumbs = $this->getBreadcrumbs();
-        $corpo_game = $this->view('games/capa', compact('child','price', 'usersWhoRated', 'userRate', 'timeline', 'corpoListaNews', 'folder', 'inimigos', 'galerias', 'produtores', 'plataformas', 'newOrderRelease', 'gamesModel', 'publishers', 'categories', 'miniaturas', 'boxes', 'game', 'counter'));
+        $corpo_game = $this->view('games/capa', compact('child','price', 'reviewOficial', 'usersWhoRated', 'userRate', 'timeline', 'corpoListaNews', 'folder', 'inimigos', 'galerias', 'produtores', 'plataformas', 'newOrderRelease', 'gamesModel', 'publishers', 'categories', 'miniaturas', 'boxes', 'game', 'counter'));
         $body['site']  = $this->getSite(true);
         $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game'));
         $body['breadcrumbs'] = $_breadcrumbs;
