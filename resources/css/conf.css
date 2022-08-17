@@ -7694,6 +7694,7 @@ h3.titulo-artigo{
 .menu-principal-game-p .submenu .menu-expansao-in a{
     padding: 15px 22px;
     height: initial;
+    text-align: lefts;
 }
 .menu-principal-game-p .submenu{
     position: absolute;
