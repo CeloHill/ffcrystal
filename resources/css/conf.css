@@ -1292,7 +1292,7 @@ main.menu-reduzido{
 }
 
 
-.barra-menu-global .menu ul li a{
+.barra-menu-global .menu ul li a{ 
     padding: 10px;
     height: 49px;
     font-size: 12px;
