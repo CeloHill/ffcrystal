@@ -10249,11 +10249,14 @@ h3.titulo-artigo{
         width: 158px;
     }
     .barra-menu-global .menu ul li a{
-        padding: 17px 12px;
+        padding: 17px 11px;
     }
     .login .registro-login{
-        padding: 16px 15px;
+        padding: 16px 10px;
         padding-bottom: 10px;
+    }
+    .login .registro-login i{
+        display: none;
     }
     .col-principal{
         border-right: 0;
