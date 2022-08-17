@@ -1302,7 +1302,7 @@ main.menu-reduzido{
     /* border-left: 1px solid #535d6b;
     border-right: 1px solid #3b434e; */
     float: left;
-    padding: 15px 13px;
+    padding: 15px 23px;
     position: relative;
     margin-top: -1px;
     font-family: 'Roboto Condensed', Arial;
@@ -10184,6 +10184,9 @@ h3.titulo-artigo{
     }
     .cookie-alerta{
         min-width: 80%;
+    }
+    .barra-menu-global .menu ul li a{
+        padding: 15px 13px;
     }
 }
 
