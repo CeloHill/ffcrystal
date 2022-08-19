@@ -101,7 +101,7 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('micropanels_form/{id}', [SystemController::class, 'micropanelsForm']);
         Route::get('dashboard', [SystemController::class, 'dashboard']);
         Route::get('mentions/{categoria}/{query}', [SystemController::class, 'mentions']);
-        Route::get('trophies/{categoria}/{query}', [SystemController::class, 'trophies']);
+        Route::get('trophies/{query}', [SystemController::class, 'trophies']);
 
     });
 
