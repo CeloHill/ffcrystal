@@ -48,7 +48,7 @@ class GamesEnemies extends Model
     public function mention($query)
     {
         return $this::join('games', $this->table . '.games_id', '=', 'games.id')
-                 ->select($this->table . '.id', DB::raw($this->table . ".name, CONCAT(" . $this->table . ".name, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Inimigo" as type'), $this->table . '.image as poster')
+                 ->select($this->table . '.id', 'games_id', DB::raw($this->table . ".name, CONCAT(" . $this->table . ".name, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Inimigo" as type'), $this->table . '.image as poster')
                  ->where($this->table . '.name', 'LIKE',  '%' . $query . '%')
                  ->limit(20)
                  ->get();
