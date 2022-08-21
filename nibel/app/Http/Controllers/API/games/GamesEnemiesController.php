@@ -120,7 +120,7 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.name', 'Título', 'text', $info->name, 3, true);
         $formulario->setFields($table . '.games_enemies_types_id', 'Tipo', 'select', $Types->getEnemiesTypesById($info->games_enemies_types_id), 3, true);
         $formulario->setList($Types->getEnemiesTypesForTable());
-        $formulario->setFields('games_enemies_categories_list.games_enemies_categories_id', 'Categorias', 'multiple', $categories->getByEnemy($info->id), 3, true);
+        $formulario->setFields('games_enemies_categories_list.games_enemies_categories_id', 'Categorias', 'multiple', $categories->getByEnemy($info->id), 3, false);
         $formulario->setList($categoriesL->getEnemiesCategoriesForTable());
         $formulario->createRow();  
         $formulario->setFields($table.'.image', 'Imagem', 'files', [$info->image], 6);
