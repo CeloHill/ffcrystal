@@ -23,6 +23,8 @@ use App\GamesEnemiesLevelItensSteal;
 use App\GamesEnemiesLevelItensDrop;
 use App\GamesEnemiesLevelSummonsDraw;
 use App\GamesEnemiesLevelMagicsDraw;
+use App\GamesEnemiesCategories;
+use App\GamesEnemiesCategoriesList;
 use App\Games;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
@@ -83,6 +85,8 @@ class GamesEnemiesController extends Controller
 
         $game              = new Games();
         $Types             = new GamesEnemiesTypes();
+        $categoriesL       = new GamesEnemiesCategories();
+        $categories        = new GamesEnemiesCategoriesList();
         $enemiesLocations  = new GamesEnemiesLocations();
         $eAccessoriesDrop  = new GamesEnemiesAccessoriesDrop();
         $eAccessoriesMorph = new GamesEnemiesAccessoriesMorph();
@@ -111,11 +115,13 @@ class GamesEnemiesController extends Controller
         $formulario->builder(true);
         
         $info = $formulario->getFieldsTable($id, $table, $mTable);
-        $formulario->setFields($table . '.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 4, true);
+        $formulario->setFields($table . '.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 3, true);
         $formulario->setSource('api/games/autocomplete');
-        $formulario->setFields($table . '.name', 'Título', 'text', $info->name, 4, true);
-        $formulario->setFields($table . '.games_enemies_types_id', 'Tipo', 'select', $Types->getEnemiesTypesById($info->games_enemies_types_id), 4, true);
+        $formulario->setFields($table . '.name', 'Título', 'text', $info->name, 3, true);
+        $formulario->setFields($table . '.games_enemies_types_id', 'Tipo', 'select', $Types->getEnemiesTypesById($info->games_enemies_types_id), 3, true);
         $formulario->setList($Types->getEnemiesTypesForTable());
+        $formulario->setFields('games_enemies_categories_list.games_enemies_categories_id', 'Categorias', 'multiple', $categories->getByEnemy($info->id), 3, true);
+        $formulario->setList($categoriesL->getEnemiesCategoriesForTable());
         $formulario->createRow();  
         $formulario->setFields($table.'.image', 'Imagem', 'files', [$info->image], 6);
         $formulario->setMax(1);
@@ -145,22 +151,28 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.vulnerable', 'Elementos Vulneráveis', 'textarea', $info->vulnerable, 4);
         $formulario->setFields($table . '.imune', 'Elementos Imunes', 'textarea', $info->imune, 4);
         $formulario->createRow();  
+        $formulario->setFields($table . '.drop_card', 'Carta Dropada', 'text', $info->drop_card, 4);
+        $formulario->createRow();  
         $formulario->setFields($table . '.observacao', 'Observação', 'textarea', $info->observacao, 12);
         $formulario->createRow();  
 
         $formulario->createPanel('Inimigo');
 
-        $formulario->setFields($table . '.level', 'Level', 'text', $info->level, 2);
-        $formulario->setFields($table . '.hp', 'HP', 'text', $info->hp, 2);
-        $formulario->setFields($table . '.mp', 'MP', 'text', $info->mp, 2);
-        $formulario->setFields($table . '.attack', 'Attack', 'text', $info->attack, 2);
-        $formulario->setFields($table . '.magic_attack', 'Magic Atk', 'text', $info->magic_attack, 2);
-        $formulario->setFields($table . '.dexterity', 'Dexterity', 'text', $info->dexterity, 2);
+        $formulario->setFields($table . '.level', 'Level', 'text', $info->level, 'auto');
+        $formulario->setFields($table . '.hp', 'HP', 'text', $info->hp, 'auto');
+        $formulario->setFields($table . '.mp', 'MP', 'text', $info->mp, 'auto');
+        $formulario->setFields($table . '.attack', 'Attack', 'text', $info->attack, 'auto');
+        $formulario->setFields($table . '.magic_attack', 'Mag. Atk', 'text', $info->magic_attack, 'auto');
+        $formulario->setFields($table . '.speed', 'Speed', 'text', $info->speed, 'auto');
+        $formulario->setFields($table . '.strength', 'Strength', 'text', $info->strength, 'auto');
         $formulario->createRow();  
-        $formulario->setFields($table . '.defense', 'Defense', 'text', $info->defense, 2);
-        $formulario->setFields($table . '.percentual_defense', 'Defense %', 'text', $info->percentual_defense, 2);
-        $formulario->setFields($table . '.magic_defense', 'Magic Defense', 'text', $info->defense, 2);
-        $formulario->setFields($table . '.luck', 'Luck', 'text', $info->luck, 2);
+        $formulario->setFields($table . '.defense', 'Defense', 'text', $info->defense, 'auto');
+        $formulario->setFields($table . '.percentual_defense', 'Defense %', 'text', $info->percentual_defense, 'auto');
+        $formulario->setFields($table . '.magic_defense', 'Mag. Defense', 'text', $info->defense, 'auto');
+        $formulario->setFields($table . '.luck', 'Luck', 'text', $info->luck, 'auto');
+        $formulario->setFields($table . '.evasion', 'Evade', 'text', $info->luck, 'auto');
+        $formulario->setFields($table . '.mag_evasion', 'Mag. Evade', 'text', $info->luck, 'auto');
+        $formulario->setFields($table . '.spirit', 'Spirit', 'text', $info->spirit, 'auto');
         $formulario->createRow();  
 
         $formulario->createPanel('Status Geral');
