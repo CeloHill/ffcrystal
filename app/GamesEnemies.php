@@ -9,7 +9,7 @@ class GamesEnemies extends Init{
     private $table = 'games_enemies';
 
     public function getProfile($id){
-        $principal = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+        $principal = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
@@ -53,7 +53,7 @@ class GamesEnemies extends Init{
         }
 
         if(empty($category)){
-            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
@@ -68,7 +68,7 @@ class GamesEnemies extends Init{
                                             FROM $this->table i 
                                             WHERE games_id = $game $_WHERE");
         }elseif(is_array($category) && $category[0] == 'location'){
-            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
@@ -85,7 +85,7 @@ class GamesEnemies extends Init{
                     FROM $this->table i 
                     WHERE games_id = $game $_WHERE");
         }else{
-            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.name, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
