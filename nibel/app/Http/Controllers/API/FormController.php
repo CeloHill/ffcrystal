@@ -811,7 +811,7 @@ class FormController extends Controller
             $model = "App\\{$this->findClassModel($route)}";
             $data  = app($model);
             $file = $data->getData($id);
-            echo print_r($file);
+            // echo print_r($file);
             $file->{$dbField[1]} = '';
             $file->save(); 
         }
