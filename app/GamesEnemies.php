@@ -76,6 +76,8 @@ class GamesEnemies extends Init{
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
                                             FROM $this->table i
                                             LEFT JOIN files as icon_f ON i.image = icon_f.id, games_enemies_locations l
+                                            LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
+                                            LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
                                             WHERE i.games_id = $game
                                             AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
                                             AND l.games_enemies_id = i.id
@@ -93,6 +95,8 @@ class GamesEnemies extends Init{
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
                                             FROM $this->table i
                                             LEFT JOIN files as icon_f ON i.image = icon_f.id
+                                            LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
+                                            LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
                                             WHERE i.games_id = $game
                                             $_WHERE 
                                             AND i.games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . "
