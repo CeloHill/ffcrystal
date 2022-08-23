@@ -12,7 +12,7 @@ class GamesEnemiesWeaponsSteal extends Model
      *
      * @var string
      */
-    protected $table = 'games_enemies_weapons_morph';
+    protected $table = 'games_enemies_weapons_steal';
     protected $fillable = ['id', 'games_enemies_id', 'games_weapons_id'];
     public $timestamps = false;
     
