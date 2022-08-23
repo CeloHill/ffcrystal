@@ -106,6 +106,40 @@ class GamesEnemiesController extends Controller
         $summonsDraw       = new GamesEnemiesLevelSummonsDraw();
         $magicsDraw        = new GamesEnemiesLevelMagicsDraw();
         $infoLvl           = $eStatusLevel->getByEnemy($id);
+        $elements = [
+            [
+                "code" => '{{IMGELEMENT:HOLY}}',
+                "label" => "Holy"
+            ],
+            [
+                "code" => '{{IMGELEMENT:EARTH}}',
+                "label" => "Earth"
+            ],
+            [
+                "code" => '{{IMGELEMENT:FIRE}}',
+                "label" => "Fire"
+            ],
+            [
+                "code" => '{{IMGELEMENT:WATER}}',
+                "label" => "Water"
+            ],
+            [
+                "code" => '{{IMGELEMENT:ICE}}',
+                "label" => "Ice"
+            ],
+            [
+                "code" => '{{IMGELEMENT:SHADOW}}',
+                "label" => "Shadow"
+            ],
+            [
+                "code" => '{{IMGELEMENT:THUNDER}}',
+                "label" => "Thunder"
+            ],
+            [
+                "code" => '{{IMGELEMENT:WIND}}',
+                "label" => "Wind"
+            ]
+        ];
 
         // foreach($infoLvl as $level){
         //     print_r($level);
@@ -144,11 +178,14 @@ class GamesEnemiesController extends Controller
         $formulario->setHint("Lógica para evolução do inimigo.");
         $formulario->createRow();  
         $formulario->setFields($table . '.attacks', 'Lista de Habilidades', 'textarea', $info->attacks, 4);
-        $formulario->setFields($table . '.absorbs', 'Elementos Absorvidos', 'textarea', $info->absorbs, 4);
-        $formulario->setFields($table . '.block', 'Elementos Bloqueados', 'textarea', $info->block, 4);
+        $formulario->setFields($table . '.absorbs', 'Elementos Absorvidos', 'autocomplete', $info->absorbs, 4);
+        $formulario->setList($elements);
+        $formulario->setFields($table . '.block', 'Elementos Bloqueados', 'autocomplete', $info->block, 4);
+        $formulario->setList($elements);
         $formulario->createRow();  
-        $formulario->setFields($table . '.resist', 'Elementos Resistidos', 'textarea', $info->resist, 4);
-        $formulario->setFields($table . '.vulnerable', 'Elementos Vulneráveis', 'textarea', $info->vulnerable, 4);
+        $formulario->setFields($table . '.resist', 'Elementos Resistidos', 'autocomplete', $info->resist, 4);
+        $formulario->setList($elements);
+        $formulario->setFields($table . '.vulnerable', 'Elementos Vulneráveis', 'autocomplete', $info->vulnerable, 4);
         $formulario->setFields($table . '.imune', 'Elementos Imunes', 'textarea', $info->imune, 4);
         $formulario->createRow();  
         $formulario->setFields($table . '.drop_card', 'Carta Dropada', 'text', $info->drop_card, 4);
