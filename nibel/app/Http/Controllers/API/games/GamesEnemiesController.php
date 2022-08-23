@@ -26,6 +26,8 @@ use App\GamesEnemiesLevelMagicsDraw;
 use App\GamesEnemiesCategories;
 use App\GamesEnemiesCategoriesList;
 use App\Games;
+use App\GamesSkills;
+use App\GamesMagics;
 use App\Http\Controllers\API\ListagemController;
 use App\Http\Controllers\API\FormController;
 
@@ -105,6 +107,8 @@ class GamesEnemiesController extends Controller
         $itensSteal        = new GamesEnemiesLevelItensSteal();
         $summonsDraw       = new GamesEnemiesLevelSummonsDraw();
         $magicsDraw        = new GamesEnemiesLevelMagicsDraw();
+        $Skills            = new GamesSkills();
+        $Magics            = new GamesMagics();
         $infoLvl           = $eStatusLevel->getByEnemy($id);
         $elements = [
             [
@@ -177,7 +181,7 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.level_formula', 'Fórmula para Level UP', 'text', $info->level_formula, 3);
         $formulario->setHint("Lógica para evolução do inimigo.");
         $formulario->createRow();  
-        $formulario->setFields($table . '.attacks', 'Lista de Habilidades', 'textarea', $info->attacks, 4);
+        $formulario->setFields($table . '.attacks', 'Lista de Habilidades', 'text', $info->attacks, 4);
         $formulario->setFields($table . '.absorbs', 'Elementos Absorvidos', 'autocomplete', $info->absorbs, 4);
         $formulario->setList($elements);
         $formulario->setFields($table . '.block', 'Elementos Bloqueados', 'autocomplete', $info->block, 4);
@@ -186,9 +190,14 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.resist', 'Elementos Resistidos', 'autocomplete', $info->resist, 4);
         $formulario->setList($elements);
         $formulario->setFields($table . '.vulnerable', 'Elementos Vulneráveis', 'autocomplete', $info->vulnerable, 4);
-        $formulario->setFields($table . '.imune', 'Elementos Imunes', 'textarea', $info->imune, 4);
+        $formulario->setList($elements);
+        $formulario->setFields($table . '.imune', 'Elementos Imunes', 'text', $info->imune, 4);
         $formulario->createRow();  
         $formulario->setFields($table . '.drop_card', 'Carta Dropada', 'text', $info->drop_card, 4);
+        $formulario->setFields($table . '.games_magics_id', 'Magia Inimiga (Eat)', 'select', $Magics->getByIdForTable($info->games_magics_id), 4);
+        $formulario->setList($Magics->getForTable($info->games_id));
+        $formulario->setFields($table . '.games_skills_id', 'Habilidade Inimiga (Eat)', 'select', $Skills->getByIdForTable($info->games_skills_id), 4);
+        $formulario->setList($Skills->getForTable($info->games_id));
         $formulario->createRow();  
         $formulario->setFields($table . '.observacao', 'Observação', 'textarea', $info->observacao, 12);
         $formulario->createRow();  

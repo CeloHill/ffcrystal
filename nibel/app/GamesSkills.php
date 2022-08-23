@@ -88,6 +88,13 @@ class GamesSkills extends Model
         }
     }
 
+    public function getByIdForTable($id){
+        return $this::join('games', 'games_id', '=', 'games.id')
+                    ->select(DB::raw("games_skills.id as code, CONCAT(games_skills.title, ' (', games.title, ')') as label"))
+                    ->where('games_skills.id', $id)
+                    ->get();
+    }
+
     public function getGameForSelect(){
         return $this::where('games.active', 1)
                     ->leftJoin('games', 'games_id', '=', 'games.id')
