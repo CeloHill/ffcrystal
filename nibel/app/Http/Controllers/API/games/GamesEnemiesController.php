@@ -150,7 +150,7 @@ class GamesEnemiesController extends Controller
         // }
 
         $formulario        = new FormController();
-        $formulario->builder(true);
+        $formulario->builder(true, 2);
         
         $info = $formulario->getFieldsTable($id, $table, $mTable);
         $formulario->setFields($table . '.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 3, true);
@@ -223,7 +223,7 @@ class GamesEnemiesController extends Controller
 
         $formulario->createPanel('Status Geral');
         $formulario->setFields('games_enemies_accessories_drop.games_accessories_id', 'Acessório Drop', 'multiple', $eAccessoriesDrop->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesAccessories/autocomplete');        
+        $formulario->setSource('api/gamesAccessories/autocomplete');    
         $formulario->setFields('games_enemies_accessories_morph.games_accessories_id', 'Acessório Morph', 'multiple', $eAccessoriesMorph->getByEnemy($info->id), 4);
         $formulario->setSource('api/gamesAccessories/autocomplete');        
         $formulario->setFields('games_enemies_accessories_steal.games_accessories_id', 'Acessório Steal', 'multiple', $eAccessoriesSteal->getByEnemy($info->id), 4);
@@ -248,7 +248,7 @@ class GamesEnemiesController extends Controller
 
         $formulario->setFields('games_enemies_weapons_drop.games_weapons_id', 'Armas Drop', 'multiple', $eWeaponsDrop->getByEnemy($info->id), 4);
         $formulario->setSource('api/gamesWeapons/autocomplete');        
-        $formulario->setFields('games_enemies_weapons_morph.games_weaponsid', 'Armas Morph', 'multiple', $eWeaponsMorph->getByEnemy($info->id), 4);
+        $formulario->setFields('games_enemies_weapons_morph.games_weapons_id', 'Armas Morph', 'multiple', $eWeaponsMorph->getByEnemy($info->id), 4);
         $formulario->setSource('api/gamesWeapons/autocomplete');        
         $formulario->setFields('games_enemies_weapons_steal.games_weapons_id', 'Armas Steal', 'multiple', $eWeaponsSteal->getByEnemy($info->id), 4);
         $formulario->setSource('api/gamesWeapons/autocomplete');        

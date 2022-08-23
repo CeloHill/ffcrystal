@@ -67,6 +67,7 @@ class GamesItens extends Model
 
     public function deleteByFK($fk, $id)
     {
+        // echo "$fk - $id"; die();
         $getId = $this->where($fk, $id)->select(['id'])->get();
         foreach($getId as $dId){
             $this->deleteById($dId->id);

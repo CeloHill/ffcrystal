@@ -1321,6 +1321,7 @@ class FormController extends Controller
             $_name = explode('.', $o['name']);
             $bases[$_name[0]] = '';
         }
+
         foreach($bases as $key => $tipos){
             if($key !== $main_table){
                 $model = "App\\" . $this->findClassModel($key);
@@ -1341,7 +1342,7 @@ class FormController extends Controller
         if(isset($user_id_field[0])){
             $_field_user_check = true;
         }
-
+        
         if (request('object')) {
             $obj = request('object');
             $as  = request('as'); //aftersave
@@ -1353,6 +1354,7 @@ class FormController extends Controller
             $files               = [];
 
             $values = $this->dataPrepare($obj, $id);
+
             // return response()->json($values);
             $this->deleteRelatedInfo($obj, $main_table_pk, $main_table_pk_value, $main_table);
 
@@ -1383,7 +1385,6 @@ class FormController extends Controller
                             }
 
                         }else{
-                            
                             $model = "App\\" . $this->findClassModel($key);
                             $data  = app($model);
                             $data->deleteByFK($main_table_pk, $main_table_pk_value);
@@ -1533,6 +1534,7 @@ class FormController extends Controller
 
         $model_call = "App\\$menus->model";
         $model = app($model_call);
+
 
         $table          = $model->getTable();
         $user_id_field  = DB::select("SHOW COLUMNS FROM `" . $table . "` LIKE 'users_id'");
