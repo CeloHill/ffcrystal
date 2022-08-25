@@ -24,6 +24,7 @@ class GamesConfigs extends Init{
     }
 
     public function getConfigsByGame($game){
+        // echo $game; die();
         $configs   = $this->Db()->query("SELECT * FROM $this->table WHERE games_id = $game");
         $retorno   = $configs->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0];

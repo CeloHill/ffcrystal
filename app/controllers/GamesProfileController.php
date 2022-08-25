@@ -56,7 +56,7 @@ class GamesProfileController extends Init
     }
 
     public function getConfig($config)
-    {
+    {       
         return (isset($this->configs[$config])) ? $this->configs[$config] : false;
     }
 
@@ -64,8 +64,8 @@ class GamesProfileController extends Init
         $total = 0;
         $game = $this->getGame();
         $configs = new GamesConfigs();
-
-        if($configs->countByGame($game['id']) == 1){
+        // echo $configs->countByGame($game['id']); die();
+        if($configs->countByGame($game['id']) >= 1){
             $config = $configs->getConfigsByGame($game['id']);
             $this->setConfigs($config);
         }else{
@@ -129,7 +129,7 @@ class GamesProfileController extends Init
         }
 
         $skills = new GamesSkills();
-        if ($skills->countByGameMenu($game['id']) > 0 && $config['place_list_skills'] != 4){
+        if ($skills->countByGameMenu($game['id']) > 0 && !empty($config) && $config['place_list_skills'] != 4){
             $menu['Habilidades']['show'] = true;   
             if(!empty($config)){
                 $menu['Habilidades']['name'] = $config['skills_name'];

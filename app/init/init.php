@@ -811,6 +811,7 @@ class Init
     public function damnTable($lista, $config, $json, $game_url, $game_id = 0)
     {
         $c=0; 
+        // echo print_r($config);
         $titulo_principal_check = false;
         if(empty($config)){
             $configs = new GamesConfigs();
@@ -822,8 +823,12 @@ class Init
         if(defined('ORDER')){
             $_css_order = ORDER;
         }
+        if(empty($estrutura_tabela)){
+            echo 'Configuração da tabela não foi definida';
+            return;
+        }
         ob_start();
-        // print_r($estrutura_tabela); die();
+
         foreach($estrutura_tabela as $table){ 
             foreach($table as $row){ ?>
             <div class="row">
