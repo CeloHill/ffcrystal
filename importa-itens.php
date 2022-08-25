@@ -36,92 +36,51 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="25%" class="thentry">Name</td>
+<td width="10%" class="thentry">Atk Pwr</td>
 <td width="10%" class="thentry">Cost</td>
-<td width="60%" class="thentry">Effect</td>
+<td width="50%" class="thentry">Effect</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/f0.gif" width="9" height="14" alt="Medicine that restores HP.  Causes damage if used on undead."></td>
-<td width="25%" class="tentry">Potion</td>
+<td width="5%" class="item"><img src="../icons/item/7a.gif" width="11" height="9" alt="Throwing weapon used by ninjas.  Hits enemy by spinning."></td>
+<td width="25%" class="tentry">Shuriken</td>
+<td width="10%" class="tentry">4</td>
 <td width="10%" class="tentry">50</td>
-<td width="60%" class="tentry">HP +30</td>
+<td width="50%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/f1.gif" width="11" height="14" alt="Medicine that restores HP.  Stronger than Potion."></td>
-<td width="25%" class="tentry">Hi-Potion</td>
-<td width="10%" class="tentry">200</td>
-<td width="60%" class="tentry">HP +70</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f2.gif" width="12" height="14" alt="Medicine that restores HP.  Stronger than Hi-Potion."></td>
-<td width="25%" class="tentry">X-Potion</td>
-<td width="10%" class="tentry">700</td>
-<td width="60%" class="tentry">HP +150</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f3.gif" width="10" height="15" alt="Medicine that restores MP."></td>
-<td width="25%" class="tentry">Ether</td>
-<td width="10%" class="tentry">200</td>
-<td width="60%" class="tentry">MP +20</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f4.gif" width="11" height="15" alt="Medicine that restores MP.  Stronger than Ether."></td>
-<td width="25%" class="tentry">Hi-Ether</td>
-<td width="10%" class="tentry">600</td>
-<td width="60%" class="tentry">MP +50</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f5.gif" width="9" height="15" alt="Precious medicine that completely restores HP and MP."></td>
-<td width="25%" class="tentry">Elixir</td>
-<td width="10%" class="tentry">5</td>
-<td width="60%" class="tentry">Restores all HP and MP.  (Cannot be bought; obtainable in battle as a hidden treasure or war good.)</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f6.gif" width="9" height="14" alt="Medicine that neutralizes poison from enemy attacks."></td>
-<td width="25%" class="tentry">Antidote</td>
-<td width="10%" class="tentry">50</td>
-<td width="60%" class="tentry">Cancel: Poison</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f7.gif" width="9" height="15" alt="Medicine used when one's sight is lost in magic attacks."></td>
-<td width="25%" class="tentry">Eye Drop</td>
-<td width="10%" class="tentry">50</td>
-<td width="60%" class="tentry">Cancel: Darkness</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f8.gif" width="14" height="12" alt="Herb used to restore units who have lost their voices so they can cast spells."></td>
-<td width="25%" class="tentry">Echo Grass</td>
-<td width="10%" class="tentry">50</td>
-<td width="60%" class="tentry">Cancel: Silence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/f9.gif" width="12" height="15" alt="Medicine used to restore units who have become frogs."></td>
-<td width="25%" class="tentry">Maiden's Kiss</td>
-<td width="10%" class="tentry">50</td>
-<td width="60%" class="tentry">Cancel: Frog</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/fa.gif" width="14" height="8" alt="Tool to cure petrified units.  Needle breaks after one use."></td>
-<td width="25%" class="tentry">Soft</td>
-<td width="10%" class="tentry">100</td>
-<td width="60%" class="tentry">Cancel: Petrify</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/fb.gif" width="11" height="15" alt="Holy Water that revives the undead."></td>
-<td width="25%" class="tentry">Holy Water</td>
-<td width="10%" class="tentry">2000</td>
-<td width="60%" class="tentry">Cancel: Undead, Blood Suck</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/fc.gif" width="12" height="12" alt="Remedy that cures various status ailments."></td>
-<td width="25%" class="tentry">Remedy</td>
-<td width="10%" class="tentry">350</td>
-<td width="60%" class="tentry">Cancel: Petrify, Darkness, Confusion, Silence, Oil, Frog, Poison, Sleep</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/fd.gif" width="15" height="12" alt="Mysterious feather that revives dead units.  Disappears after one use."></td>
-<td width="25%" class="tentry">Phoenix Down</td>
+<td width="5%" class="item"><img src="../icons/item/7b.gif" width="11" height="9" alt="Windmill-shaped dirk.  Slashes enemy with its high-speed spinning."></td>
+<td width="25%" class="tentry">Magic Shuriken</td>
+<td width="10%" class="tentry">7</td>
 <td width="10%" class="tentry">300</td>
-<td width="60%" class="tentry">Cancel: Dead; restores nominal amount of HP</td>
+<td width="50%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/7c.gif" width="11" height="9" alt="Cross shuriken used by famous ninja school.  Edge is hook-shaped to increase damage."></td>
+<td width="25%" class="tentry">Yagyu Darkness</td>
+<td width="10%" class="tentry">10</td>
+<td width="10%" class="tentry">1000</td>
+<td width="50%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/7d.gif" width="10" height="10" alt="Ball that causes fire damage."></td>
+<td width="25%" class="tentry">Fire Ball</td>
+<td width="10%" class="tentry">8</td>
+<td width="10%" class="tentry">250</td>
+<td width="50%" class="tentry">Fire elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/7e.gif" width="10" height="10" alt="Ball that causes water damage."></td>
+<td width="25%" class="tentry">Water Ball</td>
+<td width="10%" class="tentry">8</td>
+<td width="10%" class="tentry">250</td>
+<td width="50%" class="tentry">Water elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/7f.gif" width="10" height="10" alt="Ball that causes lightning damage."></td>
+<td width="25%" class="tentry">Lightning Ball</td>
+<td width="10%" class="tentry">8</td>
+<td width="10%" class="tentry">250</td>
+<td width="50%" class="tentry">Lightning elemental</td>
 </tr>
 </tbody></table>
 EOD;
@@ -145,7 +104,7 @@ EOD;
 
             $_title_ex = explode('</td>', explode('<td width="25%" class="tentry">', $item)[1]);
             $_title = strip_tags($_title_ex[0]);
-            $resultado[] = ['img'=> $_img, 'name' => $_title_ex[0], 'custo' =>trim(strip_tags($_title_ex[1])), 'power' => 0, 'desc' => trim(strip_tags($_title_ex[2]))];
+            $resultado[] = ['img'=> $_img, 'name' => $_title_ex[0], 'custo' =>trim(strip_tags($_title_ex[2])), 'power' => trim(strip_tags($_title_ex[1])), 'desc' => trim(strip_tags($_title_ex[3]))];
         }
     }
     // print_r($resultado);
@@ -159,7 +118,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $type = '1';
+    $type = '4';
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
@@ -182,7 +141,7 @@ EOD;
         $sql_in = "INSERT INTO `games_itens`(`games_id`, `games_itens_categories_id`, `title`, `description`, `description_eng`, `price_buy`, `power`, `order`, `created_at`, `updated_at`) 
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $type, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['power'], $k]);
+        $up->execute([$game, $type, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['power'], ($k+15)]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_itens ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
