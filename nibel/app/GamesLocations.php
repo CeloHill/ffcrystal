@@ -23,11 +23,24 @@ class GamesLocations extends Model
 
     public function mention($query)
     {
-        return $this::join('games', $this->table . '.games_id', '=', 'games.id')
-                 ->select($this->table . '.id', DB::raw($this->table . ".title as name, CONCAT(" . $this->table . ".title, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Local" as type'), $this->table . '.img as poster')
-                 ->where($this->table . '.title', 'LIKE',  '%' . $query . '%')
-                 ->limit(20)
-                 ->get();
+        $resultados = $this::join('games', $this->table . '.games_id', '=', 'games.id')
+                            ->select($this->table . '.id', DB::raw($this->table . ".title as name, CONCAT(" . $this->table . ".title, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Local" as type'), $this->table . '.img as poster')
+                            ->limit(20)
+                            ->get();
+        if(strpos(',', $query) !== false){
+            $_queries = explode(',', $query);
+            $queries = [];
+                        
+            foreach($_queries as $k => $q){
+                if(!empty(trim($q))){
+                    $resultados->whereOr($this->table . '.title', 'LIKE',  '%' . trim($q) . '%');
+                }
+            }
+        }else{
+            $resultados->where($this->table . '.title', 'LIKE',  '%' . $query . '%');
+        }
+
+        return  $resultados;
     }
 
     public function getLocationsByGame($id = 0){
@@ -66,19 +79,38 @@ class GamesLocations extends Model
     public function getForAutocomplete($query, $game = 0)
     {
         if($game > 0){
-            return $this::join('games', 'games_id', '=', 'games.id')
+            $resultados =  $this::join('games', 'games_id', '=', 'games.id')
                         ->select(DB::raw("games_locations.id as code, CONCAT(games_locations.title, ' (', games.title, ')') as label"))
                         ->where('games_locations.games_id', '=',  $game)
-                        ->where('games_locations.title', 'LIKE',  '%' . $query . '%')
-                        ->limit(30)
-                        ->get();
+                        ->where('games_locations.title', 'LIKE',  '%' . $query . '%');
         }else{
-            return $this::join('games', 'games_id', '=', 'games.id')
+            $resultados =  $this::join('games', 'games_id', '=', 'games.id')
                         ->select(DB::raw("games_locations.id as code, CONCAT(games_locations.title, ' (', games.title, ')') as label"))
-                        ->where('games_locations.title', 'LIKE',  '%' . $query . '%')
-                        ->limit(30)
-                        ->get();
+                        ->where('games_locations.title', 'LIKE',  '%' . $query . '%');
         }
+
+        if(strpos($query, ',') !== false){
+            $_queries = explode(',', $query);
+            $c = 0;
+            foreach($_queries as $k => $q){
+                if(!empty(trim($q))){
+                    if($c == 0){
+                        $resultados = $resultados->where('games_locations.title', 'LIKE',  '%' . trim($q) . '%');
+                    }else{
+                        $resultados = $resultados->orWhere('games_locations.title', 'LIKE',  '%' . trim($q) . '%');
+                    }
+                    $c++;
+                }
+            }
+        }else{
+            $resultados = $resultados->where('games_locations.title', 'LIKE',  '%' . $query . '%');
+        }
+
+        $resultados = $resultados->limit(30)->get();
+
+        // var_dump($resultados->toSql());
+
+        return $resultados;
     }  
 
     public function getData($id){
