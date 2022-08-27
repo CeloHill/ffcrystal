@@ -31,12 +31,12 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Hammers&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Guns&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja1">Sq</td>
-<td class="equipj">Ch</td>
+<td class="equipja">Sq</td>
+<td class="equipj1">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
@@ -47,19 +47,19 @@ $str = <<<EOD
 <td class="equipj">Th</td>
 </tr>
 <tr>
-<td class="equipj2a">Me</td>
+<td class="equipj2a1">Me</td>
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
-<td class="equipj21">Nj</td>
+<td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">2 hands 2-swords</td>
+<td colspan="10" class="equipj3">Range: 8</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -68,37 +68,59 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="12%" class="thentry">Atk</td>
+<td width="6%" class="thentry">Atk</td>
+<td width="6%" class="thentry">Ev%</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/43.gif" width="15" height="14" alt="Wooden stick connected to a metal one, which is the attack portion."></td>
-<td width="21%" class="tentry">Flail</td>
-<td width="12%" class="tentry">9</td>
-<td width="10%" class="tentry">1200</td>
+<td width="5%" class="item"><img src="../icons/item/47.gif" width="15" height="12" alt="Gun brought from Romanda, an area to the north."></td>
+<td width="21%" class="tentry">Romanda Gun</td>
+<td width="6%" class="tentry">6</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">5000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/44.gif" width="15" height="14" alt="Weapon wit a iron hammer head."></td>
-<td width="21%" class="tentry">Flame Whip</td>
-<td width="12%" class="tentry">11</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">Fire elemental; Magic: Fire 2</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/45.gif" width="15" height="14" alt="Medieval mace."></td>
-<td width="21%" class="tentry">Morningstar</td>
-<td width="12%" class="tentry">16</td>
-<td width="10%" class="tentry">9000</td>
+<td width="5%" class="item"><img src="../icons/item/48.gif" width="15" height="12" alt="Mythril gun."></td>
+<td width="21%" class="tentry">Mythril Gun</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">15000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/46.gif" width="15" height="14" alt="Like the Morningstar, but with one spike larger than the others."></td>
-<td width="21%" class="tentry">Scorpion Tail</td>
-<td width="12%" class="tentry">23</td>
-<td width="10%" class="tentry">40000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/49.gif" width="15" height="12" alt="Petrifying gun."></td>
+<td width="21%" class="tentry">Stone Gun</td>
+<td width="6%" class="tentry">16</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Petrify</td>
+</tr>
+
+<tr>
+<td width="5%" class="item"><img src="../icons/item/4a.gif" width="14" height="14" alt="Gun that shoots ice-elemental bullets."></td>
+<td width="21%" class="tentry">Blaze Gun</td>
+<td width="6%" class="tentry">20</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Ice elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/4b.gif" width="14" height="14" alt="Gun that shoots fire-elemental bullets."></td>
+<td width="21%" class="tentry">Glacier Gun</td>
+<td width="6%" class="tentry">21</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Fire elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/4c.gif" width="14" height="14" alt="Gun that shoots lightning-elemental bullets."></td>
+<td width="21%" class="tentry">Blast Gun</td>
+<td width="6%" class="tentry">22</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Lightning elemental</td>
 </tr>
 </tbody></table>
 EOD;
@@ -172,7 +194,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 3;
+    $games_weapons_categories = 17;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
