@@ -31,13 +31,13 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Knight Swords&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Katana&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja">Sq</td>
 <td class="equipj">Ch</td>
-<td class="equipj1">Kn</td>
+<td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
@@ -51,7 +51,7 @@ $str = <<<EOD
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
-<td class="equipj2">Sm</td>
+<td class="equipj21">Sm</td>
 <td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
@@ -74,44 +74,84 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/21.gif" width="15" height="15" alt="Wide steel knight sword.  Rounded tip on the hilt has a gem inside."></td>
-<td width="21%" class="tentry">Defender</td>
-<td width="6%" class="tentry">16</td>
-<td width="6%" class="tentry">60</td>
-<td width="10%" class="tentry">40000</td>
+<td width="5%" class="item"><img src="../icons/item/26.gif" width="13" height="15" alt="Bright, white sword."></td>
+<td width="21%" class="tentry">Asura Knife</td>
+<td width="6%" class="tentry">7</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">1600</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/22.gif" width="15" height="15" alt="Knight sword given as a symbol of one's loyalty."></td>
-<td width="21%" class="tentry">Save the Queen</td>
+<td width="5%" class="item"><img src="../icons/item/27.gif" width="14" height="16" alt="Sword with tiger engraved on blade."></td>
+<td width="21%" class="tentry">Koutetsu Knife</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">3000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/28.gif" width="13" height="15" alt="High-quality iron sand sword.  Hand-made by Osafune."></td>
+<td width="21%" class="tentry">Bizen Boat</td>
+<td width="6%" class="tentry">9</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">5000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/29.gif" width="13" height="15" alt="A peculiar sword.  Causes much bloodshed in battle with its sharp edge."></td>
+<td width="21%" class="tentry">Murasame</td>
+<td width="6%" class="tentry">10</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">7000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/2a.gif" width="13" height="15" alt="Replica of sword from a dragon's tail that damaged a samurai kingdom."></td>
+<td width="21%" class="tentry">Heaven's Cloud</td>
+<td width="6%" class="tentry">11</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">8000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/2b.gif" width="13" height="15" alt="Well-made, famous sword.  Beautiful and cuts extremely well."></td>
+<td width="21%" class="tentry">Kiyomori</td>
+<td width="6%" class="tentry">12</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">10000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/2c.gif" width="13" height="15" alt="Peculiar sword that sucks large amounts of blood."></td>
+<td width="21%" class="tentry">Muramasa</td>
+<td width="6%" class="tentry">14</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">15000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/2d.gif" width="13" height="15" alt="Chrysanthemum crested sword."></td>
+<td width="21%" class="tentry">Kikuichimoji</td>
+<td width="6%" class="tentry">15</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">22000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/2e.gif" width="14" height="16" alt="Beautifully designed sword and case.  Masterpiece of a famous swordmaker."></td>
+<td width="21%" class="tentry">Masamune</td>
 <td width="6%" class="tentry">18</td>
-<td width="6%" class="tentry">30</td>
+<td width="6%" class="tentry">15</td>
 <td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Protect</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/23.gif" width="15" height="15" alt="Legendary knight sword.  Sword of a true king."></td>
-<td width="21%" class="tentry">Excalibur</td>
-<td width="6%" class="tentry">21</td>
-<td width="6%" class="tentry">35</td>
+<td width="5%" class="item"><img src="../icons/item/2f.gif" width="13" height="15" alt="Chirijiraden ornamental sword, made with delicate craftsmanship."></td>
+<td width="21%" class="tentry">Chirijiraden</td>
+<td width="6%" class="tentry">25</td>
+<td width="6%" class="tentry">15</td>
 <td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Haste; Absorb: Holy; Strength: Holy</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/24.gif" width="15" height="15" alt="Knight sword from the Apocalypse."></td>
-<td width="21%" class="tentry">Ragnarok</td>
-<td width="6%" class="tentry">24</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Shell</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/25.gif" width="15" height="15" alt="Holy knight sword said to be from God."></td>
-<td width="21%" class="tentry">Chaos Blade</td>
-<td width="6%" class="tentry">40</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Regen; Add: Petrify</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
 EOD;
@@ -185,7 +225,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 22;
+    $games_weapons_categories = 45;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
