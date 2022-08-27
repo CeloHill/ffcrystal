@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Dictionaries&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Spears&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -48,18 +48,18 @@ $str = <<<EOD
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj21">Or</td>
+<td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
-<td class="equipj2">Ln</td>
+<td class="equipj21">Ln</td>
 <td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
-<td class="equipj21">Cl</td>
+<td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">Range: 3</td>
+<td colspan="10" class="equipj3">2 hands Range: 2</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -74,35 +74,67 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/5f.gif" width="14" height="15" alt="Dictionary used in battle."></td>
-<td width="21%" class="tentry">Battle Dictionary</td>
-<td width="6%" class="tentry">7</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">3000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/60.gif" width="14" height="15" alt="Thick dictionary."></td>
-<td width="21%" class="tentry">Monster Dictionary</td>
+<td width="5%" class="item"><img src="../icons/item/63.gif" width="15" height="15" alt="Cheap lightweight spear.  Attacks areas one panel away."></td>
+<td width="21%" class="tentry">Javelin</td>
 <td width="6%" class="tentry">8</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">6000</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">1000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/61.gif" width="14" height="15" alt="Ancient dictionary with a cover made out of minerals."></td>
-<td width="21%" class="tentry">Papyrus Plate</td>
+<td width="5%" class="item"><img src="../icons/item/64.gif" width="15" height="15" alt="Standard spear.  Capable of long-distance attacks."></td>
+<td width="21%" class="tentry">Spear</td>
 <td width="6%" class="tentry">9</td>
-<td width="6%" class="tentry">15</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">2000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/65.gif" width="15" height="15" alt="Spear with mythril head."></td>
+<td width="21%" class="tentry">Mythril Spear</td>
+<td width="6%" class="tentry">10</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">4500</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/66.gif" width="15" height="15" alt="Wide double-edged spear.  Devised to cause severe damage to its enemy."></td>
+<td width="21%" class="tentry">Partisan</td>
+<td width="6%" class="tentry">11</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">7000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/67.gif" width="15" height="15" alt="Huge steeple-shaped spear."></td>
+<td width="21%" class="tentry">Obelisk</td>
+<td width="6%" class="tentry">12</td>
+<td width="6%" class="tentry">10</td>
 <td width="10%" class="tentry">10000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/62.gif" width="14" height="15" alt="Dictionary that contains the entire vocabularies of every language."></td>
-<td width="21%" class="tentry">Madlemgen</td>
-<td width="6%" class="tentry">11</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">30000</td>
+<td width="5%" class="item"><img src="../icons/item/68.gif" width="15" height="15" alt="Bright holy spear."></td>
+<td width="21%" class="tentry">Holy Spear</td>
+<td width="6%" class="tentry">14</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">36000</td>
+<td width="52%" class="tentry">Holy elemental; Magic: Holy</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/69.gif" width="15" height="15" alt="Spear made of a mysterious material neither wood nor metal.  Said to be dragon whiskers."></td>
+<td width="21%" class="tentry">Dragon Whisker</td>
+<td width="6%" class="tentry">17</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">44000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/6a.gif" width="15" height="15" alt="Ultimate spear with matchless attack power."></td>
+<td width="21%" class="tentry">Javelin</td>
+<td width="6%" class="tentry">30</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">--</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
@@ -177,7 +209,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 63;
+    $games_weapons_categories = 31;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
