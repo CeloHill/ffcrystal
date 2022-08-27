@@ -31,8 +31,8 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="50%" class="subheading">Musical Instruments&nbsp;<span class="text"><a href="#top">top</a></span></td>
-<td width="50%" align="right">
+<td width="25%" class="subheading">Dictionaries&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja">Sq</td>
@@ -48,13 +48,13 @@ $str = <<<EOD
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj2">Or</td>
+<td class="equipj21">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
-<td class="equipj2">Cl</td>
-<td class="equipj21">Bd</td>
+<td class="equipj21">Cl</td>
+<td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
@@ -74,26 +74,34 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/5c.gif" width="12" height="15" alt="Harp produces sounds that affect the mind, causing confusion."></td>
-<td width="21%" class="tentry">Lamia Harp</td>
-<td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">5000</td>
-<td width="52%" class="tentry">Add: Confusion</td>
+<td width="5%" class="item"><img src="../icons/item/5f.gif" width="14" height="15" alt="Dictionary used in battle."></td>
+<td width="21%" class="tentry">Battle Dictionary</td>
+<td width="6%" class="tentry">7</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">3000</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/5d.gif" width="12" height="15" alt="Stringed instrument produces many sounds with a wide range."></td>
-<td width="21%" class="tentry">Bloody Strings</td>
-<td width="6%" class="tentry">13</td>
-<td width="6%" class="tentry">10</td>
+<td width="5%" class="item"><img src="../icons/item/60.gif" width="14" height="15" alt="Thick dictionary."></td>
+<td width="21%" class="tentry">Monster Dictionary</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">6000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/61.gif" width="14" height="15" alt="Ancient dictionary with a cover made out of minerals."></td>
+<td width="21%" class="tentry">Papyrus Plate</td>
+<td width="6%" class="tentry">9</td>
+<td width="6%" class="tentry">15</td>
 <td width="10%" class="tentry">10000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/5e.gif" width="12" height="15" alt="Stringed instrument entrances enemy with its pure sound."></td>
-<td width="21%" class="tentry">Fairy Harp</td>
+<td width="5%" class="item"><img src="../icons/item/62.gif" width="14" height="15" alt="Dictionary that contains the entire vocabularies of every language."></td>
+<td width="21%" class="tentry">Madlemgen</td>
+<td width="6%" class="tentry">11</td>
 <td width="6%" class="tentry">15</td>
-<td width="6%" class="tentry">10</td>
 <td width="10%" class="tentry">30000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
