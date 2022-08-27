@@ -31,14 +31,14 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Guns&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Crossbows&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja">Sq</td>
-<td class="equipj1">Ch</td>
+<td class="equipj">Ch</td>
 <td class="equipj">Kn</td>
-<td class="equipj">Ar</td>
+<td class="equipj1">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
 <td class="equipj">Wi</td>
@@ -47,7 +47,7 @@ $str = <<<EOD
 <td class="equipj">Th</td>
 </tr>
 <tr>
-<td class="equipj2a1">Me</td>
+<td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
@@ -59,7 +59,7 @@ $str = <<<EOD
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">Range: 8</td>
+<td colspan="10" class="equipj3">Range: 4</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -74,53 +74,52 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/47.gif" width="15" height="12" alt="Gun brought from Romanda, an area to the north."></td>
-<td width="21%" class="tentry">Romanda Gun</td>
+<td width="5%" class="item"><img src="../icons/item/4d.gif" width="15" height="10" alt="Crossbow you can shoot with one hand.  Uses short arrows."></td>
+<td width="21%" class="tentry">Bow Gun</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">400</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/4e.gif" width="15" height="10" alt="Crossbow that shoots special arrows causing abnormal status."></td>
+<td width="21%" class="tentry">Knight Killer</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">1500</td>
+<td width="52%" class="tentry">Add: Darkness</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/4f.gif" width="15" height="10" alt="Crossbow with improved mechanism, increasing attack power."></td>
+<td width="21%" class="tentry">Crossbow</td>
+<td width="6%" class="tentry">4</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">2000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/50.gif" width="14" height="10" alt="Crossbow with a device that lets it use poison arrows."></td>
+<td width="21%" class="tentry">Poison Bow</td>
+<td width="6%" class="tentry">4</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">4000</td>
+<td width="52%" class="tentry">Add: Poison</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/51.gif" width="14" height="10" alt="Crossbow used to hunt monsters."></td>
+<td width="21%" class="tentry">Hunting Bow</td>
 <td width="6%" class="tentry">6</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">5000</td>
+<td width="10%" class="tentry">8000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/48.gif" width="15" height="12" alt="Mythril gun."></td>
-<td width="21%" class="tentry">Mythril Gun</td>
-<td width="6%" class="tentry">8</td>
+<td width="5%" class="item"><img src="../icons/item/52.gif" width="14" height="10" alt="Most powerful crossbow.  Unusually large, gives a huge reaction."></td>
+<td width="21%" class="tentry">Gastrafitis</td>
+<td width="6%" class="tentry">10</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">15000</td>
+<td width="10%" class="tentry">20000</td>
 <td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/49.gif" width="15" height="12" alt="Petrifying gun."></td>
-<td width="21%" class="tentry">Stone Gun</td>
-<td width="6%" class="tentry">16</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Petrify</td>
-</tr>
-
-<tr>
-<td width="5%" class="item"><img src="../icons/item/4a.gif" width="14" height="14" alt="Gun that shoots ice-elemental bullets."></td>
-<td width="21%" class="tentry">Blaze Gun</td>
-<td width="6%" class="tentry">20</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Ice elemental</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/4b.gif" width="14" height="14" alt="Gun that shoots fire-elemental bullets."></td>
-<td width="21%" class="tentry">Glacier Gun</td>
-<td width="6%" class="tentry">21</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Fire elemental</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/4c.gif" width="14" height="14" alt="Gun that shoots lightning-elemental bullets."></td>
-<td width="21%" class="tentry">Blast Gun</td>
-<td width="6%" class="tentry">22</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Lightning elemental</td>
 </tr>
 </tbody></table>
 EOD;
@@ -194,7 +193,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 17;
+    $games_weapons_categories = 13;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
