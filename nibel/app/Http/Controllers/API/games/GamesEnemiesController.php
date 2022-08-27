@@ -315,6 +315,7 @@ class GamesEnemiesController extends Controller
             }
         }
         $formulario->createPanel('Status por level');
+        $formulario->createPanel('Propriedades de Status');
         $formulario->afterSave('Games', 'autoUpdate', $info->games_id);
 
         return response()->json($formulario->getJson());
