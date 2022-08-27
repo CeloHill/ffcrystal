@@ -31,11 +31,11 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Katana&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Axes&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja">Sq</td>
+<td class="equipja1">Sq</td>
 <td class="equipj">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
@@ -49,9 +49,9 @@ $str = <<<EOD
 <tr>
 <td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
-<td class="equipj2">Ge</td>
+<td class="equipj21">Ge</td>
 <td class="equipj2">Ln</td>
-<td class="equipj21">Sm</td>
+<td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
@@ -59,7 +59,7 @@ $str = <<<EOD
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">2 hands 2-swords</td>
+<td colspan="10" class="equipj3">2 hands only</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -68,90 +68,30 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="6%" class="thentry">Atk</td>
-<td width="6%" class="thentry">Ev%</td>
+<td width="12%" class="thentry">Atk</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/26.gif" width="13" height="15" alt="Bright, white sword."></td>
-<td width="21%" class="tentry">Asura Knife</td>
-<td width="6%" class="tentry">7</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">1600</td>
+<td width="5%" class="item"><img src="../icons/item/30.gif" width="15" height="13" alt="Ornamental battle axe.  Slash enemy by hurling it with both hands."></td>
+<td width="21%" class="tentry">Battle Axe</td>
+<td width="12%" class="tentry">9</td>
+<td width="10%" class="tentry">1500</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/27.gif" width="14" height="16" alt="Sword with tiger engraved on blade."></td>
-<td width="21%" class="tentry">Koutetsu Knife</td>
-<td width="6%" class="tentry">8</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">3000</td>
+<td width="5%" class="item"><img src="../icons/item/31.gif" width="15" height="13" alt="Axe with huge head.  A larger version of a typical axe."></td>
+<td width="21%" class="tentry">Giant Axe</td>
+<td width="12%" class="tentry">12</td>
+<td width="10%" class="tentry">4000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/28.gif" width="13" height="15" alt="High-quality iron sand sword.  Hand-made by Osafune."></td>
-<td width="21%" class="tentry">Bizen Boat</td>
-<td width="6%" class="tentry">9</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">5000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/29.gif" width="13" height="15" alt="A peculiar sword.  Causes much bloodshed in battle with its sharp edge."></td>
-<td width="21%" class="tentry">Murasame</td>
-<td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2a.gif" width="13" height="15" alt="Replica of sword from a dragon's tail that damaged a samurai kingdom."></td>
-<td width="21%" class="tentry">Heaven's Cloud</td>
-<td width="6%" class="tentry">11</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">8000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2b.gif" width="13" height="15" alt="Well-made, famous sword.  Beautiful and cuts extremely well."></td>
-<td width="21%" class="tentry">Kiyomori</td>
-<td width="6%" class="tentry">12</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">10000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2c.gif" width="13" height="15" alt="Peculiar sword that sucks large amounts of blood."></td>
-<td width="21%" class="tentry">Muramasa</td>
-<td width="6%" class="tentry">14</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">15000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2d.gif" width="13" height="15" alt="Chrysanthemum crested sword."></td>
-<td width="21%" class="tentry">Kikuichimoji</td>
-<td width="6%" class="tentry">15</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">22000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2e.gif" width="14" height="16" alt="Beautifully designed sword and case.  Masterpiece of a famous swordmaker."></td>
-<td width="21%" class="tentry">Masamune</td>
-<td width="6%" class="tentry">18</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/2f.gif" width="13" height="15" alt="Chirijiraden ornamental sword, made with delicate craftsmanship."></td>
-<td width="21%" class="tentry">Chirijiraden</td>
-<td width="6%" class="tentry">25</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/32.gif" width="15" height="13" alt="Axe that slows target.  Destruction level is also high."></td>
+<td width="21%" class="tentry">Slasher</td>
+<td width="12%" class="tentry">16</td>
+<td width="10%" class="tentry">12000</td>
+<td width="52%" class="tentry">Add: Slow</td>
 </tr>
 </tbody></table>
 EOD;
@@ -225,7 +165,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 45;
+    $games_weapons_categories = 4;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
