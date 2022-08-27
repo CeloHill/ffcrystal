@@ -253,7 +253,7 @@ EOD;
     $lastCount = 0;
     foreach($resultado as $k => $data){
         $sql_in = "INSERT INTO `games_armors`(`games_id`, `games_armors_categories_id`, `name`, `description`, `description_eng`, `price`, `hp`, `effect`, `purchase_note`, `created_at`, `updated_at`) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
         $up->execute([$game, $games_armors_categories_id, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['status'], $data['info']]);
 
