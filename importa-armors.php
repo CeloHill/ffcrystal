@@ -31,15 +31,15 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Mantles&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Hats&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja1">Sq</td>
 <td class="equipj1">Ch</td>
-<td class="equipj1">Kn</td>
+<td class="equipj">Kn</td>
 <td class="equipj1">Ar</td>
-<td class="equipj1">Mk</td>
+<td class="equipj">Mk</td>
 <td class="equipj1">Pr</td>
 <td class="equipj1">Wi</td>
 <td class="equipj1">TM</td>
@@ -50,8 +50,8 @@ $str = <<<EOD
 <td class="equipj2a1">Me</td>
 <td class="equipj21">Or</td>
 <td class="equipj21">Ge</td>
-<td class="equipj21">Ln</td>
-<td class="equipj21">Sm</td>
+<td class="equipj2">Ln</td>
+<td class="equipj2">Sm</td>
 <td class="equipj21">Nj</td>
 <td class="equipj21">Cl</td>
 <td class="equipj21">Bd</td>
@@ -65,66 +65,106 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="15%" class="thentry">A�EV Phys.</td>
-<td width="15%" class="thentry">A�EV Mg.</td>
+<td width="6%" class="thentry">HP</td>
+<td width="6%" class="thentry">MP</td>
 <td width="10%" class="thentry">Cost</td>
-<td width="34%" class="thentry">Bonus</td>
+<td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e5.gif" width="15" height="15" alt="Small wool cape."></td>
-<td width="21%" class="tentry">Small Mantle</td>
-<td width="15%" class="tentry">10 %</td>
-<td width="15%" class="tentry">10 %</td>
-<td width="10%" class="tentry">300</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/9d.gif" width="13" height="12" alt="Sturdy leather hat."></td>
+<td width="21%" class="tentry">Leather Hat</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">150</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e6.gif" width="15" height="15" alt="Sturdy leather cape."></td>
-<td width="21%" class="tentry">Leather Mantle</td>
-<td width="15%" class="tentry">15 %</td>
-<td width="15%" class="tentry">15 %</td>
+<td width="5%" class="item"><img src="../icons/item/9e.gif" width="15" height="14" alt="Sturdy white feathered hat."></td>
+<td width="21%" class="tentry">Feather Hat</td>
+<td width="6%" class="tentry">16</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">350</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/9f.gif" width="14" height="15" alt="Red cloth hood."></td>
+<td width="21%" class="tentry">Red Hood</td>
+<td width="6%" class="tentry">24</td>
+<td width="6%" class="tentry">8</td>
 <td width="10%" class="tentry">800</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e7.gif" width="15" height="15" alt="Hooded sorcerer's cape."></td>
-<td width="21%" class="tentry">Wizard Mantle</td>
-<td width="15%" class="tentry">18 %</td>
-<td width="15%" class="tentry">18 %</td>
-<td width="10%" class="tentry">2000</td>
-<td width="34%" class="tentry">AT Magic +1</td>
+<td width="5%" class="item"><img src="../icons/item/a0.gif" width="14" height="14" alt="Leather headgear.  Sturdy leather hat."></td>
+<td width="21%" class="tentry">Headgear</td>
+<td width="6%" class="tentry">32</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">1200</td>
+<td width="52%" class="tentry">AT Physical +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e8.gif" width="15" height="15" alt="Thin, short fabric cape.  Special fabric with spiritual powers."></td>
-<td width="21%" class="tentry">Elf Mantle</td>
-<td width="15%" class="tentry">25 %</td>
-<td width="15%" class="tentry">25 %</td>
-<td width="10%" class="tentry">8000</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/a1.gif" width="12" height="15" alt="3-cornered hat with magic pattern on top."></td>
+<td width="21%" class="tentry">Triangle Hat</td>
+<td width="6%" class="tentry">40</td>
+<td width="6%" class="tentry">12</td>
+<td width="10%" class="tentry">1800</td>
+<td width="52%" class="tentry">AT Magic +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e9.gif" width="15" height="15" alt="Cape with black outer fabric and magenta inner fabric."></td>
-<td width="21%" class="tentry">Dracula Mantle</td>
-<td width="15%" class="tentry">28 %</td>
-<td width="15%" class="tentry">28 %</td>
-<td width="10%" class="tentry">15000</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/a2.gif" width="15" height="12" alt="Beret worn by a special unit."></td>
+<td width="21%" class="tentry">Green Beret</td>
+<td width="6%" class="tentry">48</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">3000</td>
+<td width="52%" class="tentry">Speed +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/ea.gif" width="15" height="15" alt="Light cape soft as a feather."></td>
-<td width="21%" class="tentry">Feather Mantle</td>
-<td width="15%" class="tentry">40 %</td>
-<td width="15%" class="tentry">30 %</td>
-<td width="10%" class="tentry">20000</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/a3.gif" width="14" height="12" alt="Twisted towel wrapped around one's head.  Strengthens one."></td>
+<td width="21%" class="tentry">Twist Headband</td>
+<td width="6%" class="tentry">56</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">5000</td>
+<td width="52%" class="tentry">AT Physical +2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/eb.gif" width="15" height="15" alt="Cape that enables one to be invisible."></td>
-<td width="21%" class="tentry">Vanish Mantle</td>
-<td width="15%" class="tentry">35 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">--</td>
-<td width="34%" class="tentry">Transparent</td>
+<td width="5%" class="item"><img src="../icons/item/a4.gif" width="14" height="15" alt="Nobles' hat for holy workers who conduct ceremonies."></td>
+<td width="21%" class="tentry">Holy Miter</td>
+<td width="6%" class="tentry">64</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">6000</td>
+<td width="52%" class="tentry">AT Magic +1</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/a5.gif" width="14" height="15" alt="Black cloth hood."></td>
+<td width="21%" class="tentry">Black Hood</td>
+<td width="6%" class="tentry">72</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">7000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/a6.gif" width="15" height="11" alt="Beautiful golden hairpin."></td>
+<td width="21%" class="tentry">Golden Hairpin</td>
+<td width="6%" class="tentry">80</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">12000</td>
+<td width="52%" class="tentry">Cancel: Silence</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/a7.gif" width="15" height="13" alt="Crystal hat whose spiritual power increases agility and magic attack power."></td>
+<td width="21%" class="tentry">Flash Hat</td>
+<td width="6%" class="tentry">88</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">16000</td>
+<td width="52%" class="tentry">AT Magic +1; Speed +1</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/a8.gif" width="15" height="12" alt="Hat increases agility and prevents abnormal status."></td>
+<td width="21%" class="tentry">Thief Hat</td>
+<td width="6%" class="tentry">100</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">35000</td>
+<td width="52%" class="tentry">Speed +2; Cancel: Don't Move, Don't Act</td>
 </tr>
 </tbody></table>
 EOD;
@@ -169,10 +209,10 @@ EOD;
 
             $_title_ex = explode('</td>', explode('<td width="21%" class="thentry">', $item)[0]);
             $_title = trim(strip_tags($_title_ex[1]));
-            $_ataque = intval(explode('</td>', explode('td width="15%" class="tentry">', $item)[1])[0]);
-            $_evade = intval(explode('</td>', explode('td width="15%" class="tentry">', $item)[2])[0]);
+            $_ataque = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[1])[0]);
+            $_evade = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[2])[0]);
             $_custo = explode('</td>', explode('<td width="10%" class="tentry">', $item)[1])[0];
-            $_status = trim(strip_tags(explode('</td>', explode('<td width="34%" class="tentry">', $item)[1])[0]));
+            $_status = trim(strip_tags(explode('</td>', explode('<td width="52%" class="tentry">', $item)[1])[0]));
             $_description = strip_tags(explode('">', explode('alt="', $_title_ex[0])[1])[0]);
             $resultado[] = [
               'img'=> $_img, 
@@ -197,7 +237,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 11;
+    $games_armors_categories_id = 8;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){

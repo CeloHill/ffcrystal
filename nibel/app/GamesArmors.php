@@ -16,7 +16,7 @@ class GamesArmors extends Model
      * @var string
      */
     protected $table = 'games_armors';
-    protected $fillable = ['games_armors.id', 'games_id', 'games_armors_categories_id', 'name', 'icon', 'image', 'description', 'description_eng', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'magic_evade', 'evade', 'magic', 'strength', 'speed', 'spirit', 'elemental_boost', 'elemental_halved', 'elemental_nullify', 'elemental_absorved', 'materia_slots', 'price', 'acquire', 'effect', 'effect_eng', 'growth', 'purchase_note'];
+    protected $fillable = ['games_armors.id', 'games_id', 'hp', 'mp', 'games_armors_categories_id', 'name', 'icon', 'image', 'description', 'description_eng', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'magic_evade', 'evade', 'magic', 'strength', 'speed', 'spirit', 'elemental_boost', 'elemental_halved', 'elemental_nullify', 'elemental_absorved', 'materia_slots', 'price', 'acquire', 'effect', 'effect_eng', 'growth', 'purchase_note'];
     
     public function getForAutocomplete($query)
     {
