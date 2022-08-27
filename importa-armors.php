@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Hats&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Clothes&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -39,7 +39,7 @@ $str = <<<EOD
 <td class="equipj1">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj1">Ar</td>
-<td class="equipj">Mk</td>
+<td class="equipj1">Mk</td>
 <td class="equipj1">Pr</td>
 <td class="equipj1">Wi</td>
 <td class="equipj1">TM</td>
@@ -71,100 +71,116 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/9d.gif" width="13" height="12" alt="Sturdy leather hat."></td>
-<td width="21%" class="tentry">Leather Hat</td>
-<td width="6%" class="tentry">8</td>
+<td width="5%" class="item"><img src="../icons/item/ba.gif" width="15" height="14" alt="Battle clothes.  Sturdier than normal clothing."></td>
+<td width="21%" class="tentry">Clothes</td>
+<td width="6%" class="tentry">5</td>
 <td width="6%" class="tentry">--</td>
 <td width="10%" class="tentry">150</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/9e.gif" width="15" height="14" alt="Sturdy white feathered hat."></td>
-<td width="21%" class="tentry">Feather Hat</td>
-<td width="6%" class="tentry">16</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">350</td>
+<td width="5%" class="item"><img src="../icons/item/bb.gif" width="15" height="15" alt="Leather battle clothes."></td>
+<td width="21%" class="tentry">Leather Outfit</td>
+<td width="6%" class="tentry">10</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">300</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/9f.gif" width="14" height="15" alt="Red cloth hood."></td>
-<td width="21%" class="tentry">Red Hood</td>
+<td width="5%" class="item"><img src="../icons/item/bc.gif" width="14" height="15" alt="Layered leather battle clothes."></td>
+<td width="21%" class="tentry">Leather Vest</td>
+<td width="6%" class="tentry">18</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">500</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/bd.gif" width="15" height="15" alt="Chain-link shirt."></td>
+<td width="21%" class="tentry">Chain Vest</td>
 <td width="6%" class="tentry">24</td>
-<td width="6%" class="tentry">8</td>
-<td width="10%" class="tentry">800</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">900</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a0.gif" width="14" height="14" alt="Leather headgear.  Sturdy leather hat."></td>
-<td width="21%" class="tentry">Headgear</td>
-<td width="6%" class="tentry">32</td>
+<td width="5%" class="item"><img src="../icons/item/be.gif" width="14" height="14" alt="Mythril vest.  Small mythril plates sewn on the chest area."></td>
+<td width="21%" class="tentry">Mythril Vest</td>
+<td width="6%" class="tentry">30</td>
 <td width="6%" class="tentry">--</td>
-<td width="10%" class="tentry">1200</td>
-<td width="52%" class="tentry">AT Physical +1</td>
+<td width="10%" class="tentry">1500</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a1.gif" width="12" height="15" alt="3-cornered hat with magic pattern on top."></td>
-<td width="21%" class="tentry">Triangle Hat</td>
-<td width="6%" class="tentry">40</td>
-<td width="6%" class="tentry">12</td>
-<td width="10%" class="tentry">1800</td>
-<td width="52%" class="tentry">AT Magic +1</td>
+<td width="5%" class="item"><img src="../icons/item/bf.gif" width="14" height="14" alt="Heavy metal vest."></td>
+<td width="21%" class="tentry">Adamant Vest</td>
+<td width="6%" class="tentry">36</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">1600</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a2.gif" width="15" height="12" alt="Beret worn by a special unit."></td>
-<td width="21%" class="tentry">Green Beret</td>
-<td width="6%" class="tentry">48</td>
-<td width="6%" class="tentry">--</td>
-<td width="10%" class="tentry">3000</td>
-<td width="52%" class="tentry">Speed +1</td>
+<td width="5%" class="item"><img src="../icons/item/c0.gif" width="15" height="15" alt="Sorcerer's hooded garment."></td>
+<td width="21%" class="tentry">Wizard Outfit</td>
+<td width="6%" class="tentry">42</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">1900</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a3.gif" width="14" height="12" alt="Twisted towel wrapped around one's head.  Strengthens one."></td>
-<td width="21%" class="tentry">Twist Headband</td>
-<td width="6%" class="tentry">56</td>
+<td width="5%" class="item"><img src="../icons/item/c1.gif" width="15" height="15" alt="Mythril garment.  Reinforced with platinum plates."></td>
+<td width="21%" class="tentry">Brigandine</td>
+<td width="6%" class="tentry">50</td>
 <td width="6%" class="tentry">--</td>
-<td width="10%" class="tentry">5000</td>
+<td width="10%" class="tentry">2500</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/c2.gif" width="15" height="15" alt="Martial art uniform from another culture."></td>
+<td width="21%" class="tentry">Judo Outfit</td>
+<td width="6%" class="tentry">60</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">4000</td>
+<td width="52%" class="tentry">AT Physical +1; Cancel: Dead</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/c3.gif" width="15" height="15" alt="Has string to tie up excess parts of garment for agility."></td>
+<td width="21%" class="tentry">Power Sleeve</td>
+<td width="6%" class="tentry">70</td>
+<td width="6%" class="tentry">--</td>
+<td width="10%" class="tentry">7000</td>
 <td width="52%" class="tentry">AT Physical +2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a4.gif" width="14" height="15" alt="Nobles' hat for holy workers who conduct ceremonies."></td>
-<td width="21%" class="tentry">Holy Miter</td>
-<td width="6%" class="tentry">64</td>
+<td width="5%" class="item"><img src="../icons/item/c4.gif" width="14" height="15" alt="Garment made from beautifully designed fabric."></td>
+<td width="21%" class="tentry">Earth Clothes</td>
+<td width="6%" class="tentry">85</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">10000</td>
+<td width="52%" class="tentry">Absorb: Earth; Strengthen: Earth</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/c5.gif" width="15" height="15" alt="Ninja uniform.  Good for covert acts."></td>
+<td width="21%" class="tentry">Secret Clothes</td>
 <td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">6000</td>
-<td width="52%" class="tentry">AT Magic +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/a5.gif" width="14" height="15" alt="Black cloth hood."></td>
-<td width="21%" class="tentry">Black Hood</td>
-<td width="6%" class="tentry">72</td>
 <td width="6%" class="tentry">--</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Speed +2; Always: Transparent</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a6.gif" width="15" height="11" alt="Beautiful golden hairpin."></td>
-<td width="21%" class="tentry">Golden Hairpin</td>
-<td width="6%" class="tentry">80</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">12000</td>
-<td width="52%" class="tentry">Cancel: Silence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/a7.gif" width="15" height="13" alt="Crystal hat whose spiritual power increases agility and magic attack power."></td>
-<td width="21%" class="tentry">Flash Hat</td>
-<td width="6%" class="tentry">88</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">16000</td>
-<td width="52%" class="tentry">AT Magic +1; Speed +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/a8.gif" width="15" height="12" alt="Hat increases agility and prevents abnormal status."></td>
-<td width="21%" class="tentry">Thief Hat</td>
+<td width="5%" class="item"><img src="../icons/item/c6.gif" width="15" height="15" alt="Black battle clothes."></td>
+<td width="21%" class="tentry">Black Costume</td>
 <td width="6%" class="tentry">100</td>
 <td width="6%" class="tentry">--</td>
-<td width="10%" class="tentry">35000</td>
-<td width="52%" class="tentry">Speed +2; Cancel: Don't Move, Don't Act</td>
+<td width="10%" class="tentry">12000</td>
+<td width="52%" class="tentry">Cancel: Stop</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/c7.gif" width="15" height="15" alt="Close-fitting rosin garment."></td>
+<td width="21%" class="tentry">Rubber Costume</td>
+<td width="6%" class="tentry">150</td>
+<td width="6%" class="tentry">30</td>
+<td width="10%" class="tentry">48000</td>
+<td width="52%" class="tentry">Cancel: Lightning</td>
 </tr>
 </tbody></table>
 EOD;
@@ -237,7 +253,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 8;
+    $games_armors_categories_id = 2;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
