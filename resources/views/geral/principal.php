@@ -347,7 +347,7 @@
             checkPoll();
         }
         function checkPoll(){
-            var poll = <?=$poll['question']['id']?>;
+            var poll = <?=(!empty($poll['question']['id']) ? $poll['question']['id'] : 0)?>;
             var voted = (localStorage.getItem('poll-' + poll) !== null) ? localStorage.getItem('poll-' + poll) : false;
             if(voted !== false){
                 loadResults(poll);
