@@ -8,8 +8,15 @@
                 </h3>
                 <div class="row">
                     <div class="col-md-12 text-format">
+                        <?php if(!empty($local['img_list_url'])){?>
                         <img alt="<?=$local['title']?>" class="float-right" src="<?=$local['img_list_url']?>">
-                        <?=$local['body']?>
+                        <?php }?>
+                        <?=(!empty($local['body']) ? $local['body'] : '<section class="crystal-form">
+                                    <div class="alerta info">
+                                        Ainda não temos informações suficientes sobre este local.
+                                        <i class="bi bi-info-circle alerta-icone"></i>
+                                    </div>
+                                </section>')?>
                         <?php if(!empty($local['division'])){?>
                         <div>
                             <?=$local['title']?> é separado por <i><?=$local['division']?>.</i>
