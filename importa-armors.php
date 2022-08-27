@@ -181,7 +181,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 1;
+    $games_armors_categories_id = 13;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
