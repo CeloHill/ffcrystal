@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Rings&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Armlets&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -69,34 +69,34 @@ $str = <<<EOD
 <td width="64%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/db.gif" width="10" height="13" alt="Ring that reflects magic with words of the engraved contract."></td>
-<td width="21%" class="tentry">Reflect Ring</td>
-<td width="10%" class="tentry">10000</td>
-<td width="64%" class="tentry">Always: Reflect</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/dc.gif" width="10" height="13" alt="Metal ring with spiritual powers."></td>
-<td width="21%" class="tentry">Defense Ring</td>
+<td width="5%" class="item"><img src="../icons/item/e0.gif" width="12" height="13" alt="Gauntlet that increases weapon attack power."></td>
+<td width="21%" class="tentry">Diamond Armlet</td>
 <td width="10%" class="tentry">5000</td>
-<td width="64%" class="tentry">Cancel: Sleep, Death Sentence</td>
+<td width="64%" class="tentry">AT Physical +1, Magic +1; Cancel: Slow</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/dd.gif" width="10" height="15" alt="Inlaid ring with spiritual powers."></td>
-<td width="21%" class="tentry">Magic Ring</td>
+<td width="5%" class="item"><img src="../icons/item/e1.gif" width="12" height="13" alt="Armlet inlaid with polished jewels."></td>
+<td width="21%" class="tentry">Jade Armlet</td>
 <td width="10%" class="tentry">10000</td>
-<td width="64%" class="tentry">Cancel: Silence, Berserk</td>
+<td width="64%" class="tentry">Cancel: Petrify, Stop</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/de.gif" width="10" height="15" alt="Metal ring with vengeful spirit inside."></td>
-<td width="21%" class="tentry">Cursed Ring</td>
-<td width="10%" class="tentry">--</td>
-<td width="64%" class="tentry">AT Physical +1, Magic +1; Speed +1; Always: Undead; Cancel: Invitation</td>
+<td width="5%" class="item"><img src="../icons/item/e2.gif" width="11" height="11" alt="Beads connected together with 108 linden seeds."></td>
+<td width="21%" class="tentry">108 Gems</td>
+<td width="10%" class="tentry">15000</td>
+<td width="64%" class="tentry">Cancel: Undead, Blood Suck, Frog, Poison<br>Strengthen: All magic types</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/df.gif" width="10" height="13" alt="Ring receives divine protection from an angel."></td>
-<td width="21%" class="tentry">Angel Ring</td>
-<td width="10%" class="tentry">20000</td>
-<td width="64%" class="tentry">Cancel: Dead, Darkness; Always: Reraise</td>
+<td width="5%" class="item"><img src="../icons/item/e3.gif" width="12" height="13" alt="Ceremonial armlet.  Worn for the God of Darkness."></td>
+<td width="21%" class="tentry">N-Kai Armlet</td>
+<td width="10%" class="tentry">10000</td>
+<td width="64%" class="tentry">Cancel: Confusion, Charm: Half: Dark</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/e4.gif" width="12" height="13" alt="Magenta inlaid armlet."></td>
+<td width="21%" class="tentry">Defense Armlet</td>
+<td width="10%" class="tentry">7000</td>
+<td width="64%" class="tentry">Cancel: Don't Move, Don't Act</td>
 </tr>
 </tbody></table>
 EOD;
@@ -169,7 +169,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 14;
+    $games_armors_categories_id = 5;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
