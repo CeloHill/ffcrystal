@@ -31,13 +31,13 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Helmets&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Ribbons&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja">Sq</td>
 <td class="equipj">Ch</td>
-<td class="equipj1">Kn</td>
+<td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
@@ -50,13 +50,16 @@ $str = <<<EOD
 <td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
-<td class="equipj21">Ln</td>
-<td class="equipj21">Sm</td>
+<td class="equipj2">Ln</td>
+<td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td colspan="10" class="equipj3">Only female units may equip</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -70,95 +73,26 @@ $str = <<<EOD
 <td width="58%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/90.gif" width="12" height="14" alt="Rosin helmet with great elasticity."></td>
-<td width="21%" class="tentry">Leather Helmet</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">200</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/91.gif" width="15" height="15" alt="Standard bronze helmet."></td>
-<td width="21%" class="tentry">Bronze Helmet</td>
+<td width="5%" class="item"><img src="../icons/item/a9.gif" width="13" height="9" alt="Hairband that prevents abnormal status."></td>
+<td width="21%" class="tentry">Cachusha</td>
 <td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">500</td>
-<td width="58%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">20000</td>
+<td width="58%" class="tentry">Cancel: Undead, Darkness, Silence, Frog, Poison, Slow, Don't Move, Don't Act, Death Sentence</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/92.gif" width="15" height="15" alt="Sturdy steel helmet."></td>
-<td width="21%" class="tentry">Iron Helmet</td>
-<td width="6%" class="tentry">30</td>
-<td width="10%" class="tentry">1000</td>
-<td width="58%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/aa.gif" width="12" height="10" alt="Hairpin that prevents abnormal status."></td>
+<td width="21%" class="tentry">Barette</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">20000</td>
+<td width="58%" class="tentry">Cancel: Dead, Petrify, Invitation, Confusion,
+Blood Suck, Berserk, Stop, Charm, Sleep</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/93.gif" width="15" height="15" alt="Large helmet with a T-shaped gap for the face."></td>
-<td width="21%" class="tentry">Barbuta</td>
-<td width="6%" class="tentry">40</td>
-<td width="10%" class="tentry">1500</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/94.gif" width="14" height="15" alt="Mythril helmet. Light and sturdy."></td>
-<td width="21%" class="tentry">Mythril Helmet</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">2100</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/95.gif" width="14" height="15" alt="Gold Helmet."></td>
-<td width="21%" class="tentry">Gold Helmet</td>
-<td width="6%" class="tentry">60</td>
-<td width="10%" class="tentry">2800</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/96.gif" width="14" height="15" alt="Helmet that covers head and neck.  The face guard protects the face."></td>
-<td width="21%" class="tentry">Cross Helmet</td>
-<td width="6%" class="tentry">70</td>
-<td width="10%" class="tentry">2800</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/97.gif" width="14" height="14" alt="Inlaid cross helmet.  Spiritually dense gems increase helmet's power."></td>
-<td width="21%" class="tentry">Diamond Helmet</td>
-<td width="6%" class="tentry">80</td>
-<td width="10%" class="tentry">6000</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/98.gif" width="14" height="15" alt="Mythril and platinum helmet.  Has a white luster."></td>
-<td width="21%" class="tentry">Platinum Helmet</td>
-<td width="6%" class="tentry">90</td>
-<td width="10%" class="tentry">8000</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/99.gif" width="15" height="15" alt="Helmet with inlay on the forehead.  Ears are exposed to make it lighter."></td>
-<td width="21%" class="tentry">Circlet</td>
-<td width="6%" class="tentry">100</td>
-<td width="10%" class="tentry">10000</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/9a.gif" width="14" height="14" alt="Inlaid crystal helmet.  The crystals look like mined gems."></td>
-<td width="21%" class="tentry">Crystal Helmet</td>
-<td width="6%" class="tentry">120</td>
-<td width="10%" class="tentry">14000</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/9b.gif" width="15" height="14" alt="Black foreign helmet.  Made of steel with a unique shape."></td>
-<td width="21%" class="tentry">Genji Helmet</td>
-<td width="6%" class="tentry">130</td>
-<td width="10%" class="tentry">--</td>
-<td width="58%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/9c.gif" width="15" height="15" alt="Helmet that prevents abnormal status."></td>
-<td width="21%" class="tentry">Grand Helmet</td>
-<td width="6%" class="tentry">150</td>
-<td width="10%" class="tentry">--</td>
-<td width="58%" class="tentry">Cancel: Darkness, Sleep</td>
+<td width="5%" class="item"><img src="../icons/item/ab.gif" width="15" height="14" alt="Ribbon that prevents abnormal status."></td>
+<td width="21%" class="tentry">Ribbon</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">60000</td>
+<td width="58%" class="tentry">Cancel: Dead, Undead, Petrify, Invitation, Darkness, Confusion, Silence, Blood Suck, Berserk, Frog, Poison, Slow, Stop, Charm, Sleep, Don't Move, Don't Act, Death Sentence</td>
 </tr>
 </tbody></table>
 EOD;
@@ -231,7 +165,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 4;
+    $games_armors_categories_id = 12;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
