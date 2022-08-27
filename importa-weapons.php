@@ -31,28 +31,28 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Staffs&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Hammers&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja">Sq</td>
+<td class="equipja1">Sq</td>
 <td class="equipj">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
-<td class="equipj1">Pr</td>
+<td class="equipj">Pr</td>
 <td class="equipj">Wi</td>
-<td class="equipj1">TM</td>
-<td class="equipj1">Su</td>
+<td class="equipj">TM</td>
+<td class="equipj">Su</td>
 <td class="equipj">Th</td>
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj21">Or</td>
+<td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
-<td class="equipj2">Nj</td>
+<td class="equipj21">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
@@ -68,73 +68,36 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="6%" class="thentry">Atk</td>
-<td width="6%" class="thentry">Ev%</td>
+<td width="12%" class="thentry">Atk</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/3b.gif" width="11" height="15" alt="Oak staff."></td>
-<td width="21%" class="tentry">Oak Staff</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">120</td>
+<td width="5%" class="item"><img src="../icons/item/43.gif" width="15" height="14" alt="Wooden stick connected to a metal one, which is the attack portion."></td>
+<td width="21%" class="tentry">Flail</td>
+<td width="12%" class="tentry">9</td>
+<td width="10%" class="tentry">1200</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/3c.gif" width="11" height="15" alt="Staff for one who takes holy orders.  Symbolic meaning is stronger than its power in battle."></td>
-<td width="21%" class="tentry">White Staff</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">800</td>
-<td width="52%" class="tentry">Cancel: Death Sentence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/3d.gif" width="11" height="15" alt="Staff with power of spirit inside.  Restores HP of whomever it strikes."></td>
-<td width="21%" class="tentry">Healing Staff</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">15</td>
+<td width="5%" class="item"><img src="../icons/item/44.gif" width="15" height="14" alt="Weapon wit a iron hammer head."></td>
+<td width="21%" class="tentry">Flame Whip</td>
+<td width="12%" class="tentry">11</td>
 <td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">Restores HP when used in attack</td>
+<td width="52%" class="tentry">Fire elemental; Magic: Fire 2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/3e.gif" width="11" height="15" alt="Staff with serpent scales on the tip."></td>
-<td width="21%" class="tentry">Rainbow Staff</td>
-<td width="6%" class="tentry">5</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">2220</td>
+<td width="5%" class="item"><img src="../icons/item/45.gif" width="15" height="14" alt="Medieval mace."></td>
+<td width="21%" class="tentry">Morningstar</td>
+<td width="12%" class="tentry">16</td>
+<td width="10%" class="tentry">9000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/3f.gif" width="14" height="15" alt="Cypress staff.  Increases magic attack power of user."></td>
-<td width="21%" class="tentry">Wizard Staff</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">AT Magic +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/40.gif" width="14" height="15" alt="Glittering golden staff."></td>
-<td width="21%" class="tentry">Gold Staff</td>
-<td width="6%" class="tentry">6</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/41.gif" width="14" height="15" alt="Staff that strengthens the power of the user."></td>
-<td width="21%" class="tentry">Mace of Zeus</td>
-<td width="6%" class="tentry">6</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">AT Physical +2, Magic +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/42.gif" width="14" height="15" alt="Stick that one finds lying anywhere."></td>
-<td width="21%" class="tentry">Sage Staff</td>
-<td width="6%" class="tentry">7</td>
-<td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">--</td>
+<td width="5%" class="item"><img src="../icons/item/46.gif" width="15" height="14" alt="Like the Morningstar, but with one spike larger than the others."></td>
+<td width="21%" class="tentry">Scorpion Tail</td>
+<td width="12%" class="tentry">23</td>
+<td width="10%" class="tentry">40000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
@@ -209,7 +172,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 5;
+    $games_weapons_categories = 3;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
