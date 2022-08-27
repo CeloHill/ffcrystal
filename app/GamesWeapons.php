@@ -63,10 +63,10 @@ class GamesWeapons extends Init{
                         FROM games_weapons w 
                         LEFT JOIN files as img_f  ON w.img  = img_f.id
                         LEFT JOIN files as icon_f ON w.icon = icon_f.id
-                        LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id, 
-                        games_weapons_characters c, games_weapons_categories ca 
-                        WHERE c.games_weapons_id = w.id  
-                        AND w.games_id = $game
+                        LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
+                        LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
+                        games_weapons_categories ca 
+                        WHERE w.games_id = $game
                         AND ca.id = w.games_weapons_categories_id 
                         $_WHERE
                         " . $this->getOrder('ORDER BY w.games_weapons_categories_id ASC, w.order ASC', 'w') . "
@@ -81,10 +81,10 @@ class GamesWeapons extends Init{
                                             FROM games_weapons w 
                                             LEFT JOIN files as img_f  ON w.img  = img_f.id
                                             LEFT JOIN files as icon_f ON w.icon = icon_f.id
-                                            LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id, 
-                                            games_weapons_characters c, games_weapons_categories ca 
-                                            WHERE c.games_weapons_id = w.id  
-                                            AND w.games_id = $game
+                                            LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id 
+                                            LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
+                                            games_weapons_categories ca 
+                                            WHERE w.games_id = $game
                                             AND ca.id = w.games_weapons_categories_id
                                             AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "
                                             $_WHERE

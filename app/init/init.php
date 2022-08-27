@@ -410,6 +410,9 @@ class Init
         global $db;
         
         //Botões PlayStation
+        if(empty($texto)){
+            return;
+        }
         if (preg_match_all("~\{\{\s*(.*?)\s*\}\}~", $texto, $arr)){
             foreach($arr[1] as $_var){
                 // echo print_r($_var); die();
@@ -811,7 +814,7 @@ class Init
     public function damnTable($lista, $config, $json, $game_url, $game_id = 0)
     {
         $c=0; 
-        // echo print_r($config);
+        // echo print_r($json);
         $titulo_principal_check = false;
         if(empty($config)){
             $configs = new GamesConfigs();

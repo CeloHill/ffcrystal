@@ -70,7 +70,7 @@ class GamesWeaponsController extends GamesProfileController
         $model      = new GamesWeapons();
         $armas      = $model->getList($game, $category, $query);
         $categorias = $model->getCategories($game);
-
+        // print_r($armas); die();
         
         foreach ($armas['list'] as $key => $arma){
             $armas['list'][$key]['buy_locations']  = $model->getBuyLocationsByWeapon($arma['id']);
