@@ -31,13 +31,13 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Ninja Swords&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Swords&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja">Sq</td>
+<td class="equipja1">Sq</td>
 <td class="equipj">Ch</td>
-<td class="equipj">Kn</td>
+<td class="equipj1">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
@@ -49,10 +49,10 @@ $str = <<<EOD
 <tr>
 <td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
-<td class="equipj2">Ge</td>
+<td class="equipj21">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
-<td class="equipj21">Nj</td>
+<td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
@@ -74,66 +74,114 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0b.gif" width="13" height="14" alt="A sword for concealment.  Shorter than standard sword."></td>
-<td width="21%" class="tentry">Hidden Knife</td>
-<td width="6%" class="tentry">8</td>
+<td width="5%" class="item"><img src="../icons/item/13.gif" width="14" height="9" alt="Wide blade used for slaying.  Cheap, ordinary sword, low attack power."></td>
+<td width="21%" class="tentry">Broad Sword</td>
+<td width="6%" class="tentry">4</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">3000</td>
+<td width="10%" class="tentry">200</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0c.gif" width="14" height="11" alt="Multi-purpose weapon for ninja.  Can be used as a ninja sword."></td>
-<td width="21%" class="tentry">Ninja Knife</td>
+<td width="5%" class="item"><img src="../icons/item/14.gif" width="15" height="9" alt="Double-edged sword, sharp and straight.  Ordinary sword used for slaying and stabbing."></td>
+<td width="21%" class="tentry">Long Sword</td>
+<td width="6%" class="tentry">5</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">500</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/15.gif" width="15" height="10" alt="Iron sword.  Extremely heavy, but with a wide, sturdy blade."></td>
+<td width="21%" class="tentry">Iron Sword</td>
+<td width="6%" class="tentry">6</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">900</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/16.gif" width="15" height="10" alt="Sword of mythril, a special type of metal.  Extremely light and shiny."></td>
+<td width="21%" class="tentry">Mythril Sword</td>
+<td width="6%" class="tentry">7</td>
+<td width="6%" class="tentry">8</td>
+<td width="10%" class="tentry">1600</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/17.gif" width="15" height="10" alt="Sword with magenta blade.  Bloody-looking blade symbolizes its gruesome effects."></td>
+<td width="21%" class="tentry">Blood Sword</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">2500</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/18.gif" width="15" height="13" alt="Single-edged sword with coral design."></td>
+<td width="21%" class="tentry">Coral Sword</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">3300</td>
+<td width="52%" class="tentry">Lightning elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/19.gif" width="15" height="10" alt="Sword made by ancient methods."></td>
+<td width="21%" class="tentry">Ancient Sword</td>
 <td width="6%" class="tentry">9</td>
 <td width="6%" class="tentry">5</td>
 <td width="10%" class="tentry">5000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="52%" class="tentry">Add: Don't Move</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0d.gif" width="12" height="13" alt="Lightweight sword with short blade.  Easy to carry."></td>
-<td width="21%" class="tentry">Short Edge</td>
-<td width="6%" class="tentry">10</td>
+<td width="5%" class="item"><img src="../icons/item/1a.gif" width="14" height="9" alt="Wide-blade sword with jet-black design."></td>
+<td width="21%" class="tentry">Sleep Sword</td>
+<td width="6%" class="tentry">9</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">5000</td>
+<td width="52%" class="tentry">Add: Sleep</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0e.gif" width="13" height="14" alt="A sword used by ninja.  Good for battles as blade is longer than regular ninja sword."></td>
-<td width="21%" class="tentry">Ninja Edge</td>
+<td width="5%" class="item"><img src="../icons/item/1b.gif" width="15" height="10" alt="Shiny sword of platinum and mythril.  The wide edge cuts extremely well."></td>
+<td width="21%" class="tentry">Platinum Sword</td>
 <td width="6%" class="tentry">12</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">10000</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">11000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0f.gif" width="12" height="13" alt="Sword that seals target's actions."></td>
-<td width="21%" class="tentry">Spell Edge</td>
-<td width="6%" class="tentry">13</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">16000</td>
-<td width="52%" class="tentry">Add: Don't Act</td>
+<td width="5%" class="item"><img src="../icons/item/1c.gif" width="15" height="10" alt="Sword with small diamond in the blade.  Slices enemies up."></td>
+<td width="21%" class="tentry">Diamond Sword</td>
+<td width="6%" class="tentry">10</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">8000</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/10.gif" width="13" height="14" alt="A legendary ninja sword."></td>
-<td width="21%" class="tentry">Sasuke Knife</td>
+<td width="5%" class="item"><img src="../icons/item/1d.gif" width="15" height="9" alt="Sword as clear as ice."></td>
+<td width="21%" class="tentry">Ice Brand</td>
+<td width="6%" class="tentry">13</td>
+<td width="6%" class="tentry">10</td>
+<td width="10%" class="tentry">14000</td>
+<td width="52%" class="tentry">Ice elemental; Magic: Ice 2</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/1e.gif" width="15" height="10" alt="Sword with ancient engravings."></td>
+<td width="21%" class="tentry">Rune Blade</td>
 <td width="6%" class="tentry">14</td>
 <td width="6%" class="tentry">15</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">20000</td>
+<td width="52%" class="tentry">AT Magic +2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/11.gif" width="13" height="14" alt="Superb ninja sword used by secret group."></td>
-<td width="21%" class="tentry">Iga Knife</td>
-<td width="6%" class="tentry">15</td>
+<td width="5%" class="item"><img src="../icons/item/1f.gif" width="15" height="9" alt="Ebony sword from the Apocalypse."></td>
+<td width="21%" class="tentry">Nagrarock</td>
+<td width="6%" class="tentry">1</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Add: Frog</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/20.gif" width="14" height="11" alt="Foreigner's sword."></td>
+<td width="21%" class="tentry">Materia Blade</td>
 <td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/12.gif" width="13" height="14" alt="Powerful ninja sword used by secret group."></td>
-<td width="21%" class="tentry">Koga Knife</td>
-<td width="6%" class="tentry">15</td>
-<td width="6%" class="tentry">5</td>
+<td width="6%" class="tentry">10</td>
 <td width="10%" class="tentry">--</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
@@ -209,7 +257,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 61;
+    $games_weapons_categories = 7;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
@@ -230,10 +278,10 @@ EOD;
     }
     $lastCount = 0;
     foreach($resultado as $k => $data){
-        $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`,`add_status`, `info_extra`, `order`, `created_at`, `updated_at`) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
+        $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`, `range`, `add_status`, `info_extra`, `order`, `created_at`, `updated_at`) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $games_weapons_categories, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['evade'], $data['status'], $data['info'], ($k+$lastCount)]);
+        $up->execute([$game, $games_weapons_categories, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['evade'], $data['alcance'], $data['status'], $data['info'], ($k+$lastCount)]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_weapons ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
