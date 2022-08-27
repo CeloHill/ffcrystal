@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Gauntlets&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Rings&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -69,28 +69,34 @@ $str = <<<EOD
 <td width="64%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d7.gif" width="13" height="15" alt="Gauntlet that increases weapon attack power."></td>
-<td width="21%" class="tentry">Power Wrist</td>
+<td width="5%" class="item"><img src="../icons/item/db.gif" width="10" height="13" alt="Ring that reflects magic with words of the engraved contract."></td>
+<td width="21%" class="tentry">Reflect Ring</td>
+<td width="10%" class="tentry">10000</td>
+<td width="64%" class="tentry">Always: Reflect</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/dc.gif" width="10" height="13" alt="Metal ring with spiritual powers."></td>
+<td width="21%" class="tentry">Defense Ring</td>
 <td width="10%" class="tentry">5000</td>
-<td width="64%" class="tentry">AT Physical +1</td>
+<td width="64%" class="tentry">Cancel: Sleep, Death Sentence</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d8.gif" width="14" height="15" alt="Crimson foreign gauntlet."></td>
-<td width="21%" class="tentry">Genji Gauntlet</td>
+<td width="5%" class="item"><img src="../icons/item/dd.gif" width="10" height="15" alt="Inlaid ring with spiritual powers."></td>
+<td width="21%" class="tentry">Magic Ring</td>
+<td width="10%" class="tentry">10000</td>
+<td width="64%" class="tentry">Cancel: Silence, Berserk</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/de.gif" width="10" height="15" alt="Metal ring with vengeful spirit inside."></td>
+<td width="21%" class="tentry">Cursed Ring</td>
 <td width="10%" class="tentry">--</td>
-<td width="64%" class="tentry">AT Physical +2, Magic +2</td>
+<td width="64%" class="tentry">AT Physical +1, Magic +1; Speed +1; Always: Undead; Cancel: Invitation</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d9.gif" width="13" height="14" alt="Gauntlet that increases magic attack power."></td>
-<td width="21%" class="tentry">Magic Gauntlet</td>
+<td width="5%" class="item"><img src="../icons/item/df.gif" width="10" height="13" alt="Ring receives divine protection from an angel."></td>
+<td width="21%" class="tentry">Angel Ring</td>
 <td width="10%" class="tentry">20000</td>
-<td width="64%" class="tentry">AT Magic +2</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/da.gif" width="13" height="14" alt="Thin, leather gauntlet."></td>
-<td width="21%" class="tentry">Bracer</td>
-<td width="10%" class="tentry">50000</td>
-<td width="64%" class="tentry">AT Physical +3</td>
+<td width="64%" class="tentry">Cancel: Dead, Darkness; Always: Reraise</td>
 </tr>
 </tbody></table>
 EOD;
@@ -137,7 +143,7 @@ EOD;
             $_title = trim(strip_tags($_title_ex[1]));
             // $_ataque = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[1])[0]);
             // $_evade = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[2])[0]);
-            $_custo = explode('</td>', explode('<td width="6%" class="tentry">', $item)[1])[0];
+            $_custo = explode('</td>', explode('<td width="10%" class="tentry">', $item)[1])[0];
             $_status = trim(strip_tags(explode('</td>', explode('<td width="64%" class="tentry">', $item)[1])[0]));
             $_description = strip_tags(explode('">', explode('alt="', $_title_ex[0])[1])[0]);
             $resultado[] = [
@@ -152,9 +158,9 @@ EOD;
             ];
         }
     }
-    // print_r($resultado);
+    print_r($resultado);
     // echo $counter;
-    // die();
+    die();
 
     require 'app/init/init.php';
     header('Content-Type: text/html; charset=utf-8');
