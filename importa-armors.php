@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Robes&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Helmets&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -40,16 +40,16 @@ $str = <<<EOD
 <td class="equipj1">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
-<td class="equipj1">Pr</td>
-<td class="equipj1">Wi</td>
-<td class="equipj1">TM</td>
-<td class="equipj1">Su</td>
+<td class="equipj">Pr</td>
+<td class="equipj">Wi</td>
+<td class="equipj">TM</td>
+<td class="equipj">Su</td>
 <td class="equipj">Th</td>
 </tr>
 <tr>
-<td class="equipj2a1">Me</td>
-<td class="equipj21">Or</td>
-<td class="equipj21">Ge</td>
+<td class="equipj2a">Me</td>
+<td class="equipj2">Or</td>
+<td class="equipj2">Ge</td>
 <td class="equipj21">Ln</td>
 <td class="equipj21">Sm</td>
 <td class="equipj2">Nj</td>
@@ -66,73 +66,99 @@ $str = <<<EOD
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
 <td width="6%" class="thentry">HP</td>
-<td width="6%" class="thentry">MP</td>
 <td width="10%" class="thentry">Cost</td>
-<td width="52%" class="thentry">Bonus</td>
+<td width="58%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/c8.gif" width="15" height="15" alt="Simple linen robe."></td>
-<td width="21%" class="tentry">Linen Robe</td>
+<td width="5%" class="item"><img src="../icons/item/90.gif" width="12" height="14" alt="Rosin helmet with great elasticity."></td>
+<td width="21%" class="tentry">Leather Helmet</td>
 <td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">1200</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">200</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/c9.gif" width="15" height="15" alt="Smooth silken robe."></td>
-<td width="21%" class="tentry">Silk Robe</td>
+<td width="5%" class="item"><img src="../icons/item/91.gif" width="15" height="15" alt="Standard bronze helmet."></td>
+<td width="21%" class="tentry">Bronze Helmet</td>
 <td width="6%" class="tentry">20</td>
-<td width="6%" class="tentry">16</td>
-<td width="10%" class="tentry">2400</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="10%" class="tentry">500</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/ca.gif" width="15" height="15" alt="Hooded robe."></td>
-<td width="21%" class="tentry">Wizard Robe</td>
+<td width="5%" class="item"><img src="../icons/item/92.gif" width="15" height="15" alt="Sturdy steel helmet."></td>
+<td width="21%" class="tentry">Iron Helmet</td>
 <td width="6%" class="tentry">30</td>
-<td width="6%" class="tentry">22</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">AT Magic +2</td>
+<td width="10%" class="tentry">1000</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/cb.gif" width="15" height="15" alt="Green robe dyed with an extract from a shiny green stone."></td>
-<td width="21%" class="tentry">Chameleon Robe</td>
+<td width="5%" class="item"><img src="../icons/item/93.gif" width="15" height="15" alt="Large helmet with a T-shaped gap for the face."></td>
+<td width="21%" class="tentry">Barbuta</td>
 <td width="6%" class="tentry">40</td>
-<td width="6%" class="tentry">28</td>
-<td width="10%" class="tentry">5000</td>
-<td width="52%" class="tentry">Cancel: Dead; Absorb: Holy</td>
+<td width="10%" class="tentry">1500</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/cc.gif" width="15" height="15" alt="Pure-white gown.  Reduces elemental damage by half."></td>
-<td width="21%" class="tentry">White Robe</td>
+<td width="5%" class="item"><img src="../icons/item/94.gif" width="14" height="15" alt="Mythril helmet. Light and sturdy."></td>
+<td width="21%" class="tentry">Mythril Helmet</td>
 <td width="6%" class="tentry">50</td>
-<td width="6%" class="tentry">34</td>
-<td width="10%" class="tentry">9000</td>
-<td width="52%" class="tentry">Half: Fire, Lightning, Ice</td>
+<td width="10%" class="tentry">2100</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/cd.gif" width="15" height="15" alt="Ebony gown.  Strengthens elemental magic."></td>
-<td width="21%" class="tentry">Black Robe</td>
+<td width="5%" class="item"><img src="../icons/item/95.gif" width="14" height="15" alt="Gold Helmet."></td>
+<td width="21%" class="tentry">Gold Helmet</td>
 <td width="6%" class="tentry">60</td>
-<td width="6%" class="tentry">30</td>
-<td width="10%" class="tentry">13000</td>
-<td width="52%" class="tentry">Strengthen: Fire, Lightning, Ice</td>
+<td width="10%" class="tentry">2800</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/ce.gif" width="14" height="15" alt="Robe woven from a glistening fabric."></td>
-<td width="21%" class="tentry">Light Robe</td>
-<td width="6%" class="tentry">75</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">30000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/96.gif" width="14" height="15" alt="Helmet that covers head and neck.  The face guard protects the face."></td>
+<td width="21%" class="tentry">Cross Helmet</td>
+<td width="6%" class="tentry">70</td>
+<td width="10%" class="tentry">2800</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/cf.gif" width="15" height="15" alt="Exquisite robe worn by elder priests."></td>
-<td width="21%" class="tentry">Robe of Lords</td>
-<td width="6%" class="tentry">100</td>
+<td width="5%" class="item"><img src="../icons/item/97.gif" width="14" height="14" alt="Inlaid cross helmet.  Spiritually dense gems increase helmet's power."></td>
+<td width="21%" class="tentry">Diamond Helmet</td>
 <td width="6%" class="tentry">80</td>
+<td width="10%" class="tentry">6000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/98.gif" width="14" height="15" alt="Mythril and platinum helmet.  Has a white luster."></td>
+<td width="21%" class="tentry">Platinum Helmet</td>
+<td width="6%" class="tentry">90</td>
+<td width="10%" class="tentry">8000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/99.gif" width="15" height="15" alt="Helmet with inlay on the forehead.  Ears are exposed to make it lighter."></td>
+<td width="21%" class="tentry">Circlet</td>
+<td width="6%" class="tentry">100</td>
+<td width="10%" class="tentry">10000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/9a.gif" width="14" height="14" alt="Inlaid crystal helmet.  The crystals look like mined gems."></td>
+<td width="21%" class="tentry">Crystal Helmet</td>
+<td width="6%" class="tentry">120</td>
+<td width="10%" class="tentry">14000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/9b.gif" width="15" height="14" alt="Black foreign helmet.  Made of steel with a unique shape."></td>
+<td width="21%" class="tentry">Genji Helmet</td>
+<td width="6%" class="tentry">130</td>
 <td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Protect, Shell</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/9c.gif" width="15" height="15" alt="Helmet that prevents abnormal status."></td>
+<td width="21%" class="tentry">Grand Helmet</td>
+<td width="6%" class="tentry">150</td>
+<td width="10%" class="tentry">--</td>
+<td width="58%" class="tentry">Cancel: Darkness, Sleep</td>
 </tr>
 </tbody></table>
 EOD;
@@ -178,16 +204,16 @@ EOD;
             $_title_ex = explode('</td>', explode('<td width="21%" class="thentry">', $item)[0]);
             $_title = trim(strip_tags($_title_ex[1]));
             $_ataque = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[1])[0]);
-            $_evade = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[2])[0]);
+            // $_evade = intval(explode('</td>', explode('td width="6%" class="tentry">', $item)[2])[0]);
             $_custo = explode('</td>', explode('<td width="10%" class="tentry">', $item)[1])[0];
-            $_status = trim(strip_tags(explode('</td>', explode('<td width="52%" class="tentry">', $item)[1])[0]));
+            $_status = trim(strip_tags(explode('</td>', explode('<td width="58%" class="tentry">', $item)[1])[0]));
             $_description = strip_tags(explode('">', explode('alt="', $_title_ex[0])[1])[0]);
             $resultado[] = [
               'img'=> $_img, 
               'name' => $_title, 
               'custo' =>trim(strip_tags($_custo)), 
               'ataque' => $_ataque, 
-              'evade' => trim(strip_tags($_evade)), 
+              // 'evade' => trim(strip_tags($_evade)), 
               'desc' => $_description,
               'status' => ($_status !== '&nbsp;') ? $_status : '',
               'info' => $_extra['info']
@@ -205,7 +231,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 3;
+    $games_armors_categories_id = 4;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
@@ -226,10 +252,10 @@ EOD;
     }
     $lastCount = 0;
     foreach($resultado as $k => $data){
-        $sql_in = "INSERT INTO `games_armors`(`games_id`, `games_armors_categories_id`, `name`, `description`, `description_eng`, `price`, `hp`, `mp`, `effect`, `purchase_note`, `created_at`, `updated_at`) 
+        $sql_in = "INSERT INTO `games_armors`(`games_id`, `games_armors_categories_id`, `name`, `description`, `description_eng`, `price`, `hp`, `effect`, `purchase_note`, `created_at`, `updated_at`) 
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $games_armors_categories_id, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['evade'], $data['status'], $data['info']]);
+        $up->execute([$game, $games_armors_categories_id, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['status'], $data['info']]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_armors ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
