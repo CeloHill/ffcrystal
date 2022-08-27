@@ -29,10 +29,14 @@
     }
     
 $str = <<<EOD
+<table border="0" width="100%" cellpadding="0" cellspacing="0">
+<tbody><tr>
+<td width="25%" class="subheading">Ninja Swords&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja1">Sq</td>
-<td class="equipj1">Ch</td>
+<td class="equipja">Sq</td>
+<td class="equipj">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
@@ -40,10 +44,10 @@ $str = <<<EOD
 <td class="equipj">Wi</td>
 <td class="equipj">TM</td>
 <td class="equipj">Su</td>
-<td class="equipj1">Th</td>
+<td class="equipj">Th</td>
 </tr>
 <tr>
-<td class="equipj2a1">Me</td>
+<td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
@@ -51,11 +55,11 @@ $str = <<<EOD
 <td class="equipj21">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
-<td class="equipj21">Dc</td>
+<td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">2-swords</td>
+<td colspan="10" class="equipj3">2 hands 2-swords</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -70,84 +74,68 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/01.gif" width="11" height="7" alt="For self-defense.  Although blade is longer than a knife, attack power isn't very high."></td>
-<td width="21%" class="tentry">Dagger</td>
-<td width="6%" class="tentry">3</td>
+<td width="5%" class="item"><img src="../icons/item/0b.gif" width="13" height="14" alt="A sword for concealment.  Shorter than standard sword."></td>
+<td width="21%" class="tentry">Hidden Knife</td>
+<td width="6%" class="tentry">8</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">100</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/02.gif" width="11" height="8" alt="Knife made with mythril, a high-quality metal suitable for weapons and protective equipment.  Sturdy and easy to handle."></td>
-<td width="21%" class="tentry">Mythril Knife</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">500</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/03.gif" width="11" height="7" alt="Knife covered with a chemical.  The chemical has a blinding effect."></td>
-<td width="21%" class="tentry">Blind Knife</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">800</td>
-<td width="52%" class="tentry">Add: Darkness</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/04.gif" width="10" height="8" alt="Knife used to battle sorcerers.  Mutes target."></td>
-<td width="21%" class="tentry">Mage Masher</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">1500</td>
-<td width="52%" class="tentry">Add: Silence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/05.gif" width="11" height="7" alt="Knife of mythril and platinum.  Has a white, shiny blade."></td>
-<td width="21%" class="tentry">Platinum Dagger</td>
-<td width="6%" class="tentry">5</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">1800</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/06.gif" width="11" height="8" alt="Dagger for attacking and defending.  High percentage of evading attacks."></td>
-<td width="21%" class="tentry">Main Gauche</td>
-<td width="6%" class="tentry">6</td>
-<td width="6%" class="tentry">40</td>
 <td width="10%" class="tentry">3000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/07.gif" width="11" height="7" alt="Knife made with a hard, special metal.  Lightweight and sharp."></td>
-<td width="21%" class="tentry">Orichalcum</td>
-<td width="6%" class="tentry">7</td>
+<td width="5%" class="item"><img src="../icons/item/0c.gif" width="14" height="11" alt="Multi-purpose weapon for ninja.  Can be used as a ninja sword."></td>
+<td width="21%" class="tentry">Ninja Knife</td>
+<td width="6%" class="tentry">9</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">4000</td>
+<td width="10%" class="tentry">5000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/08.gif" width="10" height="8" alt="Dagger used to assassinate."></td>
-<td width="21%" class="tentry">Assassin Dagger</td>
-<td width="6%" class="tentry">7</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">5000</td>
-<td width="52%" class="tentry">Add: Death Sentence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/09.gif" width="11" height="8" alt="Knife with a curvy edge.  Vacuum made by shape of blade increases power."></td>
-<td width="21%" class="tentry">Air Knife</td>
+<td width="5%" class="item"><img src="../icons/item/0d.gif" width="12" height="13" alt="Lightweight sword with short blade.  Easy to carry."></td>
+<td width="21%" class="tentry">Short Edge</td>
 <td width="6%" class="tentry">10</td>
 <td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">8000</td>
-<td width="52%" class="tentry">Wind elemental</td>
+<td width="10%" class="tentry">7000</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/0a.gif" width="11" height="7" alt="Knife made in cutlery capital."></td>
-<td width="21%" class="tentry">Zorlin Shape</td>
+<td width="5%" class="item"><img src="../icons/item/0e.gif" width="13" height="14" alt="A sword used by ninja.  Good for battles as blade is longer than regular ninja sword."></td>
+<td width="21%" class="tentry">Ninja Edge</td>
 <td width="6%" class="tentry">12</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">10000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/0f.gif" width="12" height="13" alt="Sword that seals target's actions."></td>
+<td width="21%" class="tentry">Spell Edge</td>
+<td width="6%" class="tentry">13</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">16000</td>
+<td width="52%" class="tentry">Add: Don't Act</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/10.gif" width="13" height="14" alt="A legendary ninja sword."></td>
+<td width="21%" class="tentry">Sasuke Knife</td>
+<td width="6%" class="tentry">14</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/11.gif" width="13" height="14" alt="Superb ninja sword used by secret group."></td>
+<td width="21%" class="tentry">Iga Knife</td>
+<td width="6%" class="tentry">15</td>
 <td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">12000</td>
-<td width="52%" class="tentry">Add: Sleep</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/12.gif" width="13" height="14" alt="Powerful ninja sword used by secret group."></td>
+<td width="21%" class="tentry">Koga Knife</td>
+<td width="6%" class="tentry">15</td>
+<td width="6%" class="tentry">5</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
 EOD;
@@ -221,7 +209,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 60;
+    $games_weapons_categories = 61;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
