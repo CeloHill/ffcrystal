@@ -31,13 +31,13 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Ribbons&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Armor&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td class="equipja">Sq</td>
 <td class="equipj">Ch</td>
-<td class="equipj">Kn</td>
+<td class="equipj1">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
@@ -50,21 +50,18 @@ $str = <<<EOD
 <td class="equipj2a">Me</td>
 <td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
-<td class="equipj2">Ln</td>
-<td class="equipj2">Sm</td>
+<td class="equipj21">Ln</td>
+<td class="equipj21">Sm</td>
 <td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
-<tr>
-<td colspan="10" class="equipj3">Only female units may equip</td>
-</tr>
 </tbody></table></td>
 </tr>
 </tbody></table>
-<table class="tborder" width="100%" border="0" cellpadding="2" cellspacing="1">
+<table width="100%" border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
@@ -73,26 +70,102 @@ $str = <<<EOD
 <td width="58%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/a9.gif" width="13" height="9" alt="Hairband that prevents abnormal status."></td>
-<td width="21%" class="tentry">Cachusha</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">20000</td>
-<td width="58%" class="tentry">Cancel: Undead, Darkness, Silence, Frog, Poison, Slow, Don't Move, Don't Act, Death Sentence</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/aa.gif" width="12" height="10" alt="Hairpin that prevents abnormal status."></td>
-<td width="21%" class="tentry">Barette</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">20000</td>
-<td width="58%" class="tentry">Cancel: Dead, Petrify, Invitation, Confusion,
-Blood Suck, Berserk, Stop, Charm, Sleep</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/ab.gif" width="15" height="14" alt="Ribbon that prevents abnormal status."></td>
-<td width="21%" class="tentry">Ribbon</td>
+<td width="5%" class="item"><img src="../icons/item/ac.gif" width="15" height="13" alt="Layered leather armor."></td>
+<td width="21%" class="tentry">Leather Armor</td>
 <td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">60000</td>
-<td width="58%" class="tentry">Cancel: Dead, Undead, Petrify, Invitation, Darkness, Confusion, Silence, Blood Suck, Berserk, Frog, Poison, Slow, Stop, Charm, Sleep, Don't Move, Don't Act, Death Sentence</td>
+<td width="10%" class="tentry">200</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/ad.gif" width="15" height="15" alt="Armor whose outer shell is bronze, and inside is linen."></td>
+<td width="21%" class="tentry">Linen Cuirass</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">600</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/ae.gif" width="15" height="13" alt="Simple bronze armor."></td>
+<td width="21%" class="tentry">Bronze Armor</td>
+<td width="6%" class="tentry">30</td>
+<td width="10%" class="tentry">800</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/af.gif" width="15" height="15" alt="Chain-link armor."></td>
+<td width="21%" class="tentry">Chain Mail</td>
+<td width="6%" class="tentry">40</td>
+<td width="10%" class="tentry">1300</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b0.gif" width="15" height="13" alt="Mythril armor.  Sturdy and light."></td>
+<td width="21%" class="tentry">Mythril Armor</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">2000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b1.gif" width="15" height="15" alt="Improved mythril armor with increased capability."></td>
+<td width="21%" class="tentry">Plate Mail</td>
+<td width="6%" class="tentry">60</td>
+<td width="10%" class="tentry">3000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b2.gif" width="15" height="15" alt="Like Plate Mail, but reinforced with gold."></td>
+<td width="21%" class="tentry">Gold Armor</td>
+<td width="6%" class="tentry">70</td>
+<td width="10%" class="tentry">3600</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b3.gif" width="15" height="15" alt="Diamond armor."></td>
+<td width="21%" class="tentry">Diamond Armor</td>
+<td width="6%" class="tentry">80</td>
+<td width="10%" class="tentry">6000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b4.gif" width="15" height="15" alt="Mythril and platinum armor.  Has a white luster."></td>
+<td width="21%" class="tentry">Platinum Armor</td>
+<td width="6%" class="tentry">90</td>
+<td width="10%" class="tentry">9000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b5.gif" width="15" height="14" alt="Thick mythril armor.  This can endure extreme impact."></td>
+<td width="21%" class="tentry">Carabini Mail</td>
+<td width="6%" class="tentry">100</td>
+<td width="10%" class="tentry">13000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b6.gif" width="15" height="15" alt="Inlaid crystal platinum armor.  The crystals look like mined gems."></td>
+<td width="21%" class="tentry">Crystal Mail</td>
+<td width="6%" class="tentry">110</td>
+<td width="10%" class="tentry">19000</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b7.gif" width="15" height="15" alt="Black foreign armor.  Firmly protects the abdomen."></td>
+<td width="21%" class="tentry">Genji Armor</td>
+<td width="6%" class="tentry">150</td>
+<td width="10%" class="tentry">--</td>
+<td width="58%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b8.gif" width="15" height="15" alt="Armor protects the wearer from magic attacks with 'Reflect.'"></td>
+<td width="21%" class="tentry">Reflect Mail</td>
+<td width="6%" class="tentry">130</td>
+<td width="10%" class="tentry">18000</td>
+<td width="58%" class="tentry">Always: Reflect</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/b9.gif" width="15" height="14" alt="High-grade armor.  Carefully made to boast its great strength."></td>
+<td width="21%" class="tentry">Maximillian</td>
+<td width="6%" class="tentry">200</td>
+<td width="10%" class="tentry">--</td>
+<td width="58%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
 EOD;
@@ -165,7 +238,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 12;
+    $games_armors_categories_id = 1;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
