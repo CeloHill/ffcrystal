@@ -31,32 +31,35 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Armlets&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Perfumes&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja1">Sq</td>
-<td class="equipj1">Ch</td>
-<td class="equipj1">Kn</td>
-<td class="equipj1">Ar</td>
-<td class="equipj1">Mk</td>
-<td class="equipj1">Pr</td>
-<td class="equipj1">Wi</td>
-<td class="equipj1">TM</td>
-<td class="equipj1">Su</td>
-<td class="equipj1">Th</td>
+<td class="equipja">Sq</td>
+<td class="equipj">Ch</td>
+<td class="equipj">Kn</td>
+<td class="equipj">Ar</td>
+<td class="equipj">Mk</td>
+<td class="equipj">Pr</td>
+<td class="equipj">Wi</td>
+<td class="equipj">TM</td>
+<td class="equipj">Su</td>
+<td class="equipj">Th</td>
 </tr>
 <tr>
-<td class="equipj2a1">Me</td>
-<td class="equipj21">Or</td>
-<td class="equipj21">Ge</td>
-<td class="equipj21">Ln</td>
-<td class="equipj21">Sm</td>
-<td class="equipj21">Nj</td>
-<td class="equipj21">Cl</td>
-<td class="equipj21">Bd</td>
-<td class="equipj21">Dc</td>
+<td class="equipj2a">Me</td>
+<td class="equipj2">Or</td>
+<td class="equipj2">Ge</td>
+<td class="equipj2">Ln</td>
+<td class="equipj2">Sm</td>
+<td class="equipj2">Nj</td>
+<td class="equipj2">Cl</td>
+<td class="equipj2">Bd</td>
+<td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
+</tr>
+<tr>
+<td colspan="10" class="equipj3">Only female units may equip</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -69,34 +72,28 @@ $str = <<<EOD
 <td width="64%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e0.gif" width="12" height="13" alt="Gauntlet that increases weapon attack power."></td>
-<td width="21%" class="tentry">Diamond Armlet</td>
-<td width="10%" class="tentry">5000</td>
-<td width="64%" class="tentry">AT Physical +1, Magic +1; Cancel: Slow</td>
+<td width="5%" class="item"><img src="../icons/item/ec.gif" width="5" height="13" alt="Perfume with a peaceful scent."></td>
+<td width="21%" class="tentry">Chantage</td>
+<td width="10%" class="tentry">60000</td>
+<td width="64%" class="tentry">Always: Reraise, Regen</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e1.gif" width="12" height="13" alt="Armlet inlaid with polished jewels."></td>
-<td width="21%" class="tentry">Jade Armlet</td>
-<td width="10%" class="tentry">10000</td>
-<td width="64%" class="tentry">Cancel: Petrify, Stop</td>
+<td width="5%" class="item"><img src="../icons/item/ed.gif" width="11" height="14" alt="Perfume with a refreshing scent."></td>
+<td width="21%" class="tentry">Cherche</td>
+<td width="10%" class="tentry">60000</td>
+<td width="64%" class="tentry">Always: Float, Reflect</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e2.gif" width="11" height="11" alt="Beads connected together with 108 linden seeds."></td>
-<td width="21%" class="tentry">108 Gems</td>
-<td width="10%" class="tentry">15000</td>
-<td width="64%" class="tentry">Cancel: Undead, Blood Suck, Frog, Poison<br>Strengthen: All magic types</td>
+<td width="5%" class="item"><img src="../icons/item/ef.gif" width="10" height="14" alt="Perfume with an exotic scent."></td>
+<td width="21%" class="tentry">Setiemson</td>
+<td width="10%" class="tentry">60000</td>
+<td width="64%" class="tentry">AT Magic +1; Always: Haste, Transparent</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/e3.gif" width="12" height="13" alt="Ceremonial armlet.  Worn for the God of Darkness."></td>
-<td width="21%" class="tentry">N-Kai Armlet</td>
-<td width="10%" class="tentry">10000</td>
-<td width="64%" class="tentry">Cancel: Confusion, Charm: Half: Dark</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/e4.gif" width="12" height="13" alt="Magenta inlaid armlet."></td>
-<td width="21%" class="tentry">Defense Armlet</td>
-<td width="10%" class="tentry">7000</td>
-<td width="64%" class="tentry">Cancel: Don't Move, Don't Act</td>
+<td width="5%" class="item"><img src="../icons/item/ee.gif" width="10" height="14" alt="Perfume with a deep but gentle scent."></td>
+<td width="21%" class="tentry">Salty Rage</td>
+<td width="10%" class="tentry">60000</td>
+<td width="64%" class="tentry">Always: Protect, Shell</td>
 </tr>
 </tbody></table>
 EOD;
@@ -169,7 +166,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 5;
+    $games_armors_categories_id = 15;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
