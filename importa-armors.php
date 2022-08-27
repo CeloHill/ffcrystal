@@ -31,31 +31,31 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Shields&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Mantles&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja">Sq</td>
-<td class="equipj">Ch</td>
+<td class="equipja1">Sq</td>
+<td class="equipj1">Ch</td>
 <td class="equipj1">Kn</td>
 <td class="equipj1">Ar</td>
-<td class="equipj">Mk</td>
-<td class="equipj">Pr</td>
-<td class="equipj">Wi</td>
-<td class="equipj">TM</td>
-<td class="equipj">Su</td>
-<td class="equipj">Th</td>
+<td class="equipj1">Mk</td>
+<td class="equipj1">Pr</td>
+<td class="equipj1">Wi</td>
+<td class="equipj1">TM</td>
+<td class="equipj1">Su</td>
+<td class="equipj1">Th</td>
 </tr>
 <tr>
-<td class="equipj2a">Me</td>
-<td class="equipj2">Or</td>
+<td class="equipj2a1">Me</td>
+<td class="equipj21">Or</td>
 <td class="equipj21">Ge</td>
 <td class="equipj21">Ln</td>
-<td class="equipj2">Sm</td>
-<td class="equipj2">Nj</td>
-<td class="equipj2">Cl</td>
-<td class="equipj2">Bd</td>
-<td class="equipj2">Dc</td>
+<td class="equipj21">Sm</td>
+<td class="equipj21">Nj</td>
+<td class="equipj21">Cl</td>
+<td class="equipj21">Bd</td>
+<td class="equipj21">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 </tbody></table></td>
@@ -65,138 +65,66 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="15%" class="thentry">S�EV Phys.</td>
-<td width="15%" class="thentry">S�EV Mg.</td>
+<td width="15%" class="thentry">A�EV Phys.</td>
+<td width="15%" class="thentry">A�EV Mg.</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="34%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/80.gif" width="15" height="15" alt="The cheapest shield.  S�EV (the shield's evade rate) is low."></td>
-<td width="21%" class="tentry">Escutcheon</td>
+<td width="5%" class="item"><img src="../icons/item/e5.gif" width="15" height="15" alt="Small wool cape."></td>
+<td width="21%" class="tentry">Small Mantle</td>
 <td width="15%" class="tentry">10 %</td>
-<td width="15%" class="tentry">3 %</td>
-<td width="10%" class="tentry">400</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/81.gif" width="15" height="15" alt="Small shield used in white soldier battles.  Evade rate is low, but it is easy to handle."></td>
-<td width="21%" class="tentry">Buckler</td>
-<td width="15%" class="tentry">13 %</td>
-<td width="15%" class="tentry">3 %</td>
-<td width="10%" class="tentry">700</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/82.gif" width="15" height="15" alt="Bronze shield.  Made small to evade attacks quickly."></td>
-<td width="21%" class="tentry">Bronze Shield</td>
-<td width="15%" class="tentry">16 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">1200</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/83.gif" width="15" height="15" alt="Small, sturdy shield.  The surface is ornamented with complex patterns."></td>
-<td width="21%" class="tentry">Round Shield</td>
-<td width="15%" class="tentry">19 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">1600</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/84.gif" width="15" height="15" alt="Mythril shield.  Lighter than it looks and easy to handle."></td>
-<td width="21%" class="tentry">Mythril Shield</td>
-<td width="15%" class="tentry">22 %</td>
-<td width="15%" class="tentry">5 %</td>
-<td width="10%" class="tentry">2500</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/85.gif" width="15" height="15" alt="Gold-rimmed mythril shield."></td>
-<td width="21%" class="tentry">Gold Shield</td>
-<td width="15%" class="tentry">25 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">3500</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/86.gif" width="15" height="15" alt="Gem-inlaid mythril shield.  The gems possess ice elemental."></td>
-<td width="21%" class="tentry">Ice Shield</td>
-<td width="15%" class="tentry">28 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">6000</td>
-<td width="34%" class="tentry">Absorb: Ice; Half: Fire; Weakness: Lightning</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/87.gif" width="15" height="15" alt="Inlaid magenta mythril shield.  The gems possess fire elemental."></td>
-<td width="21%" class="tentry">Flame Shield</td>
-<td width="15%" class="tentry">31 %</td>
-<td width="15%" class="tentry">--</td>
-<td width="10%" class="tentry">6500</td>
-<td width="34%" class="tentry">Absorb: Fire; Half: Ice; Weakness: Water</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/88.gif" width="15" height="15" alt="Replica of the Shield of God."></td>
-<td width="21%" class="tentry">Aegis Shield</td>
 <td width="15%" class="tentry">10 %</td>
-<td width="15%" class="tentry">50 %</td>
-<td width="10%" class="tentry">10000</td>
+<td width="10%" class="tentry">300</td>
+<td width="34%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/e6.gif" width="15" height="15" alt="Sturdy leather cape."></td>
+<td width="21%" class="tentry">Leather Mantle</td>
+<td width="15%" class="tentry">15 %</td>
+<td width="15%" class="tentry">15 %</td>
+<td width="10%" class="tentry">800</td>
+<td width="34%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/e7.gif" width="15" height="15" alt="Hooded sorcerer's cape."></td>
+<td width="21%" class="tentry">Wizard Mantle</td>
+<td width="15%" class="tentry">18 %</td>
+<td width="15%" class="tentry">18 %</td>
+<td width="10%" class="tentry">2000</td>
 <td width="34%" class="tentry">AT Magic +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/89.gif" width="15" height="15" alt="Diamond shield.  High magic evade due to divine protection of the gems."></td>
-<td width="21%" class="tentry">Diamond Shield</td>
-<td width="15%" class="tentry">34 %</td>
-<td width="15%" class="tentry">15 %</td>
-<td width="10%" class="tentry">12000</td>
+<td width="5%" class="item"><img src="../icons/item/e8.gif" width="15" height="15" alt="Thin, short fabric cape.  Special fabric with spiritual powers."></td>
+<td width="21%" class="tentry">Elf Mantle</td>
+<td width="15%" class="tentry">25 %</td>
+<td width="15%" class="tentry">25 %</td>
+<td width="10%" class="tentry">8000</td>
 <td width="34%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/8a.gif" width="15" height="15" alt="Mythril and platinum shield.  Has a white luster."></td>
-<td width="21%" class="tentry">Platinum Shield</td>
-<td width="15%" class="tentry">37 %</td>
-<td width="15%" class="tentry">10 %</td>
-<td width="10%" class="tentry">16000</td>
+<td width="5%" class="item"><img src="../icons/item/e9.gif" width="15" height="15" alt="Cape with black outer fabric and magenta inner fabric."></td>
+<td width="21%" class="tentry">Dracula Mantle</td>
+<td width="15%" class="tentry">28 %</td>
+<td width="15%" class="tentry">28 %</td>
+<td width="10%" class="tentry">15000</td>
 <td width="34%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/8b.gif" width="15" height="15" alt="Crystal-inlaid shield.  Crystals look like mined gems."></td>
-<td width="21%" class="tentry">Crystal Shield</td>
+<td width="5%" class="item"><img src="../icons/item/ea.gif" width="15" height="15" alt="Light cape soft as a feather."></td>
+<td width="21%" class="tentry">Feather Mantle</td>
 <td width="15%" class="tentry">40 %</td>
-<td width="15%" class="tentry">15 %</td>
-<td width="10%" class="tentry">21000</td>
+<td width="15%" class="tentry">30 %</td>
+<td width="10%" class="tentry">20000</td>
 <td width="34%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/8c.gif" width="15" height="15" alt="Black foreign-made shield.  Made of steel with a unique shape."></td>
-<td width="21%" class="tentry">Genji Shield</td>
-<td width="15%" class="tentry">43 %</td>
+<td width="5%" class="item"><img src="../icons/item/eb.gif" width="15" height="15" alt="Cape that enables one to be invisible."></td>
+<td width="21%" class="tentry">Vanish Mantle</td>
+<td width="15%" class="tentry">35 %</td>
 <td width="15%" class="tentry">--</td>
 <td width="10%" class="tentry">--</td>
-<td width="34%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/8d.gif" width="15" height="15" alt="Shield named after ancient king.  Raises weapon evade rate and weapon attack."></td>
-<td width="21%" class="tentry">Kaiser Plate</td>
-<td width="15%" class="tentry">46 %</td>
-<td width="15%" class="tentry">20 %</td>
-<td width="10%" class="tentry">--</td>
-<td width="34%" class="tentry">Strengthen: Fire, Lightning, Ice</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/8e.gif" width="15" height="15" alt="Bright shield with special pigment.  Reduces elemental damage by half."></td>
-<td width="21%" class="tentry">Venetian Shield</td>
-<td width="15%" class="tentry">50 %</td>
-<td width="15%" class="tentry">25 %</td>
-<td width="10%" class="tentry">--</td>
-<td width="34%" class="tentry">Half: Fire, Lightning, Ice</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/8f.gif" width="15" height="15" alt="Ultimate shield with matchless evade rate."></td>
-<td width="21%" class="tentry">Escutcheon</td>
-<td width="15%" class="tentry">75 %</td>
-<td width="15%" class="tentry">50 %</td>
-<td width="10%" class="tentry">--</td>
-<td width="34%" class="tentry">&nbsp;</td>
+<td width="34%" class="tentry">Transparent</td>
 </tr>
 </tbody></table>
 EOD;
@@ -269,7 +197,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 7;
+    $games_armors_categories_id = 11;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
@@ -298,6 +226,7 @@ EOD;
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_armors ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
         $lastEnemy = $lastEnemyID[0]['id'];
+        //commentToBeDeleted
 
         
         $lastFileIDQuery   = $app->Db()->query("SELECT id FROM files ORDER BY id DESC LIMIT 0,1");
