@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Rods&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Staffs&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -40,9 +40,9 @@ $str = <<<EOD
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
-<td class="equipj">Pr</td>
-<td class="equipj1">Wi</td>
-<td class="equipj">TM</td>
+<td class="equipj1">Pr</td>
+<td class="equipj">Wi</td>
+<td class="equipj1">TM</td>
 <td class="equipj1">Su</td>
 <td class="equipj">Th</td>
 </tr>
@@ -74,68 +74,68 @@ $str = <<<EOD
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/33.gif" width="10" height="15" alt="Rod-like oak weapon."></td>
-<td width="21%" class="tentry">Rod</td>
+<td width="5%" class="item"><img src="../icons/item/3b.gif" width="11" height="15" alt="Oak staff."></td>
+<td width="21%" class="tentry">Oak Staff</td>
 <td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">200</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">120</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/34.gif" width="11" height="14" alt="Rod with lightning elemental."></td>
-<td width="21%" class="tentry">Thunder Rod</td>
+<td width="5%" class="item"><img src="../icons/item/3c.gif" width="11" height="15" alt="Staff for one who takes holy orders.  Symbolic meaning is stronger than its power in battle."></td>
+<td width="21%" class="tentry">White Staff</td>
 <td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">400</td>
-<td width="52%" class="tentry">Lightning elemental; Strengthen: Lightning; Magic: Bolt</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">800</td>
+<td width="52%" class="tentry">Cancel: Death Sentence</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/35.gif" width="10" height="15" alt="Rod with fire elemental."></td>
-<td width="21%" class="tentry">Flame Rod</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">400</td>
-<td width="52%" class="tentry">Fire elemental; Strengthen: Fire; Magic: Fire</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/36.gif" width="11" height="14" alt="Rod with ice elemental."></td>
-<td width="21%" class="tentry">Ice Rod</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">400</td>
-<td width="52%" class="tentry">Ice elemental; Strengthen: Ice; Magic: Ice</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/37.gif" width="10" height="15" alt="Rod with deadly poison on its tip."></td>
-<td width="21%" class="tentry">Poison Rod</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">500</td>
-<td width="52%" class="tentry">Add: Poison</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/38.gif" width="11" height="14" alt="Rod that increases magic ability of the user."></td>
-<td width="21%" class="tentry">Wizard Rod</td>
+<td width="5%" class="item"><img src="../icons/item/3d.gif" width="11" height="15" alt="Staff with power of spirit inside.  Restores HP of whomever it strikes."></td>
+<td width="21%" class="tentry">Healing Staff</td>
 <td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">8000</td>
-<td width="52%" class="tentry">AT Magic +2</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">4000</td>
+<td width="52%" class="tentry">Restores HP when used in attack</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/39.gif" width="10" height="15" alt="Rod carried by one attended by dragons.  Tip made of dragon bone."></td>
-<td width="21%" class="tentry">Dragon Rod</td>
+<td width="5%" class="item"><img src="../icons/item/3e.gif" width="11" height="15" alt="Staff with serpent scales on the tip."></td>
+<td width="21%" class="tentry">Rainbow Staff</td>
 <td width="6%" class="tentry">5</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">12000</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">2220</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/3a.gif" width="11" height="14" alt="Rod that fills those who touch it with faith."></td>
-<td width="21%" class="tentry">Faith Rod</td>
-<td width="6%" class="tentry">5</td>
-<td width="6%" class="tentry">20</td>
+<td width="5%" class="item"><img src="../icons/item/3f.gif" width="14" height="15" alt="Cypress staff.  Increases magic attack power of user."></td>
+<td width="21%" class="tentry">Wizard Staff</td>
+<td width="6%" class="tentry">4</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">4000</td>
+<td width="52%" class="tentry">AT Magic +1</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/40.gif" width="14" height="15" alt="Glittering golden staff."></td>
+<td width="21%" class="tentry">Gold Staff</td>
+<td width="6%" class="tentry">6</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">7000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/41.gif" width="14" height="15" alt="Staff that strengthens the power of the user."></td>
+<td width="21%" class="tentry">Mace of Zeus</td>
+<td width="6%" class="tentry">6</td>
+<td width="6%" class="tentry">15</td>
 <td width="10%" class="tentry">--</td>
-<td width="52%" class="tentry">Always: Faith; Add: Faith</td>
+<td width="52%" class="tentry">AT Physical +2, Magic +1</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/42.gif" width="14" height="15" alt="Stick that one finds lying anywhere."></td>
+<td width="21%" class="tentry">Sage Staff</td>
+<td width="6%" class="tentry">7</td>
+<td width="6%" class="tentry">15</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
 EOD;
@@ -209,7 +209,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 27;
+    $games_weapons_categories = 5;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
