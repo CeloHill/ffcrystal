@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Sticks&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Cloths&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -48,18 +48,18 @@ $str = <<<EOD
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj21">Or</td>
+<td class="equipj2">Or</td>
 <td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
-<td class="equipj21">Cl</td>
+<td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
-<td class="equipj2">Dc</td>
+<td class="equipj21">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">2 hands Range: 2</td>
+<td colspan="10" class="equipj3">Range: 2</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -71,70 +71,30 @@ $str = <<<EOD
 <td width="6%" class="thentry">Atk</td>
 <td width="6%" class="thentry">Ev%</td>
 <td width="10%" class="thentry">Cost</td>
-<td width="25%" class="thentry">Bonus</td>
+<td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/6b.gif" width="15" height="15" alt="Cypress Staff"></td>
-<td width="21%" class="tentry">Cypress Rod</td>
-<td width="6%" class="tentry">6</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">1000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/6c.gif" width="15" height="15" alt="Long, slender bamboo stick.  Attacks by bending it."></td>
-<td width="21%" class="tentry">Battle Bamboo</td>
-<td width="6%" class="tentry">7</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">1400</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/6d.gif" width="15" height="15" alt="Musk tree stick.  Shaped like a huge dipper."></td>
-<td width="21%" class="tentry">Musk Rod</td>
+<td width="5%" class="item"><img src="../icons/item/77.gif" width="15" height="14" alt="Brightly colored textile with unique thickness used for carpeting."></td>
+<td width="21%" class="tentry">Persia</td>
 <td width="6%" class="tentry">8</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">2400</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">7000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/6e.gif" width="15" height="15" alt="Gigantic metal-framed fan.  Used like a stick with the fan folded."></td>
-<td width="21%" class="tentry">Iron Fan</td>
-<td width="6%" class="tentry">9</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/6f.gif" width="15" height="15" alt="Stick that causes those it strikes to lose faith."></td>
-<td width="21%" class="tentry">Gokuu Rod</td>
+<td width="5%" class="item"><img src="../icons/item/78.gif" width="15" height="14" alt="Woolen cloth with elasticity and heat absorption.  Soft and pleasant to touch."></td>
+<td width="21%" class="tentry">Cashmere</td>
 <td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">7500</td>
-<td width="52%" class="tentry">Add: Innocent</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/70.gif" width="15" height="15" alt="Special ivory stick.  Frail, yellow stick is surprisingly long."></td>
-<td width="21%" class="tentry">Ivory Rod</td>
-<td width="6%" class="tentry">11</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">10000</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">15000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/71.gif" width="15" height="15" alt="Octagon-carved stick on a steel plate."></td>
-<td width="21%" class="tentry">Octagon Rod</td>
-<td width="6%" class="tentry">12</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">20000</td>
-<td width="52%" class="tentry">Cancel: Darkness, Silence, Oil, Frog, Poison, Slow, Stop, Don't Move, Don't Act</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/72.gif" width="15" height="15" alt="Ebony stick.  The material, neither wood nor mental, said to be giant whale whiskers."></td>
-<td width="21%" class="tentry">Whale Whisker</td>
-<td width="6%" class="tentry">16</td>
-<td width="6%" class="tentry">20</td>
-<td width="10%" class="tentry">37000</td>
+<td width="5%" class="item"><img src="../icons/item/79.gif" width="15" height="14" alt="Silk cloth, thin and smooth.  Specially reinforced."></td>
+<td width="21%" class="tentry">Ryozan</td>
+<td width="6%" class="tentry">15</td>
+<td width="6%" class="tentry">50</td>
+<td width="10%" class="tentry">40000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
@@ -209,7 +169,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 67;
+    $games_weapons_categories = 68;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
