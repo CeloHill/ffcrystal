@@ -197,7 +197,7 @@ EOD;
     }elseif($info == 'Only female units may equip'){
       $_extra['info'] = 'Apenas o sexo feminino pode equipar';
     }
-    $getTable = explode('<table class="tborder" width="100%" border="0" cellpadding="2" cellspacing="1">', $str)[1];
+    $getTable = explode('<table width="100%" border="0" cellpadding="2" cellspacing="1">', $str)[1];
     $html = explode('<tr>', $getTable);
     // print_r($html);
     //  die();
