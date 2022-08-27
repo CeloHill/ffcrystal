@@ -158,9 +158,9 @@ EOD;
             ];
         }
     }
-    print_r($resultado);
+    // print_r($resultado);
     // echo $counter;
-    die();
+    // die();
 
     require 'app/init/init.php';
     header('Content-Type: text/html; charset=utf-8');
