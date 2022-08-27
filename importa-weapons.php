@@ -31,25 +31,25 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Axes&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Rods&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
-<td class="equipja1">Sq</td>
+<td class="equipja">Sq</td>
 <td class="equipj">Ch</td>
 <td class="equipj">Kn</td>
 <td class="equipj">Ar</td>
 <td class="equipj">Mk</td>
 <td class="equipj">Pr</td>
-<td class="equipj">Wi</td>
+<td class="equipj1">Wi</td>
 <td class="equipj">TM</td>
-<td class="equipj">Su</td>
+<td class="equipj1">Su</td>
 <td class="equipj">Th</td>
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj2">Or</td>
-<td class="equipj21">Ge</td>
+<td class="equipj21">Or</td>
+<td class="equipj2">Ge</td>
 <td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
@@ -59,7 +59,7 @@ $str = <<<EOD
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">2 hands only</td>
+<td colspan="10" class="equipj3">2 hands 2-swords</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -68,30 +68,74 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="12%" class="thentry">Atk</td>
+<td width="6%" class="thentry">Atk</td>
+<td width="6%" class="thentry">Ev%</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/30.gif" width="15" height="13" alt="Ornamental battle axe.  Slash enemy by hurling it with both hands."></td>
-<td width="21%" class="tentry">Battle Axe</td>
-<td width="12%" class="tentry">9</td>
-<td width="10%" class="tentry">1500</td>
+<td width="5%" class="item"><img src="../icons/item/33.gif" width="10" height="15" alt="Rod-like oak weapon."></td>
+<td width="21%" class="tentry">Rod</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">200</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/31.gif" width="15" height="13" alt="Axe with huge head.  A larger version of a typical axe."></td>
-<td width="21%" class="tentry">Giant Axe</td>
-<td width="12%" class="tentry">12</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/34.gif" width="11" height="14" alt="Rod with lightning elemental."></td>
+<td width="21%" class="tentry">Thunder Rod</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">400</td>
+<td width="52%" class="tentry">Lightning elemental; Strengthen: Lightning; Magic: Bolt</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/32.gif" width="15" height="13" alt="Axe that slows target.  Destruction level is also high."></td>
-<td width="21%" class="tentry">Slasher</td>
-<td width="12%" class="tentry">16</td>
+<td width="5%" class="item"><img src="../icons/item/35.gif" width="10" height="15" alt="Rod with fire elemental."></td>
+<td width="21%" class="tentry">Flame Rod</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">400</td>
+<td width="52%" class="tentry">Fire elemental; Strengthen: Fire; Magic: Fire</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/36.gif" width="11" height="14" alt="Rod with ice elemental."></td>
+<td width="21%" class="tentry">Ice Rod</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">400</td>
+<td width="52%" class="tentry">Ice elemental; Strengthen: Ice; Magic: Ice</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/37.gif" width="10" height="15" alt="Rod with deadly poison on its tip."></td>
+<td width="21%" class="tentry">Poison Rod</td>
+<td width="6%" class="tentry">3</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">500</td>
+<td width="52%" class="tentry">Add: Poison</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/38.gif" width="11" height="14" alt="Rod that increases magic ability of the user."></td>
+<td width="21%" class="tentry">Wizard Rod</td>
+<td width="6%" class="tentry">4</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">8000</td>
+<td width="52%" class="tentry">AT Magic +2</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/39.gif" width="10" height="15" alt="Rod carried by one attended by dragons.  Tip made of dragon bone."></td>
+<td width="21%" class="tentry">Dragon Rod</td>
+<td width="6%" class="tentry">5</td>
+<td width="6%" class="tentry">20</td>
 <td width="10%" class="tentry">12000</td>
-<td width="52%" class="tentry">Add: Slow</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/3a.gif" width="11" height="14" alt="Rod that fills those who touch it with faith."></td>
+<td width="21%" class="tentry">Faith Rod</td>
+<td width="6%" class="tentry">5</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">Always: Faith; Add: Faith</td>
 </tr>
 </tbody></table>
 EOD;
@@ -165,7 +209,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 4;
+    $games_weapons_categories = 27;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
