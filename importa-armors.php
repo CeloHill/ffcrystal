@@ -295,11 +295,7 @@ EOD;
         $up  = $app->Db()->prepare($sql_in);
         $up->execute([$game, $games_armors_categories_id, $data['name'], $data['desc'], $data['desc'], $data['custo'], $data['ataque'], $data['evade'], $data['status'], $data['info']]);
 
-<<<<<<< HEAD
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_armors ORDER BY id DESC LIMIT 0,1");
-=======
-        $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_weapons ORDER BY id DESC LIMIT 0,1");
->>>>>>> 65c1e3cca713bef03bd5875ec5792c7acc0cd280
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
         $lastEnemy = $lastEnemyID[0]['id'];
 
