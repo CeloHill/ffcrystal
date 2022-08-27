@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Spears&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Sticks&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -48,12 +48,12 @@ $str = <<<EOD
 </tr>
 <tr>
 <td class="equipj2a">Me</td>
-<td class="equipj2">Or</td>
+<td class="equipj21">Or</td>
 <td class="equipj2">Ge</td>
-<td class="equipj21">Ln</td>
+<td class="equipj2">Ln</td>
 <td class="equipj2">Sm</td>
 <td class="equipj2">Nj</td>
-<td class="equipj2">Cl</td>
+<td class="equipj21">Cl</td>
 <td class="equipj2">Bd</td>
 <td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
@@ -71,70 +71,70 @@ $str = <<<EOD
 <td width="6%" class="thentry">Atk</td>
 <td width="6%" class="thentry">Ev%</td>
 <td width="10%" class="thentry">Cost</td>
-<td width="52%" class="thentry">Bonus</td>
+<td width="25%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/63.gif" width="15" height="15" alt="Cheap lightweight spear.  Attacks areas one panel away."></td>
-<td width="21%" class="tentry">Javelin</td>
-<td width="6%" class="tentry">8</td>
-<td width="6%" class="tentry">10</td>
+<td width="5%" class="item"><img src="../icons/item/6b.gif" width="15" height="15" alt="Cypress Staff"></td>
+<td width="21%" class="tentry">Cypress Rod</td>
+<td width="6%" class="tentry">6</td>
+<td width="6%" class="tentry">20</td>
 <td width="10%" class="tentry">1000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/64.gif" width="15" height="15" alt="Standard spear.  Capable of long-distance attacks."></td>
-<td width="21%" class="tentry">Spear</td>
+<td width="5%" class="item"><img src="../icons/item/6c.gif" width="15" height="15" alt="Long, slender bamboo stick.  Attacks by bending it."></td>
+<td width="21%" class="tentry">Battle Bamboo</td>
+<td width="6%" class="tentry">7</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">1400</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/6d.gif" width="15" height="15" alt="Musk tree stick.  Shaped like a huge dipper."></td>
+<td width="21%" class="tentry">Musk Rod</td>
+<td width="6%" class="tentry">8</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">2400</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/6e.gif" width="15" height="15" alt="Gigantic metal-framed fan.  Used like a stick with the fan folded."></td>
+<td width="21%" class="tentry">Iron Fan</td>
 <td width="6%" class="tentry">9</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">2000</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">4000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/65.gif" width="15" height="15" alt="Spear with mythril head."></td>
-<td width="21%" class="tentry">Mythril Spear</td>
+<td width="5%" class="item"><img src="../icons/item/6f.gif" width="15" height="15" alt="Stick that causes those it strikes to lose faith."></td>
+<td width="21%" class="tentry">Gokuu Rod</td>
 <td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">4500</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">7500</td>
+<td width="52%" class="tentry">Add: Innocent</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/66.gif" width="15" height="15" alt="Wide double-edged spear.  Devised to cause severe damage to its enemy."></td>
-<td width="21%" class="tentry">Partisan</td>
+<td width="5%" class="item"><img src="../icons/item/70.gif" width="15" height="15" alt="Special ivory stick.  Frail, yellow stick is surprisingly long."></td>
+<td width="21%" class="tentry">Ivory Rod</td>
 <td width="6%" class="tentry">11</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/67.gif" width="15" height="15" alt="Huge steeple-shaped spear."></td>
-<td width="21%" class="tentry">Obelisk</td>
-<td width="6%" class="tentry">12</td>
-<td width="6%" class="tentry">10</td>
+<td width="6%" class="tentry">20</td>
 <td width="10%" class="tentry">10000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/68.gif" width="15" height="15" alt="Bright holy spear."></td>
-<td width="21%" class="tentry">Holy Spear</td>
-<td width="6%" class="tentry">14</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">36000</td>
-<td width="52%" class="tentry">Holy elemental; Magic: Holy</td>
+<td width="5%" class="item"><img src="../icons/item/71.gif" width="15" height="15" alt="Octagon-carved stick on a steel plate."></td>
+<td width="21%" class="tentry">Octagon Rod</td>
+<td width="6%" class="tentry">12</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">20000</td>
+<td width="52%" class="tentry">Cancel: Darkness, Silence, Oil, Frog, Poison, Slow, Stop, Don't Move, Don't Act</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/69.gif" width="15" height="15" alt="Spear made of a mysterious material neither wood nor metal.  Said to be dragon whiskers."></td>
-<td width="21%" class="tentry">Dragon Whisker</td>
-<td width="6%" class="tentry">17</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">44000</td>
-<td width="52%" class="tentry">&nbsp;</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/6a.gif" width="15" height="15" alt="Ultimate spear with matchless attack power."></td>
-<td width="21%" class="tentry">Javelin</td>
-<td width="6%" class="tentry">30</td>
-<td width="6%" class="tentry">10</td>
-<td width="10%" class="tentry">--</td>
+<td width="5%" class="item"><img src="../icons/item/72.gif" width="15" height="15" alt="Ebony stick.  The material, neither wood nor mental, said to be giant whale whiskers."></td>
+<td width="21%" class="tentry">Whale Whisker</td>
+<td width="6%" class="tentry">16</td>
+<td width="6%" class="tentry">20</td>
+<td width="10%" class="tentry">37000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
@@ -209,7 +209,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 31;
+    $games_weapons_categories = 67;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
