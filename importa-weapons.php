@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Cloths&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Bags&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -55,11 +55,11 @@ $str = <<<EOD
 <td class="equipj2">Nj</td>
 <td class="equipj2">Cl</td>
 <td class="equipj2">Bd</td>
-<td class="equipj21">Dc</td>
+<td class="equipj2">Dc</td>
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">Range: 2</td>
+<td colspan="10" class="equipj3">Only female units may equip</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -68,34 +68,37 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="6%" class="thentry">Atk</td>
-<td width="6%" class="thentry">Ev%</td>
+<td width="12%" class="thentry">Atk</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/77.gif" width="15" height="14" alt="Brightly colored textile with unique thickness used for carpeting."></td>
-<td width="21%" class="tentry">Persia</td>
-<td width="6%" class="tentry">8</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">7000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/73.gif" width="13" height="15" alt="High-quality brand-name bag."></td>
+<td width="21%" class="tentry">C Bag</td>
+<td width="12%" class="tentry">10</td>
+<td width="10%" class="tentry">53000</td>
+<td width="52%" class="tentry">AT Magic +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/78.gif" width="15" height="14" alt="Woolen cloth with elasticity and heat absorption.  Soft and pleasant to touch."></td>
-<td width="21%" class="tentry">Cashmere</td>
-<td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">15000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/74.gif" width="13" height="15" alt="Custom-made bag for battle."></td>
+<td width="21%" class="tentry">FS Bag</td>
+<td width="12%" class="tentry">20</td>
+<td width="10%" class="tentry">60000</td>
+<td width="52%" class="tentry">AT Magic +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/79.gif" width="15" height="14" alt="Silk cloth, thin and smooth.  Specially reinforced."></td>
-<td width="21%" class="tentry">Ryozan</td>
-<td width="6%" class="tentry">15</td>
-<td width="6%" class="tentry">50</td>
-<td width="10%" class="tentry">40000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="5%" class="item"><img src="../icons/item/75.gif" width="13" height="15" alt="Simple but fashionable bag."></td>
+<td width="21%" class="tentry">P Bag</td>
+<td width="12%" class="tentry">12</td>
+<td width="10%" class="tentry">52000</td>
+<td width="52%" class="tentry">Always: Regen</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/76.gif" width="13" height="15" alt="Limited-quality bag sold at a high price."></td>
+<td width="21%" class="tentry">H Bag</td>
+<td width="12%" class="tentry">14</td>
+<td width="10%" class="tentry">58000</td>
+<td width="52%" class="tentry">Speed +1</td>
 </tr>
 </tbody></table>
 EOD;
@@ -169,7 +172,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 68;
+    $games_weapons_categories = 69;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
