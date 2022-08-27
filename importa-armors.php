@@ -298,6 +298,7 @@ EOD;
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_armors ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
         $lastEnemy = $lastEnemyID[0]['id'];
+        //commentToBeDeleted
 
         
         $lastFileIDQuery   = $app->Db()->query("SELECT id FROM files ORDER BY id DESC LIMIT 0,1");
