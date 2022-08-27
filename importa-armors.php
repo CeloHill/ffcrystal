@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Shoes&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Gauntlets&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -69,46 +69,28 @@ $str = <<<EOD
 <td width="64%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d0.gif" width="12" height="13" alt="Layered leather battle boots."></td>
-<td width="21%" class="tentry">Battle Boots</td>
-<td width="10%" class="tentry">1000</td>
-<td width="64%" class="tentry">Move +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/d1.gif" width="12" height="12" alt="Cleated running shoes.  Increases jump power with firm grip."></td>
-<td width="21%" class="tentry">Spike Shoes</td>
-<td width="10%" class="tentry">1200</td>
-<td width="64%" class="tentry">Jump +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/d2.gif" width="13" height="12" alt="Fitted boots.  Easy to move around in."></td>
-<td width="21%" class="tentry">Germinas Boots</td>
+<td width="5%" class="item"><img src="../icons/item/d7.gif" width="13" height="15" alt="Gauntlet that increases weapon attack power."></td>
+<td width="21%" class="tentry">Power Wrist</td>
 <td width="10%" class="tentry">5000</td>
-<td width="64%" class="tentry">Move +1; Jump +1</td>
+<td width="64%" class="tentry">AT Physical +1</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d3.gif" width="12" height="12" alt="Shoes made by soaking in rosin.  Cancels lightning-elemental magic."></td>
-<td width="21%" class="tentry">Rubber Shoes</td>
-<td width="10%" class="tentry">1500</td>
-<td width="64%" class="tentry">Cancel: Don't Move, Lightning</td>
+<td width="5%" class="item"><img src="../icons/item/d8.gif" width="14" height="15" alt="Crimson foreign gauntlet."></td>
+<td width="21%" class="tentry">Genji Gauntlet</td>
+<td width="10%" class="tentry">--</td>
+<td width="64%" class="tentry">AT Physical +2, Magic +2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d4.gif" width="13" height="14" alt="Soft, lightweight shoes."></td>
-<td width="21%" class="tentry">Feather Boots</td>
-<td width="10%" class="tentry">2500</td>
-<td width="64%" class="tentry">Always: Float</td>
+<td width="5%" class="item"><img src="../icons/item/d9.gif" width="13" height="14" alt="Gauntlet that increases magic attack power."></td>
+<td width="21%" class="tentry">Magic Gauntlet</td>
+<td width="10%" class="tentry">20000</td>
+<td width="64%" class="tentry">AT Magic +2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/d5.gif" width"13"="" height="12" alt="Expensive, brand-name shoes."></td>
-<td width="21%" class="tentry">Sprint Shoes</td>
-<td width="10%" class="tentry">7000</td>
-<td width="64%" class="tentry">Speed +1</td>
-</tr>
-<tr>
-<td width="5%" class="item"><img src="../icons/item/d6.gif" width="12" height="10" alt="Leather shoes covered with magenta dye."></td>
-<td width="21%" class="tentry">Red Shoes</td>
-<td width="10%" class="tentry">10000</td>
-<td width="64%" class="tentry">AT Magic +1; Move +1</td>
+<td width="5%" class="item"><img src="../icons/item/da.gif" width="13" height="14" alt="Thin, leather gauntlet."></td>
+<td width="21%" class="tentry">Bracer</td>
+<td width="10%" class="tentry">50000</td>
+<td width="64%" class="tentry">AT Physical +3</td>
 </tr>
 </tbody></table>
 EOD;
@@ -181,7 +163,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_armors_categories_id = 13;
+    $games_armors_categories_id = 14;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
