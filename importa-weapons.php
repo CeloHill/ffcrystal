@@ -31,7 +31,7 @@
 $str = <<<EOD
 <table border="0" width="100%" cellpadding="0" cellspacing="0">
 <tbody><tr>
-<td width="25%" class="subheading">Crossbows&nbsp;<span class="text"><a href="#top">top</a></span></td>
+<td width="25%" class="subheading">Bows&nbsp;<span class="text"><a href="#top">top</a></span></td>
 <td width="75%" align="right">
 <table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr>
@@ -59,7 +59,7 @@ $str = <<<EOD
 <td class="equipj2">&nbsp;&nbsp;</td>
 </tr>
 <tr>
-<td colspan="10" class="equipj3">Range: 4</td>
+<td colspan="10" class="equipj3">2 hands only Range: 5</td>
 </tr>
 </tbody></table></td>
 </tr>
@@ -68,57 +68,71 @@ $str = <<<EOD
 <tbody><tr>
 <td width="5%" class="thentry">&nbsp;</td>
 <td width="21%" class="thentry">Name</td>
-<td width="6%" class="thentry">Atk</td>
-<td width="6%" class="thentry">Ev%</td>
+<td width="12%" class="thentry">Atk</td>
 <td width="10%" class="thentry">Cost</td>
 <td width="52%" class="thentry">Bonus</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/4d.gif" width="15" height="10" alt="Crossbow you can shoot with one hand.  Uses short arrows."></td>
-<td width="21%" class="tentry">Bow Gun</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">400</td>
+<td width="5%" class="item"><img src="../icons/item/53.gif" width="14" height="14" alt="Standard bow.  An extensive range, lasts a long time."></td>
+<td width="21%" class="tentry">Long Bow</td>
+<td width="12%" class="tentry">4</td>
+<td width="10%" class="tentry">800</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/4e.gif" width="15" height="10" alt="Crossbow that shoots special arrows causing abnormal status."></td>
-<td width="21%" class="tentry">Knight Killer</td>
-<td width="6%" class="tentry">3</td>
-<td width="6%" class="tentry">5</td>
+<td width="5%" class="item"><img src="../icons/item/54.gif" width="14" height="14" alt="Silver bow.  Reinforced with thin slats of horn and wood."></td>
+<td width="21%" class="tentry">Silver Bow</td>
+<td width="12%" class="tentry">5</td>
 <td width="10%" class="tentry">1500</td>
-<td width="52%" class="tentry">Add: Darkness</td>
+<td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/4f.gif" width="15" height="10" alt="Crossbow with improved mechanism, increasing attack power."></td>
-<td width="21%" class="tentry">Crossbow</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">5</td>
+<td width="5%" class="item"><img src="../icons/item/55.gif" width="14" height="14" alt="Bow that shoots ice-elemental arrows."></td>
+<td width="21%" class="tentry">Ice Bow</td>
+<td width="12%" class="tentry">5</td>
 <td width="10%" class="tentry">2000</td>
-<td width="52%" class="tentry">&nbsp;</td>
+<td width="52%" class="tentry">Ice elemental</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/50.gif" width="14" height="10" alt="Crossbow with a device that lets it use poison arrows."></td>
-<td width="21%" class="tentry">Poison Bow</td>
-<td width="6%" class="tentry">4</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">4000</td>
-<td width="52%" class="tentry">Add: Poison</td>
+<td width="5%" class="item"><img src="../icons/item/56.gif" width="14" height="14" alt="Bow that shoots arrows at lightning speed.  Lightning-elemental arrows."></td>
+<td width="21%" class="tentry">Lightning Bow</td>
+<td width="12%" class="tentry">6</td>
+<td width="10%" class="tentry">3000</td>
+<td width="52%" class="tentry">Lightning elemental; Magic: Bolt 2</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/51.gif" width="14" height="10" alt="Crossbow used to hunt monsters."></td>
-<td width="21%" class="tentry">Hunting Bow</td>
-<td width="6%" class="tentry">6</td>
-<td width="6%" class="tentry">5</td>
+<td width="5%" class="item"><img src="../icons/item/57.gif" width="14" height="14" alt="Bow that shoots ultra-high-speed arrows.  Wind elemental arrows.  Increases damage with a vacuum created around the arrow."></td>
+<td width="21%" class="tentry">Windslash Bow</td>
+<td width="12%" class="tentry">8</td>
 <td width="10%" class="tentry">8000</td>
+<td width="52%" class="tentry">Wind elemental</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/58.gif" width="14" height="14" alt="Mythril-reinforced bow."></td>
+<td width="21%" class="tentry">Mythril Bow</td>
+<td width="12%" class="tentry">7</td>
+<td width="10%" class="tentry">5000</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 <tr>
-<td width="5%" class="item"><img src="../icons/item/52.gif" width="14" height="10" alt="Most powerful crossbow.  Unusually large, gives a huge reaction."></td>
-<td width="21%" class="tentry">Gastrafitis</td>
-<td width="6%" class="tentry">10</td>
-<td width="6%" class="tentry">5</td>
-<td width="10%" class="tentry">20000</td>
+<td width="5%" class="item"><img src="../icons/item/59.gif" width="14" height="14" alt="Bow of the hunting goddess."></td>
+<td width="21%" class="tentry">Artemis Bow</td>
+<td width="12%" class="tentry">10</td>
+<td width="10%" class="tentry">22000</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/5a.gif" width="14" height="14" alt="Bow of a famous archer.  Huge bow with tremendous power."></td>
+<td width="21%" class="tentry">Yoichi Bow</td>
+<td width="12%" class="tentry">12</td>
+<td width="10%" class="tentry">--</td>
+<td width="52%" class="tentry">&nbsp;</td>
+</tr>
+<tr>
+<td width="5%" class="item"><img src="../icons/item/5b.gif" width="14" height="14" alt="Bow used by mythological hero.  Made entirely of metal, it requires great strength to pull it."></td>
+<td width="21%" class="tentry">Perseus Bow</td>
+<td width="12%" class="tentry">16</td>
+<td width="10%" class="tentry">--</td>
 <td width="52%" class="tentry">&nbsp;</td>
 </tr>
 </tbody></table>
@@ -193,7 +207,7 @@ EOD;
 
 
     $game = 151; //get correct gameId
-    $games_weapons_categories = 13;
+    $games_weapons_categories = 12;
 
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
