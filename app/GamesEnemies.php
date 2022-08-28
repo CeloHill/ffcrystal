@@ -126,36 +126,8 @@ class GamesEnemies extends Init{
             $_order  = ORDER;
         }
 
-        if(defined('ORDERBY')){
-            if(ORDERBY == 'nome'){
-                $retorno = 'ORDER BY ' . $_table . '.name ' . $_order;
-            }elseif(ORDERBY == 'level'){
-                $retorno = 'ORDER BY ' . $_table . '.level ' . $_order;
-            }elseif(ORDERBY == 'hp'){
-                $retorno = 'ORDER BY ' . $_table . '.hp ' . $_order;
-            }elseif(ORDERBY == 'mp'){
-                $retorno = 'ORDER BY ' . $_table . '.mp ' . $_order;
-            }elseif(ORDERBY == 'destreza'){
-                $retorno = 'ORDER BY ' . $_table . '.dexterity ' . $_order;
-            }elseif(ORDERBY == 'ataque'){
-                $retorno = 'ORDER BY ' . $_table . '.attack ' . $_order;
-            }elseif(ORDERBY == 'ataque_magico'){
-                $retorno = 'ORDER BY ' . $_table . '.magic_attack ' . $_order;
-            }elseif(ORDERBY == 'defesa'){
-                $retorno = 'ORDER BY ' . $_table . '.defense ' . $_order;
-            }elseif(ORDERBY == 'defesa_magica'){
-                $retorno = 'ORDER BY ' . $_table . '.magic_defense ' . $_order;
-            }elseif(ORDERBY == 'defesa_percentual'){
-                $retorno = 'ORDER BY ' . $_table . '.percentual_defense ' . $_order;
-            }elseif(ORDERBY == 'luck'){
-                $retorno = 'ORDER BY ' . $_table . '.luck ' . $_order;
-            }elseif(ORDERBY == 'exp'){
-                $retorno = 'ORDER BY ' . $_table . '.exp ' . $_order;
-            }elseif(ORDERBY == 'ap'){
-                $retorno = 'ORDER BY ' . $_table . '.ap ' . $_order;
-            }elseif(ORDERBY == 'gil'){
-                $retorno = 'ORDER BY ' . $_table . '.gil ' . $_order;
-            }
+        if(defined('ORDERBY') && $this->checkColumn($this->table, ORDERBY)){
+            $retorno = 'ORDER BY ' . $_table . '.' . ORDERBY . ' ' . $_order;
             return $retorno;
         }else{
             return $default;

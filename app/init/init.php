@@ -811,6 +811,15 @@ class Init
         }
     }
 
+    public function checkColumn($table, $column)
+    {
+        $result = $this->Db()->query("SHOW COLUMNS FROM $table LIKE '$column'");
+        $retorno = $result->fetchAll(\PDO::FETCH_ASSOC);
+        $exists = (count($retorno) > 0) ? TRUE : FALSE;
+
+        return $exists;
+    }
+
     public function damnTable($lista, $config, $json, $game_url, $game_id = 0)
     {
         $c=0; 
@@ -822,6 +831,9 @@ class Init
         }
         $estrutura_tabela = json_decode($config[$json]);
         $actual_link      = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+        if(strpos($actual_link, 'pagina') !== false){
+            $actual_link = explode('pagina', $actual_link)[0];
+        }
         $_css_order       = '';
         if(defined('ORDER')){
             $_css_order = ORDER;
@@ -894,6 +906,7 @@ class Init
                             }
                         }else{
                             $titulo_principal_tr = false;
+
                             foreach($column->linhas as $tr){?>
                                 <div class="bloco-tr row <?php 
                                 if($c == 0 && $tr[0]->campo !== 'url_image'){

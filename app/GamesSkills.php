@@ -200,26 +200,8 @@ class GamesSkills extends Init{
             $_order  = ORDER;
         }
 
-        if(defined('ORDERBY')){
-            if(ORDERBY == 'title'){
-                $retorno = 'ORDER BY ' . $_table . '.name ' . $_order;
-            }elseif(ORDERBY == 'preco'){
-                $retorno = 'ORDER BY ' . $_table . '.price ' . $_order;
-            }elseif(ORDERBY == 'rank'){
-                $retorno = 'ORDER BY ' . $_table . '.rank ' . $_order;
-            }elseif(ORDERBY == 'power'){
-                $retorno = 'ORDER BY ' . $_table . '.power ' . $_order;
-            }elseif(ORDERBY == 'mp'){
-                $retorno = 'ORDER BY ' . $_table . '.mp ' . $_order;
-            }elseif(ORDERBY == 'defesa'){
-                $retorno = 'ORDER BY ' . $_table . '.defense ' . $_order;
-            }elseif(ORDERBY == 'defesa_percentual'){
-                $retorno = 'ORDER BY ' . $_table . '.defense_percent ' . $_order;
-            }elseif(ORDERBY == 'defesa_magica'){
-                $retorno = 'ORDER BY ' . $_table . '.magic_defense ' . $_order;
-            }elseif(ORDERBY == 'defesa_magica_percentual'){
-                $retorno = 'ORDER BY ' . $_table . '.magic_defense_percent ' . $_order;
-            }
+        if(defined('ORDERBY') && $this->checkColumn($this->table, ORDERBY)){
+            $retorno = 'ORDER BY ' . $_table . '.' . ORDERBY . ' ' . $_order;
             return $retorno;
         }else{
             return $default;

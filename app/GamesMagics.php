@@ -125,14 +125,8 @@ class GamesMagics extends Init{
             $_order  = ORDER;
         }
 
-        if(defined('ORDERBY')){
-            if(ORDERBY == 'nome'){
-                $retorno = 'ORDER BY ' . $_table . '.title ' . $_order;
-            }elseif(ORDERBY == 'preco'){
-                $retorno = 'ORDER BY ' . $_table . '.price ' . $_order;
-            }elseif(ORDERBY == 'preco_sell'){
-                $retorno = 'ORDER BY ' . $_table . '.price_sell ' . $_order;
-            }
+        if(defined('ORDERBY') && $this->checkColumn($this->table, ORDERBY)){
+            $retorno = 'ORDER BY ' . $_table . '.' . ORDERBY . ' ' . $_order;
             return $retorno;
         }else{
             return $default;
