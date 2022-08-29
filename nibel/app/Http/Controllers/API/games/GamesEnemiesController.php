@@ -344,7 +344,7 @@ class GamesEnemiesController extends Controller
             $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.exp[' . $x . ']', 'EXP', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->exp : ''), 1);
             $formulario->setSameRegister(true);
-            $formulario->setFields('games_enemies_level.devour[' . $x . ']', 'Devour', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->devour : ''), 3);
+            $formulario->setFields('games_enemies_level.devour[' . $x . ']', 'Devour', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->devour : ''), 2);
             $formulario->setSameRegister(true);
             // $formulario->createRow(); 
             $formulario->createGroupRow();
