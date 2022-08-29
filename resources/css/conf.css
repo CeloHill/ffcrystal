@@ -3442,7 +3442,7 @@ aside .menu-inside a[data-type="armor"]:hover{
     height:100%;
 }
 .bloco-td.image-inimigo .conteudo{
-    height: 168px;
+    max-height: 168px;
 }
 
 .bloco-td .header .fa-sort-up.set-order{
