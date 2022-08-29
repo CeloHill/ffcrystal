@@ -1182,6 +1182,7 @@ class FormController extends Controller
                 if(isset($fields['group'])){
                     $_group_value = (isset($fields['group_value'])) ? $fields['group_value'] : $_counter;
                     $_group_name  = (isset($fields['group_name'])) ? explode('.', $fields['group_name'])[1] : 'no_name_group';
+
                     if($pos !== false){
                         if(isset($fields['ek']) && !empty($fields['value'])){
                             $_array = [
@@ -1194,8 +1195,11 @@ class FormController extends Controller
                                 $_field_name => $fields['value'],
                             ];
                         }
-
-                        $values['group'][$pos[1]][$_counter][$aux[0]][$_field_name] = $fields['value'];
+                        if($fields['same_register']){
+                            $values['group'][$pos[1]][$_counter][$aux[0]]['same_register'][$_field_name] = $fields['value'];
+                        }else{
+                            $values['group'][$pos[1]][$_counter][$aux[0]][$_field_name] = $fields['value'];
+                        }
                         $_counter++;
                     }else{
                         if(isset($fields['ek']) && !empty($fields['value'])){
@@ -1211,8 +1215,11 @@ class FormController extends Controller
                                 $_field_name => $fields['value'],
                             ];
                         }
-
-                        $values['group'][$_group_value][][$aux[0]] = $_array;
+                        if($fields['same_register']){
+                            $values['group'][$_group_value][][$aux[0]]['same_register'] = $_array;
+                        }else{
+                            $values['group'][$_group_value][][$aux[0]] = $_array;
+                        }
                     }
                 }else{
                     if(array_key_exists($aux[0], $values)){
@@ -1463,16 +1470,14 @@ class FormController extends Controller
                     }else{
                         foreach($fields as $_gKey => $_gFields){
                             foreach($_gFields as $__key => $__fields){
-
                                 $model = "App\\" . $this->findClassModel($__key);
                                 $data  = app($model);
                                 // $data->deleteByFK($main_table_pk, $main_table_pk_value);
-
                                 $flag_save = false;
                                 // return response()->json($fields);
                                 $_new_content = [];
                                 foreach($__fields as $key2 => $field){
-                                    if($key2 !== 'ek' && $key2 !== 'nibel_group'){
+                                    if($key2 !== 'ek' && $key2 !== 'nibel_group' && $key2 !== 'same_register'){
                                         if(is_array($field)){
                                             $_new_content = [];
                                             $_new_content[$main_table_pk] = $main_table_pk_value;
@@ -1505,6 +1510,19 @@ class FormController extends Controller
                                                 $flag_save = true;
                                             }
                                         }
+                                    }elseif($key2 == 'same_register'){
+                                        $_new_content = [];
+                                        $_new_content[$main_table_pk] = $main_table_pk_value;
+                                        $_new_content = array_merge($_new_content, $this->executeEK($__fields));
+                                        
+                                        // return response()->json($field);
+                                        foreach($field as $sr_key => $sr_val){
+                                            $_new_content[$sr_key] = $sr_val;
+                                            // return response()->json($_new_content);
+                                        }
+                                        $data::updateOrCreate($_new_content);
+                                        $flag_save = true;
+                                    // var_dump($_new_content);
                                     }
                                 }
                                 // if(!$flag_save){
