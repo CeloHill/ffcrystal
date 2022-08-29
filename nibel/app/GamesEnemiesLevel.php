@@ -12,7 +12,7 @@ class GamesEnemiesLevel extends Model
      * @var string
      */
     protected $table = 'games_enemies_level';
-    protected $fillable = ['games_enemies_level.id', 'games_enemies_id', 'level', 'hp', 'str', 'vit', 'mag', 'spr', 'spd', 'eva', 'exp', 'devour'];
+    protected $fillable = ['games_enemies_level.id', 'games_enemies_id', 'level', 'mp', 'hp', 'str', 'vit', 'mag', 'spr', 'spd', 'eva', 'exp', 'devour'];
     public $timestamps = false;
     
     public function getData($id){

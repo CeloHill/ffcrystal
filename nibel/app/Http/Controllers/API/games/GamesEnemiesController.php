@@ -325,15 +325,27 @@ class GamesEnemiesController extends Controller
 
         for ($x = 0; $x <= 10; $x++) {
             $formulario->setFields('games_enemies_level.level[' . $x . ']', 'Level', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->level : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.hp[' . $x . ']', 'HP', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->hp : ''), 1);
+            $formulario->setSameRegister(true);
+            $formulario->setFields('games_enemies_level.mp[' . $x . ']', 'MP', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->mp : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.str[' . $x . ']', 'STR', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->str : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.vit[' . $x . ']', 'VIT', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->vit : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.mag[' . $x . ']', 'MAG', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->mag : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.spr[' . $x . ']', 'SPR', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->spr : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.spd[' . $x . ']', 'SPD', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->spd : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.eva[' . $x . ']', 'EVA', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->eva : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.exp[' . $x . ']', 'EXP', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->exp : ''), 1);
+            $formulario->setSameRegister(true);
             $formulario->setFields('games_enemies_level.devour[' . $x . ']', 'Devour', 'text', (isset($infoLvl[$x]) ? $infoLvl[$x]->devour : ''), 3);
+            $formulario->setSameRegister(true);
             // $formulario->createRow(); 
             $formulario->createGroupRow();
             $formulario->setFields('games_enemies_level_itens_drop.games_itens_id[' . $x . ']', 'Ítens Drop', 'multiple', $itens->getByLevelId((isset($infoLvl[$x]) ? $infoLvl[$x]->id : '')), 3);
