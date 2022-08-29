@@ -235,8 +235,8 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.percentual_defense', 'Defense %', 'text', $info->percentual_defense, 'auto');
         $formulario->setFields($table . '.magic_defense', 'Mag. Defense', 'text', $info->defense, 'auto');
         $formulario->setFields($table . '.luck', 'Luck', 'text', $info->luck, 'auto');
-        $formulario->setFields($table . '.evasion', 'Evade', 'text', $info->luck, 'auto');
-        $formulario->setFields($table . '.mag_evasion', 'Mag. Evade', 'text', $info->luck, 'auto');
+        $formulario->setFields($table . '.evasion', 'Evade', 'text', $info->evasion, 'auto');
+        $formulario->setFields($table . '.mag_evasion', 'Mag. Evade', 'text', $info->mag_evasion, 'auto');
         $formulario->setFields($table . '.spirit', 'Spirit', 'text', $info->spirit, 'auto');
         $formulario->createRow();  
 
