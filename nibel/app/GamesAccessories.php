@@ -17,12 +17,17 @@ class GamesAccessories extends Model
     protected $table = 'games_accessories';
     protected $fillable = ['games_accessories.id', 'games_id', 'title', 'image', 'icon', 'description', 'price', 'acquire', 'effect', 'purchase_note'];
     
-    public function getForAutocomplete($query)
+    public function getForAutocomplete($query, $game = 0)
     {
-        return $this::join('games', 'games_id', '=', 'games.id')
+        $resultados = $this::join('games', 'games_id', '=', 'games.id')
                     ->select(DB::raw("games_accessories.id as code, CONCAT(games_accessories.title, ' (', games.title, ')') as label"))
                     ->where('games_accessories.title', 'LIKE', '%' . $query . '%')
-                    ->orderby('games_accessories.title', 'asc')->limit(30)->get();
+                    ->orderby('games_accessories.title', 'asc');
+        if($game > 0){
+            $resultados =  $resultados->where('games_accessories.games_id', '=',  $game)->limit(30)->get();
+        }
+
+        return $resultados;
     }
 
     public function mention($query)

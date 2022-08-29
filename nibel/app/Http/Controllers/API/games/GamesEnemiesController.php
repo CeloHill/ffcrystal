@@ -242,37 +242,84 @@ class GamesEnemiesController extends Controller
 
         $formulario->createPanel('Status Geral');
         $formulario->setFields('games_enemies_accessories_drop.games_accessories_id', 'Acessório Drop', 'multiple', $eAccessoriesDrop->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesAccessories/autocomplete');    
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesAccessories/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesAccessories/autocomplete');
+        }   
         $formulario->setFields('games_enemies_accessories_morph.games_accessories_id', 'Acessório Morph', 'multiple', $eAccessoriesMorph->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesAccessories/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesAccessories/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesAccessories/autocomplete');
+        }       
         $formulario->setFields('games_enemies_accessories_steal.games_accessories_id', 'Acessório Steal', 'multiple', $eAccessoriesSteal->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesAccessories/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesAccessories/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesAccessories/autocomplete');
+        }        
         $formulario->createRow();  
 
         $formulario->setFields('games_enemies_armors_drop.games_armors_id', 'Armaduras Drop', 'multiple', $eArmorsDrop->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesArmors/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesArmors/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesArmors/autocomplete');
+        }         
         $formulario->setFields('games_enemies_armors_morph.games_armors_id', 'Armaduras Morph', 'multiple', $eArmorsMorph->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesArmors/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesArmors/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesArmors/autocomplete');
+        }          
         $formulario->setFields('games_enemies_armors_steal.games_armors_id', 'Armaduras Steal', 'multiple', $eArmorsSteal->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesArmors/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesArmors/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesArmors/autocomplete');
+        }          
         $formulario->createRow();  
 
         $formulario->setFields('games_enemies_itens_drop.games_itens_id', 'Ítens Drop', 'multiple', $eItensDrop->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesItens/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesItens/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesItens/autocomplete');
+        }           
         $formulario->setFields('games_enemies_itens_morph.games_itens_id', 'Ítens Morph', 'multiple', $eItensMorph->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesItens/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesItens/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesItens/autocomplete');
+        }            
         $formulario->setFields('games_enemies_itens_steal.games_itens_id', 'Ítens Steal', 'multiple', $eItensSteal->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesItens/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesItens/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesItens/autocomplete');
+        }          
         $formulario->createRow();  
 
         $formulario->setFields('games_enemies_weapons_drop.games_weapons_id', 'Armas Drop', 'multiple', $eWeaponsDrop->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesWeapons/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesWeapons/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesWeapons/autocomplete');
+        }           
         $formulario->setFields('games_enemies_weapons_morph.games_weapons_id', 'Armas Morph', 'multiple', $eWeaponsMorph->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesWeapons/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesWeapons/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesWeapons/autocomplete');
+        }                  
         $formulario->setFields('games_enemies_weapons_steal.games_weapons_id', 'Armas Steal', 'multiple', $eWeaponsSteal->getByEnemy($info->id), 4);
-        $formulario->setSource('api/gamesWeapons/autocomplete');        
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesWeapons/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesWeapons/autocomplete');
+        }                
         $formulario->createRow();  
-
         $formulario->createPanel('Drop, Morph e Steal');
         
 

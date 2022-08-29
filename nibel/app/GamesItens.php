@@ -15,12 +15,19 @@ class GamesItens extends Model
     protected $table = 'games_itens';
     protected $fillable = ['games_itens.id', 'games_id', 'icon', 'order', 'description_eng', 'games_itens_categories_id', 'games_itens_targets_id', 'title', 'image', 'description', 'acquire', 'objective', 'objective_eng', 'price_buy', 'price_sell', 'effect', 'effect_level', 'power', 'duplications_unit', 'purchase_note', 'find_note', 'created_at', 'updated_at', 'deleted_at'];
 
-    public function getForAutocomplete($query)
+    public function getForAutocomplete($query, $game = 0)
     {
-        return $this::join('games', 'games_id', '=', 'games.id')
+        $resultados = $this::join('games', 'games_id', '=', 'games.id')
                     ->select(DB::raw("games_itens.id as code, CONCAT(games_itens.title, ' (', games.title, ')') as label"))
                     ->where('games_itens.title', 'LIKE', '%' . $query . '%')
-                    ->orderby('games_itens.title', 'asc')->limit(30)->get();
+                    ->orderby('games_itens.title', 'asc');
+
+
+        if($game > 0){
+            $resultados =  $resultados->where('games_itens.games_id', '=',  $game)->limit(30)->get();
+        }
+
+        return $resultados;
     }
 
     public function mention($query)

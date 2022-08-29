@@ -94,10 +94,10 @@ class GamesAccessoriesController extends Controller
 
 
     
-    public function getForAutocomplete()
+    public function getForAutocomplete($game = 0)
     {
         $model = new GamesAccessories();
-        $games = $model->getForAutocomplete(request('query'));
+        $games = $model->getForAutocomplete(request('query'), $game);
         $retorno = [];
         foreach ($games as $game) {
             $retorno[] = array('code' => $game->code, 'label' => $game->label);

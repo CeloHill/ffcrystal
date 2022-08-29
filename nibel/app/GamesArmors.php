@@ -18,14 +18,18 @@ class GamesArmors extends Model
     protected $table = 'games_armors';
     protected $fillable = ['games_armors.id', 'games_id', 'hp', 'mp', 'games_armors_categories_id', 'name', 'icon', 'image', 'description', 'description_eng', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'magic_evade', 'evade', 'magic', 'strength', 'speed', 'spirit', 'elemental_boost', 'elemental_halved', 'elemental_nullify', 'elemental_absorved', 'materia_slots', 'price', 'acquire', 'effect', 'effect_eng', 'growth', 'purchase_note'];
     
-    public function getForAutocomplete($query)
+    public function getForAutocomplete($query, $game = 0)
     {
-        return $this::join('games', 'games_id', '=', 'games.id')
+        $resultados = $this::join('games', 'games_id', '=', 'games.id')
                     ->select(DB::raw("games_armors.id as code, CONCAT(games_armors.name, ' (', games.title, ')') as label"))
                     ->where('games_armors.name', 'LIKE', '%' . $query . '%')
-                    ->orderby('games_armors.name', 'asc')
-                    ->limit(30)
-                    ->get();
+                    ->orderby('games_armors.name', 'asc');
+
+        if($game > 0){
+            $resultados =  $resultados->where('games_armors.games_id', '=',  $game)->limit(30)->get();
+        }
+
+        return $resultados;
     }
 
     public function mention($query)

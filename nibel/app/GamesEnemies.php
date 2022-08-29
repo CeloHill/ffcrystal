@@ -31,7 +31,7 @@ class GamesEnemies extends Model
      * @var string
      */
     protected $table = 'games_enemies';
-    protected $fillable = ['id', 'games_id', 'games_skills_id', 'games_magics_id', 'games_enemies_types_id', 'name', 'image', 'icon', 'drop_card', 'spirit', 'speed', 'strength', 'level', 'level_formula', 'hp', 'mp', 'attack', 'magic_attack', 'defense', 'magic_defense', 'dexterity', 'percentual_defense', 'luck', 'attacks', 'absorbs', 'block', 'resist', 'vulnerable', 'imune', 'exp', 'ap', 'gil', 'observacao'];
+    protected $fillable = ['id', 'games_id', 'games_skills_id', 'games_magics_id', 'move', 'jump', 'games_enemies_types_id', 'name', 'image', 'icon', 'drop_card', 'spirit', 'speed', 'strength', 'level', 'level_formula', 'hp', 'mp', 'attack', 'magic_attack', 'defense', 'magic_defense', 'dexterity', 'percentual_defense', 'luck', 'attacks', 'absorbs', 'block', 'resist', 'vulnerable', 'imune', 'exp', 'ap', 'gil', 'observacao'];
     
     public function getForAutocomplete($query){
 

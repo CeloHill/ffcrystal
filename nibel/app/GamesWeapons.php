@@ -15,12 +15,17 @@ class GamesWeapons extends Model
     protected $table = 'games_weapons';
     protected $fillable = ['games_weapons.id', 'users_id', 'range', 'evade_percent', 'games_id', 'games_weapons_categories_id',  'profile_eng', 'profile', 'games_elements_id','title', 'img', 'icon', 'price', 'attack', 'attack_percent', 'materia_slots', 'acquire', 'growth', 'info_extra', 'description', 'description_eng', 'purchase_note', 'add_status', 'status_bonus', 'order', 'created_at', 'updated_at', 'deleted_at'];
     
-    public function getForAutocomplete($query)
+    public function getForAutocomplete($query, $game = 0)
     {
-        return $this::join('games', 'games_id', '=', 'games.id')
-                    ->select(DB::raw("games_weapons.id as code, CONCAT(games_weapons.title, ' (', games.title, ')') as label"))
-                    ->where('games_weapons.title', 'LIKE',  '%' . $query . '%')
-                    ->orderby('games_weapons.title', 'asc')->limit(30)->get();
+        $resultados =  $this::join('games', 'games_id', '=', 'games.id')
+                            ->select(DB::raw("games_weapons.id as code, CONCAT(games_weapons.title, ' (', games.title, ')') as label"))
+                            ->where('games_weapons.title', 'LIKE',  '%' . $query . '%')
+                            ->orderby('games_weapons.title', 'asc');
+        if($game > 0){
+            $resultados =  $resultados->where('games_weapons.games_id', '=',  $game)->limit(30)->get();
+        }
+
+        return $resultados;
     }
 
     public function mention($query)
