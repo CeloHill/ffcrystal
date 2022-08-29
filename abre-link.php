@@ -6324,7 +6324,8 @@ EOD;
         //procura location, se não existir, adiciona
         $_look = explode(',', $data['locations']);
         foreach($_look as $location){
-            $query   = $app->Db()->query("SELECT id FROM games_locations WHERE title LIKE '$location' AND games_id = $game");
+            $query   = $app->Db()->prepare("SELECT id FROM games_locations WHERE title LIKE ? AND games_id = $game");
+                       $query->execute([$location]);
             $local   = $query->fetchAll(\PDO::FETCH_ASSOC);
             if(isset($local[0])){
                 $localId = $local[0]['id'];
@@ -6348,7 +6349,8 @@ EOD;
         //procura itens, se não existir, adiciona
         $_look = explode(',', $data['itens']);
         foreach($_look as $item){
-            $query   = $app->Db()->query("SELECT id FROM games_itens WHERE title LIKE '$item' AND games_id = $game");
+            $query   = $app->Db()->query("SELECT id FROM games_itens WHERE title LIKE ? AND games_id = $game");
+                       $query->execute([$item]);
             $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
             if(isset($oItem[0])){
                 // print_r($oItem);
