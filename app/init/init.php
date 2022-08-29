@@ -968,7 +968,16 @@ class Init
                                                         <?php }}?>
                                                     <?php
                                                         if(is_array($td->campo)){
-                                                            echo '<div class="conteudo-segundo"><a href="'. $lista['link'] . '">' . $lista[$td->campo[0]] . '</a>' . '<br><span class="descricao">' . $this->TextToLink($lista[$td->campo[1]], $game_url) . '</span></div>';
+                                                            echo '<div class="conteudo-segundo"><a href="'. $lista['link'] . '">' . $lista[$td->campo[0]] . '</a>';
+                                                            if(is_array($lista[$td->campo[1]])){
+                                                                $_sub = '';
+                                                                foreach($lista[$td->campo[1]] as $sub){
+                                                                    $_sub .= $sub['name'] . ', '; 
+                                                                }
+                                                                echo '<br><span class="descricao">' . substr($_sub, 0, -2) . '</span></div>';
+                                                            }else{ 
+                                                                echo '<br><span class="descricao">' . $this->TextToLink($lista[$td->campo[1]], $game_url) . '</span></div>';
+                                                            }
                                                         }else{
                                                             echo '<a href="'. $lista['link'] . '">' . $this->TextToLink($lista[$td->campo], $game_url) . '</a>';
                                                         }
