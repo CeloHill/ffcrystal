@@ -278,6 +278,7 @@ class GamesEnemiesController extends GamesProfileController
         
         foreach ($lista['list'] as $key => $item){
             $lista['list'][$key]['find_locations']     = $model->getFindLocationsByEnemy($item['id']);
+            $lista['list'][$key]['types']              = $model->getEnemiesCategories($item['id']);
             $lista['list'][$key]['levels']             = $model->getLevels($item['id']);
             $lista['list'][$key]['link']               = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($item['name']) . '/' . $item['id'];
             $_info = $model->getLevelsInfos($item['id']);

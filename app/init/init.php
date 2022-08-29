@@ -991,6 +991,13 @@ class Init
                                                             }
                                                             echo (count($lista['find_locations']) > 0) ? substr($str_itens, 0, -2) . '<br>' : '';
                                                             echo ($td->campo[0] == 'find_locations') ? $this->TextToLink($lista[$td->campo[1]], $game_url) : $this->TextToLink($lista[$td->campo[0]], $game_url);
+                                                        }elseif($td->campo[0] == 'types' || $td->campo[1] == 'types'){
+                                                            $str_itens = '';
+                                                            foreach($lista['types'] as $item){
+                                                                $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/locais/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
+                                                            }
+                                                            echo (count($lista['types']) > 0) ? substr($str_itens, 0, -2) . '<br>' : '';
+                                                            echo ($td->campo[0] == 'types') ? $this->TextToLink($lista[$td->campo[1]], $game_url) : $this->TextToLink($lista[$td->campo[0]], $game_url);
                                                         }elseif($td->campo[0] == 'itens_required' || $td->campo[1] == 'itens_required'){
                                                             $str_itens = '';
                                                             foreach($lista['itens_required'] as $item){
@@ -1070,6 +1077,12 @@ class Init
                                                         $str_itens = '';
                                                         foreach($lista['find_locations'] as $item){
                                                             $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/locais/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/" data-crystal-id="' . $item['id'] . '" data-crystal-type="local">' . $item['title'] . '</a>, ';
+                                                        }
+                                                        echo substr($str_itens, 0, -2);
+                                                    }elseif($td->campo == 'types'){
+                                                        $str_itens = '';
+                                                        foreach($lista['types'] as $item){
+                                                            $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/inimigos/categoria/' . $this->url_slug($item['name']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
                                                         }
                                                         echo substr($str_itens, 0, -2);
                                                     }elseif($td->campo == 'itens_drop' || $td->campo == 'itens_steal' || $td->campo == 'itens_morph'){
