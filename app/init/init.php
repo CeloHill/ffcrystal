@@ -129,7 +129,7 @@ class Init
                 $_pm_game = $enemy[1];
                 $_pm_enemy = $enemy[2];
                 $enemies    = new GamesEnemiesController();
-                $_itens     = $enemies->buildList($game_url, $_pm_game, null, null, 1, $_pm_enemy);
+                $_itens     = $enemies->buildList($game_url, $_pm_game, null, null,null, 1, $_pm_enemy);
                 $itens      = $_itens['fullList'];
                 $html = '';
                 foreach($itens['list'] as $item){
@@ -970,11 +970,11 @@ class Init
                                                         if(is_array($td->campo)){
                                                             echo '<div class="conteudo-segundo"><a href="'. $lista['link'] . '">' . $lista[$td->campo[0]] . '</a>';
                                                             if(is_array($lista[$td->campo[1]])){
-                                                                $_sub = '';
-                                                                foreach($lista[$td->campo[1]] as $sub){
-                                                                    $_sub .= $sub['name'] . ', '; 
+                                                                $str_itens = '';
+                                                                foreach($lista['types'] as $item){
+                                                                    $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/inimigos/classe/' . $this->url_slug($item['name']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
                                                                 }
-                                                                echo '<br><span class="descricao">' . substr($_sub, 0, -2) . '</span></div>';
+                                                                echo '<br><span class="descricao">' . substr($str_itens, 0, -2) . '</span></div>';
                                                             }else{ 
                                                                 echo '<br><span class="descricao">' . $this->TextToLink($lista[$td->campo[1]], $game_url) . '</span></div>';
                                                             }
@@ -1003,7 +1003,7 @@ class Init
                                                         }elseif($td->campo[0] == 'types' || $td->campo[1] == 'types'){
                                                             $str_itens = '';
                                                             foreach($lista['types'] as $item){
-                                                                $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/locais/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
+                                                                $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/classe/' . $this->url_slug($item['title']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
                                                             }
                                                             echo (count($lista['types']) > 0) ? substr($str_itens, 0, -2) . '<br>' : '';
                                                             echo ($td->campo[0] == 'types') ? $this->TextToLink($lista[$td->campo[1]], $game_url) : $this->TextToLink($lista[$td->campo[0]], $game_url);
@@ -1091,7 +1091,7 @@ class Init
                                                     }elseif($td->campo == 'types'){
                                                         $str_itens = '';
                                                         foreach($lista['types'] as $item){
-                                                            $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/inimigos/categoria/' . $this->url_slug($item['name']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
+                                                            $str_itens .= '<a href="' . $this->getSite('url') . 'games/' . $game_url . '/inimigos/classe/' . $this->url_slug($item['name']) . '/' . $item['id'] . '/">' . $item['name'] . '</a>, ';
                                                         }
                                                         echo substr($str_itens, 0, -2);
                                                     }elseif($td->campo == 'itens_drop' || $td->campo == 'itens_steal' || $td->campo == 'itens_morph'){

@@ -227,7 +227,7 @@ class GamesEnemiesController extends GamesProfileController
         }
     }
 
-    public function list($maq, $category = null){
+    public function list($maq, $category = null, $class = null){
         parent::profile($maq);
         
         $files = new Files();
@@ -243,7 +243,7 @@ class GamesEnemiesController extends GamesProfileController
             $this->setSite('share_img', $game['main_art_url']);
         }
 
-        $_itens     = $this->buildList($maq, $game['id'], $category);
+        $_itens     = $this->buildList($maq, $game['id'], $category, $class);
         $itens      = $_itens['fullList'];
         $categoria  = '';
 
@@ -271,10 +271,10 @@ class GamesEnemiesController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null, $pageSize = 20, $id = null)
+    public function buildList($maq, $game, $category = null, $class = null, $query = null, $pageSize = 20, $id = null)
     {
         $model      = new GamesEnemies();
-        $lista      = $model->getEnemiesByGame($game, $category, $query, $pageSize, $id);
+        $lista      = $model->getEnemiesByGame($game, $category, $class, $query, $pageSize, $id);
         
         foreach ($lista['list'] as $key => $item){
             $lista['list'][$key]['find_locations']     = $model->getFindLocationsByEnemy($item['id']);

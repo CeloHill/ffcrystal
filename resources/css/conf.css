@@ -3736,10 +3736,10 @@ aside .menu-inside a[data-type="armor"]:hover{
     background-color: #ecb520;
     color: #f9f9f3;
 }
-.primeira-linha a:hover{
+.primeira-linha a:hover, .primeira-linha .bloco-td .conteudo.titulo-principal .descricao a:hover{
     color: #FFF;
 }
-.primeira-linha a{
+.primeira-linha a, .primeira-linha .bloco-td .conteudo.titulo-principal .descricao a{
     color: #26d8ed;
 }
 .primeira-linha .bloco-td .conteudo.titulo-principal a{

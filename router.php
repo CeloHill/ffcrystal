@@ -423,6 +423,8 @@ class Router
                                 $controllerMethod = 'GamesEnemiesController@list';
                                 if(isset($url[5]) && $url[4] == 'categoria'){
                                     $vars = [$url[2], $url[6]];
+                                }elseif(isset($url[5]) && $url[4] == 'classe'){
+                                    $vars = [$url[2], null, $url[6]];
                                 }elseif(isset($url[5])){
                                     $vars = [$url[2], $url[4], $url[5]];
                                     $controllerMethod = 'GamesEnemiesController@innerProfile';
