@@ -3740,7 +3740,8 @@ aside .menu-inside a[data-type="armor"]:hover{
     color: #FFF;
 }
 .primeira-linha a, .primeira-linha .bloco-td .conteudo.titulo-principal .descricao a{
-    color: #26d8ed;
+    /* color: #26d8ed; */
+    color: #58e1f1;
 }
 .primeira-linha .bloco-td .conteudo.titulo-principal a{
     color: #ffbe47;
