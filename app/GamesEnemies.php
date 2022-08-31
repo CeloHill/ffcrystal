@@ -20,6 +20,45 @@ class GamesEnemies extends Init{
         return $retorno[0];
     }
         
+    public function getMaxValues($game){
+        $principal = $this->Db()->query("SELECT 
+                                            MAX(i.level) AS 'max_level', 
+                                            MAX(i.move) AS 'max_move', 
+                                            MAX(i.jump) AS 'max_jump', 
+                                            MAX(i.hp) AS 'max_hp', 
+                                            MAX(i.mp) AS 'max_mp', 
+                                            MAX(i.attack) AS 'max_attack', 
+                                            MAX(i.magic_attack) AS 'max_magic_attack', 
+                                            MAX(i.evasion) AS 'max_evasion', 
+                                            MAX(i.mag_evasion) AS 'max_mag_evasion', 
+                                            MAX(i.defense) AS 'max_defense', 
+                                            MAX(i.magic_defense) AS 'max_magic_defense', 
+                                            MAX(i.dexterity) AS 'max_dexterity', 
+                                            MAX(i.percentual_defense) AS 'max_percentual_defense', 
+                                            MAX(i.luck) AS 'max_luck', 
+                                            MAX(i.ap) AS 'max_ap', 
+                                            MAX(i.gil) AS 'max_gil', 
+                                            MAX(i.exp) AS 'max_exp', 
+                                            MAX(i.speed) AS 'max_speed', 
+                                            MAX(i.spirit) AS 'max_spirit', 
+                                            MAX(i.strength) AS 'max_strength', 
+                                            MAX(l.level) AS 'max_el_level', 
+                                            MAX(l.hp) AS 'max_el_hp', 
+                                            MAX(l.mp) AS 'max_el_mp', 
+                                            MAX(l.str) AS 'max_el_str', 
+                                            MAX(l.vit) AS 'max_el_vit', 
+                                            MAX(l.mag) AS 'max_el_mag', 
+                                            MAX(l.spr) AS 'max_el_spr', 
+                                            MAX(l.spd) AS 'max_el_spd', 
+                                            MAX(l.eva) AS 'max_el_eva', 
+                                            MAX(l.exp) AS 'max_el_exp'
+                                            FROM $this->table i, games_enemies_level l
+                                            WHERE i.games_id = $game
+                                            AND l.games_enemies_id = i.id");
+        $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno[0];
+    }
+        
     public function getList($page = 1, $pageSize = 20, $filter = [])
     {
         if($page == 0  || $page == 1){

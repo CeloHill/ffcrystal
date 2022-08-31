@@ -93,6 +93,11 @@
             (isset($url[3]) && $url[3] == 'mapa')){?>
         <script src="<?=$this->getSite('url')?>resources/js/jquery-3.6.0.min.js"></script>
         <?php }?>
+        <?php if(
+            (isset($url[4]) && $url[4] == 'inimigos') || 
+            (isset($url[3]) && $url[3] == 'inimigos')){?>
+        <script src="<?=$this->getSite('url')?>resources/js/chart.min.js"></script>
+        <?php }?>
         <?php if((isset($url[2]) && $url[2] == 'games') || (isset($url[1]) && $url[1] == 'games') || (isset($url[3]) && $url[3] == 'games')){?>     
             <!-- <script src="<?=$this->getSite('url')?>resources/js/jquery-3.6.0.min.js"></script> -->
         <?php }?>

@@ -52,6 +52,9 @@ class GamesEnemiesController extends GamesProfileController
                 $_enemies_next = $this->buildList($maq, $game['id'], null, null, " AND loc.games_enemies_id != $id AND loc.games_enemies_id = i.id AND loc.games_locations_id IN (" . $locations .") GROUP BY loc.games_enemies_id ", ", games_enemies_locations loc");
                 // print_r($_enemies_next); die();
             }
+
+            $maxValues = $this->processMaxValues($game['id']);
+            $values = $this->processValues($itens['list'][0]);
             $categoria  = '';
     
             $config['currency']                 = $this->getConfig('currency');
@@ -65,12 +68,87 @@ class GamesEnemiesController extends GamesProfileController
             $_titulo_principal = 'Armas';
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/enemies-profile', compact('itens', '_enemies_next', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/enemies-profile', compact('itens', 'maxValues', 'values', '_enemies_next', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
             return $body;
         }
+    }
+
+    public function processValues($vals)
+    {
+        $max = $this->processMaxValues($vals['games_id']);
+        $retorno = [];
+        $level = (count($vals['levels']) > 0) ? end($vals['levels']) : null;
+        $retorno['Level'] = (!empty($level) && $level['level'] > 0) ? $level['level'] : $vals['level'];
+        $retorno['Evasão (Evasion)'] = (!empty($level) && $level['eva'] > 0) ? $level['eva'] : $vals['evasion'];
+        $retorno['Evasão Mágica (Mag. Evasion)'] = $vals['mag_evasion'];
+        $retorno['Move'] = $vals['move'];
+        $retorno['Jump'] = $vals['jump'];
+        $retorno['HP'] = (!empty($level) && $level['hp'] > 0) ? $level['hp'] : $vals['hp'];
+        $retorno['MP'] = (!empty($level) && $level['mp'] > 0) ? $level['mp'] : $vals['mp'];
+        $retorno['Ataque (Attack)'] = $vals['attack'];
+        $retorno['Ataque Mágico (Mag. Attack)'] = (!empty($level) && $level['mag'] > 0) ? $level['mag'] : $vals['magic_attack'];
+        $retorno['Defensa (Defense)'] = $vals['defense'];
+        $retorno['Defesa Mágica (Mag. Defense)'] = $vals['magic_defense'];
+        $retorno['Destreza (Dexterity)'] = $vals['dexterity'];
+        $retorno['Defesa % (Defense %)'] = $vals['percentual_defense'];
+        $retorno['Sorte (Luck)'] = $vals['luck'];
+        $retorno['AP'] = $vals['ap'];
+        $retorno['GIL'] = $vals['gil'];
+        $retorno['Velocidade (SPD)'] = (!empty($level) && $level['spd'] > 0) ? $level['spd'] : $vals['speed'];
+        $retorno['Espírito (SPR)'] = (!empty($level) && $level['spr'] > 0) ? $level['spr'] : $vals['spirit'];
+        $retorno['Força (STR)'] = (!empty($level) && $level['str'] > 0) ? $level['str'] : $vals['spirit'];
+        $retorno['EXP'] = (!empty($level) && $level['exp'] > 0) ? $level['exp'] : $vals['exp'];
+        $retorno['Vitalidade (VIT)'] = (!empty($level) && $level['vit'] > 0) ? $level['vit'] : 0;
+        
+        foreach($max as $key => $value){
+            $max[$key] = 0;
+            $max[$key] = $retorno[$key];
+        }
+
+        // print_r($max);
+        // die();
+        return $max;
+    }
+
+    public function processMaxValues($game)
+    {
+        $retorno = [];
+        $values = [];
+        $labels = [];
+        $model = new GamesEnemies();
+        $max = $model->getMaxValues($game);
+        // $values['level'] = ($max['max_level'] > 0) ? $max['max_level'] : $max['max_el_level'];
+        $values['Move'] = $max['max_move'];
+        $values['Jump'] = $max['max_jump'];
+        $retorno['Evasão (Evasion)'] = (!empty($level) && $level['max_el_eva'] > 0) ? $level['max_el_eva'] : $max['max_evasion'];
+        $retorno['Evasão Mágica (Mag. Evasion)'] = $max['max_mag_evasion'];
+        // $values['hp'] = ($max['max_hp'] > 0) ? $max['max_hp'] : $max['max_el_hp'];
+        // $values['mp'] = ($max['max_mp'] > 0) ? $max['max_mp'] : $max['max_el_mp'];
+        $values['Ataque (Attack)'] = ($max['max_attack'] > 0) ? $max['max_attack'] : $max['max_el_str'];
+        $values['Ataque Mágico (Mag. Attack)'] = ($max['max_magic_attack'] > 0) ? $max['max_magic_attack'] : $max['max_el_mag'];
+        $values['Defesa (Defense)'] = $max['max_defense'];
+        $values['Defesa Mágica (Mag. Defense)'] = $max['max_magic_defense'];
+        $values['Destreza (Dexterity)'] = $max['max_dexterity'];
+        $values['Defesa % (Defense %)'] = $max['max_percentual_defense'];
+        $values['Sorte (Luck)'] = $max['max_luck'];
+        $values['AP'] = $max['max_ap'];
+        $values['GIL'] = $max['max_gil'];
+        $values['Velocidade (SPD)'] = ($max['max_speed'] > 0) ? $max['max_speed'] : $max['max_el_spd'];
+        $values['Espírito (SPR)'] = ($max['max_spirit'] > 0) ? $max['max_speed'] : $max['max_el_spr'];
+        $values['Força (STR)'] = ($max['max_strength'] > 0) ? $max['max_strength'] : $max['max_el_str'];
+        $values['Vitalidade (VIT)'] = $max['max_el_vit'];
+        // $values['Evasão (Evas)'] = $max['max_el_eva'];
+        $values['EXP'] = ($max['max_exp'] > 0) ? $max['max_exp'] : $max['max_el_exp'];
+        foreach($values as $k => $val){
+            if($val == 0){
+                unset($values[$k]);
+            }
+        }
+        
+        return $values;
     }
 
     public function list($maq, $category = null, $class = null){

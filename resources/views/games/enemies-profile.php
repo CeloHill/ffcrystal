@@ -18,6 +18,15 @@
                         </div>
                     </div>
                 </div>
+                <h3 class="margin-neutro">
+                    Inimigos Próximos
+                    <span class="subtitulo">Inimigos na mesma área que <?=$itens['list'][0]['name']?>.</span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12">
+                        <canvas id="myChart" width="100%" height="400"></canvas>
+                    </div>
+                </div>
                 <?php if(count($_enemies_next) > 0){?>
                 <h3 class="margin-neutro">
                     Inimigos Próximos
@@ -58,10 +67,79 @@
     </div>
 </section>
 <script>
+    const data = {
+        labels: [<?php
+            foreach($values as $k => $labels){
+                echo "'" . $k . "', ";
+            }
+        ?>],
+        // datasets: [{
+        //     label: 'Status Máximos',
+        //     data: [<?php
+        //         foreach($maxValues as $k => $labels){
+        //             echo "'" . $labels . "', ";
+        //         }
+        //     ?>],
+        //     fill: true,
+        //     backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        //     borderColor: 'rgb(54, 162, 235)',
+        //     pointBackgroundColor: 'rgb(54, 162, 235)',
+        //     pointBorderColor: '#fff',
+        //     pointHoverBackgroundColor: '#fff',
+        //     pointHoverBorderColor: 'rgb(54, 162, 235)'
+        // }, 
+        // {
+        //     label: '<?=$itens['list'][0]['name']?>',
+        //     data: [<?php
+        //         foreach($values as $k => $labels){
+        //             echo "'" . $labels . "', ";
+        //         }
+        //     ?>],
+        //     fill: true,
+        //     backgroundColor: 'rgba(54, 162, 235, 0.2)',
+        //     borderColor: 'rgb(54, 162, 235)',
+        //     pointBackgroundColor: 'rgb(54, 162, 235)',
+        //     pointBorderColor: '#fff',
+        //     pointHoverBackgroundColor: '#fff',
+        //     pointHoverBorderColor: 'rgb(54, 162, 235)'
+        // }]
+        datasets: [{
+            label: '<?=$itens['list'][0]['name']?>',
+            data: [<?php
+                foreach($values as $k => $labels){
+                    echo "'" . $labels . "', ";
+                }
+            ?>],
+            fill: true,
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgb(54, 162, 235)',
+            pointBackgroundColor: 'rgb(54, 162, 235)',
+            pointBorderColor: '#fff',
+            pointHoverBackgroundColor: '#fff',
+            pointHoverBorderColor: 'rgb(54, 162, 235)'
+        }]        
+    };
+
+    const config = {
+        type: 'radar',
+        data: data,
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Chart.js Radar Chart'
+                }
+            }
+        },
+    };
+    
+    var ctx = document.getElementById('myChart');
+    const myChart = new Chart(ctx, config);
+
     docReady(function() {
         //setup before functions
 
     });  
-
 
 </script>
