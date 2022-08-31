@@ -146,7 +146,12 @@ class GamesEnemies extends Init{
         }
 
         $retorno['list']   = $principal->fetchAll(\PDO::FETCH_ASSOC);
-        $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC)[0];
+        $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC);
+        if(isset($retorno['count'][0])){
+            $retorno['count'] = $retorno['count'][0];
+        }else{
+            $retorno['count'] = 0;
+        }
         return $retorno;
     }
 

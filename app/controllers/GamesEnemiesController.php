@@ -49,7 +49,7 @@ class GamesEnemiesController extends GamesProfileController
                 $locations = substr($locations, 0, -1);
                 // echo $locations;
                 // die();
-                $_enemies_next = $this->buildList($maq, $game['id'], null, null, " AND loc.games_enemies_id != $id AND loc.games_enemies_id = i.id AND loc.games_locations_id IN (" . $locations .")", ", games_enemies_locations loc");
+                $_enemies_next = $this->buildList($maq, $game['id'], null, null, " AND loc.games_enemies_id != $id AND loc.games_enemies_id = i.id AND loc.games_locations_id IN (" . $locations .") GROUP BY loc.games_enemies_id ", ", games_enemies_locations loc");
                 // print_r($_enemies_next); die();
             }
             $categoria  = '';
