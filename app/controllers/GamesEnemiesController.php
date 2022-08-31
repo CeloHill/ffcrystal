@@ -90,7 +90,7 @@ class GamesEnemiesController extends GamesProfileController
         $retorno['MP'] = (!empty($level) && $level['mp'] > 0) ? $level['mp'] : $vals['mp'];
         $retorno['Ataque (Attack)'] = $vals['attack'];
         $retorno['Ataque Mágico (Mag. Attack)'] = (!empty($level) && $level['mag'] > 0) ? $level['mag'] : $vals['magic_attack'];
-        $retorno['Defensa (Defense)'] = $vals['defense'];
+        $retorno['Defesa (Defense)'] = $vals['defense'];
         $retorno['Defesa Mágica (Mag. Defense)'] = $vals['magic_defense'];
         $retorno['Destreza (Dexterity)'] = $vals['dexterity'];
         $retorno['Defesa % (Defense %)'] = $vals['percentual_defense'];
@@ -120,6 +120,7 @@ class GamesEnemiesController extends GamesProfileController
         $labels = [];
         $model = new GamesEnemies();
         $max = $model->getMaxValues($game);
+        // print_r($max); die();
         // $values['level'] = ($max['max_level'] > 0) ? $max['max_level'] : $max['max_el_level'];
         $values['Move'] = $max['max_move'];
         $values['Jump'] = $max['max_jump'];
@@ -134,14 +135,14 @@ class GamesEnemiesController extends GamesProfileController
         $values['Destreza (Dexterity)'] = $max['max_dexterity'];
         $values['Defesa % (Defense %)'] = $max['max_percentual_defense'];
         $values['Sorte (Luck)'] = $max['max_luck'];
-        $values['AP'] = $max['max_ap'];
-        $values['GIL'] = $max['max_gil'];
+        // $values['AP'] = $max['max_ap'];
+        // $values['GIL'] = $max['max_gil'];
         $values['Velocidade (SPD)'] = ($max['max_speed'] > 0) ? $max['max_speed'] : $max['max_el_spd'];
         $values['Espírito (SPR)'] = ($max['max_spirit'] > 0) ? $max['max_speed'] : $max['max_el_spr'];
         $values['Força (STR)'] = ($max['max_strength'] > 0) ? $max['max_strength'] : $max['max_el_str'];
         $values['Vitalidade (VIT)'] = $max['max_el_vit'];
         // $values['Evasão (Evas)'] = $max['max_el_eva'];
-        $values['EXP'] = ($max['max_exp'] > 0) ? $max['max_exp'] : $max['max_el_exp'];
+        // $values['EXP'] = ($max['max_exp'] > 0) ? $max['max_exp'] : $max['max_el_exp'];
         foreach($values as $k => $val){
             if($val == 0){
                 unset($values[$k]);

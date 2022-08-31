@@ -52,10 +52,11 @@ class GamesEnemies extends Init{
                                             MAX(l.spd) AS 'max_el_spd', 
                                             MAX(l.eva) AS 'max_el_eva', 
                                             MAX(l.exp) AS 'max_el_exp'
-                                            FROM $this->table i, games_enemies_level l
-                                            WHERE i.games_id = $game
-                                            AND l.games_enemies_id = i.id");
+                                            FROM $this->table i 
+                                            LEFT JOIN games_enemies_level as l ON i.id = l.games_enemies_id
+                                            WHERE i.games_id = $game");
         $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        // print_r($retorno);
         return $retorno[0];
     }
         
@@ -187,11 +188,14 @@ class GamesEnemies extends Init{
 
         $retorno['list']   = $principal->fetchAll(\PDO::FETCH_ASSOC);
         $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC);
+
         if(isset($retorno['count'][0])){
             $retorno['count'] = $retorno['count'][0];
         }else{
             $retorno['count'] = 0;
         }
+        // print_r($retorno);
+        // die();
         return $retorno;
     }
 
