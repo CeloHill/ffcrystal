@@ -38,188 +38,34 @@ class GamesEnemiesController extends GamesProfileController
 
             $game  = $this->getGame();
 
+            $_itens     = $this->buildList($maq, $game['id'], null, null, null, null, null, 1, $id);
+            $itens      = $_itens['fullList'];
+            $_enemies_next = [];
+            if(count($itens['list'][0]['find_locations']) > 0){
+                $locations = '';
+                foreach($itens['list'][0]['find_locations'] as $location){
+                    $locations .= $location['id'] . ',';
+                }
+                $locations = substr($locations, 0, -1);
+                // echo $locations;
+                // die();
+                $_enemies_next = $this->buildList($maq, $game['id'], null, null, " AND loc.games_enemies_id != $id AND loc.games_enemies_id = i.id AND loc.games_locations_id IN (" . $locations .")", ", games_enemies_locations loc");
+                // print_r($_enemies_next); die();
+            }
+            $categoria  = '';
+    
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
-            $config['json_armors_list']         = $this->getConfig('json_accessories_list');
+            $config['json_list']                = $this->getConfig('json_enemies_list');
             $config['armors_name']              = $this->getConfig('armors_name');
-            $config['icon_max_width']           = $this->getConfig('icon_max_width');
-
-            $profile['find_locations']     = $model->getFindLocationsByEnemy($id);
-            $profile['levels']             = $model->getLevels($id);
-            $profile['link']               = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($profile['name']) . '/' . $id;
-            $_info = $model->getLevelsInfos($id);
-            $_aux = [];
-            
-            foreach($_info as $info){
-                if(!empty($info['magic'])){
-                    $_aux[$info['level']]['magics'][$info['magic_id']]      = ['url'=> $info['magic_id'], 'title' => $info['magic']];
-                }
-
-                if(!empty($info['item_drop'])){
-                    $_aux[$info['level']]['itens_drop'][$info['item_drop_id']]  = ['url'=> $info['item_drop_id'], 'title' => $info['item_drop']];
-                }
-
-                if(!empty($info['item_steal'])){
-                    $_aux[$info['level']]['itens_steal'][$info['item_steal_id']] = ['url'=> $info['item_steal_id'], 'title' => $info['item_steal']];
-                }
-
-                if(!empty($info['summon'])){
-                    $_aux[$info['level']]['magics']['_' + $info['summon_id']]     = ['url'=> $info['summon_id'], 'title' => $info['summon']];
-                }
-
-                if(!empty($info['devour'])){
-                    $_aux[$info['level']]['devours'][$info['summon_id']]     = ['title' => $info['summon']];
-                }
-            }
-
-            foreach($_aux as $_k => $info_aux){
-                if(isset($_aux[$_k]['magics'])){
-                    $title = array();
-                    foreach ($_aux[$_k]['magics'] as $key_aux => $row) {
-                        $title[$key_aux]    = $row['title'];
-                    }
-        
-                    array_multisort($title, SORT_ASC, $_aux[$_k]['magics']);
-                }
-                if(isset($_aux[$_k]['itens_drop'])){
-                    $title = array();
-                    foreach ($_aux[$_k]['itens_drop'] as $key_aux => $row) {
-                        $title[$key_aux]    = $row['title'];
-                    }
-        
-                    array_multisort($title, SORT_ASC, $_aux[$_k]['itens_drop']);
-                }
-                if(isset($_aux[$_k]['itens_steal'])){
-                    $title = array();
-                    foreach ($_aux[$_k]['itens_steal'] as $key_aux => $row) {
-                        $title[$key_aux]    = $row['title'];
-                    }
-        
-                    array_multisort($title, SORT_ASC, $_aux[$_k]['itens_steal']);
-                }
-            }
-
-
-            $profile['levels_info'] = $_aux;
-
-            foreach($_aux as $_k => $info_aux){
-                $cfk = 0;
-                foreach($profile['levels_info'] as $_k2 => $info2){
-                    if($_k !== $_k2 && json_encode($info2) == json_encode($info_aux) && $cfk > 0){
-                        unset($profile['levels_info'][$_k2]);
-                    }
-                    $cfk++;
-                }
-            }
-            
-            foreach($profile['levels_info'] as $_k2 => $info2){
-                $profile['levels_info'][$_k2]['level'][] = ['title' => $_k2 . '+'];
-                if(isset($profile['levels'][($_k2 % 10 == 0) ? ($_k2/10) : $_k2 ])){
-                    $profile['levels_info'][$_k2]['devour'][] = ['title' => $profile['levels'][($_k2 % 10 == 0) ? ($_k2/10) : $_k2]['devour']];
-                }
-            }
-
-            $enemiesDrop = $model->getDrops($id);
-            $drop = [];
-            $steal = [];
-            $morph = [];
-            foreach($enemiesDrop as $keye => $e){
-                if($e['item_id_drop'] > 0){
-                    $drop['item'][$e['item_id_drop']]    = [
-                        'id' => $e['item_id_drop'], 
-                        'title'=> $e['item_drop'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/itens/' . $this->url_slug($e['item_drop']) . '/' . $e['item_id_drop']
-                    ];
-                }
-                if($e['weapon_id_drop'] > 0){
-                    $drop['weapon'][$e['weapon_id_drop']]    = [
-                        'id' => $e['weapon_id_drop'], 
-                        'title'=> $e['weapon_drop'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/armas/' . $this->url_slug($e['weapon_drop']) . '/' . $e['weapon_id_drop']
-                    ];
-                }
-                if($e['armor_id_drop'] > 0){
-                    $drop['armor'][$e['armor_id_drop']]    = [
-                        'id' => $e['armor_id_drop'], 
-                        'title'=> $e['armor_drop'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/equipamentos/' . $this->url_slug($e['armor_drop']) . '/' . $e['armor_id_drop']
-                    ];
-                }
-                if($e['accessory_id_drop'] > 0){
-                    $drop['accessory'][$e['accessory_id_drop']]    = [
-                        'id' => $e['accessory_id_drop'], 
-                        'title'=> $e['accessory_drop'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($e['accessory_drop']) . '/' . $e['accessory_id_drop']
-                    ];
-                }
-                if($e['item_id_steal'] > 0){
-                    $steal['item'][$e['item_id_steal']]    = [
-                        'id' => $e['item_id_steal'], 
-                        'title'=> $e['item_steal'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/itens/' . $this->url_slug($e['item_steal']) . '/' . $e['item_id_steal']
-                    ];
-                }
-                if($e['weapon_id_steal'] > 0){
-                    $steal['weapon'][$e['weapon_id_steal']]    = [
-                        'id' => $e['weapon_id_steal'], 
-                        'title'=> $e['weapon_steal'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/armas/' . $this->url_slug($e['weapon_steal']) . '/' . $e['weapon_id_steal']
-                    ];
-                }
-                if($e['armor_id_steal'] > 0){
-                    $steal['armor'][$e['armor_id_steal']]    = [
-                        'id' => $e['armor_id_steal'], 
-                        'title'=> $e['armor_steal'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/equipamentos/' . $this->url_slug($e['armor_steal']) . '/' . $e['armor_id_steal']
-                    ];
-                }
-                if($e['accessory_id_steal'] > 0){
-                    $steal['accessory'][$e['accessory_id_steal']]    = [
-                        'id' => $e['accessory_id_steal'], 
-                        'title'=> $e['accessory_steal'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($e['accessory_steal']) . '/' . $e['accessory_id_steal']
-                    ];
-                }
-                if($e['item_id_morph'] > 0){
-                    $morph['item'][$e['item_id_morph']]    = [
-                        'id' => $e['item_id_morph'], 
-                        'title'=> $e['item_morph'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/itens/' . $this->url_slug($e['item_morph']) . '/' . $e['item_id_morph']
-                    ];
-                }
-                if($e['weapon_id_morph'] > 0){
-                    $morph['weapon'][$e['weapon_id_morph']]    = [
-                        'id' => $e['weapon_id_morph'], 
-                        'title'=> $e['weapon_morph'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/armas/' . $this->url_slug($e['weapon_morph']) . '/' . $e['weapon_id_morph']
-                    ];
-                }
-                if($e['armor_id_morph'] > 0){
-                    $morph['armor'][$e['armor_id_morph']]    = [
-                        'id' => $e['armor_id_morph'], 
-                        'title'=> $e['armor_morph'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/equipamentos/' . $this->url_slug($e['armor_morph']) . '/' . $e['armor_id_morph']
-                    ];
-                }
-                if($e['accessory_id_morph'] > 0){
-                    $morph['accessory'][$e['accessory_id_morph']]    = [
-                        'id' => $e['accessory_id_morph'], 
-                        'title'=> $e['accessory_morph'], 
-                        'url' => $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($e['accessory_morph']) . '/' . $e['accessory_id_morph']
-                    ];
-                }
-            }
-            $profile['itens_drop']  = $drop;  
-            $profile['itens_steal'] = $steal;  
-            $profile['itens_morph'] = $morph;  
 
             $dcList = new GamesDynamicContent();
-            $dc     = $dcList->getContent($id, 4);
+            $dc     = $dcList->getContent($game['id'], 10);
 
             $_titulo_principal = 'Armas';
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/enemies-profile', compact('profile', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/enemies-profile', compact('itens', '_enemies_next', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
@@ -271,10 +117,10 @@ class GamesEnemiesController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $class = null, $query = null, $pageSize = 20, $id = null)
+    public function buildList($maq, $game, $category = null, $class = null, $where = null, $whereTable = null, $query = null, $pageSize = 20, $id = null)
     {
         $model      = new GamesEnemies();
-        $lista      = $model->getEnemiesByGame($game, $category, $class, $query, $pageSize, $id);
+        $lista      = $model->getEnemiesByGame($game, $category, $class, $where, $whereTable, $query, $pageSize, $id);
         
         foreach ($lista['list'] as $key => $item){
             $lista['list'][$key]['find_locations']     = $model->getFindLocationsByEnemy($item['id']);

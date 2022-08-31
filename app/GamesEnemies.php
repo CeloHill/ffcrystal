@@ -41,7 +41,7 @@ class GamesEnemies extends Init{
         return $retorno;
     }
 
-    public function getEnemiesByGame($game, $category = null, $class = null, $query = null, $pageSize = QTDPORPAGINA, $id = null){
+    public function getEnemiesByGame($game, $category = null, $class = null, $where = null, $whereTable = null, $query = null, $pageSize = QTDPORPAGINA, $id = null){
 
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -62,6 +62,14 @@ class GamesEnemies extends Init{
         if(!empty($class)){
             $_WHERE_TABLE = ', games_enemies_categories_list cl';
             $_WHERE = " AND cl.games_enemies_id = i.id AND cl.games_enemies_categories_id = $class";
+        }
+
+        if(!empty($where)){
+            $_WHERE = $where;
+        }
+
+        if(!empty($whereTable)){
+            $_WHERE_TABLE .= $whereTable;
         }
 
         if(empty($category)){
