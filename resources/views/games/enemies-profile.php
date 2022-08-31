@@ -127,8 +127,8 @@
             responsive: true,
             plugins: {
                 title: {
-                    display: true,
-                    text: 'Chart.js Radar Chart'
+                    display: false,
+                    text: ''
                 }
             }
         },
