@@ -128,7 +128,7 @@ class GamesEnemiesController extends GamesProfileController
         $retorno['Evasão Mágica (Mag. Evasion)'] = $max['max_mag_evasion'];
         // $values['hp'] = ($max['max_hp'] > 0) ? $max['max_hp'] : $max['max_el_hp'];
         // $values['mp'] = ($max['max_mp'] > 0) ? $max['max_mp'] : $max['max_el_mp'];
-        $values['Ataque (Attack)'] = $max['max_el_str'];
+        $values['Ataque (Attack)'] = $max['max_attack'];
         $values['Ataque Mágico (Mag. Attack)'] = ($max['max_magic_attack'] > 0) ? $max['max_magic_attack'] : $max['max_el_mag'];
         $values['Defesa (Defense)'] = $max['max_defense'];
         $values['Defesa Mágica (Mag. Defense)'] = $max['max_magic_defense'];
