@@ -19,8 +19,8 @@
                     </div>
                 </div>
                 <h3 class="margin-neutro">
-                    Inimigos Próximos
-                    <span class="subtitulo">Inimigos na mesma área que <?=$itens['list'][0]['name']?>.</span>
+                    Gráfico Status
+                    <span class="subtitulo">O gráfico se baseia nas estatísticas direta de <?=$itens['list'][0]['name']?>.</span>
                 </h3>
                 <div class="row">
                     <div class="col-md-12">
