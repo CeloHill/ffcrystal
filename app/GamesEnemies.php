@@ -104,15 +104,16 @@ class GamesEnemies extends Init{
                                             FROM $this->table i$_WHERE_TABLE 
                                             WHERE i.games_id = $game $_WHERE");
         }elseif(is_array($category) && $category[0] == 'location'){
-            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.evasion, i.mag_evasion, i.name, i.move, i.jump, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, i.games_magics_id, i.games_skills_id, skills.title as skill, magics.title as magic, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, case when i.level_formula IS NULL or i.level_formula = ''
+            $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.icon, i.games_enemies_types_id, i.level, i.evasion, i.mag_evasion, i.name, i.move, i.jump, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, i.games_magics_id, i.games_skills_id, skills.title as skill, magics.title as magic, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
                                                 end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link
                                             FROM $this->table i
                                             LEFT JOIN files as icon_f ON i.image = icon_f.id
                                             LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
-                                            LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id, games_enemies_locations l
-                                            LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id$_WHERE_TABLE
+                                            LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
+                                            LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id,
+                                            games_enemies_locations l$_WHERE_TABLE
                                             WHERE i.games_id = $game
                                             AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
                                             AND l.games_enemies_id = i.id
