@@ -108,7 +108,7 @@ class GamesFolderController extends GamesProfileController
         $categories   = $gamesModel->getCategories($game['id']);
         $releaseDates = $gamesModel->getReleaseDates($game['id']);
         $plataformas  = $gamesModel->getConsoles($game['id']);
-        $inimigos     = $enemiesModel->getEnemiesByGame($game['id'], 2, null, 3);
+        $inimigos     = $enemiesModel->getEnemiesByGame($game['id'], 2, null, null, null, null, 3);
         $galerias     = $libraryModel->getByGame($game['id'], 9);
         $timeline     = $this->timeline($game['id']);
         $child        = $gamesModel->checkChild($game['id']);
