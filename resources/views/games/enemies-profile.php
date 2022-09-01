@@ -67,10 +67,20 @@
     </div>
 </section>
 <script>
+    <?php 
+        $colors[] = '236, 181, 32';
+        $colors[] = '7, 155, 171';
+    ?>
     const data = {
         labels: [<?php
+            $c=0;
             foreach($values as $k => $labels){
-                echo "'" . $k . "', ";
+                if($c == 0){
+                    foreach($labels as $k => $label){
+                        echo "'" . $k . "', ";
+                    }
+                }
+                $c++;
             }
         ?>],
         // datasets: [{
@@ -103,21 +113,21 @@
         //     pointHoverBackgroundColor: '#fff',
         //     pointHoverBorderColor: 'rgb(54, 162, 235)'
         // }]
-        datasets: [{
-            label: '<?=$itens['list'][0]['name']?>',
+        datasets: [<?php $c=0; foreach($values as $k => $labels){?>{
+            label: 'Level <?=$k?>',
             data: [<?php
-                foreach($values as $k => $labels){
-                    echo "'" . $labels . "', ";
+                foreach($labels as $val){
+                    echo "'" . $val . "', ";
                 }
             ?>],
             fill: true,
-            backgroundColor: 'rgba(54, 162, 235, 0.2)',
-            borderColor: 'rgb(54, 162, 235)',
-            pointBackgroundColor: 'rgb(54, 162, 235)',
+            backgroundColor: 'rgba(<?=$colors[$c]?>, 0.2)',
+            borderColor: 'rgb(<?=$colors[$c]?>)',
+            pointBackgroundColor: 'rgb(<?=$colors[$c]?>)',
             pointBorderColor: '#fff',
             pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: 'rgb(54, 162, 235)'
-        }]        
+            pointHoverBorderColor: 'rgb(<?=$colors[$c]?>)'
+        },<?php $c++; }?>]        
     };
 
     const config = {

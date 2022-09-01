@@ -55,6 +55,7 @@ class GamesEnemiesController extends GamesProfileController
 
             $maxValues = $this->processMaxValues($game['id']);
             $values = $this->processValues($itens['list'][0]);
+            // print_r($values); die();
             $categoria  = '';
     
             $config['currency']                 = $this->getConfig('currency');
@@ -80,37 +81,68 @@ class GamesEnemiesController extends GamesProfileController
     {
         $max = $this->processMaxValues($vals['games_id']);
         $retorno = [];
-        $level = (count($vals['levels']) > 0) ? end($vals['levels']) : null;
-        $retorno['Level'] = (!empty($level) && $level['level'] > 0) ? $level['level'] : $vals['level'];
-        $retorno['Evasão (Evasion)'] = (!empty($level) && $level['eva'] > 0) ? $level['eva'] : $vals['evasion'];
-        $retorno['Evasão Mágica (Mag. Evasion)'] = $vals['mag_evasion'];
-        $retorno['Move'] = $vals['move'];
-        $retorno['Jump'] = $vals['jump'];
-        $retorno['HP'] = (!empty($level) && $level['hp'] > 0) ? $level['hp'] : $vals['hp'];
-        $retorno['MP'] = (!empty($level) && $level['mp'] > 0) ? $level['mp'] : $vals['mp'];
-        $retorno['Ataque (Attack)'] = $vals['attack'];
-        $retorno['Ataque Mágico (Mag. Attack)'] = (!empty($level) && $level['mag'] > 0) ? $level['mag'] : $vals['magic_attack'];
-        $retorno['Defesa (Defense)'] = $vals['defense'];
-        $retorno['Defesa Mágica (Mag. Defense)'] = $vals['magic_defense'];
-        $retorno['Destreza (Dexterity)'] = $vals['dexterity'];
-        $retorno['Defesa % (Defense %)'] = $vals['percentual_defense'];
-        $retorno['Sorte (Luck)'] = $vals['luck'];
-        $retorno['AP'] = $vals['ap'];
-        $retorno['GIL'] = $vals['gil'];
-        $retorno['Velocidade (SPD)'] = (!empty($level) && $level['spd'] > 0) ? $level['spd'] : $vals['speed'];
-        $retorno['Espírito (SPR)'] = (!empty($level) && $level['spr'] > 0) ? $level['spr'] : $vals['spirit'];
-        $retorno['Força (STR)'] = (!empty($level) && $level['str'] > 0) ? $level['str'] : $vals['spirit'];
-        $retorno['EXP'] = (!empty($level) && $level['exp'] > 0) ? $level['exp'] : $vals['exp'];
-        $retorno['Vitalidade (VIT)'] = (!empty($level) && $level['vit'] > 0) ? $level['vit'] : 0;
-        
-        foreach($max as $key => $value){
-            $max[$key] = 0;
-            $max[$key] = $retorno[$key];
-        }
+        $final = [];
+        if(count($vals['levels']) > 0){
+            foreach($vals['levels'] as $level){
+                $retorno['Level'] = (!empty($level) && $level['level'] > 0) ? $level['level'] : $vals['level'];
+                $retorno[$retorno['Level']]['Evasão (Evasion)'] = (!empty($level) && $level['eva'] > 0) ? $level['eva'] : $vals['evasion'];
+                $retorno[$retorno['Level']]['Evasão Mágica (Mag. Evasion)'] = $vals['mag_evasion'];
+                $retorno[$retorno['Level']]['Move'] = $vals['move'];
+                $retorno[$retorno['Level']]['Jump'] = $vals['jump'];
+                $retorno[$retorno['Level']]['HP'] = (!empty($level) && $level['hp'] > 0) ? $level['hp'] : $vals['hp'];
+                $retorno[$retorno['Level']]['MP'] = (!empty($level) && $level['mp'] > 0) ? $level['mp'] : $vals['mp'];
+                $retorno[$retorno['Level']]['Ataque (Attack)'] = $vals['attack'];
+                $retorno[$retorno['Level']]['Ataque Mágico (Mag. Attack)'] = (!empty($level) && $level['mag'] > 0) ? $level['mag'] : $vals['magic_attack'];
+                $retorno[$retorno['Level']]['Defesa (Defense)'] = $vals['defense'];
+                $retorno[$retorno['Level']]['Defesa Mágica (Mag. Defense)'] = $vals['magic_defense'];
+                $retorno[$retorno['Level']]['Destreza (Dexterity)'] = $vals['dexterity'];
+                $retorno[$retorno['Level']]['Defesa % (Defense %)'] = $vals['percentual_defense'];
+                $retorno[$retorno['Level']]['Sorte (Luck)'] = $vals['luck'];
+                $retorno[$retorno['Level']]['AP'] = $vals['ap'];
+                $retorno[$retorno['Level']]['GIL'] = $vals['gil'];
+                $retorno[$retorno['Level']]['Velocidade (SPD)'] = (!empty($level) && $level['spd'] > 0) ? $level['spd'] : $vals['speed'];
+                $retorno[$retorno['Level']]['Espírito (SPR)'] = (!empty($level) && $level['spr'] > 0) ? $level['spr'] : $vals['spirit'];
+                $retorno[$retorno['Level']]['Força (STR)'] = (!empty($level) && $level['str'] > 0) ? $level['str'] : $vals['spirit'];
+                $retorno[$retorno['Level']]['EXP'] = (!empty($level) && $level['exp'] > 0) ? $level['exp'] : $vals['exp'];
+                $retorno[$retorno['Level']]['Vitalidade (VIT)'] = (!empty($level) && $level['vit'] > 0) ? $level['vit'] : 0;
 
-        // print_r($max);
+                foreach($max as $key => $value){
+                    $final[$retorno['Level']][$key] = 0;
+                    $final[$retorno['Level']][$key] = $retorno[$retorno['Level']][$key];
+                }        
+            }
+        }else{
+            $retorno['Level'] = (!empty($level) && $level['level'] > 0) ? $level['level'] : $vals['level'];
+            $retorno[$retorno['Level']]['Evasão (Evasion)'] = (!empty($level) && $level['eva'] > 0) ? $level['eva'] : $vals['evasion'];
+            $retorno[$retorno['Level']]['Evasão Mágica (Mag. Evasion)'] = $vals['mag_evasion'];
+            $retorno[$retorno['Level']]['Move'] = $vals['move'];
+            $retorno[$retorno['Level']]['Jump'] = $vals['jump'];
+            $retorno[$retorno['Level']]['HP'] = (!empty($level) && $level['hp'] > 0) ? $level['hp'] : $vals['hp'];
+            $retorno[$retorno['Level']]['MP'] = (!empty($level) && $level['mp'] > 0) ? $level['mp'] : $vals['mp'];
+            $retorno[$retorno['Level']]['Ataque (Attack)'] = $vals['attack'];
+            $retorno[$retorno['Level']]['Ataque Mágico (Mag. Attack)'] = (!empty($level) && $level['mag'] > 0) ? $level['mag'] : $vals['magic_attack'];
+            $retorno[$retorno['Level']]['Defesa (Defense)'] = $vals['defense'];
+            $retorno[$retorno['Level']]['Defesa Mágica (Mag. Defense)'] = $vals['magic_defense'];
+            $retorno[$retorno['Level']]['Destreza (Dexterity)'] = $vals['dexterity'];
+            $retorno[$retorno['Level']]['Defesa % (Defense %)'] = $vals['percentual_defense'];
+            $retorno[$retorno['Level']]['Sorte (Luck)'] = $vals['luck'];
+            $retorno[$retorno['Level']]['AP'] = $vals['ap'];
+            $retorno[$retorno['Level']]['GIL'] = $vals['gil'];
+            $retorno[$retorno['Level']]['Velocidade (SPD)'] = (!empty($level) && $level['spd'] > 0) ? $level['spd'] : $vals['speed'];
+            $retorno[$retorno['Level']]['Espírito (SPR)'] = (!empty($level) && $level['spr'] > 0) ? $level['spr'] : $vals['spirit'];
+            $retorno[$retorno['Level']]['Força (STR)'] = (!empty($level) && $level['str'] > 0) ? $level['str'] : $vals['spirit'];
+            $retorno[$retorno['Level']]['EXP'] = (!empty($level) && $level['exp'] > 0) ? $level['exp'] : $vals['exp'];
+            $retorno[$retorno['Level']]['Vitalidade (VIT)'] = (!empty($level) && $level['vit'] > 0) ? $level['vit'] : 0;
+
+            foreach($max as $key => $value){
+                $final[$retorno['Level']][$key] = 0;
+                $final[$retorno['Level']][$key] = $retorno[$retorno['Level']][$key];
+            }
+        }
+        // $level = (count($vals['levels']) > 0) ? end($vals['levels']) : null;
+            
         // die();
-        return $max;
+        return [array_key_first($final) => $final[array_key_first($final)], array_key_last($final) => $final[array_key_last($final)]];
     }
 
     public function processMaxValues($game)
