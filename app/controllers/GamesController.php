@@ -160,6 +160,63 @@ class GamesController extends Init
 
     }
 
+    public function calendarInGames($game = null)
+    {
+        $games = new Games();
+        $lista = $games->calendarInGames($game = null);
+        $retorno = [];
+        $translate[1] = 'Janeiro';
+        $translate[2] = 'Fevereiro';
+        $translate[3] = 'Março';
+        $translate[4] = 'Abril';
+        $translate[5] = 'Maio';
+        $translate[6] = 'Junho';
+        $translate[7] = 'Julho';
+        $translate[8] = 'Agosto';
+        $translate[9] = 'Setembro';
+        $translate[10] = 'Outubro';
+        $translate[11] = 'Novembro';
+        $translate[12] = 'Dezembro';
+
+        foreach($lista as $date){
+            $info = explode(' de ', $date['birthdate']);
+            if(isset($info[1])){
+                $retorno[] = ['day' => $info[0], 
+                              'month' => (strlen(array_search(ucfirst($info[1]), $translate)) == 2) ? array_search(ucfirst($info[1]), $translate) : str_pad(array_search(ucfirst($info[1]), $translate), 2, 0, STR_PAD_LEFT), 
+                              'char' => $date['name'], 
+                              'birthdate' => $date['birthdate'],
+                              'type' => 'birthday',
+                              'game_id' =>$date['games_id'],
+                              'game_title' =>$date['game'],
+                              'char_url' => $this->getSite('url') . 'games/' . $date['url'] . '/personagens/' . $this->url_slug($date['name']) . '/' . $date['id'] . '/',
+                              'game_url' => $this->getSite('url') . 'games/' . $date['url'] . '/'
+                            ];
+            }
+        }
+
+        // print_r($retorno);
+
+        return $retorno;
+    }
+
+    public function todayInGames($game = null)
+    {
+        $day = /*'19'; */ date("d");
+        $month = /*'08';*/ date("m");
+        $calendario = [];
+        $retorno = [];
+        $calendar = $this->calendarInGames($game);
+        foreach($calendar as $date){
+            if($day == $date['day'] && $month == $date['month']){
+                $calendario[] = $date;
+            }
+        }
+
+        // print_r($retorno);
+        // die();
+        return $calendario;
+    }
+
     public function reviews()
     {
         $this->setSite('titulo', 'Final Fantasy Crystal - Games - Análises');

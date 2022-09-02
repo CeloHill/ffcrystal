@@ -33,6 +33,8 @@ class PrincipalController extends Init
         $updates       = $games->getList([], 6, 'updated_at DESC');
         // $system        = new System();
         // $views         = $system->allViews();
+        $agendaGames = $games_c->todayInGames();
+
         $views         = 0;
         foreach($updates['lista'] as $k => $update){
             $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);
@@ -58,7 +60,7 @@ class PrincipalController extends Init
         }
 
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
-        $body['html']        = $this->view('geral/principal', compact('principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $body['html']        = $this->view('geral/principal', compact('agendaGames', 'principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
         return $body;
     }

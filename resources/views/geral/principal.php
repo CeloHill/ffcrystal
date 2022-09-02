@@ -92,6 +92,27 @@
         <div class="container">
             <div class="row">
                 <section class="col-lg-8 col-md-12 col-principal lista-noticias">
+                    <?php if(count($agendaGames) > 0){?>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="box-day">
+                                <div class="up-title">O dia de hoje na história dos games</div>
+                                <?php 
+                                    $texto = '<i class="bi bi-balloon-heart"></i> Hoje é aniversário de ';
+                                    if(count($agendaGames) == 1){
+                                        $texto .= '<a href="' . $agendaGames[0]['char_url'] . '"><b>' . $agendaGames[0]['char'] . '</b> (' . $agendaGames[0]['game_title'] . ')</a>';
+                                    }else{
+                                        foreach($agendaGames as $char){
+                                            $texto .= '<a href="' . $char['char_url'] . '"><b>' . $char['char'] . '</b> (' . $char['game_title'] . ')</a> e ';
+                                        }
+                                        $texto = substr($texto, 0, -3);
+                                    }
+                                    echo $texto . '.';
+                                ?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php }?>
                     <div class="row">
                         <div class="col-md-6 first list-two-blocks">
                             <section class="lista-6">

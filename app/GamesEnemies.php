@@ -19,7 +19,7 @@ class GamesEnemies extends Init{
         $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0];
     }
-        
+
     public function getMaxValues($game){
         $principal = $this->Db()->query("SELECT 
                                             MAX(i.level) AS 'max_level', 

@@ -76,6 +76,23 @@ class Games extends Init{
         $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
         return $retorno;
     }
+    
+    public function calendarInGames($game = null) 
+    {
+        $principal = $this->Db()->query("SELECT 
+                                                c.id, 
+                                                c.games_id, 
+                                                c.birthdate, 
+                                                c.name,
+                                                g.url,
+                                                g.title as game
+                                            FROM games_characters c,
+                                                 games g
+                                            WHERE c.birthdate != ''
+                                            AND g.id = c.games_id");
+        $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
 
     public function getUpdates($game, $page){
         $pageSize = 10;

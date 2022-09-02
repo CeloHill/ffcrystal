@@ -3712,6 +3712,35 @@ aside .menu-inside a[data-type="armor"]:hover{
     float: left;
     max-width: calc(100% - 30px);
 }
+.box-day a:hover{
+    color:#d19631;
+}
+.box-day a{
+    color:#9d6512;
+}
+.box-day .up-title{
+    border: 1px solid #ffc052;
+    background-color: #f3f7f9;
+    border-radius: 20px;
+    position: absolute;
+    top: -10px;
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 2px 16px;
+    left: calc(50% - 111px);
+    color: #e5ac51;
+}
+.box-day{
+    padding: 16px 10px 10px 10px;
+    border: 1px solid #ffc052;
+    border-radius: 4px;
+    background-color: #fdf7e7;
+    color: #d19631;
+    margin-bottom: 20px;
+    font-size: 15px;
+    text-align: center;
+    position: relative;
+}
 .bloco-td.destaque .conteudo [data-type="formula"]:before{
     content:"\0192 ";
 }
