@@ -116,9 +116,9 @@
                                         }
 
                                         foreach($agendaGames['releases'] as $game){
-                                            $texto .= 'Há ' . $game['past_years'] . ' anos foi lançado <a href="' . $game['game_url'] . '"><b>' . $game['game_title'] . '</b></a>. <br>';
+                                            $texto .= 'Há ' . $game['past_years'] . ' anos foi lançado <a href="' . $game['game_url'] . '"><b>' . $game['game_title'] . '</b></a> ' . $game['local'] .'. <br>';
                                         }
-                                        
+
                                         $texto = substr($texto, 0, -5);
                                         echo $texto;
                                     }

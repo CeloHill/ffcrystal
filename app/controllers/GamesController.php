@@ -184,7 +184,7 @@ class GamesController extends Init
         $translate['JP'] = 'no Japão';
         $translate['BR'] = 'no Brasil';
         $translate['EU'] = 'na Europa';
-        $translate['AU'] = 'na Autrália';
+        $translate['AU'] = 'na Austrália';
         $translate['WW'] = 'mundialmente';
         $translate['KR'] = 'na Coréia';
         
@@ -247,8 +247,8 @@ class GamesController extends Init
 
     public function todayInGames($game = null)
     {
-        $day = /*'28';*/ date("d");
-        $month = /*'10';*/ date("m");
+        $day = '28'; date("d");
+        $month = '10'; date("m");
         $calendario = [];
         $retorno = [];
         $calendar = $this->charactersBirthdays($game);
