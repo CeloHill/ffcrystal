@@ -77,7 +77,7 @@ class Games extends Init{
         return $retorno;
     }
     
-    public function calendarInGames($game = null) 
+    public function charactersBirthdays($game = null) 
     {
         $principal = $this->Db()->query("SELECT 
                                                 c.id, 
@@ -91,6 +91,28 @@ class Games extends Init{
                                             WHERE c.birthdate != ''
                                             AND g.id = c.games_id");
         $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
+    public function gameReleases() 
+    {
+        $sql     = "SELECT 
+                        d.release_date, 
+                        g.title as game, 
+                        g.url, 
+                        d.games_id, 
+                        d.games_regions_id, 
+                        r.abreviation, 
+                        r.title as region
+                    FROM 
+                        games_release_dates d, 
+                        games g, 
+                        games_regions r 
+                    WHERE g.id = d.games_id 
+                    AND r.id = d.games_regions_id";
+
+        $dates   = $this->Db()->query($sql);
+        $retorno = $dates->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
 

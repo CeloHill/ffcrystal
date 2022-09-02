@@ -160,11 +160,8 @@ class GamesController extends Init
 
     }
 
-    public function calendarInGames($game = null)
+    public function translateMonth()
     {
-        $games = new Games();
-        $lista = $games->calendarInGames($game = null);
-        $retorno = [];
         $translate[1] = 'Janeiro';
         $translate[2] = 'Fevereiro';
         $translate[3] = 'Março';
@@ -177,12 +174,34 @@ class GamesController extends Init
         $translate[10] = 'Outubro';
         $translate[11] = 'Novembro';
         $translate[12] = 'Dezembro';
+        
+        return $translate;
+    }
+
+    public function translateRegion($region)
+    {
+        $translate['NA'] = 'na América do Norte';
+        $translate['JP'] = 'no Japão';
+        $translate['BR'] = 'no Brasil';
+        $translate['EU'] = 'na Europa';
+        $translate['AU'] = 'na Autrália';
+        $translate['WW'] = 'mundialmente';
+        $translate['KR'] = 'na Coréia';
+        
+        return $translate[$region];
+    }
+
+    public function charactersBirthdays($game = null)
+    {
+        $games = new Games();
+        $lista = $games->charactersBirthdays($game = null);
+        $retorno = [];
 
         foreach($lista as $date){
             $info = explode(' de ', $date['birthdate']);
             if(isset($info[1])){
                 $retorno[] = ['day' => $info[0], 
-                              'month' => (strlen(array_search(ucfirst($info[1]), $translate)) == 2) ? array_search(ucfirst($info[1]), $translate) : str_pad(array_search(ucfirst($info[1]), $translate), 2, 0, STR_PAD_LEFT), 
+                              'month' => (strlen(array_search(ucfirst($info[1]), $this->translateMonth())) == 2) ? array_search(ucfirst($info[1]), $this->translateMonth()) : str_pad(array_search(ucfirst($info[1]), $this->translateMonth()), 2, 0, STR_PAD_LEFT), 
                               'char' => $date['name'], 
                               'birthdate' => $date['birthdate'],
                               'type' => 'birthday',
@@ -199,21 +218,53 @@ class GamesController extends Init
         return $retorno;
     }
 
-    public function todayInGames($game = null)
+    public function gameReleases()
     {
-        $day = /*'19'; */ date("d");
-        $month = /*'08';*/ date("m");
-        $calendario = [];
+        $games = new Games();
+        $lista = $games->gameReleases();
         $retorno = [];
-        $calendar = $this->calendarInGames($game);
-        foreach($calendar as $date){
-            if($day == $date['day'] && $month == $date['month']){
-                $calendario[] = $date;
+
+        foreach($lista as $date){
+            $info = explode('-', $date['release_date']);
+            if(isset($info[1])){
+                $retorno[] = ['day' => $info[2], 
+                              'month' => $info[1], 
+                              'year' => $info[0], 
+                              'past_years' => idate("Y") - $info[0],
+                              'region' => $date['region'],
+                              'abreviation' => $date['abreviation'],
+                              'type' => 'release',
+                              'local' => $this->translateRegion($date['abreviation']),
+                              'game_id' =>$date['games_id'],
+                              'game_title' =>$date['game'],
+                              'game_url' => $this->getSite('url') . 'games/' . $date['url'] . '/'
+                            ];
             }
         }
 
-        // print_r($retorno);
-        // die();
+        return $retorno;
+    }
+
+    public function todayInGames($game = null)
+    {
+        $day = /*'28';*/ date("d");
+        $month = /*'10';*/ date("m");
+        $calendario = [];
+        $retorno = [];
+        $calendar = $this->charactersBirthdays($game);
+        $releases = $this->gameReleases();
+        foreach($calendar as $date){
+            if($day == $date['day'] && $month == $date['month']){
+                $calendario['birthdays'][] = $date;
+            }
+        }
+        foreach($releases as $date){
+            if($day == $date['day'] && $month == $date['month']){
+                $calendario['releases'][] = $date;
+            }
+        }
+
+        // print_r($calendario); die();
         return $calendario;
     }
 

@@ -98,16 +98,30 @@
                             <div class="box-day">
                                 <div class="up-title">O dia de hoje na história dos games</div>
                                 <?php 
-                                    $texto = '<i class="bi bi-balloon-heart"></i> Hoje é aniversário de ';
-                                    if(count($agendaGames) == 1){
-                                        $texto .= '<a href="' . $agendaGames[0]['char_url'] . '"><b>' . $agendaGames[0]['char'] . '</b> (' . $agendaGames[0]['game_title'] . ')</a>';
-                                    }else{
-                                        foreach($agendaGames as $char){
-                                            $texto .= '<a href="' . $char['char_url'] . '"><b>' . $char['char'] . '</b> (' . $char['game_title'] . ')</a> e ';
+                                    $texto = '';
+                                    if(isset($agendaGames['birthdays'])){
+                                        $texto = '<i class="bi bi-balloon-heart"></i> Hoje é aniversário de ';
+                                        if(count($agendaGames['birthdays']) == 1){
+                                            $texto .= '<a href="' . $agendaGames['birthdays'][0]['char_url'] . '"><b>' . $agendaGames['birthdays'][0]['char'] . '</b> (' . $agendaGames['birthdays'][0]['game_title'] . ')</a>';
+                                        }else{
+                                            foreach($agendaGames['birthdays'] as $char){
+                                                $texto .= '<a href="' . $char['char_url'] . '"><b>' . $char['char'] . '</b> (' . $char['game_title'] . ')</a> e ';
+                                            }
+                                            $texto = substr($texto, 0, -3);
                                         }
-                                        $texto = substr($texto, 0, -3);
+                                        echo $texto . '.';
+                                    }elseif(isset($agendaGames['releases'])){
+                                        if(isset($agendaGames['birthdays'])){
+                                            $texto .= '<br>';
+                                        }
+
+                                        foreach($agendaGames['releases'] as $game){
+                                            $texto .= 'Há ' . $game['past_years'] . ' anos foi lançado <a href="' . $game['game_url'] . '"><b>' . $game['game_title'] . '</b></a>. <br>';
+                                        }
+                                        
+                                        $texto = substr($texto, 0, -5);
+                                        echo $texto;
                                     }
-                                    echo $texto . '.';
                                 ?>
                             </div>
                         </div>
