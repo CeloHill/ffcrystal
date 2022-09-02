@@ -226,19 +226,35 @@ class GamesController extends Init
 
         foreach($lista as $date){
             $info = explode('-', $date['release_date']);
+            $found = false;
             if(isset($info[1])){
-                $retorno[] = ['day' => $info[2], 
-                              'month' => $info[1], 
-                              'year' => $info[0], 
-                              'past_years' => idate("Y") - $info[0],
-                              'region' => $date['region'],
-                              'abreviation' => $date['abreviation'],
-                              'type' => 'release',
-                              'local' => $this->translateRegion($date['abreviation']),
-                              'game_id' =>$date['games_id'],
-                              'game_title' =>$date['game'],
-                              'game_url' => $this->getSite('url') . 'games/' . $date['url'] . '/'
-                            ];
+                foreach($retorno as $k => $check){
+                    if($check['game_id'] == $date['games_id'] && $check['release_date'] == $date['release_date']){
+                        $found = true;
+                        $retorno[$k]['region'][] = [
+                            'title' => $date['region'],
+                            'abreviation' => $date['abreviation'],
+                            'local' => $this->translateRegion($date['abreviation']),
+                        ];
+                    }  
+                }
+                if(!$found){
+                    $retorno[] = ['day' => $info[2], 
+                                'month' => $info[1], 
+                                'year' => $info[0], 
+                                'release_date' => $date['release_date'],
+                                'past_years' => idate("Y") - $info[0],
+                                'region' => [[
+                                    'title' => $date['region'],
+                                    'abreviation' => $date['abreviation'],
+                                    'local' => $this->translateRegion($date['abreviation']),
+                                ]],
+                                'type' => 'release',
+                                'game_id' =>$date['games_id'],
+                                'game_title' =>$date['game'],
+                                'game_url' => $this->getSite('url') . 'games/' . $date['url'] . '/'
+                                ];
+                }
             }
         }
 
@@ -247,25 +263,36 @@ class GamesController extends Init
 
     public function todayInGames($game = null)
     {
-        $day = /*'03';*/ date("d");
-        $month = /*'09';*/ date("m");
+        $day = '03'; date("d");
+        $month = '09'; date("m");
         $calendario = [];
         $retorno = [];
         $calendar = $this->charactersBirthdays($game);
         $releases = $this->gameReleases();
-        foreach($calendar as $date){
-            if($day == $date['day'] && $month == $date['month']){
-                $calendario['birthdays'][] = $date;
-            }
-        }
-        foreach($releases as $date){
-            if($day == $date['day'] && $month == $date['month']){
-                $calendario['releases'][] = $date;
-            }
-        }
+        $dates[] = date('d-m-Y', strtotime(date('d-m-Y') . ' + 2 days'));
+        $dates[] = date('d-m-Y', strtotime(date('d-m-Y') . ' + 1 days'));
+        $dates[] = date('d-m-Y');
+        $dates[] = date('d-m-Y', strtotime(date('d-m-Y') . ' - 1 days'));
+        $dates[] = date('d-m-Y', strtotime(date('d-m-Y') . ' - 2 days'));
 
-        // print_r($calendario); die();
-        return $calendario;
+        foreach($dates as $date){
+            $_x = explode('-', $date);
+            $retorno[$_x[0] . '/' . $_x[1]] = null;
+            foreach($calendar as $date){
+                if($_x[0] == $date['day'] && $_x[1] == $date['month']){
+                    $retorno[$_x[0] . '/' . $_x[1]]['birthdays'][] = $date;
+                }
+            }
+            foreach($releases as $date){
+                if($_x[0] == $date['day'] && $_x[1] == $date['month']){
+                    $retorno[$_x[0] . '/' . $_x[1]]['releases'][] = $date;
+                }
+            }
+        }
+        
+        // echo date('d-m-Y', strtotime(date('d-m-Y') . ' + 3 days'));
+        // print_r($retorno); die();
+        return $retorno;
     }
 
     public function reviews()
