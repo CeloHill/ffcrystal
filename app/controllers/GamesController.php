@@ -247,8 +247,8 @@ class GamesController extends Init
 
     public function todayInGames($game = null)
     {
-        $day = '28'; date("d");
-        $month = '10'; date("m");
+        $day = /*'03';*/ date("d");
+        $month = /*'09';*/ date("m");
         $calendario = [];
         $retorno = [];
         $calendar = $this->charactersBirthdays($game);
