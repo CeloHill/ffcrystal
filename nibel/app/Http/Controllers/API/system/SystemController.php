@@ -315,6 +315,7 @@ class SystemController extends Controller
         }
         if($area == 'Tudo' || $area == 'Locais'){
             $resultadoL   = $mLocais->mention($query);
+            
             foreach($resultadoL as $key => $local){
                 if($key < 9){
                     $retorno[] = $local;

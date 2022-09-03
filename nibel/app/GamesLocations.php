@@ -24,22 +24,20 @@ class GamesLocations extends Model
     public function mention($query)
     {
         $resultados = $this::join('games', $this->table . '.games_id', '=', 'games.id')
-                            ->select($this->table . '.id', DB::raw($this->table . ".title as name, CONCAT(" . $this->table . ".title, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Local" as type'), $this->table . '.img as poster')
-                            ->limit(20)
-                            ->get();
+                            ->select($this->table . '.id', DB::raw($this->table . ".title as name, CONCAT(" . $this->table . ".title, ' (', games.title, ')') as title, false as selected"), 'games.url', DB::raw('"Local" as type'), $this->table . '.img as poster');
         if(strpos(',', $query) !== false){
             $_queries = explode(',', $query);
             $queries = [];
                         
             foreach($_queries as $k => $q){
                 if(!empty(trim($q))){
-                    $resultados->whereOr($this->table . '.title', 'LIKE',  '%' . trim($q) . '%');
+                    $resultados = $resultados->whereOr($this->table . '.title', 'LIKE',  '%' . trim($q) . '%');
                 }
             }
         }else{
-            $resultados->where($this->table . '.title', 'LIKE',  '%' . $query . '%');
+            $resultados = $resultados->where($this->table . '.title', 'LIKE',  '%' . $query . '%');
         }
-
+        $resultados = $resultados->limit(20)->get();
         return  $resultados;
     }
 
