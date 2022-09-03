@@ -129,7 +129,7 @@ class Init
                 $_pm_game = $enemy[1];
                 $_pm_enemy = $enemy[2];
                 $enemies    = new GamesEnemiesController();
-                $_itens     = $enemies->buildList($game_url, $_pm_game, null, null,null, 1, $_pm_enemy);
+                $_itens     = $enemies->buildList($game_url, $_pm_game, null, null,null,null, null, 1, $_pm_enemy);
                 $itens      = $_itens['fullList'];
                 $html = '';
                 foreach($itens['list'] as $item){
