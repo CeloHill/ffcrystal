@@ -3757,6 +3757,12 @@ aside .menu-inside a[data-type="armor"]:hover{
     padding-top: 5px;
     padding-bottom: 5px;
 }
+.calendario .day:nth-child(1) .message,.calendario .day:nth-child(5) .message{
+    opacity: 33.33%;
+}
+.calendario .day:nth-child(2) .message,.calendario .day:nth-child(4) .message{
+    opacity: 66.66%;
+}
 .calendario .day .message{
     width: 100%;
     font-size: 13px;
