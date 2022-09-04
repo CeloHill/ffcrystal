@@ -134,7 +134,7 @@
                                                     } 
                                                 }
                                                 $__local = substr($__local, 0, -2);
-                                                $texto .= '<div class="event"> Há ' . $game['past_years'] . ' anos atrás foi lançado <a href="' . $game['game_url'] . '"><b>' . $game['game_title'] . '</b></a> ' . $__local .'. </div>';
+                                                $texto .= '<div class="event"> Há ' . $game['past_years'] . ' anos atrás foi lançado <a href="' . $game['game_url'] . '"><b>' . $game['game_title'] . '</b></a> ' . $__local .' para ' . $game['consoles'] . '. </div>';
                                             }
 
                                             echo $texto;

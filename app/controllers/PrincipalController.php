@@ -34,7 +34,7 @@ class PrincipalController extends Init
         // $system        = new System();
         // $views         = $system->allViews();
         $agendaGames = $games_c->todayInGames();
-
+        // print_r($agendaGames); die();
         $views         = 0;
         foreach($updates['lista'] as $k => $update){
             $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);

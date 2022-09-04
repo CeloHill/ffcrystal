@@ -94,9 +94,24 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function gameReleasesPlataform($releaseId) 
+    {
+        $sql     = "SELECT 
+                        c.short_title 
+                    FROM games_release_dates_consoles dc, 
+                         games_consoles c 
+                    WHERE dc.games_release_dates_id = $releaseId 
+                    AND dc.games_consoles_id = c.id";
+
+        $dates   = $this->Db()->query($sql);
+        $retorno = $dates->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
+
     public function gameReleases() 
     {
         $sql     = "SELECT 
+                        d.id,
                         d.release_date, 
                         g.title as game, 
                         g.url, 

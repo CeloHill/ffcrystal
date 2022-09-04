@@ -238,6 +238,15 @@ class GamesController extends Init
                         ];
                     }  
                 }
+                $console_list = '';
+                $lista_consoles = $games->gameReleasesPlataform($date['id']);
+                // print_r($lista_consoles); die();
+                if(isset($lista_consoles[0])){
+                    foreach($lista_consoles as $console){
+                        $console_list .= strtoupper($console['short_title']) . ', ';
+                    }
+                }
+                $console_list = substr($console_list, 0, -2);
                 if(!$found){
                     $retorno[] = ['day' => $info[2], 
                                 'month' => $info[1], 
@@ -249,6 +258,7 @@ class GamesController extends Init
                                     'abreviation' => $date['abreviation'],
                                     'local' => $this->translateRegion($date['abreviation']),
                                 ]],
+                                'consoles' => $console_list,
                                 'type' => 'release',
                                 'game_id' =>$date['games_id'],
                                 'game_title' =>$date['game'],
