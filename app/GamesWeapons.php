@@ -9,11 +9,13 @@ class GamesWeapons extends Init{
     private $table = 'games_weapons';
 
     public function getProfile($id){
-        $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+        $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
+                    x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, float, beserk, buble, libra, disease, vanish, bubble
                     FROM games_weapons w 
                     LEFT JOIN files as img_f  ON w.img  = img_f.id
                     LEFT JOIN files as icon_f ON w.icon = icon_f.id
                     LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
+                    LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                     LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id, 
                     games_weapons_categories ca 
                     WHERE w.id = $id
@@ -60,12 +62,14 @@ class GamesWeapons extends Init{
             $_WHERE .= ")";
         }
         if(empty($category)){
-            $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+            $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
+                        x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, float, beserk, buble, libra, disease, vanish, bubble
                         FROM games_weapons w 
                         LEFT JOIN files as img_f  ON w.img  = img_f.id
                         LEFT JOIN files as icon_f ON w.icon = icon_f.id
                         LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
                         LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
+                        LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                         LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                         games_weapons_categories ca 
                         WHERE w.games_id = $game
@@ -79,12 +83,14 @@ class GamesWeapons extends Init{
                                             FROM $this->table w 
                                             WHERE games_id = $game $_WHERE");
         }else{
-            $armas   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image 
+            $armas   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
+                                            x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, float, beserk, buble, libra, disease, vanish, bubble 
                                             FROM games_weapons w 
                                             LEFT JOIN files as img_f  ON w.img  = img_f.id
                                             LEFT JOIN files as icon_f ON w.icon = icon_f.id
                                             LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id 
                                             LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
+                                            LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                                             LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                                             games_weapons_categories ca 
                                             WHERE w.games_id = $game
@@ -124,11 +130,13 @@ class GamesWeapons extends Init{
     }
 
     public function getWeaponsByCharacter($char){
-        $weapons   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+        $weapons   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
+        x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, float, beserk, buble, libra, disease, vanish, bubble
                                          FROM games_weapons w 
                                          LEFT JOIN files as img_f  ON w.img  = img_f.id
                                          LEFT JOIN files as icon_f ON w.icon = icon_f.id
                                          LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
+                                         LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                                          LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id, 
                                          games_weapons_characters c, games_weapons_categories ca 
                                          WHERE c.games_weapons_id = w.id AND c.games_characters_id = " . $char . " AND ca.id = w.games_weapons_categories_id " . $this->getOrder('ORDER BY `order` ASC', 'w'));
