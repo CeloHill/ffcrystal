@@ -4374,9 +4374,9 @@ EOD;
         }else{
             $lastLicense = 0;
         }
-        if($data['license'] !== 'Smallswords'){
-            echo $lastLicense; die();
-        }
+        // if($data['license'] !== 'Smallswords'){
+        //     echo $lastLicense; die();
+        // }
         // print_r($data);
         $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`, `games_elements_id`, `charge_time`, `combo_rate`, `metal`, `games_licenses_id`, `order`, `created_at`, `updated_at`) 
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
