@@ -45,7 +45,7 @@ class GamesWeaponsController extends GamesProfileController
         $acessorios = $model->getList($game['id']);
 
         $dcList = new GamesDynamicContent();
-        $dc     = $dcList->getContent($game['id'], 4);
+        $dc     = $dcList->getContent($game['id'], 5);
 
         $_titulo_principal = 'Armas';
         if($category !== null){
