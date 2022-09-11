@@ -849,7 +849,7 @@ class Init
             <div class="row">
                 <?php foreach($row as $column){?>
                     <div class="<?=$column->css?>">
-                        <?php if(isset($column->group) && !empty($lista[$column->groupField])){?>
+                        <?php if(isset($column->group)){?>
                             <div class="bloco-tr row grupo-cabecalho">
                                 <div class="bloco-td col-md-12">
                                     <div class="cabecalho">
