@@ -13,6 +13,7 @@ use App\GamesSkills;
 use App\GamesMagics;
 use App\GamesCharacters;
 use App\GamesElements;
+use App\GamesWeaponsStatus;
 use App\Games;
 use App\GamesWeaponsCharacters;
 use App\GamesWeaponsItens;
@@ -70,6 +71,7 @@ class GamesWeaponsController extends Controller
         $weaponsChars  = new GamesWeaponsCharacters();
         $weaponsSkills = new GamesWeaponsSkills();
         $weaponsItens  = new GamesWeaponsItens();
+        $status        = new GamesWeaponsStatus();
         $weaponsMagics = new GamesWeaponsMagics();
         $characters    = new GamesCharacters();
         $Elements      = new GamesElements();
@@ -80,25 +82,31 @@ class GamesWeaponsController extends Controller
         $formulario->builder(true);
         
         $info = $formulario->getFieldsTable($id, $table, $mTable);
-
-        $formulario->setFields($table.'.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 6, true);
+        $infoStatus = null;
+        if($id > 0){
+            $infoStatus = $status->getByWeapon($id);
+        }
+        $formulario->setFields($table.'.games_id', 'Game', 'select', $game->getForSelect($info->games_id, true), 4, true);
         $formulario->setSource('api/games/autocomplete');
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => $table . '.games_id'], 'fas fa-thumbtack');
-        $formulario->setFields($table.'.title', 'Arma', 'text', $info->title, 6, true);
-        $formulario->createRow();  
-        $formulario->setFields($table.'.games_weapons_categories_id', 'Tipo de Armamento', 'select', $categories->getWeaponsCategoriesById($info->games_weapons_categories_id), 6, true);
+        $formulario->setFields($table.'.title', 'Arma', 'text', $info->title, 4, true);
+        $formulario->setFields($table.'.games_weapons_categories_id', 'Tipo de Armamento', 'select', $categories->getWeaponsCategoriesById($info->games_weapons_categories_id), 4, true);
         $formulario->setList($categories->getWeaponsCategoriesForTable());
         $formulario->setMicropanel('games_weapons_categories');
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => $table . '.games_weapons_categories_id'], 'fas fa-thumbtack');
-        $formulario->setFields($table.'.games_elements_id', 'Elemento', 'select', $info->games_elements_id, 6);
+        $formulario->createRow();
+        $formulario->setFields($table.'.games_elements_id', 'Elemento', 'select', $info->games_elements_id, 4);
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => $table . '.games_elements_id'], 'fas fa-thumbtack');
         $formulario->setList($Elements->getForTable());
-        $formulario->createRow();
-        $formulario->setFields('games_weapons_characters.games_characters_id', 'Personagens', 'multiple', $weaponsChars->getByWeapon($info->id), 6);
+        $formulario->setFields('games_weapons_characters.games_characters_id', 'Personagens', 'multiple', $weaponsChars->getByWeapon($info->id), 4);
         $formulario->setSource('api/gamesCharacters/autocomplete');
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => 'games_weapons_characters.games_characters_id'], 'fas fa-thumbtack');
-        $formulario->setFields('games_weapons_itens.games_itens_id', 'Itens Necessários', 'multiple', $weaponsItens->getByWeapon($info->id), 6);
+        $formulario->setFields('games_weapons_itens.games_itens_id', 'Itens Necessários', 'multiple', $weaponsItens->getByWeapon($info->id), 4);
         $formulario->setSource('api/gamesItens/autocomplete');
+        $formulario->createRow();
+        $formulario->setFields($table.'.charge_time', 'Charge Time', 'text', $info->charge_time, 4);
+        $formulario->setFields($table.'.combo_rate', 'Frequência de Combo', 'text', $info->combo_rate, 4);
+        $formulario->setFields($table.'.metal', 'Metal', 'text', $info->metal, 4);
         $formulario->createRow();
         $formulario->setFields($table.'.description', 'Descrição', 'editor', htmlspecialchars_decode($info->description), 6, false);
         $formulario->setFields($table.'.description_eng', 'Descrição em Inglês', 'editor', $info->description_eng, 6, false);
@@ -153,6 +161,48 @@ class GamesWeaponsController extends Controller
         $formulario->createRow();  
 
         $formulario->createPanel('Arma');
+        
+        $formulario->setFields('games_weapons_status.x_zone', 'X-Zone', 'number', (isset($infoStatus->x_zone)) ? $infoStatus->x_zone : '', 2);
+        $formulario->setFields('games_weapons_status.ko', 'K.O.', 'number', (isset($infoStatus->ko)) ? $infoStatus->ko : '', 2);
+        $formulario->setFields('games_weapons_status.petrify', 'Petrify.', 'number', (isset($infoStatus->petrify)) ? $infoStatus->petrify : '', 2);
+        $formulario->setFields('games_weapons_status.stone', 'Stone', 'number', (isset($infoStatus->stone)) ? $infoStatus->stone : '', 2);
+        $formulario->setFields('games_weapons_status.stop', 'Stop', 'number', (isset($infoStatus->stop)) ? $infoStatus->stop : '', 2);
+        $formulario->setFields('games_weapons_status.doom', 'Doom', 'number', (isset($infoStatus->doom)) ? $infoStatus->doom : '', 2);
+        $formulario->createRow(); 
+        $formulario->setFields('games_weapons_status.confuse', 'Confuse', 'number', (isset($infoStatus->confuse)) ? $infoStatus->confuse : '', 2);
+        $formulario->setFields('games_weapons_status.sleep', 'Sleep', 'number', (isset($infoStatus->sleep)) ? $infoStatus->sleep : '', 2);
+        $formulario->setFields('games_weapons_status.reverse', 'Reverse', 'number', (isset($infoStatus->reverse)) ? $infoStatus->reverse : '', 2);
+        $formulario->setFields('games_weapons_status.slow', 'Slow', 'number', (isset($infoStatus->slow)) ? $infoStatus->slow : '',2);
+        $formulario->setFields('games_weapons_status.disable', 'Disable', 'number', (isset($infoStatus->disable)) ? $infoStatus->disable : '', 2);
+        $formulario->setFields('games_weapons_status.immobilize', 'Immobilize', 'number', (isset($infoStatus->immobilize)) ? $infoStatus->immobilize : '', 2);
+        $formulario->createRow(); 
+        $formulario->setFields('games_weapons_status.silence', 'Silence', 'number', (isset($infoStatus->silence)) ? $infoStatus->silence : '', 2);
+        $formulario->setFields('games_weapons_status.blind', 'Blind', 'number', (isset($infoStatus->blind)) ? $infoStatus->blind : '', 2);
+        $formulario->setFields('games_weapons_status.poison', 'Poison', 'number', (isset($infoStatus->poison)) ? $infoStatus->poison : '', 2);
+        $formulario->setFields('games_weapons_status.oil', 'Oil', 'number', (isset($infoStatus->oil)) ? $infoStatus->oil : '', 2);
+        $formulario->setFields('games_weapons_status.sap', 'SAP', 'number', (isset($infoStatus->sap)) ? $infoStatus->sap : '', 2);
+        $formulario->setFields('games_weapons_status.hp_critical', 'HP Critical', 'number', (isset($infoStatus->hp_critical)) ? $infoStatus->hp_critical : '', 2);
+        $formulario->createRow(); 
+        $formulario->setFields('games_weapons_status.lure', 'Lure', 'number', (isset($infoStatus->lure)) ? $infoStatus->lure : '', 2);
+        $formulario->setFields('games_weapons_status.reflect', 'Reflect', 'number', (isset($infoStatus->reflect)) ? $infoStatus->reflect : '', 2); 
+        $formulario->setFields('games_weapons_status.protect', 'Protect', 'number', (isset($infoStatus->protect)) ? $infoStatus->protect : '', 2);
+        $formulario->setFields('games_weapons_status.shell', 'Shell', 'number', (isset($infoStatus->shell)) ? $infoStatus->shell : '', 2);
+        $formulario->setFields('games_weapons_status.haste', 'Haste', 'number', (isset($infoStatus->haste)) ? $infoStatus->haste : '', 2);
+        $formulario->setFields('games_weapons_status.bravery', 'Bravery', 'number', (isset($infoStatus->bravery)) ? $infoStatus->bravery : '', 2);
+        $formulario->createRow(); 
+        $formulario->setFields('games_weapons_status.faith', 'Faith', 'number', (isset($infoStatus->faith)) ? $infoStatus->faith : '', 2);
+        $formulario->setFields('games_weapons_status.invisible', 'Invisible', 'number', (isset($infoStatus->invisible)) ? $infoStatus->invisible : '', 2);
+        $formulario->setFields('games_weapons_status.regen', 'Regen', 'number', (isset($infoStatus->regen)) ? $infoStatus->regen : '', 2);
+        $formulario->setFields('games_weapons_status.float', 'Float', 'number', (isset($infoStatus->float)) ? $infoStatus->float : '', 2);
+        $formulario->setFields('games_weapons_status.beserk', 'Beserk', 'number', (isset($infoStatus->beserk)) ? $infoStatus->beserk : '', 2);
+        $formulario->setFields('games_weapons_status.buble', 'Buble', 'number', (isset($infoStatus->buble)) ? $infoStatus->buble : '', 2);
+        $formulario->createRow(); 
+        $formulario->setFields('games_weapons_status.libra', 'Libra', 'number', (isset($infoStatus->libra)) ? $infoStatus->libra : '', 2);
+        $formulario->setFields('games_weapons_status.disease', 'Disease', 'number', (isset($infoStatus->disease)) ? $infoStatus->disease : '', 2);
+        $formulario->setFields('games_weapons_status.vanish', 'Vanish', 'number', (isset($infoStatus->vanish)) ? $infoStatus->vanish : '', 2);
+        $formulario->setFields('games_weapons_status.bubble', 'Bubble', 'number', (isset($infoStatus->bubble)) ? $infoStatus->bubble : '', 2);
+        $formulario->createRow(); 
+        $formulario->createPanel('Status');
         $formulario->afterSave('Games', 'autoUpdate', $info->games_id);
         
         return response()->json($formulario->getJson());

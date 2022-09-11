@@ -1215,6 +1215,7 @@ class FormController extends Controller
                                 $_field_name => $fields['value'],
                             ];
                         }
+                        
                         if($fields['same_register']){
                             $values['group'][$_group_value][][$aux[0]]['same_register'] = $_array;
                         }else{
@@ -1517,9 +1518,18 @@ class FormController extends Controller
                                         
                                         // return response()->json($field);
                                         foreach($field as $sr_key => $sr_val){
-                                            $_new_content[$sr_key] = $sr_val;
+                                            if($sr_key !== 'nibel_group'){
+                                                if((is_array($sr_val) && isset($sr_val['code']))){
+                                                    $_new_content[$sr_key] = $sr_val['code'];
+                                                }elseif(is_array($sr_val)){
+                                                    $_new_content[$sr_key] = $sr_val[0];
+                                                }else{
+                                                    $_new_content[$sr_key] = $sr_val;
+                                                }
+                                            }
                                             // return response()->json($_new_content);
                                         }
+                                        // return response()->json($_new_content);
                                         $data::updateOrCreate($_new_content);
                                         $flag_save = true;
                                     // var_dump($_new_content);

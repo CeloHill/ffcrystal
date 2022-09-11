@@ -25,6 +25,8 @@ class GamesAccessories extends Model
                     ->orderby('games_accessories.title', 'asc');
         if($game > 0){
             $resultados =  $resultados->where('games_accessories.games_id', '=',  $game)->limit(30)->get();
+        }else{
+            $resultados =  $resultados->limit(30)->get();
         }
 
         return $resultados;

@@ -39,6 +39,9 @@ use App\Http\Controllers\API\games\GamesElementsController;
 use App\Http\Controllers\API\games\GamesEnemiesController;
 use App\Http\Controllers\API\games\GamesSummonsSpecialSkillsController;
 use App\Http\Controllers\API\games\GamesLocationsController;
+use App\Http\Controllers\API\games\GamesStoresController;
+use App\Http\Controllers\API\games\gamesLicensesController;
+use App\Http\Controllers\API\games\gamesLicensesCategoriesController;
 use App\Http\Controllers\API\games\GamesReviewsController;
 use App\Http\Controllers\API\games\GamesReviewsExternosController;
 use App\Http\Controllers\API\games\GamesReviewsSitesController;
@@ -170,6 +173,32 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::post('autocomplete', [GamesController::class, 'getForAutocomplete']);
         Route::post('form',         [GamesController::class, 'form']);
         Route::post('form/{id}',    [GamesController::class, 'form']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
+    });        
+
+    Route::prefix('gamesStores')->group(function () {
+        Route::post('',             [GamesStoresController::class, 'index']);
+        Route::post('autocomplete', [GamesStoresController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesStoresController::class, 'form']);
+        Route::post('form/{id}',    [GamesStoresController::class, 'form']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
+    });        
+
+    Route::prefix('gamesLicenses')->group(function () {
+        Route::post('',             [GamesLicensesController::class, 'index']);
+        Route::post('autocomplete', [GamesLicensesController::class, 'getForAutocomplete']);
+        Route::post('autocomplete/{id}', [GamesLicensesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesLicensesController::class, 'form']);
+        Route::post('form/{id}',    [GamesLicensesController::class, 'form']);
+        Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
+    });        
+
+    Route::prefix('gamesLicensesCategories')->group(function () {
+        Route::post('',             [GamesLicensesCategoriesController::class, 'index']);
+        Route::post('autocomplete', [GamesLicensesCategoriesController::class, 'getForAutocomplete']);
+        Route::post('autocomplete/{id}', [GamesLicensesCategoriesController::class, 'getForAutocomplete']);
+        Route::post('form',         [GamesLicensesCategoriesController::class, 'form']);
+        Route::post('form/{id}',    [GamesLicensesCategoriesController::class, 'form']);
         Route::delete('{id}/upload/{file}/{field}',        [FormController::class, 'deleteFiles']);
     });        
 
