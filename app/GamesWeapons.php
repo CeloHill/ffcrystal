@@ -9,11 +9,12 @@ class GamesWeapons extends Init{
     private $table = 'games_weapons';
 
     public function getProfile($id){
-        $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+        $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
                     FROM games_weapons w 
                     LEFT JOIN files as img_f  ON w.img  = img_f.id
                     LEFT JOIN files as icon_f ON w.icon = icon_f.id
-                    LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id, 
+                    LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
+                    LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id, 
                     games_weapons_categories ca 
                     WHERE w.id = $id
                     AND ca.id = w.games_weapons_categories_id";
