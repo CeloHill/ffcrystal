@@ -4289,7 +4289,7 @@ EOD;
     // print_r($new_new_trophies); die();
 
 
-    $game = 11603; //get correct gameId
+    $game = 1; //get correct gameId
     $_local = 'online';
     if($_SERVER['HTTP_HOST'] == 'localhost'){
         $_local = 'local';
@@ -4373,6 +4373,9 @@ EOD;
             $lastLicense = $lastLicenseID[0]['id'];
         }else{
             $lastLicense = 0;
+        }
+        if($data['license'] !== 'Smallswords'){
+            echo $lastLicense; die();
         }
         // print_r($data);
         $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`, `games_elements_id`, `charge_time`, `combo_rate`, `metal`, `games_licenses_id`, `order`, `created_at`, `updated_at`) 
