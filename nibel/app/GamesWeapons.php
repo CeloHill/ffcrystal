@@ -13,7 +13,7 @@ class GamesWeapons extends Model
      * @var string
      */
     protected $table = 'games_weapons';
-    protected $fillable = ['games_weapons.id','games_licenses_id', 'charge_time', 'combo_rate', 'metal', 'users_id', 'range', 'evade_percent', 'games_id', 'games_weapons_categories_id',  'profile_eng', 'profile', 'games_elements_id','title', 'img', 'icon', 'price', 'attack', 'attack_percent', 'materia_slots', 'acquire', 'growth', 'info_extra', 'description', 'description_eng', 'purchase_note', 'add_status', 'status_bonus', 'order', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['games_weapons.id','games_licenses_id', 'speed', 'vit', 'magic', 'charge_time', 'combo_rate', 'metal', 'users_id', 'range', 'evade_percent', 'games_id', 'games_weapons_categories_id',  'profile_eng', 'profile', 'games_elements_id','title', 'img', 'icon', 'price', 'attack', 'attack_percent', 'materia_slots', 'acquire', 'growth', 'info_extra', 'description', 'description_eng', 'purchase_note', 'add_status', 'status_bonus', 'order', 'created_at', 'updated_at', 'deleted_at'];
     
     public function getForAutocomplete($query, $game = 0)
     {
