@@ -38,32 +38,30 @@ $str = <<<EOD
 </th>
 <th style="width:5%">Evade
 </th>
-<th style="width:11%">Element
+<th style="width:14%">Element
 </th>
 <th style="width:13%">On-Hit
 </th>
-<th style="width:4%">MP
-</th>
 <th style="width:5%">Magick Power
 </th>
-<th style="width:5%">CT
+<th style="width:5%">Vitality
 </th>
-<th style="width:6%">Combo rate
+<th style="width:5%">Speed
 </th>
-<th style="width:6%"><a href="/wiki/Magnetize" title="Magnetize">Metal</a>
+<th style="width:4%">CT
+</th>
+<th style="width:4%"><a href="/wiki/Magnetize" title="Magnetize">Metal</a>
 </th>
 <th style="width:8%"><span class="advanced-tooltip tooltips-init-complete" style="">Value</span>
 </th>
 <th>License
 </th></tr>
 <tr>
-<th rowspan="2"><a href="/wiki/Rod_(Final_Fantasy_XII)" title="Rod (Final Fantasy XII)"><span id="Rod" class="attach">Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/0/0e/Rod-ffxii.png/revision/latest?cb=20130704175318" class="image"><img alt="Rod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/0/0e/Rod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704175318" decoding="async" width="75" height="75" data-image-name="Rod-ffxii.png" data-image-key="Rod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/0/0e/Rod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704175318" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+<th rowspan="2"><a href="/wiki/Oak_Staff_(Final_Fantasy_XII)" title="Oak Staff (Final Fantasy XII)"><span id="Oak_Staff" class="attach">Oak Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/7/7b/OakStaff-ffxii.png/revision/latest?cb=20130704160159" class="image"><img alt="OakStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/7/7b/OakStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704160159" decoding="async" width="75" height="73" data-image-name="OakStaff-ffxii.png" data-image-key="OakStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/7/7b/OakStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704160159" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Oak_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
 </th>
-<td>16
+<td>15
 </td>
-<td>6
-</td>
-<td>—
+<td>8
 </td>
 <td>—
 </td>
@@ -71,167 +69,55 @@ $str = <<<EOD
 </td>
 <td>+2
 </td>
-<td>33
+<td>—
+</td>
+<td>—
+</td>
+<td>34
 </td>
 <td>0
 </td>
-<td>0
+<td>450
 </td>
-<td>510
-</td>
-<td><a href="/wiki/License_Board#Rods_1-int" title="License Board">Rods 1</a>
+<td><a href="/wiki/License_Board#Staves_1-int" title="License Board">Staves 1</a>
 </td></tr>
 <tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Nalbina_Fortress" title="Nalbina Fortress">Nalbina Fortress</a> / <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a><br><b>Treasure:</b> <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a> (Op Sector 36)
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Nalbina_Fortress" title="Nalbina Fortress">Nalbina Fortress</a> / <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a><br><b>Treasure:</b> <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a> (Op Sector 37)
 </td></tr>
 <tr>
-<th rowspan="2"><a href="/wiki/Serpent_Rod_(Final_Fantasy_XII)" title="Serpent Rod (Final Fantasy XII)"><span id="Serpent_Rod" class="attach">Serpent Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/b/b2/SerpentRod-ffxii.png/revision/latest?cb=20130704222247" class="image"><img alt="SerpentRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/b/b2/SerpentRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704222247" decoding="async" width="75" height="75" data-image-name="SerpentRod-ffxii.png" data-image-key="SerpentRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/b/b2/SerpentRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704222247" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Serpent_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+<th rowspan="2"><a href="/wiki/Cherry_Staff_(Final_Fantasy_XII)" title="Cherry Staff (Final Fantasy XII)"><span id="Cherry_Staff" class="attach">Cherry Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/1/17/CherryStaff-ffxii.png/revision/latest?cb=20130703190525" class="image"><img alt="CherryStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/1/17/CherryStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130703190525" decoding="async" width="75" height="73" data-image-name="CherryStaff-ffxii.png" data-image-key="CherryStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/1/17/CherryStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130703190525" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Cherry_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
 </th>
-<td>25
+<td>20
 </td>
-<td>6
+<td>8
 </td>
-<td>Effect: <a href="/wiki/Ice_(Final_Fantasy_XII)" class="mw-redirect" title="Ice (Final Fantasy XII)">Ice</a>
-</td>
-<td>—
-</td>
-<td>—
-</td>
-<td>+2
-</td>
-<td>33
-</td>
-<td>0
-</td>
-<td>0
-</td>
-<td>1,250
-</td>
-<td><a href="/wiki/License_Board#Rods_1-int" title="License Board">Rods 1</a>
-</td></tr>
-<tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Bhujerba" title="Bhujerba">Bhujerba</a> / <a href="/wiki/Dreadnought_Leviathan" title="Dreadnought Leviathan">Dreadnought <i>Leviathan</i></a><br><b>Treasure:</b> <a href="/wiki/Lhusu_Mines" title="Lhusu Mines">Lhusu Mines</a> (Site 2)<br><b>Drop:</b> <a href="/wiki/Viper" title="Viper">Viper</a> (1%)<br><b>Hunt:</b> <a href="/wiki/Hunt_(Final_Fantasy_XII)#A_Ring_in_the_Rain" title="Hunt (Final Fantasy XII)">A Ring in the Rain</a> (<a href="/wiki/Croakadile_(Final_Fantasy_XII)" title="Croakadile (Final Fantasy XII)">Croakadile</a>)
-</td></tr>
-<tr>
-<th rowspan="3"><a href="/wiki/Healing_Rod_(Final_Fantasy_XII)" title="Healing Rod (Final Fantasy XII)"><span id="Healing_Rod" class="attach">Healing Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/d/df/HealingRod-ffxii.png/revision/latest?cb=20130704055951" class="image"><img alt="HealingRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/d/df/HealingRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704055951" decoding="async" width="75" height="75" data-image-name="HealingRod-ffxii.png" data-image-key="HealingRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/d/df/HealingRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704055951" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Healing_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
-</th>
-<td>7
-</td>
-<td>6
-</td>
-<td>—
-</td>
-<td><a href="/wiki/Regen_(Final_Fantasy_XII_status_effect)" class="mw-redirect" title="Regen (Final Fantasy XII status effect)">Regen</a> (100%)
-</td>
-<td>—
-</td>
-<td>+2
-</td>
-<td>33
-</td>
-<td>0
-</td>
-<td>0
-</td>
-<td>2,590
-</td>
-<td><a href="/wiki/License_Board#Rods_2-int" title="License Board">Rods 2</a>
-</td></tr>
-<tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Nam-Yensa_Sandsea" title="Nam-Yensa Sandsea">Nam-Yensa Sandsea</a> / <a href="/wiki/Tomb_of_Raithwall" title="Tomb of Raithwall">Tomb of Raithwall</a> / <a href="/wiki/Jahara" title="Jahara">Jahara</a> / <a href="/wiki/Balfonheim_Port" title="Balfonheim Port">Balfonheim Port</a><br><b>Treasure:</b> <a href="/wiki/Ogir-Yensa_Sandsea" title="Ogir-Yensa Sandsea">Ogir-Yensa Sandsea</a> (East Junction)<br><b>Poach:</b> <a href="/wiki/Wild_Onion_(Final_Fantasy_XII)" title="Wild Onion (Final Fantasy XII)">Wild Onion</a> (3%)
-</td></tr>
-<tr>
-<th rowspan="2"><a href="/wiki/Gaia_Rod_(Final_Fantasy_XII)" title="Gaia Rod (Final Fantasy XII)"><span id="Gaia_Rod" class="attach">Gaia Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/8/8f/GaiaRod-ffxii.png/revision/latest?cb=20130704045116" class="image"><img alt="GaiaRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/8/8f/GaiaRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704045116" decoding="async" width="75" height="75" data-image-name="GaiaRod-ffxii.png" data-image-key="GaiaRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/8/8f/GaiaRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704045116" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Gaia_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
-</th>
-<td>43
-</td>
-<td>6
-</td>
-<td>Effect: <a href="/wiki/Earth_(Final_Fantasy_XII)" class="mw-redirect" title="Earth (Final Fantasy XII)">Earth</a>
-</td>
-<td>—
-</td>
-<td>—
-</td>
-<td>+2
-</td>
-<td>33
-</td>
-<td>0
-</td>
-<td>0
-</td>
-<td>3,700
-</td>
-<td><a href="/wiki/License_Board#Rods_2-int" title="License Board">Rods 2</a>
-</td></tr>
-<tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Eruyt_Village" title="Eruyt Village">Eruyt Village</a> / <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a><br><b>Treasure:</b> <a href="/wiki/Paramina_Rift" title="Paramina Rift">Paramina Rift</a> (Karydine Glacier)<br><b>Hunt:</b> <a href="/wiki/Hunt_(Final_Fantasy_XII)#Trouble_in_the_Hills" title="Hunt (Final Fantasy XII)">Trouble in the Hills</a> (<a href="/wiki/Atomos_(Final_Fantasy_XII)" title="Atomos (Final Fantasy XII)">Atomos</a>)
-</td></tr>
-<tr>
-<th rowspan="2"><a href="/wiki/Power_Rod_(Final_Fantasy_XII)" title="Power Rod (Final Fantasy XII)"><span id="Power_Rod" class="attach">Power Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/1/18/PowerRod-ffxii.png/revision/latest?cb=20130704174035" class="image"><img alt="PowerRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/1/18/PowerRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704174035" decoding="async" width="75" height="74" data-image-name="PowerRod-ffxii.png" data-image-key="PowerRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/1/18/PowerRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704174035" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Power_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
-</th>
-<td>56
-</td>
-<td>6
-</td>
-<td>—
-</td>
-<td>—
+<td>Potency: <a href="/wiki/Wind_(Final_Fantasy_XII)" class="mw-redirect" title="Wind (Final Fantasy XII)">Wind</a> (+50%)
 </td>
 <td>—
 </td>
 <td>+3
 </td>
-<td>33
+<td>—
+</td>
+<td>—
+</td>
+<td>34
 </td>
 <td>0
 </td>
-<td>0
+<td>800
 </td>
-<td>4,950
-</td>
-<td><a href="/wiki/License_Board#Rods_3-int" title="License Board">Rods 3</a>
+<td><a href="/wiki/License_Board#Staves_2-int" title="License Board">Staves 2</a>
 </td></tr>
 <tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a> / <a href="/wiki/Mosphoran_Highwaste" title="Mosphoran Highwaste">Mosphoran Highwaste</a><br><b>Treasure:</b> <a href="/wiki/Paramina_Rift" title="Paramina Rift">Paramina Rift</a> (Karydine Glacier) / <a href="/wiki/Stilshrine_of_Miriam" title="Stilshrine of Miriam">Stilshrine of Miriam</a> (Walk of Reason)<br><b>Drop:</b> <a href="/wiki/Focalor_(Final_Fantasy_XII)" title="Focalor (Final Fantasy XII)">Focalor</a> (3%)<br><b>Steal:</b> <a href="/wiki/Apsara" title="Apsara">Apsara</a> (uncommon) in Trial Mode <a href="/wiki/Trial_Mode#31" title="Trial Mode">Stage 31</a>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Bhujerba" title="Bhujerba">Bhujerba</a> / <a href="/wiki/Dreadnought_Leviathan" title="Dreadnought Leviathan">Dreadnought <i>Leviathan</i></a><br><b>Treasure:</b> <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a> (The Zeviah Subterrane)
 </td></tr>
 <tr>
-<th rowspan="2"><a href="/wiki/Empyrean_Rod_(Final_Fantasy_XII)" title="Empyrean Rod (Final Fantasy XII)"><span id="Empyrean_Rod" class="attach">Empyrean Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/5/5e/EmpyreanRod-ffxii.png/revision/latest?cb=20130704000604" class="image"><img alt="EmpyreanRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/5/5e/EmpyreanRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704000604" decoding="async" width="75" height="75" data-image-name="EmpyreanRod-ffxii.png" data-image-key="EmpyreanRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/5/5e/EmpyreanRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704000604" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Empyrean_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+<th rowspan="2"><a href="/wiki/Wizard%27s_Staff_(Final_Fantasy_XII)" title="Wizard's Staff (Final Fantasy XII)"><span id="Wizard's_Staff" class="attach">Wizard's Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/5/55/Wizard%27sStaff-ffxii.png/revision/latest?cb=20130705010259" class="image"><img alt="Wizard'sStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/5/55/Wizard%27sStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130705010259" decoding="async" width="75" height="70" data-image-name="Wizard'sStaff-ffxii.png" data-image-key="Wizard%27sStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/5/55/Wizard%27sStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130705010259" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Wizard's_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
 </th>
-<td>60
+<td>26
 </td>
-<td>6
-</td>
-<td>—
-</td>
-<td>—
-</td>
-<td>—
-</td>
-<td>+2
-</td>
-<td>33
-</td>
-<td>0
-</td>
-<td>0
-</td>
-<td>6,000
-</td>
-<td><a href="/wiki/License_Board#Rods_3-int" title="License Board">Rods 3</a>
-</td></tr>
-<tr>
-<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Phon_Coast" title="Phon Coast">Phon Coast</a> / <a href="/wiki/Archades" title="Archades">Archades</a><br><b>Treasure:</b> <a href="/wiki/Phon_Coast" title="Phon Coast">Phon Coast</a> (Pora-Pora Sands) / <a href="/wiki/Tchita_Uplands" title="Tchita Uplands">Tchita Uplands</a> (Realm of the Elder Dream)<br><b>Steal:</b> <a href="/wiki/Apsara" title="Apsara">Apsara</a> (3%)
-</td></tr>
-<tr>
-<th rowspan="2"><a href="/wiki/Holy_Rod_(Final_Fantasy_XII)" title="Holy Rod (Final Fantasy XII)"><span id="Holy_Rod" class="attach">Holy Rod</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/1/1b/HolyRod-ffxii.png/revision/latest?cb=20130704060841" class="image"><img alt="HolyRod-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/1/1b/HolyRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704060841" decoding="async" width="75" height="75" data-image-name="HolyRod-ffxii.png" data-image-key="HolyRod-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/1/1b/HolyRod-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704060841" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Holy_Rod" title="Final Fantasy XII weapons/Original">Original stats</a></small>
-</th>
-<td>63
-</td>
-<td>6
-</td>
-<td>Effect: <a href="/wiki/Holy_(Final_Fantasy_XII_element)" class="mw-redirect" title="Holy (Final Fantasy XII element)">Holy</a><br>Potency: <a href="/wiki/Holy_(Final_Fantasy_XII_element)" class="mw-redirect" title="Holy (Final Fantasy XII element)">Holy</a> (+50%)
+<td>8
 </td>
 <td>—
 </td>
@@ -239,46 +125,216 @@ $str = <<<EOD
 </td>
 <td>+4
 </td>
-<td>33
-</td>
-<td>0
-</td>
-<td>0
-</td>
-<td>(7,300)
-</td>
-<td><a href="/wiki/License_Board#Rods_4-int" title="License Board">Rods 4</a>
-</td></tr>
-<tr>
-<td colspan="11" style="text-align:left"><b>Treasure:</b> <a href="/wiki/Cerobi_Steppe" title="Cerobi Steppe">Cerobi Steppe</a> (Old Elanise Road) / <a href="/wiki/Great_Crystal_(Final_Fantasy_XII)" title="Great Crystal (Final Fantasy XII)">Great Crystal</a> (Bhrum Pis Avaa)
-</td></tr>
-<tr>
-<th rowspan="3"><a href="/wiki/Rod_of_Faith_(Final_Fantasy_XII)" title="Rod of Faith (Final Fantasy XII)"><span id="Rod_of_Faith" class="attach">Rod of Faith</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/3/32/RodofFaith-ffxii.png/revision/latest?cb=20130705013242" class="image"><img alt="RodofFaith-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/3/32/RodofFaith-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130705013242" decoding="async" width="75" height="75" data-image-name="RodofFaith-ffxii.png" data-image-key="RodofFaith-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/3/32/RodofFaith-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130705013242" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Rod_of_Faith" title="Final Fantasy XII weapons/Original">Original stats</a></small>
-</th>
-<td>21
-</td>
-<td>6
+<td>—
 </td>
 <td>—
 </td>
-<td><a href="/wiki/Faith_(Final_Fantasy_XII_status_effect)" class="mw-redirect" title="Faith (Final Fantasy XII status effect)">Faith</a> (60%)
+<td>34
+</td>
+<td>0
+</td>
+<td>1,350
+</td>
+<td><a href="/wiki/License_Board#Staves_2-int" title="License Board">Staves 2</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Rabanastre_(Final_Fantasy_XII)" title="Rabanastre (Final Fantasy XII)">Rabanastre</a> / <a href="/wiki/Bhujerba" title="Bhujerba">Bhujerba</a> / <a href="/wiki/Dalmasca_Westersand" title="Dalmasca Westersand">Dalmasca Westersand</a> / <a href="/wiki/Nam-Yensa_Sandsea" title="Nam-Yensa Sandsea">Nam-Yensa Sandsea</a> / <a href="/wiki/Tomb_of_Raithwall" title="Tomb of Raithwall">Tomb of Raithwall</a> / <a href="/wiki/Balfonheim_Port" title="Balfonheim Port">Balfonheim Port</a><br><b>Treasure:</b> <a href="/wiki/Ogir-Yensa_Sandsea" title="Ogir-Yensa Sandsea">Ogir-Yensa Sandsea</a> (Platform 1 - East Tanks)<br><b>Drop:</b> <a href="/wiki/Zu_(Final_Fantasy_XII)" title="Zu (Final Fantasy XII)">Zu</a> (3%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Flame_Staff_(Final_Fantasy_XII)" title="Flame Staff (Final Fantasy XII)"><span id="Flame_Staff" class="attach">Flame Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/9/92/FlameStaff-ffxii.png/revision/latest?cb=20130704001721" class="image"><img alt="FlameStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/9/92/FlameStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704001721" decoding="async" width="75" height="75" data-image-name="FlameStaff-ffxii.png" data-image-key="FlameStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/9/92/FlameStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704001721" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Flame_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>34
+</td>
+<td>8
+</td>
+<td>Potency: <a href="/wiki/Fire_(Final_Fantasy_XII_element)" class="mw-redirect" title="Fire (Final Fantasy XII element)">Fire</a> (+50%)
+</td>
+<td>—
+</td>
+<td>+4
+</td>
+<td>—
+</td>
+<td>—
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>2,250
+</td>
+<td><a href="/wiki/License_Board#Staves_3-int" title="License Board">Staves 3</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Jahara" title="Jahara">Jahara</a> / <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a><br><b>Treasure:</b> <a href="/wiki/Tomb_of_Raithwall" title="Tomb of Raithwall">Tomb of Raithwall</a> (Northfall Passage)<br><b>Drop:</b> <a href="/wiki/Dustia" title="Dustia">Dustia</a> (3%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Storm_Staff_(Final_Fantasy_XII)" title="Storm Staff (Final Fantasy XII)"><span id="Storm_Staff" class="attach">Storm Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/c/ca/StormStaff-ffxii.png/revision/latest?cb=20130704225309" class="image"><img alt="StormStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/c/ca/StormStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704225309" decoding="async" width="75" height="75" data-image-name="StormStaff-ffxii.png" data-image-key="StormStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/c/ca/StormStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704225309" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Storm_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>36
+</td>
+<td>8
+</td>
+<td>Potency: <a href="/wiki/Lightning_(Final_Fantasy_XII)" class="mw-redirect" title="Lightning (Final Fantasy XII)">Lightning</a> (+50%)
+</td>
+<td>—
+</td>
+<td>+4
+</td>
+<td>—
+</td>
+<td>—
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>2,590
+</td>
+<td><a href="/wiki/License_Board#Staves_3-int" title="License Board">Staves 3</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Eruyt_Village" title="Eruyt Village">Eruyt Village</a> / <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a><br><b>Drop:</b> <a href="/wiki/Pineapple_(Final_Fantasy_XII)" title="Pineapple (Final Fantasy XII)">Pineapple</a> (3%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Glacial_Staff_(Final_Fantasy_XII)" title="Glacial Staff (Final Fantasy XII)"><span id="Glacial_Staff" class="attach">Glacial Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/8/85/GlacialStaff-ffxii.png/revision/latest?cb=20130704050117" class="image"><img alt="GlacialStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/8/85/GlacialStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704050117" decoding="async" width="75" height="75" data-image-name="GlacialStaff-ffxii.png" data-image-key="GlacialStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/8/85/GlacialStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704050117" class=" lazyloaded"></a>
+</th>
+<td>38
+</td>
+<td>8
+</td>
+<td>Potency: <a href="/wiki/Ice_(Final_Fantasy_XII)" class="mw-redirect" title="Ice (Final Fantasy XII)">Ice</a> (+50%)
+</td>
+<td>—
+</td>
+<td>+5
+</td>
+<td>—
+</td>
+<td>—
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>3,000
+</td>
+<td><a href="/wiki/License_Board#Staves_4-int" title="License Board">Staves 4</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a><br><b>Treasure:</b> <a href="/wiki/Barheim_Passage" title="Barheim Passage">Barheim Passage</a> (Special Op Sector 5) / <a href="/wiki/Paramina_Rift" title="Paramina Rift">Paramina Rift</a> (Silverflow's End)<br><b>Drop:</b> <a href="/wiki/Baritine_Croc_(Final_Fantasy_XII)" title="Baritine Croc (Final Fantasy XII)">Baritine Croc</a> (Paramina Rift - 1%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Golden_Staff_(Final_Fantasy_XII)" title="Golden Staff (Final Fantasy XII)"><span id="Golden_Staff" class="attach">Golden Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/9/96/GoldenStaff-ffxii.png/revision/latest?cb=20130704054318" class="image"><img alt="GoldenStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/9/96/GoldenStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704054318" decoding="async" width="75" height="75" data-image-name="GoldenStaff-ffxii.png" data-image-key="GoldenStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/9/96/GoldenStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704054318" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Golden_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>42
+</td>
+<td>8
+</td>
+<td>—
 </td>
 <td>—
 </td>
 <td>+6
 </td>
-<td>33
+<td>—
+</td>
+<td>—
+</td>
+<td>34
 </td>
 <td>0
 </td>
-<td>0
+<td>4,200
 </td>
-<td>(8,800)
-</td>
-<td><a href="/wiki/License_Board#Rod_of_Faith-int" title="License Board">Rod of Faith</a>
+<td><a href="/wiki/License_Board#Staves_4-int" title="License Board">Staves 4</a>
 </td></tr>
 <tr>
-<td colspan="11" style="text-align:left"><b>Treasure:</b> <a href="/wiki/Cerobi_Steppe" title="Cerobi Steppe">Cerobi Steppe</a> (The Terraced Bank)<br><b>Other:</b> <a href="/wiki/Mt_Bur-Omisace" title="Mt Bur-Omisace">Mt Bur-Omisace</a> (after <a href="/wiki/Behemoth_King_(Final_Fantasy_XII)" title="Behemoth King (Final Fantasy XII)">Behemoth King</a> hunt)
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Mosphoran_Highwaste" title="Mosphoran Highwaste">Mosphoran Highwaste</a> / <a href="/wiki/Phon_Coast" title="Phon Coast">Phon Coast</a><br><b>Treasure:</b> <a href="/wiki/Stilshrine_of_Miriam" title="Stilshrine of Miriam">Stilshrine of Miriam</a> (Walk of Reason) / <a href="/wiki/Mosphoran_Highwaste" title="Mosphoran Highwaste">Mosphoran Highwaste</a> (Summit Path)<br><b>Drop:</b> <a href="/wiki/Oiling" title="Oiling">Oiling</a> (1%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Judicer%27s_Staff_(Final_Fantasy_XII)" title="Judicer's Staff (Final Fantasy XII)"><span id="Judicer's_Staff" class="attach">Judicer's Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/c/c7/Judicer%27sStaff-ffxii.png/revision/latest?cb=20130704114556" class="image"><img alt="Judicer'sStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/c/c7/Judicer%27sStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704114556" decoding="async" width="75" height="75" data-image-name="Judicer'sStaff-ffxii.png" data-image-key="Judicer%27sStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/c/c7/Judicer%27sStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704114556" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Judicer's_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>48
+</td>
+<td>8
+</td>
+<td>—
+</td>
+<td><a href="/wiki/Stop_(Final_Fantasy_XII_status_effect)" class="mw-redirect" title="Stop (Final Fantasy XII status effect)">Stop</a> (15%)
+</td>
+<td>+7
+</td>
+<td>—
+</td>
+<td>—
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>5,300
+</td>
+<td><a href="/wiki/License_Board#Staves_5-int" title="License Board">Staves 5</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Shop:</b> <a href="/wiki/Phon_Coast" title="Phon Coast">Phon Coast</a> / <a href="/wiki/Archades" title="Archades">Archades</a><br><b>Treasure:</b> <a href="/wiki/Phon_Coast" title="Phon Coast">Phon Coast</a> (Limatra Hills) / <a href="/wiki/Tchita_Uplands" title="Tchita Uplands">Tchita Uplands</a> (Garden of Life's Circle)<br><b>Steal:</b> <a href="/wiki/Golem_(Final_Fantasy_XII)" title="Golem (Final Fantasy XII)">Golem</a> (3%)
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Cloud_Staff_(Final_Fantasy_XII)" title="Cloud Staff (Final Fantasy XII)"><span id="Cloud_Staff" class="attach">Cloud Staff</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/d/d9/CloudStaff-ffxii.png/revision/latest?cb=20130703191255" class="image"><img alt="CloudStaff-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/d/d9/CloudStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130703191255" decoding="async" width="75" height="75" data-image-name="CloudStaff-ffxii.png" data-image-key="CloudStaff-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/d/d9/CloudStaff-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130703191255" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Cloud_Staff" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>49
+</td>
+<td>8
+</td>
+<td>Potency: <a href="/wiki/Lightning_(Final_Fantasy_XII)" class="mw-redirect" title="Lightning (Final Fantasy XII)">Lightning</a> (+50%)<br>Potency: <a href="/wiki/Water_(Final_Fantasy_XII_element)" class="mw-redirect" title="Water (Final Fantasy XII element)">Water</a> (+50%)<br>Potency: <a href="/wiki/Wind_(Final_Fantasy_XII)" class="mw-redirect" title="Wind (Final Fantasy XII)">Wind</a> (+50%)
+</td>
+<td>—
+</td>
+<td>+7
+</td>
+<td>—
+</td>
+<td>+3
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>(6,700)
+</td>
+<td><a href="/wiki/License_Board#Staves_5-int" title="License Board">Staves 5</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Treasure:</b> <a href="/wiki/Cerobi_Steppe" title="Cerobi Steppe">Cerobi Steppe</a> (North Liavell Hills) / <a href="/wiki/Great_Crystal_(Final_Fantasy_XII)" title="Great Crystal (Final Fantasy XII)">Great Crystal</a> (Kabonii Jilaam Pratii'vaa)<br><b>Bazaar:</b> <a href="/wiki/Bazaar_(Final_Fantasy_XII)#Zodiac_versions" title="Bazaar (Final Fantasy XII)">Mystic Staff</a>
+</td></tr>
+<tr>
+<th rowspan="2"><a href="/wiki/Staff_of_the_Magi_(Final_Fantasy_XII)" title="Staff of the Magi (Final Fantasy XII)"><span id="Staff_of_the_Magi" class="attach">Staff of the Magi</span></a><br><a href="https://static.wikia.nocookie.net/finalfantasy/images/5/5f/StaffoftheMagi-ffxii.png/revision/latest?cb=20130704224235" class="image"><img alt="StaffoftheMagi-ffxii.png" src="https://static.wikia.nocookie.net/finalfantasy/images/5/5f/StaffoftheMagi-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704224235" decoding="async" width="75" height="75" data-image-name="StaffoftheMagi-ffxii.png" data-image-key="StaffoftheMagi-ffxii.png" data-src="https://static.wikia.nocookie.net/finalfantasy/images/5/5f/StaffoftheMagi-ffxii.png/revision/latest/scale-to-width-down/75?cb=20130704224235" class=" lazyloaded"></a><br><small><a href="/wiki/Final_Fantasy_XII_weapons/Original#Staff_of_the_Magi" title="Final Fantasy XII weapons/Original">Original stats</a></small>
+</th>
+<td>53
+</td>
+<td>8
+</td>
+<td>Potency: <a href="/wiki/Ice_(Final_Fantasy_XII)" class="mw-redirect" title="Ice (Final Fantasy XII)">Ice</a> (+50%)<br>Potency: <a href="/wiki/Wind_(Final_Fantasy_XII)" class="mw-redirect" title="Wind (Final Fantasy XII)">Wind</a> (+50%)<br>Potency: <a href="/wiki/Holy_(Final_Fantasy_XII_element)" class="mw-redirect" title="Holy (Final Fantasy XII element)">Holy</a> (+50%)
+</td>
+<td>—
+</td>
+<td>+8
+</td>
+<td>+5
+</td>
+<td>—
+</td>
+<td>34
+</td>
+<td>0
+</td>
+<td>(9,500)
+</td>
+<td><a href="/wiki/License_Board#Staff_of_the_Magi-int" title="License Board">Staff of the Magi</a>
+</td></tr>
+<tr>
+<td colspan="11" style="text-align:left"><b>Treasure:</b> <a href="/wiki/Cerobi_Steppe" title="Cerobi Steppe">Cerobi Steppe</a> (Old Elanise Road) / <a href="/wiki/Great_Crystal_(Final_Fantasy_XII)" title="Great Crystal (Final Fantasy XII)">Great Crystal</a> (Sirhru Phullam Praa'vaa)<br><b>Drop:</b> <a href="/wiki/Oversoul_(Final_Fantasy_XII)" title="Oversoul (Final Fantasy XII)">Oversoul</a> (1%)<br><b>Sidequest:</b> <a href="/wiki/Hunt_Club" title="Hunt Club">Hunt Club</a>
 </td></tr></tbody></table>
 EOD;
     function processStatus($status){
@@ -327,6 +383,8 @@ EOD;
                 $infos[11] = trim(strip_tags($infos[11]));
                 $infos[3] = trim(strip_tags($infos[3]));
                 $infos[5] = trim(strip_tags($infos[5]));
+                $infos[6] = trim(strip_tags($infos[6]));
+                $infos[7] = trim(strip_tags($infos[7]));
                 $resultado[$k][$c] = [
                     'img'=> explode('/revision', $_img)[0], 
                     'name' => $_title, 
@@ -334,11 +392,12 @@ EOD;
                     'ataque' => trim(strip_tags($infos[1])), 
                     'evade' => trim(strip_tags($infos[2])), 
                     'onHit' =>  processStatus(trim(strip_tags($infos[4]))),
-                    'mp' => ($infos[5] == '—' ? 0 : $infos[5]),
-                    'magickPower' => substr(trim(strip_tags($infos[6])), 1),
+                    'magickPower' => substr(trim(strip_tags($infos[5])), 1),
+                    'vitality' => ($infos[6] == '—' ? 0 : $infos[6]),
+                    'speed' => ($infos[7] == '—' ? 0 : $infos[7]),
                     'element' =>  (strpos($infos[3], 'Effect') !== false ? explode('Effect: ', $infos[3])[1] : null),
-                    'ct' =>  trim(strip_tags($infos[7])),
-                    'comboRate' =>  trim(strip_tags($infos[8])),
+                    'ct' =>  trim(strip_tags($infos[8])),
+                    'comboRate' =>  0,
                     'metal' =>  trim(strip_tags($infos[9])),
                     'license' => (strpos($infos[11], '(') !== false ? explode('(', $infos[11])[0] : $infos[11])
                 ];
@@ -422,7 +481,7 @@ EOD;
     }
     $lastCount = 151;
     function categoria($pos){
-        return 27;
+        return 5;
     }
     function elemento($elemento){
         $retorno = 0;
@@ -458,10 +517,10 @@ EOD;
         //     echo $lastLicense; die();
         // }
         // print_r($data);
-        $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`, `games_elements_id`, `charge_time`, `combo_rate`, `metal`, `games_licenses_id`, `mp`, `magic`, `order`, `created_at`, `updated_at`) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
+        $sql_in = "INSERT INTO `games_weapons`(`games_id`, `games_weapons_categories_id`, `title`, `description`, `description_eng`, `price`, `attack`, `evade_percent`, `games_elements_id`, `charge_time`, `combo_rate`, `metal`, `games_licenses_id`, `mp`, `magic`, `vit`, `order`, `created_at`, `updated_at`) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $data['category'], $data['name'], (isset($data['obs']) ? $data['obs'] : ''), (isset($data['obs']) ? $data['obs'] : ''), $data['custo'], $data['ataque'], $data['evade'], elemento($data['element']), $data['ct'], $data['comboRate'], $data['metal'], $lastLicense, $data['mp'], $data['magickPower'], ($k+$lastCount)]);
+        $up->execute([$game, $data['category'], $data['name'], (isset($data['obs']) ? $data['obs'] : ''), (isset($data['obs']) ? $data['obs'] : ''), $data['custo'], $data['ataque'], $data['evade'], elemento($data['element']), $data['ct'], $data['comboRate'], $data['metal'], $lastLicense, 0, $data['magickPower'], $data['vitality'], ($k+$lastCount)]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_weapons ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
