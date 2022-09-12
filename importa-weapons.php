@@ -504,7 +504,7 @@ EOD;
         $retorno = str_replace(" ", "_", $retorno);
         return $retorno;
     }
-    $lastCount = 0;
+    $lastCount = 151;
     function categoria($pos){
         return 1;
     }
