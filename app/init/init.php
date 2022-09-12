@@ -877,7 +877,9 @@ class Init
                                                                 if(isset($td->empty) && empty($fe[$td->campo])){
                                                                     echo '<span class="empty-val">' . $td->empty . '</span>';
                                                                 }else{
+                                                                    echo (isset($td->prefixo) ? $td->prefixo : '');
                                                                     echo $this->TextToLink($fe[$td->campo], $game_url);
+                                                                    echo (isset($td->sufixo) ? $td->sufixo : '');
                                                                 }
                                                             }else{
                                                                 if(isset($fe[$td->campo])){
@@ -1212,7 +1214,9 @@ class Init
                                                         if(isset($td->empty) && empty($lista[$td->campo])){
                                                             echo '<span class="empty-val">' . $td->empty . '</span>';
                                                         }else{
+                                                            echo (isset($td->prefixo) ? $td->prefixo : '');
                                                             echo $this->TextToLink($lista[$td->campo], $game_url);
+                                                            echo (isset($td->sufixo) ? $td->sufixo : '');
                                                         }
                                                     }
                                                 }
