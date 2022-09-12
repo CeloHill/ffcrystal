@@ -13,7 +13,7 @@ class GamesWeaponsStatus extends Model
      * @var string
      */
     protected $table = 'games_weapons_status';
-    protected $fillable = ['id', 'games_id', 'games_weapons_id', 'disease', 'vanish', 'bubble', 'x_zone', 'ko', 'petrify', 'stone', 'stop', 'doom', 'confuse', 'sleep', 'reverse', 'slow', 'disable', 'immobilize', 'silence', 'blind', 'poison', 'oil', 'sap', 'hp_critical', 'lure', 'reflect', 'protect', 'shell', 'haste', 'bravery', 'faith', 'invisible', 'regen', 'float', 'beserk', 'buble', 'libra', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['id', 'games_id', 'games_weapons_id', 'disease', 'vanish', 'bubble', 'x_zone', 'ko', 'petrify', 'stone', 'stop', 'doom', 'confuse', 'sleep', 'reverse', 'slow', 'disable', 'immobilize', 'silence', 'blind', 'poison', 'oil', 'sap', 'hp_critical', 'lure', 'reflect', 'protect', 'shell', 'haste', 'bravery', 'faith', 'invisible', 'regen', 'float', 'berserk', 'buble', 'libra', 'created_at', 'updated_at', 'deleted_at'];
     
     public function getData($id){
       return $this->select($this->fillable)

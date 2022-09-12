@@ -194,7 +194,7 @@ class GamesWeaponsController extends Controller
         $formulario->setFields('games_weapons_status.invisible', 'Invisible', 'number', (isset($infoStatus->invisible)) ? $infoStatus->invisible : '', 2);
         $formulario->setFields('games_weapons_status.regen', 'Regen', 'number', (isset($infoStatus->regen)) ? $infoStatus->regen : '', 2);
         $formulario->setFields('games_weapons_status.float', 'Float', 'number', (isset($infoStatus->float)) ? $infoStatus->float : '', 2);
-        $formulario->setFields('games_weapons_status.beserk', 'Beserk', 'number', (isset($infoStatus->beserk)) ? $infoStatus->beserk : '', 2);
+        $formulario->setFields('games_weapons_status.berserk', 'Berserk', 'number', (isset($infoStatus->berserk)) ? $infoStatus->berserk : '', 2);
         $formulario->setFields('games_weapons_status.buble', 'Buble', 'number', (isset($infoStatus->buble)) ? $infoStatus->buble : '', 2);
         $formulario->createRow(); 
         $formulario->setFields('games_weapons_status.libra', 'Libra', 'number', (isset($infoStatus->libra)) ? $infoStatus->libra : '', 2);
