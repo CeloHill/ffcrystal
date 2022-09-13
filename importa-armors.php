@@ -3292,8 +3292,8 @@ EOD;
           return 'https://jegged.com/img/Games/Final-Fantasy-XII/Layout/Icon/Mystic-Armor.png';
         }
     }
-    print_r($_retorno);
-    die();
+    // print_r($_retorno);
+    // die();
 
     require 'app/init/init.php';
     header('Content-Type: text/html; charset=utf-8');
