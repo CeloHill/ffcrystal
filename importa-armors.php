@@ -3292,8 +3292,8 @@ EOD;
           return 'https://jegged.com/img/Games/Final-Fantasy-XII/Layout/Icon/Mystic-Armor.png';
         }
     }
-    // print_r($_retorno);
-    // die();
+    print_r($_retorno);
+    die();
 
     require 'app/init/init.php';
     header('Content-Type: text/html; charset=utf-8');
@@ -3301,7 +3301,7 @@ EOD;
     // print_r($new_new_trophies); die();
 
 
-    $game = 151; //get correct gameId
+    $game = 1; //get correct gameId
     $games_armors_categories_id = 15;
 
     $_local = 'online';
@@ -3353,7 +3353,7 @@ EOD;
         $sql_in = "INSERT INTO `games_armors`(`games_id`, `games_armors_categories_id`, `name`, `defense`, `magic_defense`, `hp`, `mp`, `strength`, `magic`, `vit`, `speed`, `metal`, `price`, `games_licenses_id`, `created_at`, `updated_at`) 
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $games_armors_categories_id, $data['Armor'], $data['Defense'], $data['MagResist'], $data['HP'], $data['MP'], $data['Str'], $data['MagPwr'], $data['Vit'], $data['Spd'], $data['Metal'], $data['Value'], $lastLicense]);
+        $up->execute([$game, $data['category'], $data['Armor'], $data['Defense'], $data['MagResist'], $data['HP'], $data['MP'], $data['Str'], $data['MagPwr'], $data['Vit'], $data['Spd'], $data['Metal'], $data['Value'], $lastLicense]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_armors ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
