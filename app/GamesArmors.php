@@ -79,10 +79,11 @@ class GamesArmors extends Init{
         // echo $_WHERE;
 
         if(empty($category)){
-            $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+            $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', games_licenses.title as license, icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
                                             FROM $this->table a 
                                             LEFT JOIN files as icon_f ON a.icon = icon_f.id
                                             LEFT JOIN files as img_f  ON a.image  = img_f.id
+                                            LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id
@@ -95,10 +96,11 @@ class GamesArmors extends Init{
                                             FROM $this->table a 
                                             WHERE games_id = $game $_WHERE");
         }else{
-            $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
+            $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), games_licenses.title as license, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
                                             FROM $this->table a 
                                             LEFT JOIN files as icon_f ON a.icon = icon_f.id
                                             LEFT JOIN files as img_f  ON a.image  = img_f.id
+                                            LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id
