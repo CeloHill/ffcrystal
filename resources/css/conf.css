@@ -5023,6 +5023,7 @@ footer .copy .social a{
     margin-right: 8px;
     float: left;
     margin-top: 2px;
+    max-width: 16px;
 }
 .bloco-submenu .bloco-linha a:hover{
     background-color: #f3f7f9;
