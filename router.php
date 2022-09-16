@@ -406,6 +406,15 @@ class Router
                                 $vars = [$url[2], $url[4], $url[5]];
                                 $controllerMethod = 'GamesLocationsController@localProfile';
                             }
+                        }elseif($url[3] == 'licencas'){
+                            $vars = [$url[2]];
+                            $controllerMethod = 'GamesLicensesController@list';
+                                if(isset($url[5]) && $url[4] == 'categoria'){
+                                    $vars = [$url[2], $url[6]];
+                                }elseif(isset($url[5])){
+                                    $vars = [$url[2], $url[4], $url[5]];
+                                    $controllerMethod = 'GamesItensController@licenseProfile';
+                                }
                         }elseif($url[3] == 'itens'){
                             if(!isset($vars)){
                                 $vars = [$url[2]];

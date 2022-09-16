@@ -23,6 +23,7 @@ use App\GamesWeapons;
 use App\News;
 use App\Trophies;
 use App\controllers\GamesController;
+use App\GamesLicenses;
 
 class GamesProfileController extends Init
 {
@@ -70,6 +71,13 @@ class GamesProfileController extends Init
             $this->setConfigs($config);
         }else{
             $config = null;
+        }
+
+        $licencas = new GamesLicenses();
+        // echo print_r($personagem->countByGame($game['id'])); die();
+        if ($licencas->countByGame($game['id']) > 0){
+            $menu['Licencas']['show'] = true;  
+            $total++;  
         }
 
         $personagem = new GamesCharacters();
@@ -358,6 +366,7 @@ class GamesProfileController extends Init
                 'Locais'        => ['show' => false], 
                 'Mapa'          => ['show' => false], 
                 'Guias'         => ['show' => false], 
+                'Licencas'      => ['show' => false], 
                 'Videos'        => ['show' => false], 
                 'Galerias'      => ['show' => false], 
                 'Imagens'       => ['show' => false], 

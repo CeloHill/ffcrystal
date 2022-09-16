@@ -204,6 +204,7 @@ class GamesConfigsController extends Controller
         $formulario->setFields($table.'.json_armors_list', 'Campos de Armaduras', 'code', $info->json_armors_list, 6);
         $formulario->createRow();
         $formulario->setFields($table.'.json_enemies_list', 'Campos de Inimigos', 'code', $info->json_enemies_list, 6);
+        $formulario->setFields($table.'.json_licenses_list', 'Licenses', 'code', $info->json_licenses_list, 6);
         $formulario->createRow();
         $formulario->setFields($table.'.sell_price_rule', 'Regra do preço de venda', 'text', $info->sell_price_rule, 6);
         $formulario->createRow();

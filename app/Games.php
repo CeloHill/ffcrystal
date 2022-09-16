@@ -505,8 +505,12 @@ class Games extends Init{
                                         AND r.games_id = g.id
                                         AND r.games_id = $id");
         
-        $_results = $registros->fetchAll(\PDO::FETCH_ASSOC)[0];
-        $retorno['lista'] = (isset($_results) ? $_results : null);
+        $_results = $registros->fetchAll(\PDO::FETCH_ASSOC);
+        if(isset($_results[0])){
+            $retorno['lista'] = $_results[0];
+        }else{
+            $retorno['lista'] = null;
+        }
         $retorno['total'] = $total->fetchAll(\PDO::FETCH_ASSOC)[0]['total'];
         return $retorno;
     }

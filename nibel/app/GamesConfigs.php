@@ -13,7 +13,7 @@ class GamesConfigs extends Model
      * @var string
      */
     protected $table = 'games_configs';
-    protected $fillable = ['id', 'games_id', 'map', 'icon_max_width', 'place_list_skills', 'currency', 'currency_symbol_position', 'skills_name', 'skills_name_singular', 'summons_name', 'summons_name_singular', 'magics_name', 'magics_name_singular', 'armors_name', 'armors_name_singular', 'hp_name', 'mp_name', 'ap_name', 'exp_name', 'icon_weapons', 'icon_armors', 'icon_accessories', 'icon_itens', 'place_list_magics', 'place_list_summons', 'place_list_weapons', 'json_weapons_list', 'json_itens_list', 'json_skills_list', 'json_magics_list', 'json_accessories_list', 'json_armors_list', 'json_enemies_list', 'qtd_characters_per_line', 'show_guide', 'sell_price_rule', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['id', 'games_id', 'map', 'icon_max_width', 'place_list_skills', 'currency', 'currency_symbol_position', 'skills_name', 'skills_name_singular', 'summons_name', 'summons_name_singular', 'magics_name', 'magics_name_singular', 'armors_name', 'armors_name_singular', 'hp_name', 'mp_name', 'ap_name', 'exp_name', 'icon_weapons', 'icon_armors', 'icon_accessories', 'icon_itens', 'place_list_magics', 'place_list_summons', 'place_list_weapons', 'json_weapons_list', 'json_itens_list', 'json_skills_list', 'json_magics_list', 'json_accessories_list', 'json_armors_list', 'json_enemies_list', 'json_licenses_list', 'qtd_characters_per_line', 'show_guide', 'sell_price_rule', 'created_at', 'updated_at', 'deleted_at'];
 
     public function getForTable($query)
     {
