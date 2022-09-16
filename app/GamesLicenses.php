@@ -40,13 +40,21 @@ class GamesLicenses extends Init{
 
         $_WHERE = '';
 
+        // echo $query; die();
+
         if(!empty($query)){
+          if(is_array($query)){
+            foreach($query as $k => $q){
+              $_WHERE .= " AND $k = '$q'";
+            }
+          }else{
             $_WHERE = " AND (l.`title` LIKE '%" . $query . "%' 
                          OR l.boards LIKE '%" . $query . "%' 
                          OR l.unlock LIKE '%" . $query . "%'";
             $_WHERE .= ")";
+          }
         }
-        
+        // print_r($category);
         if(!empty($category)){
           $_WHERE = ' AND games_licenses_categories_id = ' . $category;
         }
@@ -70,14 +78,15 @@ class GamesLicenses extends Init{
 
     public function getLicenseById($id)
     {
-        $sql         = "SELECT l.*, ct.title as category 
-                        FROM $this->table l 
-                        LEFT JOIN games_licenses_categories as ct ON l.games_licenses_categories_id = ct.id
-                        WHERE l.id = $id";
+      // print_r($id);      
+      $sql         = "SELECT l.*, ct.title as category 
+                      FROM $this->table l 
+                      LEFT JOIN games_licenses_categories as ct ON l.games_licenses_categories_id = ct.id
+                      WHERE l.id = $id";
 
-        $local     = $this->Db()->query($sql);
-        $retorno   = $local->fetchAll(\PDO::FETCH_ASSOC);
-        return $retorno[0];
+      $local     = $this->Db()->query($sql);
+      $retorno   = $local->fetchAll(\PDO::FETCH_ASSOC);
+      return $retorno[0];
     }
 
     public function countByGame($game){

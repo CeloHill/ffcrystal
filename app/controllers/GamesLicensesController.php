@@ -29,13 +29,11 @@ class GamesLicensesController extends GamesProfileController
     if($game['main_art_url']){
         $this->setSite('share_img', $game['main_art_url']);
     }
-    
+
     $_itens     = $this->buildList($maq, $game['id'], $category, $class);
     $itens      = $_itens['fullList'];
     $categoria  = '';
 
-    $config['currency']                 = $this->getConfig('currency');
-    $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
     $config['json_list']                = $this->getConfig('json_licenses_list');
     $config['armors_name']              = $this->getConfig('armors_name');
     $url_string = 'licencas';
@@ -67,6 +65,7 @@ class GamesLicensesController extends GamesProfileController
 
   public function buildList($maq, $game, $category = null, $class = null, $where = null, $whereTable = null, $query = null, $pageSize = 20, $id = null)
   {
+    // print_r($category);
     $model = new GamesLicenses();
     $lista = $model->getLicensesByGame($game, $category, $query, 21);
     
@@ -79,100 +78,59 @@ class GamesLicensesController extends GamesProfileController
     return $retorno;
   }
 
-    public function licenseProfile($maq, $charName, $localId)
-    {
-        parent::profile($maq);
-        $game       = $this->getGame();
-        $redirectTo = $this->getSite('url') . 'games/' . $game['url'] . '/itens/';
+  public function licenseProfile($maq, $charName, $localId)
+  {
+      parent::profile($maq);
+      $game       = $this->getGame();
+      $redirectTo = $this->getSite('url') . 'games/' . $game['url'] . '/licenses/';
 
-        if(!is_numeric($localId)){
-            $this->redirect($redirectTo);
-        }else{
-            $licensesM   = new GamesLicenses();
-            $local        = $licensesM->getLicensesById($localId); 
-        }
+      if(!is_numeric($localId)){
+          $this->redirect($redirectTo);
+      }else{
+          $licensesM   = new GamesLicenses();
+          $local        = $licensesM->getLicenseById($localId); 
+      }
 
-        if(empty($local)){
-            $this->redirect($redirectTo);
-        }else{
-            $buy         = [];
-            $licenses     = [];
-            
-            $_w = $licensesM->getWeaponsBuyByLicenses($localId);
-            $_i = $licensesM->getItensBuyByLicenses($localId);
-            $_a = $licensesM->getArmorsBuyByLicenses($localId);
-            $_m = $licensesM->getMagicsBuyByLicenses($localId);
+      if(empty($local)){
+          $this->redirect($redirectTo);
+      }else{
+          $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Final Fantasy Crystal');
+          $this->setSite('descricao', 'Conheça mais sobre ' . $local['title'] . ' em ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
+          $this->setSite('keywords', 'final fantasy, personagem, perfil, ' . $local['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
+          if($game['main_art_url']){
+              $this->setSite('share_img', $game['main_art_url']);
+          }
 
-            $weaponsFind = $licensesM->getWeaponsFindByLicenses($localId);
-            $armorsFind  = $licensesM->getArmorsFindByLicenses($localId);
-            $itensFind   = $licensesM->getItensFindByLicenses($localId);
-            $magicsFind  = $licensesM->getMagicsFindByLicenses($localId);
+          $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
+          $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
+          $this->setBreadcrumbs(['title'=>'Licenças', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/licencas/']);
+          $this->setBreadcrumbs(['title'=>$local['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/licencas/' . $this->url_slug($local['title']) . '/' . $local['id'] . '/']);
 
-            if(count($_w) > 0){
-                $buy['weapons'] = $_w;
-            }
-            if(count($_i) > 0){
-                $buy['items'] = $_i;
-            }
-            if(count($_a) > 0){
-                $buy['armors'] = $_a;
-            }
-            if(count($_m) > 0){
-                $buy['magics'] = $_m;
-            }
+          $config['currency']                 = $this->getConfig('currency');
+          $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
+          $config['json_list']                = $this->getConfig('json_licenses_list');
+          $config['skills_name']              = $this->getConfig('skills_name');
+          $config['magics_name']              = $this->getConfig('magics_name');
+          $config['icon_max_width']           = $this->getConfig('icon_max_width');
 
-            if(count($weaponsFind) > 0){
-                $buy['treasures']['weapons'] = $weaponsFind;
-            }
+          $licenças   = new GamesLicensesController();
+          
+          $_itens     = $licenças->buildList($maq, $game['id'], null, null, null, null, ['l.id'=>$localId]);
+          // print_r($_itens);
+          $itens      = $_itens['fullList'];        
+          $url_string = 'licencas';
+      
+          $dcList = new GamesDynamicContent();
+          $dc     = $dcList->getContent($game['id'], 10);
 
-            if(count($itensFind) > 0){
-                $buy['treasures']['items']   = $itensFind;
-            }
+          $corpo_game = $this->view('games/licenses-profile', compact('dc', 'itens', 'config', 'local', 'game'));
 
-            if(count($armorsFind) > 0){
-                $buy['treasures']['armors']  = $armorsFind;
-            }
+          $_breadcrumbs = $this->getBreadcrumbs();
+          $body['site']  = $this->getSite(true);
+          $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game'));
+          $body['breadcrumbs'] = $_breadcrumbs;
 
-            if(count($magicsFind) > 0){
-                $buy['treasures']['magics']  = $magicsFind;
-            }
-
-            // print_r($buy); die();
-
-            $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Final Fantasy Crystal');
-            $this->setSite('descricao', 'Conheça mais sobre ' . $local['title'] . ' em ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
-            $this->setSite('keywords', 'final fantasy, personagem, perfil, ' . $local['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
-            if($game['main_art_url']){
-                $this->setSite('share_img', $game['main_art_url']);
-            }
-
-            $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
-            $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
-            $this->setBreadcrumbs(['title'=>'Licenças', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/licencas/']);
-            $this->setBreadcrumbs(['title'=>$local['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/licencas/' . $this->url_slug($local['title']) . '/' . $local['id'] . '/']);
-
-            $config['currency']                 = $this->getConfig('currency');
-            $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
-            $config['json_list']                = $this->getConfig('json_licenses_list');
-            $config['skills_name']              = $this->getConfig('skills_name');
-            $config['magics_name']              = $this->getConfig('magics_name');
-            $config['icon_max_width']           = $this->getConfig('icon_max_width');
-
-            $licenças   = new GamesLicensesController();
-            $_itens     = $licenças->buildList($maq, $game['id'], ['licenses', $localId]);
-            $itens      = $_itens['fullList'];
-
-            $dcList = new GamesDynamicContent();
-            $dc     = $dcList->getContent($game['id'], 1, $localId);
-
-            $corpo_game = $this->view('games/local-profile', compact('dc', 'buy', 'itens', 'config', 'local', 'game'));
-
-            $_breadcrumbs = $this->getBreadcrumbs();
-            $body['site']  = $this->getSite(true);
-            $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game'));
-            $body['breadcrumbs'] = $_breadcrumbs;
-
-            return $body;
-        }
-    }
+          return $body;
+      }
+  }
 }

@@ -56,7 +56,7 @@ class GamesEnemiesController extends GamesProfileController
             $maxValues = $this->processMaxValues($game['id']);
             $values = $this->processValues($itens['list'][0]);
             // print_r($values); die();
-            $categoria  = '';
+            $categoria = '';
     
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');

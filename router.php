@@ -413,7 +413,7 @@ class Router
                                     $vars = [$url[2], $url[6]];
                                 }elseif(isset($url[5])){
                                     $vars = [$url[2], $url[4], $url[5]];
-                                    $controllerMethod = 'GamesItensController@licenseProfile';
+                                    $controllerMethod = 'GamesLicensesController@licenseProfile';
                                 }
                         }elseif($url[3] == 'itens'){
                             if(!isset($vars)){
