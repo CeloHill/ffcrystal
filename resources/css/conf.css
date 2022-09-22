@@ -10555,6 +10555,12 @@ h3.titulo-artigo{
         z-index: 12;
         top: -110px;
     }
+    .menu-destaques .bloco-destaque .miniatura .shadow h4{
+        display: none;
+    }
+    .sec-principal.lista-games-updates{
+        margin-top: 80px;
+    }
 }
 
 @media only screen and (max-width : 768px) {
