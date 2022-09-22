@@ -2171,7 +2171,6 @@ main.menu-reduzido{
     display: none;
 }
 .menu-destaques .bloco-destaque .miniatura .shadow h4{
-    font-family: "Barlow Condensed";
     font-weight: 300;
     font-size: 18px;
     position: absolute;
