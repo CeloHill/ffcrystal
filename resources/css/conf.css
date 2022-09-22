@@ -8621,7 +8621,7 @@ h3.titulo-artigo{
     color: #26d8ed;
 }
 .top-info .user-info .name .list-opts .opt{
-    color: #FFF;
+    color: #404f58;
     margin-left: 15px;
     cursor: pointer;
     float: left;
@@ -8671,10 +8671,10 @@ h3.titulo-artigo{
     float: left;
 }
 .top-info .name a:hover{
-    color: #FFF;
+    color: #2aacbb;
 }
 .top-info .name a{
-    color: #26d8ed;
+    color: #404f58;
 }
 .top-info .name{
     font-size: 16px;
