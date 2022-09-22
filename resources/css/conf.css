@@ -2196,7 +2196,8 @@ main.menu-reduzido{
     opacity: 1;
     transition: all 0.4s ease;
 }
-.menu-destaques .bloco-destaque:hover .miniatura{
+.menu-destaques .bloco-destaque:hover .miniatura,
+.menu-destaques .bloco-destaque .miniatura.selecionado{
     box-shadow: 0 0 0 3px #2aacbb;
     margin-top: 15px;
 }
