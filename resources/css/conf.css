@@ -6183,6 +6183,7 @@ aside .box-sinopse::after{
 .img-sinopse-side img{
     border-radius: 4px;
     float: right;
+    max-width: 200px;
 }
 aside .img-sinopse{
     background-position: center;
