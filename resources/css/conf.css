@@ -2171,6 +2171,7 @@ main.menu-reduzido{
     display: none;
 }
 .menu-destaques .bloco-destaque .miniatura .shadow h4{
+    font-family: 'Roboto Condensed',Arial;
     font-weight: 300;
     font-size: 18px;
     position: absolute;
