@@ -2197,7 +2197,7 @@ main.menu-reduzido{
     transition: all 0.4s ease;
 }
 .menu-destaques .bloco-destaque:hover .miniatura,
-.menu-destaques .bloco-destaque .miniatura.selecionado{
+.menu-destaques .bloco-destaque.selecionado .miniatura{
     box-shadow: 0 0 0 3px #2aacbb;
     margin-top: 15px;
 }
@@ -2214,7 +2214,8 @@ main.menu-reduzido{
     transition: all 0.4s ease;
     box-shadow: -3px -3px 0px 0px #fff, 3px -3px 0px 0px #fff;
 }
-.menu-destaques .bloco-destaque:hover::after{
+.menu-destaques .bloco-destaque:hover::after,
+.menu-destaques .bloco-destaque.selecionado::after{
     width: 60%;
     background-color: #000;
     content: '';

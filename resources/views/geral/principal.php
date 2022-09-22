@@ -45,7 +45,7 @@
                         <div class="col-md-12">
                             <section class="menu-destaques">
                                 <?php foreach($destaques['lista'] as $k => $destaque){?>
-                                <div class="bloco-destaque" data-news="<?=$k?>">
+                                <div class="bloco-destaque <?=($k == 0 ? 'selecionado' : '')?>" data-news="<?=$k?>">
                                     <div class="miniatura" style="background-image:url('<?=$this->miniatura($destaque['img_small'], 230, 120)?>')">
                                         <div class="shadow">
                                             <h4><?=$destaque['title']?></h4>
@@ -462,6 +462,8 @@
                 cj('[data-news]').removeClass('selecionado');
                 cj(this).addClass('selecionado');
                 cj('.capa-link').removeAttr('style')
+                cj('.bloco-destaque').removeClass('selecionado')
+                cj('[data-news="' + index + '"]').addClass('selecionado');
                 // cj('.capa-link').css('z-index', 0);
                 cj('[data-id="0"]').css({
                     'margin-left': '-' + (index !== 0 ? featuresScroll : 0) + 'px'
