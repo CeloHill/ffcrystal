@@ -217,7 +217,7 @@
             // hide items that won't fit in the Primary
             let stopWidth = moreBtn.offsetWidth
             let hiddenItems = []
-            const primaryWidth = container.offsetWidth - 57
+            const primaryWidth = container.offsetWidth - 57 - allItems.length
             primaryItems.forEach((item, i) => {
                 if(primaryWidth >= stopWidth + item.offsetWidth) {
                     if(item.firstElementChild.firstElementChild.className == 'text-block'){

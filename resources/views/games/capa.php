@@ -2,42 +2,13 @@
     <div class="container">
         <div class="row">
             <section class="col-md-8 col-principal">
-                <?php if($reviewOficial['total'] > 0){?>
                 <h3 class="margin-neutro">
-                    Review Oficial
-                    <span class="subtitulo">Nossa opinião final sobre <?=$game['title']?>.</span>
+                    Apresentação
+                    <span class="subtitulo">Conheça um pouco sobre <?=$game['title']?>.</span>
                 </h3>
                 <div class="row">
-                    <div class="game-lista">
-                        <div class="game-block">
-                            <figure class="icone-game-titulo">
-                                <img src="<?=$reviewOficial['lista']['iconUrl']?>" alt="<?=$reviewOficial['lista']['title']?>">
-                            </figure>
-                            <div class="info">
-                                <div class="block-info-game">
-                                    <h4><a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/analise/'?>"><?=$reviewOficial['lista']['rTitle']?></a></h4>
-                                    <div class="game">
-                                        <a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/'?>"><?=$reviewOficial['lista']['title']?></a>
-                                    </div>
-                                </div>
-                                <div class="descricao">
-                                    <?=$reviewOficial['lista']['description']?>
-                                </div>
-                            </div>
-                            <?php if(isset($reviewOficial['lista']['score'])){?>
-                                <div class="nota-analise big circulo" data-score="<?php $s = explode(',', $reviewOficial['lista']['score']); echo implode('.', $s)?>">
-                                </div>    
-                            <?php }?>
-                        </div>
-                    </div>
-                </div>
-                <?php }?>
-                <h3 class="margin-neutro">
-                    Updates
-                    <span class="subtitulo">Últimas atualizações no guia de <?=$game['title']?>.</span>
-                </h3>
-                <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-8">
+                        <?=$game['sinopse']?>
                         <?php if(isset($game['percent'])) {?>
                             <div class="guide-development-icons">
                                 <?php if(isset($game['guide']['characters']) && $game['guide']['characters'] > 0){?>
@@ -96,9 +67,50 @@
                                     <div class="barra-in" style="width: <?=$game['percent']?>%;"></div>
                                 </div>
                             </div>
-                        <?php }?>     
+                        <?php }?>                        
+                    </div>
+                    <div class="col-md-4 img-sinopse-side">
+                        <?php if($game['poster'] > 0){?>
+                            <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=$this->miniatura($game['poster'], 200, 280)?>"></a>
+                        <?php }else{ ?>
+                            <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=(isset($boxes[0])) ? $boxes[0]['boxes']:''?>"></a>
+                        <?php } ?>
                     </div>
                 </div>
+                <?php if($reviewOficial['total'] > 0){?>
+                <h3 class="margin-neutro">
+                    Review Oficial
+                    <span class="subtitulo">Nossa opinião final sobre <?=$game['title']?>.</span>
+                </h3>
+                <div class="row">
+                    <div class="game-lista">
+                        <div class="game-block">
+                            <figure class="icone-game-titulo">
+                                <img src="<?=$reviewOficial['lista']['iconUrl']?>" alt="<?=$reviewOficial['lista']['title']?>">
+                            </figure>
+                            <div class="info">
+                                <div class="block-info-game">
+                                    <h4><a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/analise/'?>"><?=$reviewOficial['lista']['rTitle']?></a></h4>
+                                    <div class="game">
+                                        <a href="<?=$this->getSite('url') . 'games/' . $reviewOficial['lista']['url'] . '/'?>"><?=$reviewOficial['lista']['title']?></a>
+                                    </div>
+                                </div>
+                                <div class="descricao">
+                                    <?=$reviewOficial['lista']['description']?>
+                                </div>
+                            </div>
+                            <?php if(isset($reviewOficial['lista']['score'])){?>
+                                <div class="nota-analise big circulo" data-score="<?php $s = explode(',', $reviewOficial['lista']['score']); echo implode('.', $s)?>">
+                                </div>    
+                            <?php }?>
+                        </div>
+                    </div>
+                </div>
+                <?php }?>
+                <h3 class="margin-neutro">
+                    Updates
+                    <span class="subtitulo">Últimas atualizações no guia de <?=$game['title']?>.</span>
+                </h3>
                 <div class="row">
                     <div class="col-md-12 lista-update-block">
                         <div class="container-updates-lista" id="updateList">
@@ -356,20 +368,105 @@
                 <?php }?>
                 <section class="bloco-lateral text-format">
                     <h3>
-                        Apresentação
-                        <span class="subtitulo">Conheça um pouco sobre o game</span>
+                        Informações
+                        <span class="subtitulo">Desenvolvedores, publicadores, estilo e consoles</span>
                     </h3>
                     <div class="row">
                         <div class="col-md">
-                            <div class="bloco-lat-conteudo" style="padding-bottom: 0;">
-                                <div class="box-sinopse">
-                                    <?php if($game['poster'] > 0){?>
-                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=$this->miniatura($game['poster'], 200, 280)?>"></a>
-                                    <?php }else{ ?>
-                                        <a href="<?=$this->getSite('url') . 'games/' . $game['url']?>/boxes/"><img alt="<?=$game['title']?>" src="<?=(isset($boxes[0])) ? $boxes[0]['boxes']:''?>"></a>
-                                    <?php } ?>
+                            <div class="bloco-lat-conteudo info-table divisor-top">
+                                <div class="line">
+                                    <div class="header">Desenvolvedores</div>
+                                    <div class="info">
+                                        <?php foreach($produtores as $key => $produtor){?>
+                                            <a href="<?=$this->getSite('url') . 'games/desenvolvedor/' . $produtor['id'] . '/'?>"><?=$produtor['title']?></a><?php if((count($produtores) - 1) > $key){echo ', ';}?>
+                                        <?php }?>
+                                    </div>
                                 </div>
-                                <?=$game['sinopse']?>
+                                <div class="line">
+                                    <div class="header">Publicadores</div>
+                                    <div class="info">
+                                        <?php foreach($publishers as $key => $publisher){?>
+                                            <a href="<?=$this->getSite('url') . 'games/publicador/' . $publisher['id'] . '/'?>"><?=$publisher['title']?></a><?php if((count($publishers) - 1) > $key){echo ', ';}?>
+                                        <?php }?>
+                                    </div>
+                                </div>
+                                <div class="line">
+                                    <div class="header">Plataformas</div>
+                                    <div class="info" style="text-transform:uppercase">
+                                        <?php foreach($plataformas as $key => $plataforma){?>
+                                            <a href="<?=$this->getSite('url') . 'games/plataforma/' . $plataforma['id'] . '/'?>"><?=$plataforma['short_title']?></a><?php if((count($plataformas) - 1) > $key){echo ', ';}?>
+                                        <?php }?>
+
+                                    </div>
+                                </div>
+                                <?php if($game['games_series_id'] > 0){?>
+                                <div class="line">
+                                    <div class="header">Série</div>
+                                    <div class="info">
+                                        <a href="<?=$this->getSite('url') . 'games/serie/' . $game['games_series_id'] . '/'?>"><?=$game['serie']?></a>
+                                    </div>
+                                </div>
+                                <?php }?>
+                                <div class="line">
+                                    <div class="header">Categorias</div>
+                                    <div class="info">
+                                        <?php foreach($categories as $key => $category){?>
+                                            <a href="<?=$this->getSite('url') . 'games/categoria/' . $category['id'] . '/'?>"><?=$category['title']?></a><?php if((count($categories) - 1) > $key){echo ', ';}?>
+                                        <?php }?>
+
+                                    </div>
+                                </div>
+                                <div class="line" style="border-bottom: 0;">
+                                    <div class="header">Lançamentos</div>
+                                    <div class="info">
+                                        <div class="regions">
+                                        <?php $c=0; foreach($newOrderRelease as $key => $region){$c++;?>
+                                            <span data-region="<?=$key?>" class="region <?=($c===1 ? 'selected' : '')?>"><?=$key?></span>
+                                        <?php }?>
+                                        </div>
+                                        <?php $c=0; foreach($newOrderRelease as $key => $regions){$c++;?>
+                                            <div class="regions_list <?=$key?> <?=($c===1 ? 'selected' : '')?>">
+                                                <?php foreach($regions as $date){?>
+                                                    <div class="subline">
+                                                        <span class="date-info">
+                                                            <div class="date-block"><?=$date['release_date']?></div>
+                                                            <div class="information">
+                                                                <div class="plataform">
+                                                                    <?php 
+                                                                        $plats = $gamesModel->getReleaseDatesConsoles($date['id']); 
+                                                                        $_plat_count = 1; 
+                                                                        foreach($plats as $plat){ 
+                                                                            echo '<b>' . strtoupper($plat['short_title']) . '</b>';  
+                                                                            if(count($plats) > $_plat_count) {
+                                                                                echo ', ';
+                                                                            } 
+                                                                            $_plat_count++;
+                                                                        }
+                                                                    ?>
+                                                                </div>
+                                                                <div class="companies">
+                                                                <?php 
+                                                                    $comps = $gamesModel->getReleaseDatesPublishers($date['id']); 
+                                                                    $_pub_count = 1; 
+                                                                    foreach($comps as $comp){ 
+                                                                        echo $comp['title']; 
+                                                                        if(count($comps) > $_pub_count) {
+                                                                            echo ', ';
+                                                                        } 
+                                                                        $_pub_count++;
+                                                                    }
+                                                                ?>
+                                                                </div>
+                                                            </div>
+                                                        </span>
+                                                    </div>
+                                                <?php }?>
+                                            </div>
+                                        <?php }?>
+                                    </div>
+                                </div>
+                            </div>                
+                            <div class="bloco-lat-conteudo" style="padding-bottom: 0;">
                                 <?php if(count($game['parents']) > 0){?>
                                 
                                     <div class="reproducao">
@@ -553,110 +650,6 @@
                                     <i class="bi bi-disc faster-spin"></i>
                                 </div>
                             </div>
-                        </div>
-                    </div>  
-                </section>
-                <section class="bloco-lateral text-format">
-                    <h3>
-                        Informações
-                        <span class="subtitulo">Desenvolvedores, publicadores, estilo e consoles</span>
-                    </h3>
-                    <div class="row">
-                        <div class="col-md">
-                            
-                            <div class="bloco-lat-conteudo info-table divisor-top">
-                                <div class="line">
-                                    <div class="header">Desenvolvedores</div>
-                                    <div class="info">
-                                        <?php foreach($produtores as $key => $produtor){?>
-                                            <a href="<?=$this->getSite('url') . 'games/desenvolvedor/' . $produtor['id'] . '/'?>"><?=$produtor['title']?></a><?php if((count($produtores) - 1) > $key){echo ', ';}?>
-                                        <?php }?>
-                                    </div>
-                                </div>
-                                <div class="line">
-                                    <div class="header">Publicadores</div>
-                                    <div class="info">
-                                        <?php foreach($publishers as $key => $publisher){?>
-                                            <a href="<?=$this->getSite('url') . 'games/publicador/' . $publisher['id'] . '/'?>"><?=$publisher['title']?></a><?php if((count($publishers) - 1) > $key){echo ', ';}?>
-                                        <?php }?>
-                                    </div>
-                                </div>
-                                <div class="line">
-                                    <div class="header">Plataformas</div>
-                                    <div class="info" style="text-transform:uppercase">
-                                        <?php foreach($plataformas as $key => $plataforma){?>
-                                            <a href="<?=$this->getSite('url') . 'games/plataforma/' . $plataforma['id'] . '/'?>"><?=$plataforma['short_title']?></a><?php if((count($plataformas) - 1) > $key){echo ', ';}?>
-                                        <?php }?>
-
-                                    </div>
-                                </div>
-                                <?php if($game['games_series_id'] > 0){?>
-                                <div class="line">
-                                    <div class="header">Série</div>
-                                    <div class="info">
-                                        <a href="<?=$this->getSite('url') . 'games/serie/' . $game['games_series_id'] . '/'?>"><?=$game['serie']?></a>
-                                    </div>
-                                </div>
-                                <?php }?>
-                                <div class="line">
-                                    <div class="header">Categorias</div>
-                                    <div class="info">
-                                        <?php foreach($categories as $key => $category){?>
-                                            <a href="<?=$this->getSite('url') . 'games/categoria/' . $category['id'] . '/'?>"><?=$category['title']?></a><?php if((count($categories) - 1) > $key){echo ', ';}?>
-                                        <?php }?>
-
-                                    </div>
-                                </div>
-                                <div class="line" style="border-bottom: 0;">
-                                    <div class="header">Lançamentos</div>
-                                    <div class="info">
-                                        <div class="regions">
-                                        <?php $c=0; foreach($newOrderRelease as $key => $region){$c++;?>
-                                            <span data-region="<?=$key?>" class="region <?=($c===1 ? 'selected' : '')?>"><?=$key?></span>
-                                        <?php }?>
-                                        </div>
-                                        <?php $c=0; foreach($newOrderRelease as $key => $regions){$c++;?>
-                                            <div class="regions_list <?=$key?> <?=($c===1 ? 'selected' : '')?>">
-                                                <?php foreach($regions as $date){?>
-                                                    <div class="subline">
-                                                        <span class="date-info">
-                                                            <div class="date-block"><?=$date['release_date']?></div>
-                                                            <div class="information">
-                                                                <div class="plataform">
-                                                                    <?php 
-                                                                        $plats = $gamesModel->getReleaseDatesConsoles($date['id']); 
-                                                                        $_plat_count = 1; 
-                                                                        foreach($plats as $plat){ 
-                                                                            echo '<b>' . strtoupper($plat['short_title']) . '</b>';  
-                                                                            if(count($plats) > $_plat_count) {
-                                                                                echo ', ';
-                                                                            } 
-                                                                            $_plat_count++;
-                                                                        }
-                                                                    ?>
-                                                                </div>
-                                                                <div class="companies">
-                                                                <?php 
-                                                                    $comps = $gamesModel->getReleaseDatesPublishers($date['id']); 
-                                                                    $_pub_count = 1; 
-                                                                    foreach($comps as $comp){ 
-                                                                        echo $comp['title']; 
-                                                                        if(count($comps) > $_pub_count) {
-                                                                            echo ', ';
-                                                                        } 
-                                                                        $_pub_count++;
-                                                                    }
-                                                                ?>
-                                                                </div>
-                                                            </div>
-                                                        </span>
-                                                    </div>
-                                                <?php }?>
-                                            </div>
-                                        <?php }?>
-                                    </div>
-                                </div>
-                            </div>                
                         </div>
                     </div>  
                 </section>

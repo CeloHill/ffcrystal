@@ -206,18 +206,172 @@
                 <?php } ?>
             </div>
             <div class="logo">
-                <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo.png"></a>
+                <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo-2.png"></a>
             </div>
             <div class="icone-search" onclick="sideSearchMobile('open')"><i class="bi bi-search"></i></div>
         </header>
-        <header class="topo_site <?php if(defined('AREA_COMMUNITY') && (AREA_COMMUNITY == 'login' || AREA_COMMUNITY == 'registro')){echo 'small';}?>">
+        <div class="container-fluid barra-menu-global top-main">
             <div class="container">
                 <div class="row">
                     <div class="col-12">
-                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>.jpg);">
+                        <nav class="menu">
+                            <div class="logo">
+                                <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png"></a>
+                            </div>
+                            <ul>
+                                <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
+                                <li><a href="<?=$this->getSite('url')?>games/" class="" title="Games">Games</a></li>
+                                <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Artigos</a></li>
+                                <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Fóruns">Fóruns</a></li>
+                                <li><a href="<?=$this->getSite('url')?>membros/" class="" title="Membros">Membros</a></li>
+                                <!-- <li><img src="<?=$this->getSite('url')?>resources/images/mognet-central.gif" class="mognet-central-gif"><a href="<?=$this->getSite('url')?>mognet/" class="" style="padding-left: 50px;" title="Mognet Central">Comunidade</a></li> -->
+                                <!-- <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Trilhas Sonoras</a></li>
+                                <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Cinema & TV</a></li>
+                                <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Produtos</a></li>
+                                <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Pessoas</a></li>
+                                <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Eventos</a></li> -->
+                            </ul>
+                            <?php if(defined('AREA_COMMUNITY') && (AREA_COMMUNITY == 'login' || AREA_COMMUNITY == 'registro')){?>
+                            <ul style="float: right;">
+                                <?php if(AREA_COMMUNITY == 'registro'){?>
+                                <li><a href="<?=$this->getSite('url')?>login/" class="" title="Login">Login</a></li>
+                                <?php }?>
+                                <?php if(AREA_COMMUNITY == 'login'){?>
+                                <li><a href="<?=$this->getSite('url')?>registro/" class="" title="Registro">Registro</a></li>
+                                <?php }?>
+                                <li><a href="<?=$this->getSite('url')?>termos/" class="" title="Termos de Uso">Termos de Uso</a></li>
+                                <li><a href="<?=$this->getSite('url')?>politica/" class="" title="Política de Privacidade">Política de Privacidade</a></li>
+                            </ul>
+                            <?php }?>
+                        </nav>
+                        <?php if(!isset($_SESSION['users_id']) && !defined('AREA_COMMUNITY')){?>
+                        <section class="login">
+                            <a href="<?=$this->getSite('url')?>registro/">
+                                <span class="registro-login registro">
+                                    <span class="usuario-icone-login"><i class="bi bi-person-circle"></i></span>Registro
+                                </span>
+                            </a>
+                            <div class="registro-login registro-login-last login">
+                                Login
+                                <article class="bloco-registro-login login">
+                                    <div class="bloco-login">
+                                        <article class="bloco-registro-login-cl registro" id="login-screen">
+                                            <div class="bloco-interno">
+                                                <header>
+                                                    <h3>Login</h3>
+                                                </header>
+                                                <div class="form">
+                                                    <div class="bloco-form">
+                                                        <label>Usuário</label>
+                                                        <input type="text" name="login" id="inputUsername-login" autocomplete="off" maxlength="20" required>
+                                                        <span class="user-to-login-box">
+                                                            <span class="username"></span>
+                                                            <i class="bi bi-x icone-close"></i>
+                                                        </span>
+                                                        <div id="mensagem-username-log" class="alerta"></div>
+                                                    </div>
+                                                    <div class="bloco-form">
+                                                        <label>Senha</label>
+                                                        <input type="password" id="inputPassword-login" name="senha">
+                                                        <div id="mensagem-password-log" class="alerta"></div>
+                                                        <label style="padding-top: 6px;"><a href="<?=$this->getSite('url')?>login/recuperar/">Recuperar Senha</a></label>
+                                                    </div>
+                                                    <div class="bloco-form" style="padding-bottom: 0; border-bottom: 0;">
+                                                        <button class="bt-enviar" id="bt-login">Login</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="login-externo" id="custom-bt-login">
+                                                <span class="login-externo-google">Login com conta da Google</span>
+                                            </div>
+                                        </article>  
+                                    </div>                                  
+                                </article>                                
+                            </div>
+                        </section>
+                        <?php }
+                        if(isset($_SESSION['users_id'])){?>
+                        <span id="crystalUpdates">
+                            <crystal-updates></crystal-updates>
+                        </span>
+                        <span id="crystalNowPlaying">
+                            <crystal-now-playing></crystal-now-playing>
+                        </span>
+                        <section class="logado">
+                            <figure>
+                                <img src="<?=$_SESSION['avatar']?>" id="avatar-corpo">
+                            </figure>
+                            <div class="info">
+                                <div class="bloco-level">
+                                    <span class="level"><?=$_SESSION['level']?></span>
+                                </div>
+                            </div>
+                            <div class="user-box">
+                                <div class="top-info">
+                                    <figure>
+                                        <img src="<?=$_SESSION['avatar']?>">
+                                    </figure>
+                                    <div class="user-info">
+                                        <div class="name">
+                                            <a href="<?=$this->getSite('url') . 'membros/' . $_SESSION['username'].'/'?>"><?=$_SESSION['username']?></a>
+                                            <div class="list-opts">
+                                                <?php if($_SESSION['system_users_id'] == 1){?>
+                                                <i data-opt="backstage" class="opt bi bi-grid-1x2-fill" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Backstage"></i>
+                                                <?php }?>
+                                                <i data-opt="edit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Editar Perfil" class="bi opt bi-pencil-square"></i>
+                                                <i data-opt="config" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Configurações" class="bi opt bi-gear-wide"></i>
+                                                <a href="<?=$this->getSite('url')?>logout/"><i class="bi opt bi-x" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sair (Logout)" ></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="lvl">
+                                            <div class="num">Level <?=$_SESSION['level']?></div>
+                                            <div class="barra"><div class="barra-atual" style="width: <?=$_SESSION['level_perc']?>%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="my-games-menu-block">
+                                    <div class="my-games-menu">
+                                        <span data-gameList="Favoritos" class="flex-box-in">
+                                            <div class="bloco-lista">
+                                                <div class="icone"><i class="bi bi-heart-fill"></i></div>
+                                                <div class="nome">Favoritos</div>
+                                            </div> 
+                                        </span>
+                                        <span data-gameList="Desejos" class="flex-box-in">
+                                            <div class="bloco-lista">
+                                                <div class="icone"><i class="bi bi-gift-fill"></i></div>
+                                                <div class="nome">Desejos</div>
+                                            </div> 
+                                        </span>
+                                        <span data-gameList="Zerados" class="flex-box-in">
+                                            <div class="bloco-lista">
+                                                <div class="icone"><i class="bi bi-flag-fill"></i></div>
+                                                <div class="nome">Zerados</div>
+                                            </div> 
+                                        </span>
+                                        <span data-gameList="Colecao" class="flex-box-in">
+                                            <div class="bloco-lista">
+                                                <div class="icone"><i class="bi bi-collection-fill"></i></div>
+                                                <div class="nome">Coleção</div>
+                                            </div> 
+                                        </span>
+                                    </div>  
+                                </div>  
+                            </div>
+                        </section>
+                        <?php }?>
+                    </div>
+                </div>
+            </div>
+        </div>        
+        <header class="topo_site <?php if(defined('AREA_COMMUNITY') && (AREA_COMMUNITY == 'login' || AREA_COMMUNITY == 'registro')){echo 'small';}?>">
+            <div class="container container-logo">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>-2.jpg);">
                         </div>
                         <div class="logo">
-                            <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-2.png"></a>
+                            <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-3.png"></a>
                         </div>
                         <div class="menu-logos-ff">
                             <ul class="menu-ff">
@@ -304,152 +458,6 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-12">
-                            <nav class="menu">
-                                <div class="logo">
-                                    <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-w.png"></a>
-                                </div>
-                                <ul>
-                                    <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>games/" class="" title="Games">Games</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Artigos</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>mognet/" class="" title="Fóruns">Fóruns</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>membros/" class="" title="Membros">Membros</a></li>
-                                    <!-- <li><img src="<?=$this->getSite('url')?>resources/images/mognet-central.gif" class="mognet-central-gif"><a href="<?=$this->getSite('url')?>mognet/" class="" style="padding-left: 50px;" title="Mognet Central">Comunidade</a></li> -->
-                                    <!-- <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Trilhas Sonoras</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Cinema & TV</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Produtos</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Pessoas</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Eventos</a></li> -->
-                                </ul>
-                                <?php if(defined('AREA_COMMUNITY') && (AREA_COMMUNITY == 'login' || AREA_COMMUNITY == 'registro')){?>
-                                <ul style="float: right;">
-                                    <?php if(AREA_COMMUNITY == 'registro'){?>
-                                    <li><a href="<?=$this->getSite('url')?>login/" class="" title="Login">Login</a></li>
-                                    <?php }?>
-                                    <?php if(AREA_COMMUNITY == 'login'){?>
-                                    <li><a href="<?=$this->getSite('url')?>registro/" class="" title="Registro">Registro</a></li>
-                                    <?php }?>
-                                    <li><a href="<?=$this->getSite('url')?>termos/" class="" title="Termos de Uso">Termos de Uso</a></li>
-                                    <li><a href="<?=$this->getSite('url')?>politica/" class="" title="Política de Privacidade">Política de Privacidade</a></li>
-                                </ul>
-                                <?php }?>
-                            </nav>
-                            <?php if(!isset($_SESSION['users_id']) && !defined('AREA_COMMUNITY')){?>
-                            <section class="login">
-                                <a href="<?=$this->getSite('url')?>registro/">
-                                    <span class="registro-login registro">
-                                        <span class="usuario-icone-login"><i class="bi bi-person-circle"></i></span>Registro
-                                    </span>
-                                </a>
-                                <div class="registro-login registro-login-last login">
-                                    Login
-                                    <article class="bloco-registro-login login">
-                                        <div class="bloco-login">
-                                            <article class="bloco-registro-login-cl registro" id="login-screen">
-                                                <div class="bloco-interno">
-                                                    <header>
-                                                        <h3>Login</h3>
-                                                    </header>
-                                                    <div class="form">
-                                                        <div class="bloco-form">
-                                                            <label>Usuário</label>
-                                                            <input type="text" name="login" id="inputUsername-login" autocomplete="off" maxlength="20" required>
-                                                            <span class="user-to-login-box">
-                                                                <span class="username"></span>
-                                                                <i class="bi bi-x icone-close"></i>
-                                                            </span>
-                                                            <div id="mensagem-username-log" class="alerta"></div>
-                                                        </div>
-                                                        <div class="bloco-form">
-                                                            <label>Senha</label>
-                                                            <input type="password" id="inputPassword-login" name="senha">
-                                                            <div id="mensagem-password-log" class="alerta"></div>
-                                                            <label style="padding-top: 6px;"><a href="<?=$this->getSite('url')?>login/recuperar/">Recuperar Senha</a></label>
-                                                        </div>
-                                                        <div class="bloco-form" style="padding-bottom: 0; border-bottom: 0;">
-                                                            <button class="bt-enviar" id="bt-login">Login</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="login-externo" id="custom-bt-login">
-                                                    <span class="login-externo-google">Login com conta da Google</span>
-                                                </div>
-                                            </article>  
-                                        </div>                                  
-                                    </article>                                
-                                </div>
-                            </section>
-                            <?php }
-                            if(isset($_SESSION['users_id'])){?>
-                            <span id="crystalUpdates">
-                                <crystal-updates></crystal-updates>
-                            </span>
-                            <span id="crystalNowPlaying">
-                                <crystal-now-playing></crystal-now-playing>
-                            </span>
-                            <section class="logado">
-                                <figure>
-                                    <img src="<?=$_SESSION['avatar']?>" id="avatar-corpo">
-                                </figure>
-                                <div class="info">
-                                    <div class="bloco-level">
-                                        <span class="level"><?=$_SESSION['level']?></span>
-                                    </div>
-                                </div>
-                                <div class="user-box">
-                                    <div class="top-info">
-                                        <figure>
-                                            <img src="<?=$_SESSION['avatar']?>">
-                                        </figure>
-                                        <div class="user-info">
-                                            <div class="name">
-                                                <a href="<?=$this->getSite('url') . 'membros/' . $_SESSION['username'].'/'?>"><?=$_SESSION['username']?></a>
-                                                <div class="list-opts">
-                                                    <?php if($_SESSION['system_users_id'] == 1){?>
-                                                    <i data-opt="backstage" class="opt bi bi-grid-1x2-fill" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Backstage"></i>
-                                                    <?php }?>
-                                                    <i data-opt="edit" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Editar Perfil" class="bi opt bi-pencil-square"></i>
-                                                    <i data-opt="config" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Configurações" class="bi opt bi-gear-wide"></i>
-                                                    <a href="<?=$this->getSite('url')?>logout/"><i class="bi opt bi-x" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sair (Logout)" ></i></a>
-                                                </div>
-                                            </div>
-                                            <div class="lvl">
-                                                <div class="num">Level <?=$_SESSION['level']?></div>
-                                                <div class="barra"><div class="barra-atual" style="width: <?=$_SESSION['level_perc']?>%;"></div></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="my-games-menu-block">
-                                        <div class="my-games-menu">
-                                            <span data-gameList="Favoritos" class="flex-box-in">
-                                                <div class="bloco-lista">
-                                                    <div class="icone"><i class="bi bi-heart-fill"></i></div>
-                                                    <div class="nome">Favoritos</div>
-                                                </div> 
-                                            </span>
-                                            <span data-gameList="Desejos" class="flex-box-in">
-                                                <div class="bloco-lista">
-                                                    <div class="icone"><i class="bi bi-gift-fill"></i></div>
-                                                    <div class="nome">Desejos</div>
-                                                </div> 
-                                            </span>
-                                            <span data-gameList="Zerados" class="flex-box-in">
-                                                <div class="bloco-lista">
-                                                    <div class="icone"><i class="bi bi-flag-fill"></i></div>
-                                                    <div class="nome">Zerados</div>
-                                                </div> 
-                                            </span>
-                                            <span data-gameList="Colecao" class="flex-box-in">
-                                                <div class="bloco-lista">
-                                                    <div class="icone"><i class="bi bi-collection-fill"></i></div>
-                                                    <div class="nome">Coleção</div>
-                                                </div> 
-                                            </span>
-                                        </div>  
-                                    </div>  
-                                </div>
-                            </section>
-                            <?php }?>
                             <?php if(!defined('AREA_COMMUNITY')){?>
                             <div class="bloco-pesquisa">
                                 <div class="bloco">
@@ -524,7 +532,7 @@
                     <div class="row">
                         <div class="col-lg-12 logo">
                             <figure>
-                                <img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-w.png">
+                                <img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png">
                             </figure>
                             <nav class="opcoes">
                                 <ul>

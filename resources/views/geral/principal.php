@@ -1,7 +1,7 @@
     <article itemprop="itemListElement" itemscope itemtype="http://schema.org/NewsArticle">
         <div class="destaque-principal">
         <?php foreach($destaques['lista'] as $k => $destaque){?>
-            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$destaque['id']?>" href="<?=$destaque['link']?>" class="capa-link">
+            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$k?>" href="<?=$destaque['link']?>" class="capa-link">
                 <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['created_at']));?>" />
                 <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['updated_at']));?>>" />
                 <span itemprop="publisher"  itemscope itemtype="https://schema.org/Organization">
@@ -43,13 +43,17 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-12">
-                            <nav class="boxmenu tabs">
-                                <ul class="-primary box-shadow">
-                                    <?php foreach($destaques['lista'] as $k => $destaque){?>
-                                        <li class="menu-principal-game-p <?php if($k == 0){ echo 'selecionado'; } ?>" data-news="<?=$destaque['id']?>"><span class="fake-a" title="<?=$destaque['title']?>"><?=$destaque['title']?></span></li>
-                                    <?php }?>
-                                </ul>
-                            </nav>  
+                            <section class="menu-destaques">
+                                <?php foreach($destaques['lista'] as $k => $destaque){?>
+                                <div class="bloco-destaque" data-news="<?=$k?>">
+                                    <div class="miniatura" style="background-image:url('<?=$this->miniatura($destaque['img_small'], 230, 120)?>')">
+                                        <div class="shadow">
+                                            <h4><?=$destaque['title']?></h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php }?>
+                            </section>            
                         </div>
                     </div>
                 </div>
@@ -400,7 +404,7 @@
             build();
         }
         function seePollResults(){
-            localStorage.setItem('poll-<?=$poll['question']['id']?>', cj('.polls .answer.voted').attr('data-answer'));
+            localStorage.setItem('poll-<?=(isset($poll['question']['id']) ? $poll['question']['id'] : '0')?>', cj('.polls .answer.voted').attr('data-answer'));
             cj('.block-poll').removeClass('active');
             checkPoll();
         }
@@ -445,23 +449,27 @@
             build();
         }
         docReady(function() {
+            var featuresWidth = (parseInt(window.innerWidth) - 12) * 4
+
             checkPoll();
             cj('.seePollResults').on('click', function(){
                 seePollResults();
             });
             cj('[data-news]').on('click', function(){
+                var index = parseInt(cj(this).attr('data-news'))
+                console.log('index', index);
+                var featuresScroll = parseInt(featuresWidth/4) * index
                 cj('[data-news]').removeClass('selecionado');
                 cj(this).addClass('selecionado');
                 cj('.capa-link').removeAttr('style')
-                cj('.capa-link').css('z-index', 0);
-                cj('[data-id="' + cj(this).attr('data-news') + '"]').css({
-                    'z-index': 1,
-                    'height': '100%'
+                // cj('.capa-link').css('z-index', 0);
+                cj('[data-id="0"]').css({
+                    'margin-left': '-' + (index !== 0 ? featuresScroll : 0) + 'px'
                 });
             });
 
             cj('.polls .answer').on('click', function(){
-                if(localStorage.getItem('poll-<?=$poll['question']['id']?>') === null){
+                if(localStorage.getItem('poll-<?=(isset($poll['question']['id']) ? $poll['question']['id'] : '')?>') === null){
                     cj('.polls .answer').removeClass('voted');
                     cj(this).addClass('voted');
                 }

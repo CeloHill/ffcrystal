@@ -986,11 +986,11 @@ function controlReactionCounter(){
 }
 
 function ScrollTopoSite(){
-    var header = cj(".topo_site");
+    var header = cj(".top-main");
     var main   = cj("main");
     var scroll = cj(window).scrollTop();
     
-    if (scroll >= 185) {
+    if (scroll >= 235) {
         header.addClass("menu-reduzido");
         main.addClass("menu-reduzido");
     }else{
@@ -1285,7 +1285,7 @@ docReady(function(event) {
     }
 
     cj('.content-login .button').on('click', function(){
-        cj('.topo_site .login .registro-login.login').on('click');
+        cj('.top-main .login .registro-login.login').on('click');
         // $("html, body").animate({ scrollTop: 0 }, 500);
     });
 
@@ -1345,13 +1345,13 @@ docReady(function(event) {
         }
     });
 
-    cj('.topo_site .login .registro-login.login').on('mouseenter', function(){
+    cj('.top-main .login .registro-login.login').on('mouseenter', function(){
         cj('.bloco-registro-login.login').addClass('open');
         if(CrystalUsername !== undefined && CrystalUsername != '' && CrystalUsername != null){
             cj('#inputPassword-login').focus();
         }
     })
-    cj('.topo_site .login .registro-login.login').on('mouseleave', function(){
+    cj('.top-main .login .registro-login.login').on('mouseleave', function(){
         cj('.bloco-registro-login.login').addClass('closing');
         cj('.bloco-registro-login.login').removeClass('open');
         setTimeout(function(){
@@ -1359,7 +1359,7 @@ docReady(function(event) {
         }, 300)
     });
 
-    cj('.topo_site .login .registro-login.login').on('click', function(){
+    cj('.top-main .login .registro-login.login').on('click', function(){
         cj('.bloco-registro-login.login').addClass('open');
         if(CrystalUsername !== undefined && CrystalUsername != '' && CrystalUsername != null){
             cj('#inputPassword-login').focus();
