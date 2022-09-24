@@ -143,8 +143,9 @@ class GamesMagics extends Init{
         $magics   = $this->Db()->query("SELECT c.id, c.title, COUNT(a.id) as total, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as icon
                                         FROM games_magics_categories c
                                         LEFT JOIN games_magics as a ON a.games_magics_categories_id = c.id
-                                        LEFT JOIN files as icon_f ON c.icon = icon_f.id
-                                        WHERE a.games_id = $game
+                                        LEFT JOIN files as icon_f ON c.icon = icon_f.id, games g
+                                        WHERE (a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
                                         GROUP BY c.title
                                         ORDER BY `title` ASC 
                                         LIMIT 0 , 30");

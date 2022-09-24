@@ -130,8 +130,9 @@ class GamesItens extends Init{
     public function getCategories($game){
         $armors   = $this->Db()->query("SELECT c.id, c.title, c.title_eng, c.icon, COUNT(a.id) as total
                                         FROM games_itens_categories c
-                                        LEFT JOIN games_itens as a ON a.games_itens_categories_id = c.id
-                                        WHERE a.games_id = $game
+                                        LEFT JOIN games_itens as a ON a.games_itens_categories_id = c.id, games g
+                                        WHERE (a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
                                         GROUP BY c.title
                                         ORDER BY `title` ASC 
                                         LIMIT 0 , 30");

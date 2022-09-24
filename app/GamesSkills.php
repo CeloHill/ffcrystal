@@ -43,8 +43,9 @@ class GamesSkills extends Init{
     {
         $skills   = $this->Db()->query("SELECT s.id, s.name, s.description, COUNT(a.id) as total
                                         FROM games_skills_types s
-                                        LEFT JOIN games_skills as a ON a.games_skills_types_id = s.id
-                                        WHERE a.games_id = $game
+                                        LEFT JOIN games_skills as a ON a.games_skills_types_id = s.id, games g
+                                        WHERE (a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
                                         AND a.games_skills_types_id != 8
                                         GROUP BY s.name
                                         ORDER BY `name` ASC 
