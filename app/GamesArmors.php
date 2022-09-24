@@ -86,15 +86,17 @@ class GamesArmors extends Init{
                                             LEFT JOIN games_licenses  ON a.games_licenses_id = games_licenses.id
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
-                                            LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id
-                                            WHERE a.games_id = $game
-                                            AND a.games_id = conf.games_id
+                                            LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id, games g 
+                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id)
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY a.name ASC', 'a') . "
                                             LIMIT  $inicio, $pageSize");
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                                            FROM $this->table a 
-                                            WHERE games_id = $game $_WHERE");
+                                            FROM $this->table a, games g 
+                                            WHERE (a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            $_WHERE");
         }else{
             $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, games_licenses.title as license, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
                                             FROM $this->table a 
@@ -103,17 +105,18 @@ class GamesArmors extends Init{
                                             LEFT JOIN games_licenses  ON a.games_licenses_id = games_licenses.id
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
-                                            LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id
-                                            WHERE a.games_id = $game
-                                            AND a.games_id = conf.games_id
+                                            LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id, games g 
+                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id)
                                             AND games_armors_categories_id = " . (is_numeric($category) ? $category : 0) . "
                                             $_WHERE
                                             " . $this->getOrder('ORDER BY a.name ASC', 'a') . "
                                             LIMIT  $inicio, $pageSize");
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                                            FROM $this->table a 
-                                            WHERE games_id = $game 
+                                            FROM $this->table a, games g 
+                                            WHERE (a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             AND games_armors_categories_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
         $retorno['list']  = $armors->fetchAll(\PDO::FETCH_ASSOC);
@@ -144,8 +147,9 @@ class GamesArmors extends Init{
     public function getCategories($game){
         $armors   = $this->Db()->query("SELECT c.id, c.title, c.title_eng, c.icon, COUNT(a.id) as total
                                         FROM games_armors_categories c
-                                        LEFT JOIN games_armors as a ON a.games_armors_categories_id = c.id
-                                        WHERE a.games_id = $game
+                                        LEFT JOIN games_armors as a ON a.games_armors_categories_id = c.id, games g 
+                                        WHERE (a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                         GROUP BY c.title
                                         ORDER BY `title` ASC 
                                         LIMIT 0 , 30");
@@ -222,7 +226,10 @@ class GamesArmors extends Init{
     }
 
     public function countByGame($game){
-        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        $count   = $this->Db()->query("SELECT COUNT(a.id) as total 
+                                        FROM $this->table a, games g 
+                                       WHERE (a.games_id = $game AND g.id = a.games_id)
+                                          OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }

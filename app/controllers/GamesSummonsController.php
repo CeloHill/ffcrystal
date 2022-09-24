@@ -134,7 +134,7 @@ class GamesSummonsController extends GamesProfileController
             $dc     = null;
             // $dc     = $dcList->getContent($game['id'], 9, $summonId);
             // $dc     = $dcList->getContent($game['id'], 9);
-
+            // print_r($powers);
             $corpo_game = $this->view('games/summons-profile', compact('menuLista', 'powers', 'weapons', 'itens', 'armors', 'specialSkills', 'skills', 'personagens', 'status', 'profile', 'game', 'config', 'dc'));
 
             $_breadcrumbs = $this->getBreadcrumbs();

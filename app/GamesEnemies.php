@@ -134,8 +134,9 @@ class GamesEnemies extends Init{
                                             LEFT JOIN files as icon_f ON i.image = icon_f.id
                                             LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
                                             LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
-                                            LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id$_WHERE_TABLE
-                                            WHERE i.games_id = $game
+                                            LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id$_WHERE_TABLE, games g
+                                            WHERE (i.games_id = $game AND g.id = i.games_id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
                                             LIMIT  $inicio, $pageSize");
@@ -153,8 +154,9 @@ class GamesEnemies extends Init{
                                             LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
                                             LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
                                             LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id,
-                                            games_enemies_locations l$_WHERE_TABLE
-                                            WHERE i.games_id = $game
+                                            games_enemies_locations l$_WHERE_TABLE, games g
+                                            WHERE (i.games_id = $game AND g.id = i.games_id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
                                             AND l.games_enemies_id = i.id
                                             $_WHERE 
@@ -162,8 +164,9 @@ class GamesEnemies extends Init{
                                             LIMIT  $inicio, $pageSize");
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                    FROM $this->table i$_WHERE_TABLE 
-                    WHERE i.games_id = $game $_WHERE");
+                                             FROM $this->table i$_WHERE_TABLE, games g
+                                            WHERE (i.games_id = $game AND g.id = i.games_id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) $_WHERE");
         }else{
             $principal   = $this->Db()->query("SELECT i.id, i.games_id, i.games_enemies_types_id, i.evasion, i.mag_evasion, i.level, i.name, i.move, i.jump, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, games_magics_id, games_skills_id, skills.title as skill, magics.title as magic, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
@@ -181,8 +184,9 @@ class GamesEnemies extends Init{
                                             LIMIT  $inicio, $pageSize");
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                                            FROM $this->table i$_WHERE_TABLE 
-                                            WHERE i.games_id = $game 
+                                            FROM $this->table i$_WHERE_TABLE, games g
+                                            WHERE (i.games_id = $game AND g.id = i.games_id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             AND games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
 
@@ -221,7 +225,10 @@ class GamesEnemies extends Init{
     
 
     public function countByGame($game){
-        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        $count   = $this->Db()->query("SELECT COUNT(a.id) as total 
+                                        FROM $this->table a, games g 
+                                        WHERE (a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }

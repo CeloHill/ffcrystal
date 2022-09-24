@@ -69,10 +69,13 @@ class GamesProfileController extends Init
         if($configs->countByGame($game['id']) >= 1){
             $config = $configs->getConfigsByGame($game['id']);
             $this->setConfigs($config);
+        }elseif($game['games_types_id'] == 5 && $game['games_parent_id'] > 0){
+            $config = $configs->getConfigsByGame($game['games_parent_id']);
+            $this->setConfigs($config);
         }else{
             $config = null;
         }
-
+        
         $licencas = new GamesLicenses();
         // echo print_r($personagem->countByGame($game['id'])); die();
         if ($licencas->countByGame($game['id']) > 0){
@@ -220,6 +223,7 @@ class GamesProfileController extends Init
             $total++;
         }
         $menu['total'] = $total;
+        // print_r($config);
         return $menu;
     }
 

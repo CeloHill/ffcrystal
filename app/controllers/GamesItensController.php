@@ -110,6 +110,8 @@ class GamesItensController extends GamesProfileController
         $config['armors_name']              = $this->getConfig('armors_name');
         $config['icon_max_width']           = $this->getConfig('icon_max_width');
 
+        // print_r($config);
+
         // echo $game['id']; die();
         $dcList = new GamesDynamicContent();
         $dc     = $dcList->getContent($game['id'], 2);

@@ -13,8 +13,9 @@ class GamesSummons extends Init{
         $summons   = $this->Db()->query("SELECT c.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as  img_list_url, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url
                                             FROM $this->table c 
                                             LEFT JOIN files as icon_f ON c.img_list = icon_f.id
-                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
-                                            WHERE games_id = $game 
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id, games g 
+                                            WHERE (c.games_id = $game AND g.id = c.games_id)
+                                            OR (c.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             ORDER BY `order` ASC");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
@@ -113,8 +114,9 @@ class GamesSummons extends Init{
     {
         $summons   = $this->Db()->query("SELECT c.name, c.id, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url
                                             FROM $this->table c 
-                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
-                                            WHERE games_id = $game 
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id, games g 
+                                            WHERE (c.games_id = $game AND g.id = c.games_id)
+                                            OR (c.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             ORDER BY `order` ASC");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
@@ -122,24 +124,36 @@ class GamesSummons extends Init{
 
     public function getPower($game)
     {
-        $summons   = $this->Db()->query("SELECT c.name, c.id, c.power, c.boost, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url, (select MAX(power) from $this->table WHERE games_id = $game) as max
+        $summons   = $this->Db()->query("SELECT c.name, c.id, c.power, c.boost, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as  img_mini_url, (
+            SELECT MAX(power) FROM $this->table aux, games aux_g  WHERE (aux.games_id = $game AND aux_g.id = aux.games_id)
+            OR (aux.games_id = aux_g.games_parent_id AND aux_g.games_types_id = 5 AND aux_g.id = $game)
+            ) as max
                                             FROM $this->table c 
-                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id
-                                            WHERE games_id = $game 
+                                            LEFT JOIN files as icon_f2 ON c.img_mini = icon_f2.id, games g 
+                                            WHERE (c.games_id = $game AND g.id = c.games_id)
+                                            OR (c.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
                                             AND c.power > 0
                                             ORDER BY c.power DESC");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
+        // print_r($retorno);
         return $retorno;
     }
 
     public function getSummonCompatibilityByChar($char){
-        $summons   = $this->Db()->query("SELECT c.compatibility, s.name, s.img_mini, s.id, CONCAT ('" . $this->getSite('url_api') . "', f.folder, f.title) as img_mini_full_url FROM $this->table s, games_summons_compatibility c, files f WHERE f.id = s.img_mini AND s.id = c.games_summons_id AND c.games_characters_id = $char ORDER BY `compatibility` DESC");
+        $summons   = $this->Db()->query("SELECT c.compatibility, s.name, s.img_mini, s.id, CONCAT ('" . $this->getSite('url_api') . "', f.folder, f.title) as img_mini_full_url 
+                                           FROM $this->table s, games_summons_compatibility c, files f 
+                                          WHERE f.id = s.img_mini AND s.id = c.games_summons_id 
+                                            AND c.games_characters_id = $char 
+                                       ORDER BY `compatibility` DESC");
         $retorno   = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
 
     public function countByGame($game){
-        $count   = $this->Db()->query("SELECT COUNT(id) as total FROM $this->table WHERE games_id = $game");
+        $count   = $this->Db()->query("SELECT COUNT(a.id) as total 
+                                        FROM $this->table a, games g 
+                                       WHERE (a.games_id = $game AND g.id = a.games_id)
+                                          OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }
