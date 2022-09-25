@@ -68,7 +68,7 @@ class GamesArmorsController extends GamesProfileController
     public function buildList($maq, $game, $category = null, $query = null, $id = null){
         $magicsList = new GamesMagics();
         $armorsList = new GamesArmors();
-        $armors     = $armorsList->getArmorsByGame($game, $category, $query, $id,);
+        $armors     = $armorsList->getArmorsByGame($game, $category, $query, $id);
         $categorias = $armorsList->getCategories($game);
 
         foreach ($armors['list'] as $key => $armor){
@@ -216,7 +216,7 @@ class GamesArmorsController extends GamesProfileController
 
             $_breadcrumbs = $this->getBreadcrumbs();
             // $corpo_game = $this->view('games/armors-profile', compact('profile', 'config', 'game', 'dc'));
-            $corpo_game = $this->view('games/armors', compact('armors', 'category', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/armors-profile', compact('armors', 'category', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
             
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));

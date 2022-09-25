@@ -143,7 +143,7 @@ class GamesMagicsController extends GamesProfileController
             }        
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/magics', compact('itens', 'category', 'categorias', '_titulo_principal', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/magics-profile', compact('itens', 'category', 'categorias', '_titulo_principal', 'config', 'game', 'dc'));
 
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));

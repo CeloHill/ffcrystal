@@ -76,7 +76,7 @@ class GamesArmors extends Init{
             $_WHERE .= ")";
         }
 
-        // echo $_WHERE;
+    //  echo $_WHERE;
 
         if(empty($category)){
             $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, games_licenses.title as license, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
@@ -87,15 +87,15 @@ class GamesArmors extends Init{
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id))
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY a.name ASC', 'a') . "
                                             LIMIT  $inicio, $pageSize");
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             $_WHERE");
         }else{
             $armors   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, games_licenses.title as license, c.title as category, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image
@@ -106,8 +106,8 @@ class GamesArmors extends Init{
                                             LEFT JOIN games_armors_categories as c ON a.games_armors_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_armors = icon_f2.id, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id))
                                             AND games_armors_categories_id = " . (is_numeric($category) ? $category : 0) . "
                                             $_WHERE
                                             " . $this->getOrder('ORDER BY a.name ASC', 'a') . "
@@ -115,11 +115,12 @@ class GamesArmors extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND games_armors_categories_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
         $retorno['list']  = $armors->fetchAll(\PDO::FETCH_ASSOC);
+        // print_r($retorno['list']); die();
         $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC)[0];
         return $retorno;
     }

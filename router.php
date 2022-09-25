@@ -419,6 +419,7 @@ class Router
                             if(!isset($vars)){
                                 $vars = [$url[2]];
                                 $controllerMethod = 'GamesItensController@list';
+                                
                                 if(isset($url[5]) && $url[4] == 'categoria'){
                                     $vars = [$url[2], $url[6]];
                                 }elseif(isset($url[5])){

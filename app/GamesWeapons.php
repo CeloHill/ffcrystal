@@ -39,7 +39,7 @@ class GamesWeapons extends Init{
         return $retorno;
     }
 
-    public function getList($game, $category = null, $query = null, $pageSize = QTDPORPAGINA)
+    public function getList($game, $category = null, $query = null, $id = null, $pageSize = QTDPORPAGINA)
     {
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -61,6 +61,9 @@ class GamesWeapons extends Init{
             }
             $_WHERE .= ")";
         }
+        if(!empty($id)){
+            $_WHERE = " AND w.id = $id";
+        }
         if(empty($category)){
             $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
                         x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, `float`, berserk, buble, libra, disease, vanish, bubble
@@ -72,8 +75,8 @@ class GamesWeapons extends Init{
                         LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                         LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                         games_weapons_categories ca, games g 
-                        WHERE (w.games_id = $game AND g.id = w.games_id)
-                        OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                        WHERE ((w.games_id = $game AND g.id = w.games_id)
+                        OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                         AND ca.id = w.games_weapons_categories_id 
                         $_WHERE
                         " . $this->getOrder('ORDER BY w.games_weapons_categories_id ASC, w.order ASC', 'w') . "
@@ -82,8 +85,8 @@ class GamesWeapons extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table w, games g 
-                                            WHERE (w.games_id = $game AND g.id = w.games_id)
-                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) $_WHERE");
+                                            WHERE ((w.games_id = $game AND g.id = w.games_id)
+                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) $_WHERE");
         }else{
             $armas   = $this->Db()->query("SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,
                                             x_zone, ko, petrify, stone, stop, doom, confuse, sleep, reverse, slow, disable, immobilize, silence, blind, poison, oil, sap, hp_critical, lure, reflect, protect, shell, haste, bravery, faith, invisible, regen, `float`, berserk, buble, libra, disease, vanish, bubble 
@@ -95,8 +98,8 @@ class GamesWeapons extends Init{
                                             LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                                             LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                                             games_weapons_categories ca, games g 
-                                            WHERE (w.games_id = $game AND g.id = w.games_id)
-                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((w.games_id = $game AND g.id = w.games_id)
+                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND ca.id = w.games_weapons_categories_id
                                             AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "
                                             $_WHERE
@@ -105,8 +108,8 @@ class GamesWeapons extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table w, games g 
-                                            WHERE (w.games_id = $game AND g.id = w.games_id)
-                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((w.games_id = $game AND g.id = w.games_id)
+                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
         $retorno['list']  = $armas->fetchAll(\PDO::FETCH_ASSOC);
@@ -170,8 +173,8 @@ class GamesWeapons extends Init{
         $weapons   = $this->Db()->query("SELECT c.id, c.title, c.title_eng, COUNT(a.id) as total
                                         FROM games_weapons_categories c
                                         LEFT JOIN games_weapons as a ON a.games_weapons_categories_id = c.id, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                         GROUP BY c.title
                                         ORDER BY `title` ASC");
         $retorno       = $weapons->fetchAll(\PDO::FETCH_ASSOC);
@@ -212,8 +215,8 @@ class GamesWeapons extends Init{
     public function countByGame($game){
         $count   = $this->Db()->query("SELECT COUNT(a.id) as total 
                                         FROM $this->table a, games g 
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                           OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)");
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                           OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }

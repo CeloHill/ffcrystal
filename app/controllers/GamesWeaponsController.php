@@ -65,10 +65,10 @@ class GamesWeaponsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null){
         $magicModel = new GamesMagics();
         $model      = new GamesWeapons();
-        $armas      = $model->getList($game, $category, $query);
+        $armas      = $model->getList($game, $category, $query, $id);
         $categorias = $model->getCategories($game);
         // print_r($armas); die();
         
@@ -131,12 +131,19 @@ class GamesWeaponsController extends GamesProfileController
             $this->redirect($redirectTo);
             exit();
         }else{
+            $_armas     = $this->buildList($maq, $game['id'], null, null, $id);
+            $armas      = $_armas['lista'];
+            $categorias = $_armas['categorias'];
+            
+            
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
             $config['json_list']                = $this->getConfig('json_weapons_list');
             $config['armors_name']              = $this->getConfig('armors_name');
-            $config['magics_name']              = $this->getConfig('magics_name');
             $config['icon_max_width']           = $this->getConfig('icon_max_width');
+    
+            $model      = new GamesWeapons();
+            $acessorios = $model->getList($game['id']);
 
             $magicModel = new GamesMagics();
 
@@ -151,43 +158,14 @@ class GamesWeaponsController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Armas', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/armas/']);
             $this->setBreadcrumbs(['title'=>$profile['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/armas/'. $this->url_slug($profile['title']) . '/' . $profile['id']]);
 
-            $profile['buy_locations']  = $model->getBuyLocationsByWeapon($id);
-            $profile['find_locations'] = $model->getFindLocationsByWeapon($id);
-            $profile['itens_required'] = $model->getItensByWeapon($id);
-            $profile['magics_list']    = $magicModel->getMagicsByWeapon($id);
-            $profile['skill_list']     = $magicModel->getSkillsByWeapon($id);
-            // print_r($profile['skill_list']); die();
-            $enemiesDrop = $model->getDropEnemyListByWeapon($id);
-            foreach($enemiesDrop as $keye => $e){
-                $enemiesDrop[$keye]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-
-            $enemiesSteal = $model->getStealEnemyListByWeapon($id);
-            foreach($enemiesSteal as $keye2 => $e){
-                $enemiesSteal[$keye2]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-
-            $enemiesMorph = $model->getMorphEnemyListByWeapon($id);
-            foreach($enemiesMorph as $keye3 => $e){
-                $enemiesMorph[$keye3]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-
-            $profile['enemy_drop']        = $enemiesDrop;  
-            $profile['steal_from']        = $enemiesSteal;  
-            $profile['morph_from']        = $enemiesMorph;  
-    
-            $compatibilidade = $model->getCharacters($id);
-            foreach($compatibilidade as $key => $char){
-                $compatibilidade[$key]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
-            }
-
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 4);
 
             $_titulo_principal = 'Armas';
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/weapons-profile', compact('compatibilidade', 'profile', 'config', 'game', 'dc'));
+            // $corpo_game = $this->view('games/weapons-profile', compact('compatibilidade', 'profile', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/weapons-profile', compact('armas', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;

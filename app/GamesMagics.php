@@ -69,40 +69,40 @@ class GamesMagics extends Init{
                     LEFT JOIN games_magics_categories as c ON a.games_magics_categories_id = c.id
                     LEFT JOIN files as icon_f ON a.image = icon_f.id
                     LEFT JOIN files as icon_f2 ON c.icon = icon_f2.id, games g
-                    WHERE (a.games_id = $game AND g.id = a.games_id)
-                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                    WHERE ((a.games_id = $game AND g.id = a.games_id)
+                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                     $_WHERE 
                     " . $this->getOrder('ORDER BY a.title ASC', 'a') . "
                     LIMIT  $inicio, $pageSize";
             $magics   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) $_WHERE");
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) $_WHERE");
         }elseif(is_array($category) && $category[0] == 'id'){
             $sql = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, c.title as category, CONCAT('equipamentos/', LOWER(c.title)) as link
                     FROM $this->table a
                     LEFT JOIN games_magics_categories as c ON a.games_magics_categories_id = c.id
                     LEFT JOIN files as icon_f ON a.image = icon_f.id
                     LEFT JOIN files as icon_f2 ON c.icon = icon_f2.id, games g
-                    WHERE (a.games_id = $game AND g.id = a.games_id)
-                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                    WHERE ((a.games_id = $game AND g.id = a.games_id)
+                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                     AND a.id = " . (!is_numeric($category) ? $category[1] : 0) . "
                     $_WHERE ";
             // echo (!is_numeric($category) ? $category[1] : 0); die();
             $magics   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) AND a.id = " . (!is_numeric($category) ? $category[1] : 0) . " $_WHERE");
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) AND a.id = " . (!is_numeric($category) ? $category[1] : 0) . " $_WHERE");
         }else{
             $magics   = $this->Db()->query("SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, c.title as category, CONCAT('equipamentos/', LOWER(c.title)) as link
                                             FROM $this->table a 
                                             LEFT JOIN games_magics_categories as c ON a.games_magics_categories_id = c.id
                                             LEFT JOIN files as icon_f ON a.image = icon_f.id
                                             LEFT JOIN files as icon_f2 ON c.icon = icon_f2.id, games g
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND a.games_magics_categories_id = " . (is_numeric($category) ? $category : 0) . "
                                             $_WHERE
                                             " . $this->getOrder('ORDER BY a.title ASC', 'a') . "
@@ -110,8 +110,8 @@ class GamesMagics extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND games_magics_categories_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
         $retorno['list']  = $magics->fetchAll(\PDO::FETCH_ASSOC);
@@ -144,8 +144,8 @@ class GamesMagics extends Init{
                                         FROM games_magics_categories c
                                         LEFT JOIN games_magics as a ON a.games_magics_categories_id = c.id
                                         LEFT JOIN files as icon_f ON c.icon = icon_f.id, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                         GROUP BY c.title
                                         ORDER BY `title` ASC 
                                         LIMIT 0 , 30");
