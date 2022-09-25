@@ -228,7 +228,30 @@
                     </div>
                 </section>
                 <aside class="col-lg-4">
-                    <?php if(isset($poll['question']['question'])){ ?>
+                    <?php if(isset($promotions[0])){ ?>
+                    <section class="bloco-lateral menu-inside">
+                        <h3>
+                            Games em Promoção!
+                            <span class="subtitulo">Games com descontos em algumas plataformas</span>
+                        </h3>
+                        <div class="row">
+                            <div class="col-md">
+                                <div class="polls">
+                                    <?php foreach($promotions as $game){?>
+                                        <article class="bloco-lateral-gr"> 
+                                            <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
+                                                <figure class="icone-game-titulo">
+                                                    <img alt="<?=$game['title']?>" src="<?=$game['iconUrl']?>">
+                                                </figure> 
+                                                <?=$game['title']?>
+                                            </a>
+                                        </article>
+                                    <?php }?>
+                                </div>
+                            </div>
+                        </div>
+                    </section>                    
+                    <?php } if(isset($poll['question']['question'])){ ?>
                     <section class="bloco-lateral menu-inside">
                         <h3>
                             Enquete

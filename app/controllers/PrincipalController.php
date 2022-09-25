@@ -44,7 +44,8 @@ class PrincipalController extends Init
         $topWellRated  = $games->getGamesMoreWellRated();
 
         $reviews       = $games->getReviews([], 5);
-        $reviews       = $games->getReviews([], 5);
+        $promotions    = $games->getLastPromotions(5);
+        // print_r($promotions); die();
 
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
@@ -60,7 +61,7 @@ class PrincipalController extends Init
         }
 
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
-        $body['html']        = $this->view('geral/principal', compact('agendaGames', 'principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $body['html']        = $this->view('geral/principal', compact('agendaGames', 'promotions', 'principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
         return $body;
     }
