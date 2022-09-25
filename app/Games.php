@@ -592,7 +592,7 @@ class Games extends Init{
 
     public function getLastPromotions($pageSize = 5)
     {
-        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
+        $sql     = "SELECT g.*, p.discount_percent, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
                     FROM games g
                     LEFT JOIN files as f ON g.main_art = f.id
                     LEFT JOIN files as f2 ON g.icon = f2.id
@@ -602,7 +602,7 @@ class Games extends Init{
                     AND p.games_id = g.id
                     AND p.discount_percent > 0
                     GROUP BY p.games_id
-                    ORDER BY g.title ASC 
+                    ORDER BY p.discount_percent DESC 
                     LIMIT 0, $pageSize";
         $registros  = $this->Db()->query($sql);
                                         

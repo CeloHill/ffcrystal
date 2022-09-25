@@ -6306,6 +6306,28 @@ aside .bloco-lateral-gr a{
     width: 100%;
 }
 
+aside .link-pricing:hover{
+    color: #31e0f5;
+    border-color: #31e0f5;
+}
+aside .link-pricing{
+    border: 1px solid #1f1f1f;
+    width: 100%;
+    margin-top: 10px;
+    background: 0 0;
+    padding: 5px;
+    font-size: 13px;
+    text-transform: uppercase;
+    -webkit-transition: all .3s ease;
+    -moz-transition: all .3s ease;
+    -ms-transition: all .3s ease;
+    -o-transition: all .3s ease;
+    transition: all .3s ease;
+    float: left;
+    text-align: center;
+    color: #1f1f1f;
+}
+
 aside .bloco-lateral-gr figure{
     float: left;
     margin: 0;

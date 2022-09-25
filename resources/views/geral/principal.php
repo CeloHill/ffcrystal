@@ -244,9 +244,11 @@
                                                     <img alt="<?=$game['title']?>" src="<?=$game['iconUrl']?>">
                                                 </figure> 
                                                 <?=$game['title']?>
+                                                <!-- <span class="desconto"><?=$game['discount_percent']?></span> -->
                                             </a>
                                         </article>
                                     <?php }?>
+                                    <a href="<?=$this->getSite('url') . 'games/precos/'?>" class="link-pricing">Todos os games em promoção</a>
                                 </div>
                             </div>
                         </div>
