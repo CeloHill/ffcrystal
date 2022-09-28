@@ -16,6 +16,7 @@ class GamesEnemies extends Init{
                                             FROM $this->table i
                                             LEFT JOIN files as icon_f ON i.image = icon_f.id
                                             WHERE i.id = $id");
+                                            // print_r($principal); die();
         $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0];
     }
@@ -135,12 +136,12 @@ class GamesEnemies extends Init{
                                             LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
                                             LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
                                             LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id$_WHERE_TABLE, games g
-                                            WHERE (i.games_id = $game AND g.id = i.games_id)
-                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            WHERE ((i.games_id = $game AND g.id = i.games_id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
                                             LIMIT  $inicio, $pageSize");
-
+                                            // echo print_r($principal); die();
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table i$_WHERE_TABLE 
                                             WHERE i.games_id = $game $_WHERE");
