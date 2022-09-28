@@ -740,22 +740,22 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) " . (is_null($type) ? "UNION
 
-                        (SELECT m.id, CONCAT(m.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, m.title as original_title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img,  MATCH(m.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT m.id, CONCAT(m.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, m.title as original_title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img,  MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_magics m, games g, games_magics_categories c
                         LEFT JOIN files f2 ON c.icon = f2.id
                         WHERE g.id = m.games_id
                         AND m.games_magics_categories_id = c.id
-                        AND MATCH(m.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
-                        (SELECT i.id, CONCAT(i.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, i.title as original_title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title)) as img,  MATCH(i.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT i.id, CONCAT(i.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, i.title as original_title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title)) as img,  MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_itens i
                         LEFT JOIN files f ON i.icon = f.id, games g, games_configs c
                         LEFT JOIN files f2 ON c.icon_itens = f2.id
                         WHERE g.id = i.games_id
                         AND i.games_id = c.games_id
-                        AND MATCH(i.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION                    
                         
@@ -768,19 +768,19 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
                         
-                        (SELECT c.id, CONCAT(c.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, c.title as original_title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(c.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT c.id, CONCAT(c.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, c.title as original_title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_system_jobs c
                         LEFT JOIN files f ON c.img_mini = f.id, games g
                         WHERE g.id = c.games_id
-                        AND MATCH(c.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
                         
-                        (SELECT l.id, CONCAT(l.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, l.title as original_title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(l.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT l.id, CONCAT(l.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, l.title as original_title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_locations l
                         LEFT JOIN files f ON l.img = f.id, games g
                         WHERE g.id = l.games_id
-                        AND MATCH(l.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
@@ -792,11 +792,11 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
-                        (SELECT w.id, CONCAT(w.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, w.title as original_title, g.url, 'arma' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(w.`title`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT w.id, CONCAT(w.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, w.title as original_title, g.url, 'arma' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_weapons w
                         LEFT JOIN files f ON w.img = f.id, games g
                         WHERE g.id = w.games_id
-                        AND MATCH(w.`title`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
@@ -808,11 +808,11 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
-                        (SELECT t.id, CONCAT(t.name_en, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name_en as original_title, g.url, 'troféu' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name_en`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT t.id, CONCAT(t.name_en, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name_en as original_title, g.url, 'troféu' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM trophies t
                         LEFT JOIN files f ON t.image = f.id, games g
                         WHERE g.id = t.games_id
-                        AND MATCH(t.`name_en`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
@@ -824,11 +824,11 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
-                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_armors t
                         LEFT JOIN files f ON t.icon = f.id, games g
                         WHERE g.id = t.games_id
-                        AND MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        AND MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`, t.`effect`, t.`effect_eng`) AGAINST ('$filter'  IN BOOLEAN MODE)
                         ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC
                         LIMIT 0, 100)" : "") ."
 
