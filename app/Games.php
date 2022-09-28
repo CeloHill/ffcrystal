@@ -800,12 +800,20 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
+                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'inimigo' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        FROM games_enemies t
+                        LEFT JOIN files f ON t.image = f.id, games g
+                        WHERE g.id = t.games_id
+                        AND MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        ORDER BY relevance DESC
+                        LIMIT 0, 100) UNION
+
                         (SELECT t.id, CONCAT(t.name_en, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name_en as original_title, g.url, 'troféu' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name_en`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM trophies t
                         LEFT JOIN files f ON t.image = f.id, games g
                         WHERE g.id = t.games_id
                         AND MATCH(t.`name_en`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC
+                        ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
                         (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
@@ -841,6 +849,8 @@ class Games extends Init{
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/itens/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'troféu'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/trofeus/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+            }elseif($result['type'] == 'inimigo'){
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/inimigos/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'equipamento'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/equipamentos/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'job'){
