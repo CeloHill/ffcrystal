@@ -1359,6 +1359,7 @@ main.menu-reduzido{
     padding-top: 3px;
     left: -10px;
     top: calc(50% - 10px);
+    color: #FFF;
 }
 .atualizacoes:hover,
 .now-playing:hover{
@@ -4421,6 +4422,7 @@ footer .copy .social a{
     color: #FFF;
     padding: 11px 30px;
     text-align: left;
+    width: 100%;
 }
 .analise .bloco-nota{    
     border-radius: 4px;
@@ -7927,8 +7929,8 @@ h3.titulo-artigo{
     white-space: nowrap;
 }
 .menu-principal-game-p .submenu .menu-expansao-in a:hover{
-    color: #26d8ed;
-    background: rgb(15 24 37 / 50%);
+    color: #FFF;
+    background: #26d8ed;
     border-radius: 0 !important;    
     padding-top: 15px !important;
 }
