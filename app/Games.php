@@ -816,6 +816,14 @@ class Games extends Init{
                         ORDER BY relevance DESC
                         LIMIT 0, 100) UNION
 
+                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'detonado' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
+                        FROM games_guides_pages t,games g
+                        LEFT JOIN files f ON g.icon = f.id
+                        WHERE g.id = t.games_id
+                        AND MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter'  IN BOOLEAN MODE)
+                        ORDER BY relevance DESC
+                        LIMIT 0, 100) UNION
+
                         (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
                         FROM games_armors t
                         LEFT JOIN files f ON t.icon = f.id, games g
@@ -851,6 +859,8 @@ class Games extends Init{
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/trofeus/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'inimigo'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/inimigos/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
+            }elseif($result['type'] == 'detonado'){
+                $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/detonado/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'equipamento'){
                 $retorno[$key]['url'] = $this->getSite('url') . 'games/' . $result['url'] . '/equipamentos/' . $this->url_slug($result['original_title']) . '/' . $result['id'] . '/';
             }elseif($result['type'] == 'job'){
