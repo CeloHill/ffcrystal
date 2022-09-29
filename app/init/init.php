@@ -58,9 +58,9 @@ class Init
             $this->setSite('backstage', 'https://backstage.savecrystal.com.br/');
             
             $this->setServer('folder', '/ffcrystal');
-            $this->setServer('path', '/home/u861463653/domains/savecrystal.com.br/public_html/');
-            $this->setServer('path_api', '/home/u861463653/domains/savecrystal.com.br/public_html/nibel');
-            $this->setServer('path_api_public', '/home/u861463653/domains/savecrystal.com.br/public_html/nibel/public');
+            $this->setServer('path', '/home/u861463653/domains/ffcrystal.com/public_html/');
+            $this->setServer('path_api', '/home/u861463653/domains/ffcrystal.com/public_html/nibel');
+            $this->setServer('path_api_public', '/home/u861463653/domains/ffcrystal.com/public_html/nibel/public');
             
             $this->setDB('localhost', 'localhost');
             $this->setDB('usuario', 'u861463653_crystal');
