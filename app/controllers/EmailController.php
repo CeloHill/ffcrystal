@@ -16,7 +16,7 @@ class EmailController extends Init
         $retorno['host']       = 'smtp.hostinger.com';
         $retorno['SMTPAuth']   = true;
         $retorno['Username']   = 'naoresponda@savecrystal.com.br';
-        $retorno['Password']   = 'AJKSHGFK98571kjashfa$%¨&*';
+        $retorno['Password']   = 'AJKSHGFK98571kjashfa$%';
         $retorno['SMTPSecure'] = 'tls';
         $retorno['Port']       = 587;
 
