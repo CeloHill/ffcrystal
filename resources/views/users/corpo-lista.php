@@ -83,7 +83,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="bloco-conteudo-dinamico menu-contexto">
-                                <p>A Final Fantasy Crystal tem o objetivo de construir uma comunidade para gamers que amam não apenas os games de Final Fantasy, mas todos os gamers de todas as áreas e franquias.</p>
+                                <p>A Save Crystal tem o objetivo de construir uma comunidade para gamers que amam não apenas os games de Final Fantasy, mas todos os gamers de todas as áreas e franquias.</p>
                                 <p>Junte-se a nós agora mesmo e venha viver dentro da nossa comunidade. </p>
                             </div>
                         </div>

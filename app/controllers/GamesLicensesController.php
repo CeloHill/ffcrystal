@@ -20,7 +20,7 @@ class GamesLicensesController extends GamesProfileController
     $files = new Files();
     $game  = $this->getGame();
 
-    $this->setSite('titulo', $game['title'] . ' Licenças - Final Fantasy Crystal');
+    $this->setSite('titulo', $game['title'] . ' Licenças - Save Crystal');
     $this->setSite('descricao', 'Lista de licenças de ' . $game['title'] . ', conheça todos os status, locais, estratégias além de muitas outras informações.');
     $this->setSite('keywords', 'final fantasy, licenças, licenses, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
     $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
@@ -94,7 +94,7 @@ class GamesLicensesController extends GamesProfileController
       if(empty($local)){
           $this->redirect($redirectTo);
       }else{
-          $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Final Fantasy Crystal');
+          $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Save Crystal');
           $this->setSite('descricao', 'Conheça mais sobre ' . $local['title'] . ' em ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
           $this->setSite('keywords', 'final fantasy, personagem, perfil, ' . $local['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
           if($game['main_art_url']){

@@ -70,10 +70,10 @@ class Router
 
     public function load(){
         $share = [
-            'titulo'    => 'Final Fantasy Crystal',
+            'titulo'    => 'Save Crystal',
             'descricao' => 'Guia não oficial para games da série Final Fantasy da Square Enix.',
-            'url'       => 'http://www.ffcrystal.com/',
-            'img'       => 'https://www.ffcrystal.com/resources/images/logo.png',
+            'url'       => 'http://www.savecrystal.com.br/',
+            'img'       => 'https://www.savecrystal.com.br/resources/images/logo.png',
         ];
         $url       = $this->getUrl();
         $fullUrl   = implode('/', $url);
@@ -613,7 +613,7 @@ class Router
             $app->setSite('titulo', $body['site']['titulo']);
             $app->setSite('descricao', $body['site']['descricao']);
             $app->setSite('keywords', $body['site']['keywords']);
-            $app->setSite('share_img', (!empty($body['site']['share_img'])) ? $body['site']['share_img'] : 'https://www.ffcrystal.com/resources/images/logo.png');
+            $app->setSite('share_img', (!empty($body['site']['share_img'])) ? $body['site']['share_img'] : 'https://www.savecrystal.com.br/resources/images/logo.png');
             echo $app->corpo(compact('body', 'share'));                
         }else{
             header("HTTP/1.0 404 Not Found");

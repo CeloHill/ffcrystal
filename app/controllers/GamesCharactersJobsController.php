@@ -26,7 +26,7 @@ class GamesCharactersJobsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Personagens', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/personagens/']);
 
-        $this->setSite('titulo', $game['title'] . ' Personagens - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Personagens - Save Crystal');
         $this->setSite('descricao', 'Lista de personagens de ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
         $this->setSite('keywords', 'final fantasy, personagens, lista de personagens, perfis de personagens ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -94,7 +94,7 @@ class GamesCharactersJobsController extends GamesProfileController
             $skillsCategories  = $MPersonagens->getJobSkills($charId);
             // print_r($weaponsCategories); die();
 
-            $this->setSite('titulo', $game['title'] . ' - Jobs - ' . $personagem['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' - Jobs - ' . $personagem['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça mais sobre o Job ' . $personagem['title'] . ' de ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
             $this->setSite('keywords', 'final fantasy, jobs, perfil, ' . $personagem['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if(isset($personagem['img_principal_url'])){

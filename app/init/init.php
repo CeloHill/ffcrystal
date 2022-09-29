@@ -53,14 +53,14 @@ class Init
             $this->setDB('password', '');
             $this->setDB('db_name', 'nibel_api');
         }else{
-            $this->setSite('url', 'https://www.ffcrystal.com/');
-            $this->setSite('url_api', 'https://api.ffcrystal.com');
-            $this->setSite('backstage', 'https://backstage.ffcrystal.com/');
+            $this->setSite('url', 'https://www.savecrystal.com.br/');
+            $this->setSite('url_api', 'https://api.savecrystal.com.br');
+            $this->setSite('backstage', 'https://backstage.savecrystal.com.br/');
             
             $this->setServer('folder', '/ffcrystal');
-            $this->setServer('path', '/home/u861463653/domains/ffcrystal.com/public_html/');
-            $this->setServer('path_api', '/home/u861463653/domains/ffcrystal.com/public_html/nibel');
-            $this->setServer('path_api_public', '/home/u861463653/domains/ffcrystal.com/public_html/nibel/public');
+            $this->setServer('path', '/home/u861463653/domains/savecrystal.com.br/public_html/');
+            $this->setServer('path_api', '/home/u861463653/domains/savecrystal.com.br/public_html/nibel');
+            $this->setServer('path_api_public', '/home/u861463653/domains/savecrystal.com.br/public_html/nibel/public');
             
             $this->setDB('localhost', 'localhost');
             $this->setDB('usuario', 'u861463653_crystal');
@@ -110,7 +110,7 @@ class Init
             foreach ($matches[0] as $value) {
                 preg_match('/{{Trophy:([0-9]+)}/', $value, $matches);
                 $row = $trophies->getData($matches[1]);
-                $html  = '<a href="https://www.ffcrystal.com/games/' . $row['url'] . '/trofeus/' . $this->url_slug($row['name_en']) . '/' . $row['id'] . '/">';
+                $html  = '<a href="https://www.savecrystal.com.br/games/' . $row['url'] . '/trofeus/' . $this->url_slug($row['name_en']) . '/' . $row['id'] . '/">';
                 $html .= '  <div class="trophy-block">';
                 $html .= '      <img class="main-image" src="' . $row['img'] . '">';
                 $html .= '      <div class="t-type"><img title="' . $row['type'] . '" src="' . $this->getSite('url') . '/resources/images/psn-trophies/' . $row['type'] . '.png"></div>';

@@ -45,7 +45,7 @@ class GamesItensController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Itens', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/itens/']); 
             $this->setBreadcrumbs(['title'=>$profile['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/itens/' . $this->url_slug($profile['title']) . '/' . $id]); 
 
-            $this->setSite('titulo', $game['title'] . ' Itens - ' . $profile['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Itens - ' . $profile['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Saiba mais sobre ' . $profile['title'] . ' de ' . $game['title'] . '. Confira várias informações importantes aqui.');
             $this->setSite('keywords', 'final fantasy, itens, ' . $profile['title'] . ', guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){
@@ -92,7 +92,7 @@ class GamesItensController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Itens', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/itens/']); 
 
-        $this->setSite('titulo', $game['title'] . ' Itens - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Itens - Save Crystal');
         $this->setSite('descricao', 'Lista de itens de ' . $game['title'] . '. Confira várias informações importantes aqui.');
         $this->setSite('keywords', 'final fantasy, itens, guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){

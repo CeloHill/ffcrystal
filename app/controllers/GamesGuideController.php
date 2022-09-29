@@ -30,7 +30,7 @@ class GamesGuideController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Detonado', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/detonado/']); 
 
-        $this->setSite('titulo', $game['title'] . ' Detonado - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Detonado - Save Crystal');
         $this->setSite('descricao', 'Guia completo de ' . $game['title'] . '.');
         $this->setSite('keywords', 'final fantasy, ' . $game['title'] . ' passo a passo, ' . $game['title'] . ' passo-a-passo, ' . $game['title'] . ' detonado, ' . $game['title'] . ' zerado, walkthrough ' . $game['title'] . ', guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         

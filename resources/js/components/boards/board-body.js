@@ -138,7 +138,7 @@ Vue.component('crystal-board', {
                         </h3>
                         <div class="row">
                             <div class="col-md-12">
-                              <p>O Mognet Central é uma área para a comunidade da Final Fantasy Crystal trocarem ideias sobre todas as áreas.</p>
+                              <p>O Mognet Central é uma área para a comunidade da Save Crystal trocarem ideias sobre todas as áreas.</p>
                               <p>Para facilitar e organizar um pouco as conversas, nós criamos algumas categorias para que você possa escolher sobre o que conversar e ter posts somente relacionados sobre aqueles determinados assuntos.</p>
                               <p>Você pode postar um novo conteúdo em uma área e conversar através dos comentários, ou simplesmente dar continuidade em posts já existentes.</p>
 

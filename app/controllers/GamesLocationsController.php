@@ -25,7 +25,7 @@ class GamesLocationsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Locais', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/locais/']);
 
-        $this->setSite('titulo', $game['title'] . ' Locais - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Locais - Save Crystal');
         $this->setSite('descricao', 'Lista de locais de ' . $game['title'] . ', tenha acesso a lojas com itens, valores, além de tesouros e outros detalhes dos locais.');
         $this->setSite('keywords', 'final fantasy, locais, lista de locais, lista de lugares ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -79,7 +79,7 @@ class GamesLocationsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Mapas', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/mapa/']);
 
-        $this->setSite('titulo', $game['title'] . ' Mapas - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Mapas - Save Crystal');
         $this->setSite('descricao', 'Mapas de ' . $game['title'] . '. Veja os locais nos mapas do game, assim como os tesouros escondidos em cada local.');
         $this->setSite('keywords', 'final fantasy, mapas, map, final fantasy map, mapa final fantasy, ' . $game['title'] . ', mapa ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -239,7 +239,7 @@ class GamesLocationsController extends GamesProfileController
 
             // print_r($buy); die();
 
-            $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' ' . $local['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça mais sobre ' . $local['title'] . ' em ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
             $this->setSite('keywords', 'final fantasy, personagem, perfil, ' . $local['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){

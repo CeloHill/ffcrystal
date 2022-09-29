@@ -72,8 +72,8 @@ class PrincipalController extends Init
         
         $_breadcrumbs = $this->getBreadcrumbs();
 
-        $this->setSite('titulo', 'Final Fantasy Crystal - Termos de Uso');
-        $this->setSite('descricao', 'Conheça nossos termos de uso antes de prosseguir com a utilização da Final Fantasy Crystal e nossos serviços.');
+        $this->setSite('titulo', 'Save Crystal - Termos de Uso');
+        $this->setSite('descricao', 'Conheça nossos termos de uso antes de prosseguir com a utilização da Save Crystal e nossos serviços.');
         $this->setSite('keywords', '');
         $body['site']  = $this->getSite(true);
         $body['html']        = $this->view('geral/termos', []);
@@ -94,7 +94,7 @@ class PrincipalController extends Init
             }
         }
 
-        $this->setSite('titulo', 'Final Fantasy Crystal - Login na Comunidade');
+        $this->setSite('titulo', 'Save Crystal - Login na Comunidade');
         $this->setSite('descricao', 'Entre para a melhor comunidade fã de Final Fantasy no Brasil.');
         $this->setSite('keywords', '');
         $body['site']  = $this->getSite(true);
@@ -109,7 +109,7 @@ class PrincipalController extends Init
         
         $_breadcrumbs = $this->getBreadcrumbs();
 
-        $this->setSite('titulo', 'Final Fantasy Crystal - Login na Comunidade');
+        $this->setSite('titulo', 'Save Crystal - Login na Comunidade');
         $this->setSite('descricao', 'Entre para a melhor comunidade fã de Final Fantasy no Brasil.');
         $this->setSite('keywords', '');
         $users = new Users();
@@ -131,7 +131,7 @@ class PrincipalController extends Init
         
         $_breadcrumbs = $this->getBreadcrumbs();
 
-        $this->setSite('titulo', 'Final Fantasy Crystal - Registro na Comunidade');
+        $this->setSite('titulo', 'Save Crystal - Registro na Comunidade');
         $this->setSite('descricao', 'Entre para a melhor comunidade fã de Final Fantasy no Brasil.');
         $this->setSite('keywords', '');
         $body['site']  = $this->getSite(true);
@@ -143,7 +143,7 @@ class PrincipalController extends Init
     public function privacy()
     {
         $this->setBreadcrumbs(['title'=>'Política de Privacidade', 'url'=>$this->getSite('url') . 'privacy/']);
-        $this->setSite('titulo', 'Final Fantasy Crystal - Política de Privacidade');
+        $this->setSite('titulo', 'Save Crystal - Política de Privacidade');
         $this->setSite('descricao', 'Conheça nossa política de privacidade.');
         $this->setSite('keywords', '');
 

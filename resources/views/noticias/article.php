@@ -3,7 +3,7 @@
         <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($artigo['created_at']));?>" />
         <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($artigo['updated_at']));?>" />
         <span itemprop="publisher"  itemscope itemtype="https://schema.org/Organization">
-            <meta itemprop="name" content="Final Fantasy Crystal" />  
+            <meta itemprop="name" content="Save Crystal" />  
             <span itemprop="logo" itemscope itemtype="http://schema.org/ImageObject">  
                 <meta itemprop="url" content="<?=$this->getSite('url')?>resources/images/logo.png">
             </span>

@@ -10,7 +10,7 @@ class BoardsController extends Init
 
     public function index($area, $board)
     {
-        $this->setSite('titulo', 'Final Fantasy Crystal - Mognet Central (Experiência Experimental)');
+        $this->setSite('titulo', 'Save Crystal - Mognet Central (Experiência Experimental)');
         $this->setSite('descricao', 'Nosso novo e inovador sistema de fóruns onde as pessoas podem conversar sobre vários assuntos');
         $this->setSite('keywords', 'final fantasy, JRPG, games, conversa, grupo');
         $this->setBreadcrumbs(['title'=>'Mognet Central (Experiência Experimental)', 'url'=>$this->getSite('url') . 'mognet/']);

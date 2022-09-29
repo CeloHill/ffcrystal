@@ -26,7 +26,7 @@ class SearchController extends Init
 
         $corpoListaBlock  = '';
         $corpoLista       = $this->view('noticias/news-lista', compact('corpoListaBlock', 'categorias', 'news', 'titulo_dinamico', '_short'));
-        $this->setSite('titulo', 'Final Fantasy Crystal - Artigos & Notícias');
+        $this->setSite('titulo', 'Save Crystal - Artigos & Notícias');
         $this->setSite('descricao', 'Esteja por dentro de todas as novidades e rumores do universo de Final Fantasy.');
         $this->setSite('keywords', 'final fantasy, artigos, notícias, matérias, notícias Square Enix, notícias Final Fantasy, square enix, final fantasy series');
 

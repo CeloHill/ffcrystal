@@ -544,10 +544,10 @@
                                         Troféus:
                                     </div>
                                     <div class="trophies">
-                                        <div class="bloco-trofeu"><img alt="Bronze" src="https://www.ffcrystal.com/resources/images/psn-trophies/Bronze.png"><?=$game['trophies_bronze']?></div>
-                                        <div class="bloco-trofeu"><img alt="Prata" src="https://www.ffcrystal.com/resources/images/psn-trophies/Prata.png"><?=$game['trophies_silver']?></div>
-                                        <div class="bloco-trofeu"><img alt="Ouro" src="https://www.ffcrystal.com/resources/images/psn-trophies/Ouro.png"><?=$game['trophies_gold']?></div>
-                                        <div class="bloco-trofeu"><img alt="Platina" src="https://www.ffcrystal.com/resources/images/psn-trophies/Platina.png"><?=$game['trophies_platinum']?></div>
+                                        <div class="bloco-trofeu"><img alt="Bronze" src="https://www.savecrystal.com.br/resources/images/psn-trophies/Bronze.png"><?=$game['trophies_bronze']?></div>
+                                        <div class="bloco-trofeu"><img alt="Prata" src="https://www.savecrystal.com.br/resources/images/psn-trophies/Prata.png"><?=$game['trophies_silver']?></div>
+                                        <div class="bloco-trofeu"><img alt="Ouro" src="https://www.savecrystal.com.br/resources/images/psn-trophies/Ouro.png"><?=$game['trophies_gold']?></div>
+                                        <div class="bloco-trofeu"><img alt="Platina" src="https://www.savecrystal.com.br/resources/images/psn-trophies/Platina.png"><?=$game['trophies_platinum']?></div>
                                     </div>
                                 </div>
                                 <?php }if(!empty($game['min_hours']) || !empty($game['max_hours']) || !empty($game['completion_hours'])){?>

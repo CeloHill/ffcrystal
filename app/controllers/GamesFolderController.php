@@ -145,7 +145,7 @@ class GamesFolderController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         // $this->setBreadcrumbs(['title'=>'Boxes (Capas) & artes', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
 
-        $this->setSite('titulo', $game['title'] . ' - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' - Save Crystal');
         $this->setSite('descricao', 'Conheça tudo sobre ' . $game['title'] . '. Personagens, Guias, Chefes e muito mais.');
         $this->setSite('keywords', 'final fantasy, capas de ' . $game['title'] . ', enemies, boxes, capas, guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if(isset($game['main_art_url'])){
@@ -188,7 +188,7 @@ class GamesFolderController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Capas', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/boxes/']);
 
-        $this->setSite('titulo', $game['title'] . ' Boxes e Lançamentos - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Boxes e Lançamentos - Save Crystal');
         $this->setSite('descricao', 'Conheça as capas de' . $game['title'] . ', veja para todas as plataformas e quando foram lançadas.');
         $this->setSite('keywords', 'final fantasy, inimigos, enemies, boxes, capas, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if(isset($game['main_art_url'])){

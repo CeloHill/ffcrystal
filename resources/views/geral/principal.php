@@ -5,7 +5,7 @@
                 <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['created_at']));?>" />
                 <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['updated_at']));?>>" />
                 <span itemprop="publisher"  itemscope itemtype="https://schema.org/Organization">
-                    <meta itemprop="name" content="Final Fantasy Crystal" />  
+                    <meta itemprop="name" content="Save Crystal" />  
                     <span itemprop="logo" itemscope itemtype="http://schema.org/ImageObject" content="<?=$this->getSite('url') . 'resources/images/logo.png';?>">  
                         <meta itemprop="url"  content="<?=$this->getSite('url') . 'resources/images/logo.png';?>">
                     </span>

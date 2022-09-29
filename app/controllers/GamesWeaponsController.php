@@ -20,7 +20,7 @@ class GamesWeaponsController extends GamesProfileController
         
         $game = $this->getGame();
 
-        $this->setSite('titulo', $game['title'] . ' Armas - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Armas - Save Crystal');
         $this->setSite('descricao', 'Lista de Armas de ' . $game['title'] . ', dados completos de todas as armas.');
         $this->setSite('keywords', 'final fantasy, weapons ' . $game['title'] . ', armas ' . $game['title'] . ', equipamentos, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -147,7 +147,7 @@ class GamesWeaponsController extends GamesProfileController
 
             $magicModel = new GamesMagics();
 
-            $this->setSite('titulo', $game['title'] . ' Arma - ' . $profile['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Arma - ' . $profile['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Tenha acesso a todos os dados da arma ' . $profile['title'] . ' de ' . $game['title'] . '.');
             $this->setSite('keywords', 'final fantasy, ' . $profile['title'] . ', arma ' . $profile['title'] . ' ' . $game['title'] . ', weapons ' . $game['title'] . ', armas ' . $game['title'] . ', equipamentos, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){

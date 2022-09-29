@@ -154,8 +154,8 @@ class UsersController extends Init
     }
 
     public function list(){
-        $this->setSite('titulo', 'Final Fantasy Crystal - Membros');
-        $this->setSite('descricao', 'Lista de membros da comunicadade da Final Fantasy Crystal.');
+        $this->setSite('titulo', 'Save Crystal - Membros');
+        $this->setSite('descricao', 'Lista de membros da comunicadade da Save Crystal.');
         $this->setSite('keywords', 'final fantasy, guides, análises, preços, promoção, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
 
         $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url')  . 'games/']);

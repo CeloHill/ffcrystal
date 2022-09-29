@@ -21,8 +21,8 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="description" content="<?=$site['descricao']?>">
         <meta name="keywords" content="<?=$site['keywords']?>">
-        <meta name="author" content="Final Fantasy Crystal - Marcelo Hillesheim e Leonardo Stein Antunes Santos">
-        <meta name="copyright" content="Final Fantasy Crystal - Marcelo Hillesheim e Leonardo Stein Antunes Santos" />
+        <meta name="author" content="Save Crystal - Marcelo Hillesheim e Leonardo Stein Antunes Santos">
+        <meta name="copyright" content="Save Crystal - Marcelo Hillesheim e Leonardo Stein Antunes Santos" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
         <meta name="resource-type" content="document">
         <meta name="revisit-after" content="2 days">
@@ -39,7 +39,7 @@
         <meta property="og:title" content="<?=str_replace('"', "'", $site['titulo']);?>">
         <meta property="og:type" content="website">
         <meta property="og:description" content="<?=$site['descricao']?>">
-        <meta property="og:site_name" content="Final Fantasy Crystal">
+        <meta property="og:site_name" content="Save Crystal">
         <meta property="og:url" content="<?="https://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]"?>">
         <meta property="og:image" content="<?=$site['share_img']?>">
 
@@ -206,7 +206,7 @@
                 <?php } ?>
             </div>
             <div class="logo">
-                <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo-2.png"></a>
+                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo-2.png"></a>
             </div>
             <div class="icone-search" onclick="sideSearchMobile('open')"><i class="bi bi-search"></i></div>
         </header>
@@ -216,7 +216,7 @@
                     <div class="col-12">
                         <nav class="menu">
                             <div class="logo">
-                                <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png"></a>
+                                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png"></a>
                             </div>
                             <ul>
                                 <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
@@ -371,7 +371,7 @@
                         <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>-2.jpg);">
                         </div>
                         <div class="logo">
-                            <a href="<?=$this->getSite('url')?>" title="Final Fantasy Crystal"><img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-3.png"></a>
+                            <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/nova-logo.png?v=1"></a>
                         </div>
                         <div class="menu-logos-ff">
                             <ul class="menu-ff">
@@ -532,7 +532,7 @@
                     <div class="row">
                         <div class="col-lg-12 logo">
                             <figure>
-                                <img alt="Final Fantasy Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png">
+                                <img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png">
                             </figure>
                             <nav class="opcoes">
                                 <ul>
@@ -551,7 +551,7 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-8 col-12 conteudo">
-                            ©<?=date('Y')?> Final Fantasy Crystal. Todos os Direitos Reservados. <a href="<?=$this->getSite('url')?>termos/" class="divisor">Termos de Uso</a> <a href="<?=$this->getSite('url')?>politica/">Política de Privacidade</a>
+                            ©<?=date('Y')?> Save Crystal. Todos os Direitos Reservados. <a href="<?=$this->getSite('url')?>termos/" class="divisor">Termos de Uso</a> <a href="<?=$this->getSite('url')?>politica/">Política de Privacidade</a>
                         </div>
                         <div class="col-md-4 col-12 social">
                             <a title="Twiiter" href="https://twitter.com/ffcrystaldb" target="_blank"><i class="bi bi-twitter"></i></a>
@@ -609,7 +609,7 @@
                     })
 
                     cj('*[data-opt="backstage"]').on('click', function(){
-                        window.open('http://backstage.ffcrystal.com/', '_blank');
+                        window.open('http://backstage.savecrystal.com.br/', '_blank');
                     })
 
                     cj('*[data-opt="edit"], .topo_site .logado .user-box .top-info figure img').on('click', function(){

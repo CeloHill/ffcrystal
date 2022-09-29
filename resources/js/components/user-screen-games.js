@@ -5,7 +5,7 @@ Vue.component('crystal-user-screen-games', {
             <header class="row">
                 <h3>
                     Lista de Games
-                    <span class="subtitulo">Seus games na Final Fantasy Crystal</span>
+                    <span class="subtitulo">Seus games na Save Crystal</span>
                 </h3>
             </header>
             <section class="crystal-form">

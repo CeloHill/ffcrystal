@@ -24,7 +24,7 @@ class GamesSkillsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Habilidades', 'url'=>'habilidades']);
 
-        $this->setSite('titulo', $game['title'] . ' Habilidades - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Habilidades - Save Crystal');
         $this->setSite('descricao', 'Lista de habilidades em ' . $game['title'] . '. Tenha acesso aos dados completos das habilidades presentes no game.');
         $this->setSite('keywords', 'final fantasy, habilidades ' . $game['title'] . ', abilities ' . $game['title'] . ', skills ' . $game['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -120,7 +120,7 @@ class GamesSkillsController extends GamesProfileController
             $category   = null;
             $categorias = $_skills['categorias'];
 
-            $this->setSite('titulo', $game['title'] . ' - Habilidades - ' . $skills['list'][0]['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' - Habilidades - ' . $skills['list'][0]['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Lista de habilidades em ' . $game['title'] . '. Tenha acesso aos dados completos das habilidades presentes no game.');
             $this->setSite('keywords', 'final fantasy, habilidades  ' . $skills['list'][0]['title'] . ' ' . $game['title'] . ', abilities ' . $game['title'] . ', skills ' . $game['title'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){

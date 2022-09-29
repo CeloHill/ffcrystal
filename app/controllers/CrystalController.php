@@ -601,7 +601,7 @@ class CrystalController extends Init
             $galerias['fft'] = 'Final Fantasy Tactics';
             $galerias['ffta'] = 'Final Fantasy Tactics Advance';
             $galerias['ffta2'] = 'Final Fantasy Tactics Advance 2';
-            $galerias['ffcc'] = 'Final Fantasy Crystal Chronicles';
+            $galerias['ffcc'] = 'Final Fantasy Chronicles';
             $galerias['dff'] = 'Dissidia: Final Fantasy';
             // $galerias['dff2'] = 'Dissidia: Final Fantasy Duodecim';
             // $galerias['dffnt'] = 'Dissidia: Final Fantasy';

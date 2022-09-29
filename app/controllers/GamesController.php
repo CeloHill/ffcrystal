@@ -307,7 +307,7 @@ class GamesController extends Init
 
     public function reviews()
     {
-        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Análises');
+        $this->setSite('titulo', 'Save Crystal - Games - Análises');
         $this->setSite('descricao', 'Lista das nossas análises dos games da série Final Fantasy. Conheça nossa opinião sobre cada um deles.');
         $this->setSite('keywords', 'final fantasy, guides, análises, reviews, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
 
@@ -346,7 +346,7 @@ class GamesController extends Init
 
     public function pricing()
     {
-        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Preços');
+        $this->setSite('titulo', 'Save Crystal - Games - Preços');
         $this->setSite('descricao', 'Lista de preços dos games em várias stores online.');
         $this->setSite('keywords', 'final fantasy, guides, análises, preços, promoção, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
 
@@ -398,7 +398,7 @@ class GamesController extends Init
 
     public function characters()
     {
-        $this->setSite('titulo', 'Final Fantasy Crystal - Games - Personagens');
+        $this->setSite('titulo', 'Save Crystal - Games - Personagens');
         $this->setSite('descricao', 'Lista e todos os personagens da série Final Fantasy com seus perfils, armas, habilidades, tamanho entre outros atributos.');
         $this->setSite('keywords', 'final fantasy, guides, characters, personagens, final fantasy characters, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
 
@@ -437,7 +437,7 @@ class GamesController extends Init
 
     public function index()
     {
-        $this->setSite('titulo', 'Final Fantasy Crystal - Games');
+        $this->setSite('titulo', 'Save Crystal - Games');
         $this->setSite('descricao', 'Lista completa dos games da série Final Fantasy');
         $this->setSite('keywords', 'final fantasy, guides, square enix, final fantasy series, final fantasy vii, final fantasy viii remake, lista de games');
         $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);
@@ -458,31 +458,31 @@ class GamesController extends Init
         $_short = '';
         if(defined('SERIE')){
             $serie_titulo = (isset($games->getSerieById(SERIE)['title'])) ? $games->getSerieById(SERIE)['title'] : '';
-            $this->setSite('titulo', 'Final Fantasy Crystal - Games - Série - ' . $serie_titulo);
+            $this->setSite('titulo', 'Save Crystal - Games - Série - ' . $serie_titulo);
             $this->setSite('descricao', 'Lista de games da série ' . $serie_titulo );    
         }
         if(defined('PLATAFORMA')){
             $serie_titulo = $games->getConsoleById(PLATAFORMA)['title'];
             $_short =  $games->getConsoleById(PLATAFORMA)['short_title'];
-            $this->setSite('titulo', 'Final Fantasy Crystal - Games - ' . $serie_titulo);
+            $this->setSite('titulo', 'Save Crystal - Games - ' . $serie_titulo);
             $this->setSite('descricao', 'Lista de games lançados para ' . $serie_titulo );    
         }
         
         if(defined('DESENVOLVEDOR')){
             $serie_titulo = $games->getCompanyById(DESENVOLVEDOR)['title'];
-            $this->setSite('titulo', 'Final Fantasy Crystal - Games desenvolvidos por ' . $serie_titulo);
+            $this->setSite('titulo', 'Save Crystal - Games desenvolvidos por ' . $serie_titulo);
             $this->setSite('descricao', 'Lista de games desenvolvidos por ' . $serie_titulo );    
         }
 
         if(defined('PUBLICADOR')){
             $serie_titulo = $games->getCompanyById(PUBLICADOR)['title'];
-            $this->setSite('titulo', 'Final Fantasy Crystal - Games publicados por ' . $serie_titulo);
+            $this->setSite('titulo', 'Save Crystal - Games publicados por ' . $serie_titulo);
             $this->setSite('descricao', 'Lista de games publicados por ' . $serie_titulo );    
         }
 
         if(defined('CATEGORIA')){
             $serie_titulo = $games->getCategoryById(CATEGORIA)['title'];
-            $this->setSite('titulo', 'Final Fantasy Crystal - Games - ' . $serie_titulo);
+            $this->setSite('titulo', 'Save Crystal - Games - ' . $serie_titulo);
             $this->setSite('descricao', 'Lista de games da categoria ' . $serie_titulo );    
         }
 

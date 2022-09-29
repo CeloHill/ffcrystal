@@ -17,7 +17,7 @@ class GamesSummonsController extends GamesProfileController
         $model = new GamesSummons();
         $game  = $this->getGame();
 
-        $this->setSite('titulo', $game['title'] . ' Summons - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Summons - Save Crystal');
         $this->setSite('descricao', 'Lista de Summons de ' . $game['title'] . ', com habilidades, locais onde encontrar dentre outras informações.');
         $this->setSite('keywords', 'final fantasy, summons ' . $game['title'] . ', GFs ' . $game['title'] . ', eidolons ' . $game['title'] . ',' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 
@@ -111,7 +111,7 @@ class GamesSummonsController extends GamesProfileController
                 $powers[$key]['url'] = $this->getSite('url') . 'games/' . $maq . '/summons/' . $this->url_slug($power['name']) . '/' . $power['id'];
             }
 
-            $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça ' . $profile['name'] . ', summon em ' . $game['title'] . '. Fique por dentro de todos os status, poderes e mais informações.');
             $this->setSite('keywords', 'final fantasy, summon ' . $profile['name'] . ' ' . $game['title'] . ', GF ' . $profile['name'] . ' ' . $game['title'] . ', eidolon ' . $profile['name'] . ' ' . $game['title'] . ',' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){

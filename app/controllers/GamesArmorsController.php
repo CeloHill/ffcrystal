@@ -24,7 +24,7 @@ class GamesArmorsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Equipamentos', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/']);
 
-        $this->setSite('titulo', $game['title'] . ' Equipamentos - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Equipamentos - Save Crystal');
         $this->setSite('descricao', 'Lista de equipamentos de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
         $this->setSite('keywords', 'final fantasy, equipamentos, armors, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -171,7 +171,7 @@ class GamesArmorsController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Equipamentos', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/']);
             $this->setBreadcrumbs(['title'=>$armors['list'][0]['name'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/equipamentos/' . $this->url_slug($armors['list'][0]['name']) . '/' . $armors['list'][0]['id'] . '/']);
 
-            $this->setSite('titulo', $game['title'] . ' Equipamentos - ' . $armors['list'][0]['name'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Equipamentos - ' . $armors['list'][0]['name'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça mais sobre o equipamento ' . $armors['list'][0]['name'] . ' de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
             $this->setSite('keywords', 'final fantasy, equipamentos, armors, ' . $armors['list'][0]['name'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 

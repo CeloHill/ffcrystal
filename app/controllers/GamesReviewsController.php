@@ -19,7 +19,7 @@ class GamesReviewsController extends GamesProfileController
 
         $game            = $this->getGame();
         $games           = new Games();
-        $this->setSite('titulo', $game['title'] . ' Análise - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Análise - Save Crystal');
         $this->setSite('descricao', 'Análise completa de ' . $game['title'] . ', todos os detalhes, história, jogabilidade e mais.');
         $this->setSite('keywords', 'final fantasy, análise ' . $game['title'] . ', review ' . $game['title'] . ', análise, reviews, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 

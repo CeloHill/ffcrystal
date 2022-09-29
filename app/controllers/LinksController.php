@@ -10,7 +10,7 @@ class LinksController extends Init
 
     public function external($key)
     {
-      $this->setSite('titulo', 'Final Fantasy Crystal - Redirecionando você...');
+      $this->setSite('titulo', 'Save Crystal - Redirecionando você...');
       $this->setSite('descricao', 'Nosso novo e inovador sistema de fóruns onde as pessoas podem conversar sobre vários assuntos');
       $this->setSite('keywords', 'final fantasy, JRPG, games, conversa, grupo');
 

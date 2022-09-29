@@ -5,7 +5,7 @@ Vue.component('crystal-user-screen-config', {
             <header class="row">
                 <h3>
                     Configurações da conta
-                    <span class="subtitulo">Controle sua conta na Final Fantasy Crystal</span>
+                    <span class="subtitulo">Controle sua conta na Save Crystal</span>
                 </h3>
             </header>
             <section class="crystal-form">
@@ -17,7 +17,7 @@ Vue.component('crystal-user-screen-config', {
                 </div>
                 <div class="row">
                     <div class="col-md-7">
-                        <label>Receber Newsletters da Final Fantasy Crystal</label>
+                        <label>Receber Newsletters da Save Crystal</label>
                     </div>
                     <div class="col-md-5">
                         <crystal-switch :model="configs.newsletter" prop="newsletter" @changeValue="switchValue"></crystal-switch>

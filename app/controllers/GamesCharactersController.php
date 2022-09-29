@@ -24,7 +24,7 @@ class GamesCharactersController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Personagens', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/personagens/']);
 
-        $this->setSite('titulo', $game['title'] . ' Personagens - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Personagens - Save Crystal');
         $this->setSite('descricao', 'Lista de personagens de ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
         $this->setSite('keywords', 'final fantasy, personagens, lista de personagens, perfis de personagens ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         
@@ -120,7 +120,7 @@ class GamesCharactersController extends GamesProfileController
             $portraits    = $MPersonagens->getPortraitsByCharacter($charId);
             $sprites      = $MPersonagens->getSpritesByCharacter($charId);
 
-            $this->setSite('titulo', $game['title'] . ' ' . $personagem['name'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' ' . $personagem['name'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça mais sobre ' . $personagem['name'] . ' de ' . $game['title'] . ', tenha acesso a armas, habilidades dentre várias outras informações.');
             $this->setSite('keywords', 'final fantasy, personagem, perfil, ' . $personagem['name'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 

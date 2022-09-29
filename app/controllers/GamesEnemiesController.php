@@ -27,7 +27,7 @@ class GamesEnemiesController extends GamesProfileController
             $this->redirect($redirectTo);
             exit();
         }else{
-            $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' ' . $profile['name'] . ' - Save Crystal');
             $this->setSite('descricao', 'Saiba de tudo sobre ' . $profile['name'] . ' de ' . $game['title'] . ', conheça todos os status, locais, estratégias além de muitas outras informações.');
             $this->setSite('keywords', 'final fantasy, inimigos, enemies, ' . $profile['name'] . ', ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 
@@ -190,7 +190,7 @@ class GamesEnemiesController extends GamesProfileController
         $files = new Files();
         $game  = $this->getGame();
 
-        $this->setSite('titulo', $game['title'] . ' Inimigos - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Inimigos - Save Crystal');
         $this->setSite('descricao', 'Lista de inimigos de ' . $game['title'] . ', conheça todos os status, locais, estratégias além de muitas outras informações.');
         $this->setSite('keywords', 'final fantasy, inimigos, enemies, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);

@@ -17,7 +17,7 @@ class GamesAccessoriesController extends GamesProfileController
         
         $files = new Files();
         $game  = $this->getGame();
-        $this->setSite('titulo', $game['title'] . ' Equipamentos - Acessórios - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Equipamentos - Acessórios - Save Crystal');
         $this->setSite('descricao', 'Lista de equipamentos de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
         $this->setSite('keywords', 'final fantasy, acessórios, accessories, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -122,7 +122,7 @@ class GamesAccessoriesController extends GamesProfileController
             exit();
         }else{
 
-            $this->setSite('titulo', $game['title'] . ' Equipamentos - Acessórios - ' . $profile['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Equipamentos - Acessórios - ' . $profile['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Conheça mais sobre o equipamento ' . $profile['title'] . ' de ' . $game['title'] . ', saiba onde encontrar e conheça todas as características de cada um deles.');
             $this->setSite('keywords', 'final fantasy, equipamentos, accessories, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
 

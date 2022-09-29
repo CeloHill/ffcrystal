@@ -4,7 +4,7 @@
             <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($news['created_at']));?>">
             <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($news['updated_at']));?>">
             <span itemprop="publisher" itemscope="" itemtype="https://schema.org/Organization">
-                <meta itemprop="name" content="Final Fantasy Crystal">
+                <meta itemprop="name" content="Save Crystal">
                 <span itemprop="logo" itemscope="" itemtype="http://schema.org/ImageObject" content="<?=$this->miniatura($news['img_small'], 230, 120)?>">
                     <meta itemprop="url" content="<?=$this->miniatura($news['img_small'], 460, 240)?>">
                 </span>

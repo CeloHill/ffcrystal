@@ -13,7 +13,7 @@ class VerifyCsrfToken extends Middleware
      */
     protected $except = [
         'api/*',
-        'backstage.ffcrystal.com' => [
+        'backstage.savecrystal.com.br' => [
             'api/*'
         ],
     ];

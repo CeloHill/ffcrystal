@@ -14,7 +14,7 @@ class UsersCapaController extends UsersController
         parent::profile($username);
         $usuario = $this->getUsuario();
         $jogando = $this->getNowPlaying();
-        $this->setSite('titulo', 'Final Fantasy Crystal - Membros - ' . $username);
+        $this->setSite('titulo', 'Save Crystal - Membros - ' . $username);
         $this->setSite('descricao', 'Membro ' . $username);
         $this->setSite('keywords', 'membros comunidade, ' . $username);
 

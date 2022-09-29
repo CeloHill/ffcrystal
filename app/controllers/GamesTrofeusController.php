@@ -40,7 +40,7 @@ class GamesTrofeusController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Troféus', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/trofeus/']); 
             $this->setBreadcrumbs(['title'=>(empty($trofeus[0]['name_ptbr']) ? $trofeus[0]['name_en'] : $trofeus[0]['name_ptbr']), 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/trofeus/']); 
             
-            $this->setSite('titulo', $game['title'] . ' Troféus / Conquistas - ' . (empty($trofeus[0]['name_ptbr']) ? $trofeus[0]['name_en'] : $trofeus[0]['name_ptbr']) . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Troféus / Conquistas - ' . (empty($trofeus[0]['name_ptbr']) ? $trofeus[0]['name_en'] : $trofeus[0]['name_ptbr']) . ' - Save Crystal');
             $this->setSite('descricao', 'Guia para o troféu ' . (empty($trofeus[0]['name_ptbr']) ? $trofeus[0]['name_en'] : $trofeus[0]['name_ptbr']) . ' de ' . $game['title'] . '.');
             $this->setSite('keywords', 'final fantasy, ' . (empty($trofeus[0]['name_ptbr']) ? $trofeus[0]['name_en'] : $trofeus[0]['name_ptbr']) . ' troféus, ' . $game['title'] . ' passo a passo, ' . $game['title'] . ' passo-a-passo, ' . $game['title'] . ' detonado, ' . $game['title'] . ' zerado, walkthrough ' . $game['title'] . ', guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         }else{
@@ -48,7 +48,7 @@ class GamesTrofeusController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
             $this->setBreadcrumbs(['title'=>'Troféus', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/trofeus/']); 
             
-            $this->setSite('titulo', $game['title'] . ' Troféus / Conquistas - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Troféus / Conquistas - Save Crystal');
             $this->setSite('descricao', 'Guia completo dos troféus de ' . $game['title'] . '.');
             $this->setSite('keywords', 'final fantasy, ' . $game['title'] . ' troféus, ' . $game['title'] . ' passo a passo, ' . $game['title'] . ' passo-a-passo, ' . $game['title'] . ' detonado, ' . $game['title'] . ' zerado, walkthrough ' . $game['title'] . ', guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         }

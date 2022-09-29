@@ -57,7 +57,7 @@ class NewsController extends Init
 
         $corpoListaBlock  = $this->newsBuildList();
         $corpoLista       = $this->view('noticias/news-lista', compact('corpoListaBlock', 'categorias', 'news', 'titulo_dinamico', '_short'));
-        $this->setSite('titulo', 'Final Fantasy Crystal - Artigos & Notícias');
+        $this->setSite('titulo', 'Save Crystal - Artigos & Notícias');
         $this->setSite('descricao', 'Esteja por dentro de todas as novidades e rumores do universo de Final Fantasy.');
         $this->setSite('keywords', 'final fantasy, artigos, notícias, matérias, notícias Square Enix, notícias Final Fantasy, square enix, final fantasy series');
 
@@ -91,7 +91,7 @@ class NewsController extends Init
 
         $this->setBreadcrumbs(['title'=>'Notícias & Artigos', 'url'=>$this->getSite('url') . 'noticias/']);
         $this->setBreadcrumbs(['title'=>$artigo['title'], 'url'=>$this->getSite('url') . 'noticias/' . $this->url_slug($artigo['title']) . '/' . $artigo['id']]);
-        $this->setSite('titulo', $artigo['title'] . ' - Artigos & Notícias - Final Fantasy Crystal');
+        $this->setSite('titulo', $artigo['title'] . ' - Artigos & Notícias - Save Crystal');
         $this->setSite('descricao', $artigo['description']);
         $this->setSite('keywords', $artigo['tags'] . ', artigos final fantasy, notícias, matérias, notícias Square Enix, notícias Final Fantasy, square enix, final fantasy series');
         $this->setSite('share_img', ($artigo['img_feature'] > 0) ? $this->miniatura($artigo['img_feature'], 1920, 600) : $this->miniatura($artigo['img_small'], 230, 120));

@@ -21,7 +21,7 @@ class GamesMagicsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Magias', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/magias/']);
 
-        $this->setSite('titulo', $game['title'] . ' Magias - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Magias - Save Crystal');
         $this->setSite('descricao', 'Magias de ' . $game['title'] . '. Veja detalhes, poder de força, locais onde encontrar e comprar.');
         $this->setSite('keywords', 'final fantasy, magias, magics, final fantasy magics, magias final fantasy, ' . $game['title'] . ', magias ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){
@@ -135,7 +135,7 @@ class GamesMagicsController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Magias', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/magias/']);
             $this->setBreadcrumbs(['title'=>$itens['list'][0]['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/magias/']);
 
-            $this->setSite('titulo', $game['title'] . ' Magias - ' . $itens['list'][0]['title'] . ' - Final Fantasy Crystal');
+            $this->setSite('titulo', $game['title'] . ' Magias - ' . $itens['list'][0]['title'] . ' - Save Crystal');
             $this->setSite('descricao', 'Magias de ' . $game['title'] . '. Veja detalhes, poder de força, locais onde encontrar e comprar.');
             $this->setSite('keywords', 'final fantasy, magias, magics, final fantasy magics, magias final fantasy, ' . $game['title'] . ', magias ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
             if($game['main_art_url']){

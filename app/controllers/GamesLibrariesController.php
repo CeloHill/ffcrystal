@@ -25,7 +25,7 @@ class GamesLibrariesController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Galerias', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/galerias/']); 
 
-        $this->setSite('titulo', $game['title'] . ' Galerias de Imagens - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Galerias de Imagens - Save Crystal');
         $this->setSite('descricao', 'Galerias de imagens, artworks, logos e wallpapers de ' . $game['title'] . '.');
         $this->setSite('keywords', 'final fantasy, galerias, bibliotecas, artes, artworks, logos, logos de final fantasy, artes de final fantasy, wallpapers final fantasy, guias, ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if(isset($game['main_art_url'])){

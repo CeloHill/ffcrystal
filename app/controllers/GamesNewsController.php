@@ -28,7 +28,7 @@ class GamesNewsController extends GamesProfileController
         $this->setBreadcrumbs(['title'=>$game['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/']);
         $this->setBreadcrumbs(['title'=>'Notícias & Artigos', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/noticias/']);
 
-        $this->setSite('titulo', $game['title'] . ' Notícias & Artigos - Final Fantasy Crystal');
+        $this->setSite('titulo', $game['title'] . ' Notícias & Artigos - Save Crystal');
         $this->setSite('descricao', 'Notícias e artigos de ' . $game['title'] . '. Conheça mais sobre esse incrível universo.');
         $this->setSite('keywords', 'final fantasy, news, notícias, final fantasy news, notícias final fantasy, ' . $game['title'] . ', notícias ' . $game['title'] . ', ' . $game['alternative_titles'] . ', guides, análises, reviews, square enix, final fantasy series');
         if($game['main_art_url']){

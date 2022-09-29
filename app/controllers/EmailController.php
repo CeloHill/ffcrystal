@@ -15,7 +15,7 @@ class EmailController extends Init
     private function config(){
         $retorno['host']       = 'smtp.hostinger.com';
         $retorno['SMTPAuth']   = true;
-        $retorno['Username']   = 'naoresponda@ffcrystal.com';
+        $retorno['Username']   = 'naoresponda@savecrystal.com.br';
         $retorno['Password']   = 'AJKSHGFK98571kjashfa$%¨&*';
         $retorno['SMTPSecure'] = 'tls';
         $retorno['Port']       = 587;
@@ -73,16 +73,16 @@ class EmailController extends Init
         $mensagem['html']  .= '            <tr style="box-sizing: border-box;">';
         $mensagem['html']  .= '               <td style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; text-align: left; font-family: Arial; padding-right: 10px; padding-left: 10px; padding-bottom: 10px; padding-top: 10px; margin-bottom: 0px; max-width: 560px; width: 560px; margin: 0; font-size: 10.5pt;">';
         $mensagem['html']  .= '<p><h3>Olá, ' . $usuario . '</h3>';
-        $mensagem['html']  .= '<p>Seja bem vindo a Final Fantasy Crystal!</p>';
+        $mensagem['html']  .= '<p>Seja bem vindo a Save Crystal!</p>';
         $mensagem['html']  .= '<p>Seu cadastro já está feito, porém ainda temos um último passo, ok?</p>';
         $mensagem['html']  .= '<p>É bem fácil! Basta você clicar no link abaixo:</p>';
-        $mensagem['html']  .= '<p><a href="https://www.ffcrystal.com/ativar/' . $usuario . '/' . $key . '/">https://www.ffcrystal.com/ativar/' . $usuario . '/' . $key . '/</a></p>';
+        $mensagem['html']  .= '<p><a href="https://www.savecrystal.com.br/ativar/' . $usuario . '/' . $key . '/">https://www.savecrystal.com.br/ativar/' . $usuario . '/' . $key . '/</a></p>';
         $mensagem['html']  .= '<p>Caso prefira, você pode informar o seu código no campo solicitado. <br>';
         $mensagem['html']  .= 'Seu código de ativação é:<br></p>';
         $mensagem['html']  .= '<p><h3>' . $key . '</h3><br></p>';
         $mensagem['html']  .= '<p>Esperamos você na nossa comunidade.<br>';
-        $mensagem['html']  .= 'Atenciosamente,<br>Equipe Final Fantasy Crystal</p>';
-        $mensagem['html']  .= '<p>Final Fantasy Crystal <br><a href=\"https://www.ffcrystal.com/\">https://www.ffcrystal.com/</a>';
+        $mensagem['html']  .= 'Atenciosamente,<br>Equipe Save Crystal</p>';
+        $mensagem['html']  .= '<p>Save Crystal <br><a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a>';
         $mensagem['html']  .= '</p></div></p>        ';
         $mensagem['html']  .= '                </td>';
         $mensagem['html']  .= '            </tr>';
@@ -94,15 +94,15 @@ class EmailController extends Init
 
         //CONTEÚDO TEXTO PLANO
         $mensagem['texto']  = "Olá, " . $usuario . ",\n\n";
-        $mensagem['texto'] .= "Seja bem vindo a Final Fantasy Crystal!\n\n";
+        $mensagem['texto'] .= "Seja bem vindo a Save Crystal!\n\n";
         $mensagem['texto'] .= "Seu cadastro já está feito, porém ainda temos um último passo, ok?\n\n";
         $mensagem['texto'] .= "É bem fácil! Basta você clicar no link abaixo:\n\n";
-        $mensagem['texto'] .= "https://www.ffcrystal.com/ativar/" . $usuario . "/" . $key . "\n\n";
+        $mensagem['texto'] .= "https://www.savecrystal.com.br/ativar/" . $usuario . "/" . $key . "\n\n";
         $mensagem['texto'] .= "\n\n";
         $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
-        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Final Fantasy Crystal\n\n";
+        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Save Crystal\n\n";
 
-        $mensagem['assunto'] = 'Seja Bem Vindo a Final Fantasy Crystal!';
+        $mensagem['assunto'] = 'Seja Bem Vindo a Save Crystal!';
 
         return $this->email($mensagem, $usuario, $email);
     }
@@ -110,25 +110,25 @@ class EmailController extends Init
     public function reenviarLinkAcesso($key, $usuario, $email){
         //CONTEÚDO HTML
         $mensagem['html']  = "<div style=\"background-color:#f8f8f8; padding-left:35px; border:1px solid #f0f0f0; padding-right:35px;  padding-top:25px;  padding-bottom:25px \"><img src=\"cid:logo.png\"><br><h3>Olá, " . $usuario . "</h3>";
-        $mensagem['html'] .= "<p>Você solicitou o reenvio do link de ativação da sua conta na Final Fantasy Crystal.</p>";
+        $mensagem['html'] .= "<p>Você solicitou o reenvio do link de ativação da sua conta na Save Crystal.</p>";
         $mensagem['html'] .= "<p>Pois bem, aqui está o seu link. Agora basta você ativar a sua conta.</p>";
         $mensagem['html'] .= "<p>É bem fácil! Basta você clicar no link abaixo:</p>";
-        $mensagem['html'] .= "<p><a href=\"https://www.ffcrystal.com/ativar/" . $usuario . "/" . $key . "\">https://www.ffcrystal.com/ativar/" . $usuario . "/" . $key . "</a></p>";
+        $mensagem['html'] .= "<p><a href=\"https://www.savecrystal.com.br/ativar/" . $usuario . "/" . $key . "\">https://www.savecrystal.com.br/ativar/" . $usuario . "/" . $key . "</a></p>";
         $mensagem['html'] .= "<p>Esperamos você na nossa comunidade!<br>";
         $mensagem['html'] .= "Atenciosamente,<br>Marcelo Hillesheim</p>";
-        $mensagem['html'] .= "<p>Final Fantasy Crystal - <a href=\"https://www.ffcrystal.com/\">https://www.ffcrystal.com/</a></p></div>";
+        $mensagem['html'] .= "<p>Save Crystal - <a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a></p></div>";
 
         //CONTEÚDO TEXTO PLANO
         $mensagem['texto']  = "Olá, " . $usuario . ",\n\n";
-        $mensagem['texto'] .= "Você solicitou o reenvio do link de ativação da sua conta na Final Fantasy Crystal.\n\n";
+        $mensagem['texto'] .= "Você solicitou o reenvio do link de ativação da sua conta na Save Crystal.\n\n";
         $mensagem['texto'] .= "Pois bem, aqui está o seu link. Agora basta você ativar a sua conta.\n\n";
         $mensagem['texto'] .= "É bem fácil! Basta você clicar no link abaixo:\n\n";
-        $mensagem['texto'] .= "https://www.ffcrystal.com/ativar/" . $usuario . "/" . $key . "\n\n";
+        $mensagem['texto'] .= "https://www.savecrystal.com.br/ativar/" . $usuario . "/" . $key . "\n\n";
         $mensagem['texto'] .= "\n\n";
         $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
-        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Final Fantasy Crystal\n\n";
+        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Save Crystal\n\n";
 
-        $mensagem['assunto'] = 'Final Fantasy Crystal - Reenvio de Link de Ativação da Conta';
+        $mensagem['assunto'] = 'Save Crystal - Reenvio de Link de Ativação da Conta';
 
         return $this->email($mensagem, $usuario, $email);
     }
@@ -185,10 +185,10 @@ class EmailController extends Init
         $mensagem['html']  .= "<div><h3>Olá, " . trim($usuario) . "</h3>";
         $mensagem['html']  .= "<p>Você solicitou a recuperação de acesso da sua conta.</p>";
         $mensagem['html']  .= "<p>Para alterar sua senha, acesse o link abaixo e redefina a sua senha..</p>";
-        $mensagem['html']  .= "<p><a href=\"https://www.ffcrystal.com/login/recuperar/" . $key . "/\">https://www.ffcrystal.com/login/recuperar/" . $key . "/</a></p>";
+        $mensagem['html']  .= "<p><a href=\"https://www.savecrystal.com.br/login/recuperar/" . $key . "/\">https://www.savecrystal.com.br/login/recuperar/" . $key . "/</a></p>";
         $mensagem['html']  .= "<p>Lembre-se, este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!</p>";
         $mensagem['html']  .= "<p>Atenciosamente,<br>Marcelo Hillesheim</p>";
-        $mensagem['html']  .= "<p>Final Fantasy Crystal - <a href=\"https://www.ffcrystal.com/\">https://www.ffcrystal.com/</a></p></div>";
+        $mensagem['html']  .= "<p>Save Crystal - <a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a></p></div>";
         $mensagem['html']  .= '                </td>';
         $mensagem['html']  .= '            </tr>';
         $mensagem['html']  .= '        </tbody>';
@@ -202,13 +202,13 @@ class EmailController extends Init
         //CONTEÚDO TEXTO PLANO
         $mensagem['texto']  = "Olá, " . $usuario . ",\n\n";
         $mensagem['texto'] .= "Para redefinir sua senha, clique no link abaixo.\n\n";
-        $mensagem['texto'] .= "https://www.ffcrystal.com/login/recuperar/" . $key . "\n\n";
+        $mensagem['texto'] .= "https://www.savecrystal.com.br/login/recuperar/" . $key . "\n\n";
         $mensagem['texto'] .= "\n\n";
         $mensagem['texto'] .= "Lembre-se, este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!\n\n";
         $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
-        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Final Fantasy Crystal\n\n";
+        $mensagem['texto'] .= "Atenciosamente,<br>Equipe Save Crystal\n\n";
 
-        $mensagem['assunto'] = 'Recuperar senha na Final Fantasy Crystal!';
+        $mensagem['assunto'] = 'Recuperar senha na Save Crystal!';
 
         return $this->email($mensagem, $usuario, $email);
     }
@@ -229,9 +229,9 @@ class EmailController extends Init
             $mail->Port       = $config['Port'];                  // TCP port to connect to
             $mail->CharSet    = 'UTF-8';
             //Recipients
-            $mail->setFrom('naoresponda@ffcrystal.com', 'Final Fantasy Crystal - Não Responda');
+            $mail->setFrom('naoresponda@savecrystal.com.br', 'Save Crystal - Não Responda');
             $mail->addAddress(trim($email), trim($usuario));     // Add a recipient
-            $mail->addReplyTo('naoresponda@ffcrystal.com', 'Final Fantasy Crystal - Não Responda');
+            $mail->addReplyTo('naoresponda@savecrystal.com.br', 'Save Crystal - Não Responda');
             //$mail->addCC('cc@example.com');
             $mail->addBCC('celohill@gmail.com');
 
