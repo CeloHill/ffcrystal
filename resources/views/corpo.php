@@ -206,7 +206,7 @@
                 <?php } ?>
             </div>
             <div class="logo">
-                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo-2.png"></a>
+                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/mobile-logo-3.png"></a>
             </div>
             <div class="icone-search" onclick="sideSearchMobile('open')"><i class="bi bi-search"></i></div>
         </header>
@@ -216,7 +216,7 @@
                     <div class="col-12">
                         <nav class="menu">
                             <div class="logo">
-                                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png"></a>
+                                <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-3.png"></a>
                             </div>
                             <ul>
                                 <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
@@ -532,7 +532,7 @@
                     <div class="row">
                         <div class="col-lg-12 logo">
                             <figure>
-                                <img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-2.png">
+                                <img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/logo-rodape-3.png">
                             </figure>
                             <nav class="opcoes">
                                 <ul>
