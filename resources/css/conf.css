@@ -10503,7 +10503,7 @@ h3.titulo-artigo{
     }
     .bloco-pesquisa .bloco input,
     .bloco-pesquisa.on .bloco.focus input, .table-filter-field input:focus{
-        width: 170px;
+        width: 350px;
     }
     .flex-box{
         flex-direction: column;
