@@ -4422,10 +4422,11 @@ footer .conteudo{
     padding-left: 26px;
 }
 .analise .conclusao-texto .col-titulo .bloco-titulo-inside{
-    background-color: #FFF;
-    padding: 4px 11px;
+    background-color: #ffffff;
+    padding: 5px 26px;
     position: relative;
     z-index: 1;
+    letter-spacing: 3px;
 }
 .analise .conclusao-texto .col-titulo::before{
     width: 100%;
