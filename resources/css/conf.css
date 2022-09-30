@@ -958,6 +958,28 @@ h1.margin-neutro{
 .login .registro-login-last{
     border-right: 1px solid #e5ecef;
 }
+.background-logo .label-game-char .game{
+    float: left;
+    padding: 3px 15px;
+    background-color: rgb(75 255 246 / 60%);
+    border-radius: 2px;
+    backdrop-filter: blur(5px);
+}
+.background-logo .label-game-char .char{
+    float: left;
+    padding: 3px 15px;
+    border-radius: 2px;
+}
+.background-logo .label-game-char{
+    white-space: nowrap;
+    background-color: rgb(29 38 51 / 40%);
+    position: absolute;
+    left: 114px;
+    bottom: 5px;
+    border-radius: 2px;
+    font-size: 12px;
+    backdrop-filter: blur(5px);
+}
 .background-logo{
     position: absolute;
     left: 0;

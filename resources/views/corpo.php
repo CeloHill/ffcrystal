@@ -1,5 +1,115 @@
 <?php 
     $url = explode('/', $_SERVER['REQUEST_URI']);
+
+    function topCharacterIdentification($pos){
+        $retorno = [];
+        if ($pos == 1) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Red XIII';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+            $retorno['link'] = '/games/';
+        } elseif ($pos == 2) {
+            $retorno['game'] = 'Final Fantasy XV';
+            $retorno['char'] = 'Ignis';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©2016 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 3) {
+            $retorno['game'] = 'Final Fantasy XV';
+            $retorno['char'] = 'Cor Leonis';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©2016 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 4) {
+            $retorno['game'] = 'Final Fantasy XV';
+            $retorno['char'] = 'Lunafreya';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©2016 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 5) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Cloud Strife';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 6) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Barret Wallace';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 7) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Tifa Lockheart';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 8) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Aerith Gainsborough';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 9) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Sephiroth';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 10) {
+            $retorno['game'] = 'Final Fantasy VII Remake';
+            $retorno['char'] = 'Rufus';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©1997, 2019 SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 11) {
+            $retorno['game'] = 'Nier:Automata';
+            $retorno['char'] = '2B e 9S';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 12) {
+            $retorno['game'] = 'Nier:Automata';
+            $retorno['char'] = 'A2';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 13) {
+            $retorno['game'] = 'Nier:Automata';
+            $retorno['char'] = 'Adam e Eve';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 14) {
+            $retorno['game'] = 'Nier:Automata';
+            $retorno['char'] = 'Devola e Popola';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 15) {
+            $retorno['game'] = 'Tactics Ogre';
+            $retorno['char'] = 'Denam Pavel';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 16) {
+            $retorno['game'] = 'Tactics Ogre';
+            $retorno['char'] = 'Vyce Bozeck';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©SQUARE ENIX CO., LTD. All Rights Reserved.';
+        } elseif ($pos == 17) {
+            $retorno['game'] = 'Persona 5';
+            $retorno['char'] = 'Joker';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©ATLUS. ©SEGA. All Rights Reserved.';
+        } elseif ($pos == 18) {
+            $retorno['game'] = 'Persona 5';
+            $retorno['char'] = 'Morgana';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©ATLUS. ©SEGA. All Rights Reserved.';
+        } elseif ($pos == 19) {
+            $retorno['game'] = 'Persona 5';
+            $retorno['char'] = 'Joker e Violet';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©ATLUS. ©SEGA. All Rights Reserved.';
+        } elseif ($pos == 20) {
+            $retorno['game'] = 'Persona 5';
+            $retorno['char'] = 'Futaba Sakura';
+            $retorno['link'] = '/games/';
+            $retorno['Copy'] = '©ATLUS. ©SEGA. All Rights Reserved.';
+        }
+
+        return $retorno;
+    }
+    $_random = $this->getSite('logo_background');
+    $topGame = topCharacterIdentification($_random);
+    $topGame['random'] = $_random;
  ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -147,7 +257,7 @@
                         </section>
                     </li>
                     <?php } ?>
-                    <li style="overflow: auto;">
+                    <li style="overflow: auto; display: none;">
                         <div class="bloco-mobile-menu-games">
                             <a href="<?=$this->getSite('url')?>games/finalfantasyxvi/" class="mobileffmenu mffxvi">Final Fantasy XV</a>
                             <a href="<?=$this->getSite('url')?>games/finalfantasyxv/" class="mobileffmenu mffxv">Final Fantasy XV</a>
@@ -367,7 +477,11 @@
             <div class="container container-logo">
                 <div class="row">
                     <div class="col-12">
-                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>-2.jpg?v=3);">
+                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$topGame['random'];?>-2.jpg?v=3);">
+                            <div class="label-game-char">
+                                <div class="game"><?=$topGame['game'];?></div>
+                                <div class="char"><?=$topGame['char'];?></div>
+                            </div>
                         </div>
                         <div class="logo">
                             <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/nova-logo.png?v=1"></a>
