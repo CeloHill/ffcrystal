@@ -10524,8 +10524,7 @@ h3.titulo-artigo{
         border-right: 1px solid #4c5665;
     }
     .background-logo {
-        width: 204px;
-        background-image:none !important;
+        width: 100%;
     }
     .logo img {
         width: 158px;
