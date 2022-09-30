@@ -962,13 +962,13 @@ h1.margin-neutro{
     float: left;
     padding: 3px 15px;
     background-color: rgb(75 255 246 / 60%);
-    border-radius: 2px;
+    border-radius: 3px;
     backdrop-filter: blur(5px);
 }
 .background-logo .label-game-char .char{
     float: left;
     padding: 3px 15px;
-    border-radius: 2px;
+    border-radius: 3px;
 }
 .background-logo .label-game-char{
     white-space: nowrap;
@@ -976,7 +976,7 @@ h1.margin-neutro{
     position: absolute;
     left: 114px;
     bottom: 5px;
-    border-radius: 2px;
+    border-radius: 3px;
     font-size: 12px;
     backdrop-filter: blur(5px);
 }
@@ -4197,6 +4197,9 @@ footer .copy .social a{
     float: right;
     font-size: 16px;
     padding: 0px 10px;
+}
+footer .conteudo{
+    padding-top: 4px;
 }
 .banner-rodape img{
     max-width: 100%;
