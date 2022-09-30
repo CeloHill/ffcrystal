@@ -236,7 +236,7 @@ class EmailController extends Init
             $mail->addBCC('celohill@gmail.com');
 
             //Attachments
-            $mail->addAttachment('resources/images/logo-rodape.png', 'logo.png');         // Add attachments
+            $mail->addAttachment('resources/images/mobile-logo-3.png', 'logo.png');         // Add attachments
             //$mail->addAttachment('/tmp/image.jpg', 'new.jpg');    // Optional name
 
 
