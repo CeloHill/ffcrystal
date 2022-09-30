@@ -367,12 +367,32 @@
             <div class="container container-logo">
                 <div class="row">
                     <div class="col-12">
-                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>-2.jpg);">
+                        <div class="background-logo" style="background-image: url(<?=$this->getSite('url')?>resources/images/logo-backgrounds/<?=$this->getSite('logo_background')?>-2.jpg?v=3);">
                         </div>
                         <div class="logo">
                             <a href="<?=$this->getSite('url')?>" title="Save Crystal"><img alt="Save Crystal" src="<?=$this->getSite('url')?>resources/images/nova-logo.png?v=1"></a>
                         </div>
-                        <div class="menu-logos-ff">
+                        <div class="sc-search">
+                            <?php if(!defined('AREA_COMMUNITY')){?>
+                            <div class="bloco-pesquisa">
+                                <div class="bloco">
+                                    <input placeholder="O que você procura?" autocomplete="off" type="text" name="gc-q">
+                                    <span class="bt-pesquisa"><i class="bi bi-search"></i></span>
+                                    <span class="bt-fechar"><i class="bi bi-x"></i></span>
+                                </div>
+                                <div class="resposta-pesquisa">
+                                    <div class="lista-termo-pesquisa ppt">Procurando por "<span class="input-term"></span>"</div>
+                                    <div class="lista-termo-pesquisa utp">Últimos termos pesquisados:</div>
+                                    <div class="lista-ultimos-termos"></div>
+                                    <div class="lista-resposta-pesquisa">
+                                        
+                                    </div>
+                                    <a  title="Todos os Resultados" class="pesquisaMais" href="<?=$this->getSite('url')?>pesquisa/">Ver todos os Resultados</a>
+                                </div>
+                            </div>
+                            <?php }?>  
+                        </div>
+                        <div class="menu-logos-ff" style="display: none;">
                             <ul class="menu-ff">
                                 <!-- <li>
                                     <a href="<?=$this->getSite('url')?>games/finalfantasyxvi/" class="menu-numeros xvi" title="XVI">
@@ -457,24 +477,7 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-12">
-                            <?php if(!defined('AREA_COMMUNITY')){?>
-                            <div class="bloco-pesquisa">
-                                <div class="bloco">
-                                    <input placeholder="O que você procura?" autocomplete="off" type="text" name="gc-q">
-                                    <span class="bt-pesquisa"><i class="bi bi-search"></i></span>
-                                    <span class="bt-fechar"><i class="bi bi-x"></i></span>
-                                </div>
-                                <div class="resposta-pesquisa">
-                                    <div class="lista-termo-pesquisa ppt">Procurando por "<span class="input-term"></span>"</div>
-                                    <div class="lista-termo-pesquisa utp">Últimos termos pesquisados:</div>
-                                    <div class="lista-ultimos-termos"></div>
-                                    <div class="lista-resposta-pesquisa">
-                                        
-                                    </div>
-                                    <a  title="Todos os Resultados" class="pesquisaMais" href="<?=$this->getSite('url')?>pesquisa/">Ver todos os Resultados</a>
-                                </div>
-                            </div>
-                            <?php }?>                            
+                          
                         </div>
                     </div>
                 </div>

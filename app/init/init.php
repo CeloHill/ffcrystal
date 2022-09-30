@@ -22,7 +22,7 @@ class Init
     public function __construct($local = 'local') {
         setlocale(LC_ALL, 'pt_BR', 'pt_BR.utf-8', 'pt_BR.utf-8', 'portuguese');
 
-        $this->setSite('logo_background', rand (1, 13));
+        $this->setSite('logo_background', rand (1, 20));
         $this->setSite('layout_padrao', 'light');
 
         $_local = 'online';
