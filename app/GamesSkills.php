@@ -44,8 +44,8 @@ class GamesSkills extends Init{
         $skills   = $this->Db()->query("SELECT s.id, s.name, s.description, COUNT(a.id) as total
                                         FROM games_skills_types s
                                         LEFT JOIN games_skills as a ON a.games_skills_types_id = s.id, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                         AND a.games_skills_types_id != 8
                                         GROUP BY s.name
                                         ORDER BY `name` ASC 
@@ -124,24 +124,24 @@ class GamesSkills extends Init{
                         FROM $this->table a 
                         LEFT JOIN files as icon_f ON a.image = icon_f.id
                         LEFT JOIN games_skills_types as c ON a.games_skills_types_id = c.id, games g 
-                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                         $_WHERE 
                         " . $this->getOrder('ORDER BY a.order ASC, a.title ASC', 'a') . "
                         LIMIT  $inicio, $pageSize";
             $skills   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) $_WHERE");
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) $_WHERE");
         }elseif(is_array($category) && $category[0] == 'id'){
             $_WHERE .= ' AND a.games_skills_types_id != 8 ';
             $sql      = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as mImage, c.name as category, c.id as category_id
                         FROM $this->table a 
                         LEFT JOIN files as icon_f ON a.image = icon_f.id
                         LEFT JOIN games_skills_types as c ON a.games_skills_types_id = c.id, games g 
-                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                         AND a.id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
                         $_WHERE 
                         " . $this->getOrder('ORDER BY a.order ASC, a.title ASC', 'a') . "
@@ -149,8 +149,8 @@ class GamesSkills extends Init{
             $skills   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND a.id = " . (is_numeric($category[1]) ? $category[1] : 0) . " $_WHERE");
         }elseif($job > 0){
             $sql      = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as mImage, c.name as category, c.id as category_id
@@ -158,8 +158,8 @@ class GamesSkills extends Init{
                         LEFT JOIN files as icon_f ON a.image = icon_f.id
                         LEFT JOIN games_skills_types as c ON a.games_skills_types_id = c.id,
                         games_system_jobs_skills_list j, games g 
-                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                         AND j.games_system_jobs_id = $job
                         AND a.games_skills_types_id " . (is_numeric($category) ? " = $category " : " $category ") . "
                         AND a.id = j.games_skills_id
@@ -170,16 +170,16 @@ class GamesSkills extends Init{
             $skills   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) AND a.id " . (is_numeric($category) ? " = $category " : " $category ") . " $_WHERE ");
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) AND a.id " . (is_numeric($category) ? " = $category " : " $category ") . " $_WHERE ");
 
         }else{
             $sql      = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as mImage, c.name as category, c.id as category_id
                         FROM $this->table a 
                         LEFT JOIN files as icon_f ON a.image = icon_f.id
                         LEFT JOIN games_skills_types as c ON a.games_skills_types_id = c.id, games g 
-                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                         AND a.games_skills_types_id = " . (is_numeric($category) ? $category : 0) . "
                         $_WHERE 
                         " . $this->getOrder('ORDER BY a.order ASC, a.title ASC', 'a') . "
@@ -187,9 +187,9 @@ class GamesSkills extends Init{
 
             $skills   = $this->Db()->query($sql);
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                                            FROM $this->table a a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                            FROM $this->table a, games g 
+                                            WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                             AND games_skills_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
         }
         // echo $sql; die();
@@ -221,8 +221,8 @@ class GamesSkills extends Init{
     public function countByGameMenu($game){
         $count   = $this->Db()->query("SELECT COUNT(a.id) as total 
                                          FROM $this->table a, games g  
-                                         WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
+                                         WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                                          AND games_skills_types_id != 8");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
