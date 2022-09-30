@@ -979,6 +979,7 @@ h1.margin-neutro{
     border-radius: 3px;
     font-size: 12px;
     backdrop-filter: blur(5px);
+    display: flex;
 }
 .background-logo{
     position: absolute;
