@@ -44,6 +44,7 @@
                                 <span class="selecionado" placeholder="<i class='bi bi-filter'></i>"></span>
                                 <i class="bi bi-caret-down-fill icone-down"></i>
                                 <ul>
+                                    <li value="added:DESC" class="<?=(!defined('ORDERBY')) ? 'selected' : ''?>">Recentemente Adicionados</li>
                                     <li value="updated:DESC" class="<?=(defined('ORDERBY') && ORDERBY == 'updated') ? 'selected' : ''?>">Recentemente Atualizados</li>
                                     <li value="titles:ASC" class="<?=(defined('ORDERBY') && ORDERBY == 'titles') ? 'selected' : ''?>">Títulos</li>
                                     <li value="views:DESC" class="<?=(defined('ORDERBY') && ORDERBY == 'views') ? 'selected' : ''?>">Ranking</li>

@@ -50,7 +50,11 @@ docReady(function() {
             cj(this).addClass('selected');
             // if(opt == 'updated:DESC'){}
             cj(conteudoSelect).html(titulo);
-            window.location.href = site_url() + 'games/order/' + opt[0] + '/' + opt[1] + '/';
+            if(opt[0] == 'added'){
+                window.location.href = site_url() + 'games/';
+            } else {
+                window.location.href = site_url() + 'games/order/' + opt[0] + '/' + opt[1] + '/';
+            }
         });
     }
 
