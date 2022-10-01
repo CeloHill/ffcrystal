@@ -85,7 +85,7 @@ Vue.component('crystal-board', {
                       </div>
                     </div>
                     <div v-else>
-                      <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="post.avatar"></a></div>
+                      <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi + 'resources/images/no-image.png'"></a></div>
                       <div class="comentario-info">
                         <div class="comentario-usuario">
                           <div class="comentario-usuario-block">
