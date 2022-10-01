@@ -42,13 +42,13 @@ Vue.component('crystal-board', {
                   <div v-for="(post, index) in lista" :class="['board', 'post', board > 0 ? 'in-board' : 'clickable']" :ref="'post-' + post.id" @click="board > 0 ? null : loadBoard(post)">
                     <div v-if="board > 0">
                       <div>
-                        <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="post.avatar"></a></div>
+                        <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi + 'resources/images/no-image.png'"></a></div>
                         <div class="comentario-info">
                           <div class="comentario-usuario">
                             <div class="comentario-usuario-block">
                               <a :href="site_url + 'membros/' + post.username + '/'">
                                 <span v-if="post.name !== ''"> {{ post.name }}</span>
-                                <span v-else class="no-name">Usuário sem nome</span>
+                                <span v-else class="no-name">{{ post.username }}</span>
                                 <i v-if="post.system_users_id > 0" class="bi bi-patch-check-fill icon-verified"  data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado"></i>
                                 <span class="username">@{{ post.username }} </span>
                                 <span class="username">Postado em {{ post.created_at }} ({{ post.timeElapsed }}) </span>
