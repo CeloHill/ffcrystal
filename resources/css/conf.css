@@ -10453,7 +10453,7 @@ h3.titulo-artigo{
         height: 130px;
     }
     .background-logo{
-        width: 300px;
+        width: 100%;
     }
     .menu-ff li:nth-child(10){
         display: none;
