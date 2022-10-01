@@ -91,7 +91,7 @@ Vue.component('crystal-board', {
                           <div class="comentario-usuario-block">
                             <a :href="site_url + 'membros/' + post.username + '/'">
                               <span v-if="post.name !== ''"> {{ post.name }}</span>
-                              <span v-else class="no-name">Usuário sem nome</span>
+                              <span v-else class="no-name">{{ post.username }}</span>
                               <i v-if="post.system_users_id > 0" class="bi bi-patch-check-fill icon-verified"  data-bs-toggle="tooltip" data-bs-placement="top" alt="Usuário verificado" title="Usuário verificado"></i>
                               <span class="username">@{{ post.username }} postado {{ post.timeElapsed }} </span>
                             </a>
