@@ -42,7 +42,7 @@ Vue.component('crystal-board', {
                   <div v-for="(post, index) in lista" :class="['board', 'post', board > 0 ? 'in-board' : 'clickable']" :ref="'post-' + post.id" @click="board > 0 ? null : loadBoard(post)">
                     <div v-if="board > 0">
                       <div>
-                        <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi + 'resources/images/no-image.png'"></a></div>
+                        <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi() + 'resources/images/no-image.png'"></a></div>
                         <div class="comentario-info">
                           <div class="comentario-usuario">
                             <div class="comentario-usuario-block">
@@ -85,7 +85,7 @@ Vue.component('crystal-board', {
                       </div>
                     </div>
                     <div v-else>
-                      <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi + 'resources/images/no-image.png'"></a></div>
+                      <div class="comentario-avatar"><a :href="site_url + 'membros/' + post.username + '/'"><img :src="(post.avatar) ? post.avatar : crystalApi() + 'resources/images/no-image.png'"></a></div>
                       <div class="comentario-info">
                         <div class="comentario-usuario">
                           <div class="comentario-usuario-block">
