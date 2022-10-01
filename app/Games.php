@@ -44,7 +44,7 @@ class Games extends Init{
         }
 
         if(!empty($query)){
-            $_WHERE .= " AND g.title LIKE '%" . $query . "%'";
+            $_WHERE .= " AND (g.title LIKE '%" . $query . "%' || g.alternative_titles LIKE '%" . $query . "%' || g.url LIKE '%" . $query . "%')";
         }
 
         if(defined('ORDER')){
