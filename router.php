@@ -96,7 +96,7 @@ class Router
                             }elseif($url[3] == 'search'){
                                 $controllerMethod = 'GamesController@search';
                                 $_area = 'crystal';
-                                $vars = [(empty($_REQUEST['q']) ? $_POST : $_REQUEST['q']), (!empty($url[4]) ? $url[4] : null)];
+                                $vars = [(empty($_REQUEST['q']) ? $_POST : $_REQUEST['q']), (!empty($url[4]) ? $url[4] : null), (empty($_REQUEST['area']) ? $_POST : $_REQUEST['area'])];
                             }elseif($url[3] == 'getGameUpdates'){
                                 $controllerMethod = 'GamesProfileController@checkGameUpdates';
                                 $_area = 'crystal';

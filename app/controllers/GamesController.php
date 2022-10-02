@@ -21,7 +21,7 @@ class GamesController extends Init
         return $this->game;
     }
 
-    public function  search($filter, $type = null)
+    public function  search($filter, $type = null, $area = null)
     {
         $_page = '';
 
@@ -32,7 +32,8 @@ class GamesController extends Init
         }
 
         $games = new Games();
-        $lista = $games->search(is_Array($filter) ? $filter['q'] : $filter, $type);
+
+        $lista = $games->search(is_Array($filter) ? $filter['q'] : $filter, $type, $area);
 
         $search = new SearchConsole();
         $search->search(is_Array($filter) ? $filter['q'] : $filter, $_page);

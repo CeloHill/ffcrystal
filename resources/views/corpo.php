@@ -293,6 +293,9 @@
         <div class="side-search-mobile">
             <div class="top-opts">
                 <div class="search-bar">
+                    <div class="box-search-filter">
+
+                    </div>
                     <input type="text" placeholder="O que você procura?" autocomplete="off" id="search-input">
                 </div>
                 <i class="bi bi-x bt-fechar" onclick="sideSearchMobile('close')"></i>
@@ -490,6 +493,29 @@
                             <?php if(!defined('AREA_COMMUNITY')){?>
                             <div class="bloco-pesquisa">
                                 <div class="bloco">
+                                    <div class="box-search-filter">
+                                        <div class="selected-option" data-area="Tudo" id="selected-area">Tudo</div>
+                                        <i class="bi bi-caret-down-fill icone-down"></i>
+                                        <div class="option-list">
+                                            <span>Tudo</span>
+                                            <span>Artigos</span>
+                                            <span>Games</span>
+                                            <span>Troféus</span>
+                                            <span>Detonados</span>
+                                            <span>Personagens</span>
+                                            <span>Summons</span>
+                                            <span>Armas</span>
+                                            <span>Equipamentos</span>
+                                            <span>Acessórios</span>
+                                            <span>Inimigos</span>
+                                            <span>Magias</span>
+                                            <span>Itens</span>
+                                            <span>Jobs</span>
+                                            <span>Habilidades</span>
+                                            <span>Locais</span>
+                                            <span>Usuários</span>
+                                        </div>
+                                    </div>
                                     <input placeholder="O que você procura?" autocomplete="off" type="text" name="gc-q">
                                     <span class="bt-pesquisa"><i class="bi bi-search"></i></span>
                                     <span class="bt-fechar"><i class="bi bi-x"></i></span>

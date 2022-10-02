@@ -7,6 +7,7 @@ use App\Init\Init;
 class Games extends Init{
 
     private $table = 'games';
+    private $fts_mode = 'IN BOOLEAN MODE';
     public function getList($query = [], $pageSize = 20, $order = 'id DESC')
     {
         if(!defined('PAGINA')){
@@ -715,7 +716,236 @@ class Games extends Init{
         return $retorno;
     }
 
-    public function search($filter, $type = null)
+    public function getFullTextSearchMode(){
+        return $this->fts_mode;
+    }
+
+    public function searchGames ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $sql = "SELECT id, title, title as original_title, url, 'game' as type, 'null' as img, MATCH(`title`, `alternative_titles`, `url`) AGAINST ('$filter' $mode) as relevance 
+                FROM $this->table 
+                WHERE active = 1 
+                AND MATCH(`title`, `alternative_titles`, `url`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesMagics ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT m.id, CONCAT(m.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, m.title as original_title, g.url, 'magia' as type, CONCAT('$baseUrl', f2.folder, f2.title) as img,  MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_magics m, games g, games_magics_categories c
+                LEFT JOIN files f2 ON c.icon = f2.id
+                WHERE g.id = m.games_id
+                AND m.games_magics_categories_id = c.id
+                AND MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesItens ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT i.id, CONCAT(i.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, i.title as original_title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('$baseUrl', f.folder, f.title), CONCAT('$baseUrl', f2.folder, f2.title)) as img,  MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_itens i
+                LEFT JOIN files f ON i.icon = f.id, games g, games_configs c
+                LEFT JOIN files f2 ON c.icon_itens = f2.id
+                WHERE g.id = i.games_id
+                AND i.games_id = c.games_id
+                AND MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesCharacters ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT c.id, CONCAT(name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, name as original_title, g.url, 'personagem' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(`name`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_characters c
+                LEFT JOIN files f ON c.img_mini = f.id, games g
+                WHERE c.active = 1 
+                AND g.id = c.games_id
+                AND MATCH(`name`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesSystemJobs ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT c.id, CONCAT(c.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, c.title as original_title, g.url, 'job' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_system_jobs c
+                LEFT JOIN files f ON c.img_mini = f.id, games g
+                WHERE g.id = c.games_id
+                AND MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesLocations ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT l.id, CONCAT(l.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, l.title as original_title, g.url, 'local' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_locations l
+                LEFT JOIN files f ON l.img = f.id, games g
+                WHERE g.id = l.games_id
+                AND MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesSummons ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT s.id, CONCAT(s.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, s.name as original_title, g.url, 'summon' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(s.`name`, s.`description`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_summons s
+                LEFT JOIN files f ON s.img_mini = f.id, games g
+                WHERE g.id = s.games_id
+                AND MATCH(s.`name`, s.`description`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesWeapons ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT w.id, CONCAT(w.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, w.title as original_title, g.url, 'arma' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_weapons w
+                LEFT JOIN files f ON w.img = f.id, games g
+                WHERE g.id = w.games_id
+                AND MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesEnemies ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'inimigo' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_enemies t
+                LEFT JOIN files f ON t.image = f.id, games g
+                WHERE g.id = t.games_id
+                AND MATCH(t.`name`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesTrophies ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.name_en, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name_en as original_title, g.url, 'troféu' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter' $mode) as relevance 
+                FROM trophies t
+                LEFT JOIN files f ON t.image = f.id, games g
+                WHERE g.id = t.games_id
+                AND MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesGuidesPages ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'detonado' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_guides_pages t,games g
+                LEFT JOIN files f ON g.icon = f.id
+                WHERE g.id = t.games_id
+                AND MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesAccessories ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.title as original_title, g.url, 'acessório' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`title`, t.`description`, t.`purchase_note`,t.`acquire`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_accessories t                        
+                LEFT JOIN files f ON t.icon = f.id, games g
+                WHERE g.id = t.games_id
+                AND MATCH(t.`title`, t.`description`, t.`purchase_note`,t.`acquire`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesSkills ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.title as original_title, g.url, 'habilidade' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`title`, t.`subtitle`, t.`description`, t.`acquire`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_skills t                        
+                LEFT JOIN files f ON t.image = f.id, games g
+                WHERE g.id = t.games_id
+                AND MATCH(t.`title`, t.`subtitle`, t.`description`, t.`acquire`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchNews ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, t.title, t.title as original_title, 'null' as url, 'artigo' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`title`, t.`body`, t.`description`, t.`tags`) AGAINST ('$filter' $mode) as relevance 
+                FROM news t                        
+                LEFT JOIN files f ON t.img_small = f.id
+                WHERE MATCH(t.`title`, t.`body`, t.`description`, t.`tags`) AGAINST ('$filter' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchUsers ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, username as title, username as original_title, 'null' as url, 'usuário' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`username`, t.`name`) AGAINST ('$filter' $mode) as relevance 
+                FROM users t, users_avatars a                       
+                LEFT JOIN files f ON a.files_id = f.id
+                WHERE MATCH(t.`username`, t.`name`) AGAINST ('$filter' $mode)
+                AND t.id = a.users_id
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function searchGamesArmors ($filter) {
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('$baseUrl', f.folder, f.title) as img,  MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`) AGAINST ('$filter' $mode) as relevance 
+                FROM games_armors t
+                LEFT JOIN files f ON t.icon = f.id, games g
+                WHERE g.id = t.games_id
+                AND MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`, t.`effect`, t.`effect_eng`) AGAINST ('$filter' $mode)
+                ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC
+                LIMIT 0, 100";
+
+        return $sql;
+    }
+
+    public function search($filter, $type = null, $area = null)
     {
         $filter = explode(' ', $filter);
         $_total = count($filter);
@@ -730,141 +960,69 @@ class Games extends Init{
         if($_total > 1){
             $filter = '"' . $filter . '"';
         }
-
-        $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
-                        
-                        (SELECT id, title, title as original_title, url, 'game' as type, 'null' as img, MATCH(`title`, `alternative_titles`, `url`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM $this->table 
-                        WHERE active = 1 
-                        AND MATCH(`title`, `alternative_titles`, `url`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) " . (is_null($type) ? "UNION
-
-                        (SELECT m.id, CONCAT(m.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, m.title as original_title, g.url, 'magia' as type, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as img,  MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_magics m, games g, games_magics_categories c
-                        LEFT JOIN files f2 ON c.icon = f2.id
-                        WHERE g.id = m.games_id
-                        AND m.games_magics_categories_id = c.id
-                        AND MATCH(m.`title`, m.`description`, m.`note`, m.`status_effect`, m.`status_attack`, m.`status_defense`, m.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT i.id, CONCAT(i.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, i.title as original_title, g.url, 'item' as type, IF(i.icon > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title)) as img,  MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_itens i
-                        LEFT JOIN files f ON i.icon = f.id, games g, games_configs c
-                        LEFT JOIN files f2 ON c.icon_itens = f2.id
-                        WHERE g.id = i.games_id
-                        AND i.games_id = c.games_id
-                        AND MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION                    
-                        
-                        (SELECT c.id, CONCAT(name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, name as original_title, g.url, 'personagem' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_characters c
-                        LEFT JOIN files f ON c.img_mini = f.id, games g
-                        WHERE c.active = 1 
-                        AND g.id = c.games_id
-                        AND MATCH(`name`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-                        
-                        (SELECT c.id, CONCAT(c.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, c.title as original_title, g.url, 'job' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_system_jobs c
-                        LEFT JOIN files f ON c.img_mini = f.id, games g
-                        WHERE g.id = c.games_id
-                        AND MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-                        
-                        (SELECT l.id, CONCAT(l.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, l.title as original_title, g.url, 'local' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_locations l
-                        LEFT JOIN files f ON l.img = f.id, games g
-                        WHERE g.id = l.games_id
-                        AND MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT s.id, CONCAT(s.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, s.name as original_title, g.url, 'summon' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(s.`name`, s.`description`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_summons s
-                        LEFT JOIN files f ON s.img_mini = f.id, games g
-                        WHERE g.id = s.games_id
-                        AND MATCH(s.`name`, s.`description`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT w.id, CONCAT(w.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, w.title as original_title, g.url, 'arma' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_weapons w
-                        LEFT JOIN files f ON w.img = f.id, games g
-                        WHERE g.id = w.games_id
-                        AND MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'inimigo' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_enemies t
-                        LEFT JOIN files f ON t.image = f.id, games g
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.name_en, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name_en as original_title, g.url, 'troféu' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM trophies t
-                        LEFT JOIN files f ON t.image = f.id, games g
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'detonado' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_guides_pages t,games g
-                        LEFT JOIN files f ON g.icon = f.id
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.title as original_title, g.url, 'acessório' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`title`, t.`description`, t.`purchase_note`,t.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_accessories t                        
-                        LEFT JOIN files f ON t.icon = f.id, games g
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`title`, t.`description`, t.`purchase_note`,t.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.title, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.title as original_title, g.url, 'habilidade' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`title`, t.`subtitle`, t.`description`, t.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_skills t                        
-                        LEFT JOIN files f ON t.image = f.id, games g
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`title`, t.`subtitle`, t.`description`, t.`acquire`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, t.title, t.title as original_title, 'null' as url, 'artigo' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`title`, t.`body`, t.`description`, t.`tags`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM news t                        
-                        LEFT JOIN files f ON t.img_small = f.id
-                        WHERE MATCH(t.`title`, t.`body`, t.`description`, t.`tags`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, username as title, username as original_title, 'null' as url, 'usuário' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`username`, t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM users t, users_avatars a                       
-                        LEFT JOIN files f ON a.files_id = f.id
-                        WHERE MATCH(t.`username`, t.`name`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        AND t.id = a.users_id
-                        ORDER BY relevance DESC
-                        LIMIT 0, 100) UNION
-
-                        (SELECT t.id, CONCAT(t.name, ' <i style=\"opacity:0.6\">(', g.title ,')</i>') as title, t.name as original_title, g.url, 'equipamento' as type, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as img,  MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`) AGAINST ('$filter'  IN BOOLEAN MODE) as relevance 
-                        FROM games_armors t
-                        LEFT JOIN files f ON t.icon = f.id, games g
-                        WHERE g.id = t.games_id
-                        AND MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`, t.`effect`, t.`effect_eng`) AGAINST ('$filter'  IN BOOLEAN MODE)
-                        ORDER BY t.updated_at DESC, t.created_at DESC, t.id DESC
-                        LIMIT 0, 100)" : "") ."
-
-                    ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
-                    // echo $_sql;
+        if(is_null($area) || $area == 'Tudo'){
+            $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
+                            (" . $this->searchGames($filter) . ") " . 
+                            (is_null($type) 
+                                ? "UNION
+                                (" . $this->searchGamesMagics($filter) . ") UNION
+                                (" . $this->searchGamesItens($filter) . ") UNION                    
+                                (" . $this->searchGamesCharacters($filter) . ") UNION
+                                (" . $this->searchGamesSystemJobs($filter) . ") UNION                        
+                                (" . $this->searchGamesLocations($filter) . ") UNION
+                                (" . $this->searchGamesSummons($filter) . ") UNION
+                                (" . $this->searchGamesWeapons($filter) . ") UNION
+                                (" . $this->searchGamesEnemies($filter) . ") UNION
+                                (" . $this->searchGamesTrophies($filter) . ") UNION
+                                (" . $this->searchGamesGuidesPages($filter) . ") UNION
+                                (" . $this->searchGamesAccessories($filter) . ") UNION
+                                (" . $this->searchGamesSkills($filter) . ") UNION
+                                (" . $this->searchGamesArmors($filter) . ") UNION
+                                (" . $this->searchNews($filter) . ") UNION
+                                (" . $this->searchUsers($filter) . ")" 
+                                : ""
+                            ) ."
+                        ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+        } else {
+            if($area == 'Artigos'){
+                $_sql_in = $this->searchNews($filter);
+            }elseif($area == 'Games'){
+                $_sql_in = $this->searchGames($filter);
+            }elseif($area == 'Troféus'){
+                $_sql_in = $this->searchGamesTrophies($filter);
+            }elseif($area == 'Detonados'){
+                $_sql_in = $this->searchGamesGuidesPages($filter);
+            }elseif($area == 'Personagens'){
+                $_sql_in = $this->searchGamesCharacters($filter);
+            }elseif($area == 'Summons'){
+                $_sql_in = $this->searchGamesSummons($filter);
+            }elseif($area == 'Armas'){
+                $_sql_in = $this->searchGamesWeapons($filter);
+            }elseif($area == 'Equipamentos'){
+                $_sql_in = $this->searchGamesArmors($filter);
+            }elseif($area == 'Acessórios'){
+                $_sql_in = $this->searchGamesAccessories($filter);
+            }elseif($area == 'Inimigos'){
+                $_sql_in = $this->searchGamesEnemies($filter);
+            }elseif($area == 'Magias'){
+                $_sql_in = $this->searchGamesMagics($filter);
+            }elseif($area == 'Itens'){
+                $_sql_in = $this->searchGamesItens($filter);
+            }elseif($area == 'Jobs'){
+                $_sql_in = $this->searchGamesSystemJobs($filter);
+            }elseif($area == 'Habilidades'){
+                $_sql_in = $this->searchGamesSkills($filter);
+            }elseif($area == 'Locais'){
+                $_sql_in = $this->searchGamesLocations($filter);
+            }elseif($area == 'Usuários'){
+                $_sql_in = $this->searchUsers($filter);
+            }
+           
+            $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
+                ($_sql_in)
+            ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+        }
+        // echo $_sql;
         $sql     = $this->Db()->query($_sql);
         $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
         foreach($retorno as $key => $result){

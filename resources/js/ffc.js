@@ -591,6 +591,15 @@ function crystalApi(){
     }
 }
 
+function searchSelectArea(area){
+    cj('#selected-area').html(area)
+    cj('#selected-area').attr('data-area', area)
+    var search = cj('.bloco-pesquisa .bloco input').val();
+    if(search.trim().length > 0){
+        reloadSearch(search.trim())
+    }
+}
+
 function contextSearch(url, fn, params){
     cj('#context-search').on('keyup', function(e){
         var query = { 'q': cj(this).val() };
@@ -1274,6 +1283,12 @@ docReady(function(event) {
     cj(window).on('scroll', function() {
         ScrollTopoSite();
     });
+    // console.log('fuck')
+    cj('.box-search-filter .option-list span').on('click', function(){
+        let area = cj(this).html()
+        console.log('area', area)
+        searchSelectArea(area)
+    });
 
     getUserToken();
     var CrystalUsername = localStorage.getItem('username');
@@ -1500,6 +1515,7 @@ docReady(function(event) {
     //AREA PESQUISA
     cj('.bloco-pesquisa .bloco input').on('keyup', function(e){
         var query = cj(this).val().trim();
+        var area = cj('#selected-area').attr('data-area');
         cj('.input-term').html(query);
         if(query === ''){
             cj('.bloco-pesquisa .resposta-pesquisa').addClass('ultimos-termos');
@@ -1512,7 +1528,7 @@ docReady(function(event) {
                 salvarPesquisaLocal(query.trim());
                 const info = fetch(site_url() + 'crystal/context/search/', {
                     method:'POST',
-                    body: JSON.stringify({'q': query }) 
+                    body: JSON.stringify({'q': query, 'area': area}) 
                 }).then((response) => response.json())
                 .then((info) => {
                     return info;
