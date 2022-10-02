@@ -776,7 +776,7 @@ class Games extends Init{
                 AND MATCH(i.`title`, i.`description`, i.`description_eng`, i.`objective`, i.`objective_eng`, i.`find_note`, i.`purchase_note`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-        echo $sql . '<br>';
+        // echo $sql . '<br>';
         return $sql;
     }
 
@@ -796,7 +796,7 @@ class Games extends Init{
                 AND MATCH(`name`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -815,7 +815,7 @@ echo $sql . '<br>';
                 AND MATCH(c.`title`, c.`description`, c.`description_eng`, c.`body`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -834,7 +834,7 @@ echo $sql . '<br>';
                 AND MATCH(l.`title`, l.`description`, l.`body`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -853,7 +853,7 @@ echo $sql . '<br>';
                 AND MATCH(s.`name`, s.`description`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -872,7 +872,7 @@ echo $sql . '<br>';
                 AND MATCH(w.`title`, w.`description`, w.`description_eng`, w.`purchase_note`, w.`acquire`, w.`growth`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -891,7 +891,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`name`, t.`observacao`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -910,7 +910,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`name_en`, t.`name_ptbr`, t.`requirement_ptbr`, t.`requirement_en`, t.`guide_ptbr`, t.`guide_en`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -929,7 +929,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`body`, t.`name`, t.`description`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -948,7 +948,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`title`, t.`description`, t.`purchase_note`,t.`acquire`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -967,7 +967,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`title`, t.`subtitle`, t.`description`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -985,7 +985,7 @@ echo $sql . '<br>';
                 WHERE MATCH(t.`title`, t.`body`, t.`description`, t.`tags`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -1004,7 +1004,7 @@ echo $sql . '<br>';
                 AND t.id = a.users_id
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
@@ -1023,7 +1023,7 @@ echo $sql . '<br>';
                 AND MATCH(t.`name`, t.`description`, t.`description_eng`, t.`acquire`, t.`growth`, t.`purchase_note`, t.`effect`, t.`effect_eng`) AGAINST ('($filter2) ($filter)' $mode)
                 ORDER BY relevance DESC
                 LIMIT 0, 100";
-echo $sql . '<br>';
+// echo $sql . '<br>';
         return $sql;
     }
 
