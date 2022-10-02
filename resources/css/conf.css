@@ -1005,6 +1005,9 @@ h1.margin-neutro{
 }
 .bloco-pesquisa .bloco{
     position: relative;
+    display: inline-block;
+    box-shadow: 0 0 17px 0 rgb(0 0 0 / 7%);
+    border-radius: 4px;
 }
 .bloco-pesquisa.on .bloco.focus input,
 .table-filter-field input:focus{
@@ -1030,8 +1033,8 @@ h1.margin-neutro{
     border: 0;
     background: #ffffff;
     color: #2c3a4c;
-    box-shadow: 1px 1px 17px -1px rgb(0 0 0 / 7%);
-    -webkit-box-shadow: 1px 1px 17px -1px rgb(0 0 0 / 7%);
+    /* box-shadow: 1px 1px 17px -1px rgb(0 0 0 / 7%);
+    -webkit-box-shadow: 1px 1px 17px -1px rgb(0 0 0 / 7%); */
 }
 
 .bloco-pesquisa .bloco .bt-fechar,
