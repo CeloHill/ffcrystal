@@ -594,9 +594,14 @@ function crystalApi(){
 function searchSelectArea(area){
     cj('#selected-area').html(area)
     cj('#selected-area').attr('data-area', area)
+    cj('#selected-area-mobile').html(area)
+    cj('#selected-area-mobile').attr('data-area', area)
     var search = cj('.bloco-pesquisa .bloco input').val();
+    var searchMobile = cj('.side-search-mobile .top-opts .search-bar input').val();
     if(search.trim().length > 0){
-        reloadSearch(search.trim())
+        reloadSearch(search.trim(), false)
+    } else if(searchMobile){
+        reloadSearch(searchMobile.trim(), true)
     }
 }
 
@@ -724,15 +729,26 @@ var digitacao = (function(){
     };
 })();
 
-function reloadSearch(val){
-    cj('.bloco-pesquisa .bloco input').focus();
-    cj('.bloco-pesquisa .bloco input').val(val);
-    cj('.bloco-pesquisa .bloco input').on('keyup');
-    setTimeout(function(){
-        cj('.bloco-pesquisa').addClass('on');
-        cj('.bloco-pesquisa .bloco').addClass('focus');
-    },300);
-    cj('.resposta-pesquisa .lista-termo-pesquisa .input-term').text(val);
+function reloadSearch(val, mobile){
+    if(mobile){
+        cj('.side-search-mobile .top-opts .search-bar input').focus();
+        cj('.side-search-mobile .top-opts .search-bar input').val(val);
+        cj('.side-search-mobile .top-opts .search-bar input').on('keyup');
+        // setTimeout(function(){
+        //     cj('.bloco-pesquisa').addClass('on');
+        //     cj('.bloco-pesquisa .bloco').addClass('focus');
+        // },300);
+        // cj('.resposta-pesquisa .lista-termo-pesquisa .input-term').text(val);
+    }else{
+        cj('.bloco-pesquisa .bloco input').focus();
+        cj('.bloco-pesquisa .bloco input').val(val);
+        cj('.bloco-pesquisa .bloco input').on('keyup');
+        setTimeout(function(){
+            cj('.bloco-pesquisa').addClass('on');
+            cj('.bloco-pesquisa .bloco').addClass('focus');
+        },300);
+        cj('.resposta-pesquisa .lista-termo-pesquisa .input-term').text(val);
+    }
 }
 
 function pegaLocal(pos){
@@ -1571,13 +1587,14 @@ docReady(function(event) {
     
     cj('.side-search-mobile .top-opts .search-bar input').on('keyup', function(e){
         var query = cj(this).val().trim();
+        var area = cj('#selected-area-mobile').attr('data-area');
         digitacao(function(){
             // var area  = $('.dd3-procurar .select .opt-selecionado').attr('data-pesquisa');
             if(query.trim() != ''){
                 // salvarPesquisaLocal(query.trim());
                 const info = fetch(site_url() + 'crystal/context/search/', {
                     method:'POST',
-                    body: JSON.stringify({'q': query }) 
+                    body: JSON.stringify({'q': query, 'area': area }) 
                 }).then((response) => response.json())
                 .then((info) => {
                     return info;

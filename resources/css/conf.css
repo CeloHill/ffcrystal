@@ -7752,7 +7752,7 @@ h3.titulo-artigo{
 .side-search-mobile .top-opts .bt-fechar{
     float: left;
     font-size: 32px;
-    width: 60px;
+    width: 50px;
     text-align: center;
     height: 100%;
 }
@@ -7833,13 +7833,15 @@ h3.titulo-artigo{
     font-size: 17px;
     color: #FFF;
     padding: 6px 15px;
+    padding-right: 140px;
     border-radius: 4px;
-    margin-left: 6px;
-    margin-top: 5px;
 }
 .side-search-mobile .top-opts .search-bar{
-    width: calc(100% - 70px);
+    width: calc(100% - 60px);
     float: left;
+    position: relative;
+    margin-left: 6px;
+    margin-top: 6px;
 }
 .box-search-filter .selected-option{
     align-self: center;
@@ -7899,6 +7901,21 @@ h3.titulo-artigo{
     padding-left: 15px;
     cursor: pointer;
     border-left: 1px solid #eef4f5;
+}
+.side-search-mobile .box-search-filter:hover{
+    background-color: #1e232b;
+}
+.side-search-mobile .box-search-filter{
+    color: #d7dde3;
+    border-left: 1px solid #353c46;
+    height: 38px;
+    background-color: #2b313c;
+}
+.side-search-mobile .box-search-filter .option-list span{
+    border-bottom: 1px solid #353c46;
+}
+.side-search-mobile .box-search-filter .option-list{
+    background-color: #1e232b;
 }
 .side-menu-mobile,
 .side-search-mobile{

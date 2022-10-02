@@ -294,9 +294,29 @@
             <div class="top-opts">
                 <div class="search-bar">
                     <div class="box-search-filter">
-
+                        <div class="selected-option" data-area="Tudo" id="selected-area-mobile">Tudo</div>
+                        <i class="bi bi-caret-down-fill icone-down"></i>
+                        <div class="option-list">
+                            <span>Tudo</span>
+                            <span>Artigos</span>
+                            <span>Games</span>
+                            <span>Troféus</span>
+                            <span>Detonados</span>
+                            <span>Personagens</span>
+                            <span>Summons</span>
+                            <span>Armas</span>
+                            <span>Equipamentos</span>
+                            <span>Acessórios</span>
+                            <span>Inimigos</span>
+                            <span>Magias</span>
+                            <span>Itens</span>
+                            <span>Jobs</span>
+                            <span>Habilidades</span>
+                            <span>Locais</span>
+                            <span>Usuários</span>
+                        </div>
                     </div>
-                    <input type="text" placeholder="O que você procura?" autocomplete="off" id="search-input">
+                    <input type="text" name="mobile_search_input" placeholder="O que você procura?" autocomplete="off" id="search-input">
                 </div>
                 <i class="bi bi-x bt-fechar" onclick="sideSearchMobile('close')"></i>
             </div>
