@@ -1030,8 +1030,8 @@ h1.margin-neutro{
     border: 0;
     background: #ffffff;
     color: #2c3a4c;
-    box-shadow: 0 0 17px 1px rgb(0 0 0 / 7%);
-    -webkit-box-shadow: 0 0 17px 1px rgb(0 0 0 / 7%);
+    box-shadow: 1px 1px 17px 1px rgb(0 0 0 / 7%);
+    -webkit-box-shadow: 1px 1px 17px 1px rgb(0 0 0 / 7%);
 }
 
 .bloco-pesquisa .bloco .bt-fechar,
