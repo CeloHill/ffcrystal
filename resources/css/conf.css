@@ -1008,7 +1008,7 @@ h1.margin-neutro{
 }
 .bloco-pesquisa.on .bloco.focus input,
 .table-filter-field input:focus{
-    width: 380px;
+    width: 420px;
     color: #1c9dad;
 }
 .bloco-pesquisa.on .bloco.focus input{
@@ -1026,7 +1026,7 @@ h1.margin-neutro{
     z-index: 0;
     padding-left: 35px;
     padding-right: 160px;
-    width: 420px;
+    width: 380px;
     border: 0;
     background: #ffffff;
     color: #2c3a4c;
