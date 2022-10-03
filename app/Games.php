@@ -7,7 +7,7 @@ use App\Init\Init;
 class Games extends Init{
 
     private $table = 'games';
-    private $fts_mode = 'IN BOOLEAN MODE';
+    private $fts_mode = 'IN NATURAL LANGUAGE MODE';
     public function getList($query = [], $pageSize = 20, $order = 'id DESC')
     {
         if(!defined('PAGINA')){
@@ -1026,6 +1026,22 @@ class Games extends Init{
         return $sql;
     }
 
+    public function searchAllData ($filter) {
+        $filter2 = $filter;
+        if($filter[0] == '"'){
+            $filter2 = trim($filter, '"');
+            $filter2 = '+' . implode(' +', explode(' ', $filter2)) . '*';
+        }
+        $mode = $this->getFullTextSearchMode();
+        $baseUrl = $this->getSite('url_api');
+        $sql = "SELECT t.*, MATCH(t.`title`, t.`original_title`, t.`url`) AGAINST ('($filter)' $mode) as relevance 
+                FROM search_data t
+                WHERE MATCH(t.`title`, t.`original_title`, t.`url`) AGAINST ('($filter)' $mode)
+                ORDER BY relevance DESC
+                LIMIT 0, 100";
+        return $sql;
+    }
+
     public function search($filter, $type = null, $area = null)
     {
         $filter = explode(' ', $filter);
@@ -1042,7 +1058,7 @@ class Games extends Init{
             $filter = '"' . $filter . '"';
         }
         if(is_null($area) || $area == 'Tudo'){
-            $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
+            $_sql    = "INSERT INTO search_data(`original_id`, `title`, `original_title`, `url`, `type`, `img`, `original_relevance`) SELECT id, title, original_title, url, type, img, relevance FROM(
                             (" . $this->searchGames($filter) . ") " . 
                             (is_null($type) 
                                 ? "UNION
@@ -1063,7 +1079,17 @@ class Games extends Init{
                                 (" . $this->searchUsers($filter) . ")" 
                                 : ""
                             ) ."
-                        ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+                        ) as baseview WHERE relevance > 0 ORDER BY relevance DESC
+                        ON DUPLICATE KEY UPDATE search_data.title = baseview.title";
+            $sql     = $this->Db()->query($_sql);
+            $sql->fetchAll(\PDO::FETCH_ASSOC);
+            
+            $searchAll = $this->searchAllData($filter);
+            $_sql = "SELECT original_id as id, title, original_title, url, type, img, relevance FROM(
+                ($searchAll)
+            ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+            $sql     = $this->Db()->query($_sql);
+            $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
         } else {
             if($area == 'Artigos'){
                 $_sql_in = $this->searchNews($filter);
@@ -1102,10 +1128,11 @@ class Games extends Init{
             $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
                 ($_sql_in)
             ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+            $sql     = $this->Db()->query($_sql);
+            $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
         }
         // echo $_sql;
-        $sql     = $this->Db()->query($_sql);
-        $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
+
         foreach($retorno as $key => $result){
             if($result['relevance'] == 0){
                 unset($retorno[$key]);
