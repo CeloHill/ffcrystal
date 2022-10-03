@@ -1080,7 +1080,7 @@ class Games extends Init{
                                 : ""
                             ) ."
                         ) as baseview WHERE relevance > 0 ORDER BY relevance DESC
-                        ON DUPLICATE KEY UPDATE search_data.title = baseview.title";
+                        ON DUPLICATE KEY UPDATE search_data.title = baseview.title, search_data.aux = baseview.aux";
             $sql     = $this->Db()->query($_sql);
             $sql->fetchAll(\PDO::FETCH_ASSOC);
             
