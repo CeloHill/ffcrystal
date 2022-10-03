@@ -1127,7 +1127,11 @@ class Games extends Init{
            
             $_sql    = "SELECT id, title, original_title, url, type, img, relevance FROM(
                 ($_sql_in)
-            ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+            ) as baseview 
+            WHERE relevance > 0 
+            GROUP BY title 
+            ORDER BY relevance DESC 
+            LIMIT 0,100";
             $sql     = $this->Db()->query($_sql);
             $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
         }
