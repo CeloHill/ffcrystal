@@ -7,7 +7,7 @@ use App\Init\Init;
 class Games extends Init{
 
     private $table = 'games';
-    private $fts_mode = 'IN NATURAL LANGUAGE MODE';
+    private $fts_mode = 'IN BOOLEAN MODE';
     public function getList($query = [], $pageSize = 20, $order = 'id DESC')
     {
         if(!defined('PAGINA')){
@@ -1088,6 +1088,7 @@ class Games extends Init{
             $_sql = "SELECT original_id as id, title, original_title, url, type, img, relevance, aux FROM(
                 ($searchAll)
             ) as baseview WHERE relevance > 0 ORDER BY relevance DESC LIMIT 0,100";
+            // echo $_sql;
             $sql     = $this->Db()->query($_sql);
             $retorno = $sql->fetchAll(\PDO::FETCH_ASSOC);
         } else {
