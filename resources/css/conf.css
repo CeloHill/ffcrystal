@@ -6384,7 +6384,7 @@ aside .bloco-lateral-gr figure{
 .lista-resposta-pesquisa figure{
     float: left;
     margin: 0;
-    width: 35px;
+    min-width: 38px;
     max-width: 35px;
     max-height: 40px;
     margin-right: 8px;
