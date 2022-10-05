@@ -402,8 +402,8 @@ class Games extends Init{
     {
         $sql     = "SELECT a.*
                     FROM games_configs_guide a, games_configs c, games g
-                    WHERE (c.games_id = $game AND g.id = c.games_id)
-                    OR (c.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) 
+                    WHERE ((c.games_id = $game AND g.id = c.games_id)
+                    OR (c.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
                     AND a.games_configs_id = c.id";
 
         $registros  = $this->Db()->query($sql);
@@ -416,41 +416,41 @@ class Games extends Init{
     {
         $sql    = "SELECT 
                         (SELECT COUNT(a.id) FROM games_characters a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)  AND a.active = 1) as characters,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))  AND a.active = 1) as characters,
                         (SELECT COUNT(a.id) FROM games_enemies a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as enemies,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as enemies,
                         (SELECT COUNT(a.id) FROM games_armors a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as armors,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as armors,
                         (SELECT COUNT(a.id) FROM games_skills a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as skills,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as skills,
                         (SELECT COUNT(a.id) FROM games_weapons a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as weapons,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as weapons,
                         (SELECT COUNT(a.id) FROM games_accessories a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as accessories,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as accessories,
                         (SELECT COUNT(a.id) FROM games_magics a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as magics,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as magics,
                         (SELECT COUNT(a.id) FROM games_summons a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as summons,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as summons,
                         (SELECT COUNT(a.id) FROM games_itens a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as items,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as items,
                         (SELECT COUNT(a.id) FROM games_locations a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as locations,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as locations,
                         (SELECT COUNT(a.id) FROM games_system_jobs a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) as jobs,
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))) as jobs,
                         (SELECT COUNT(a.id) FROM games_guides_pages a, games g
-                                        WHERE (a.games_id = $game AND g.id = a.games_id)
-                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) AND a.active = 1) as pages
+                                        WHERE ((a.games_id = $game AND g.id = a.games_id)
+                                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)) AND a.active = 1) as pages
                     FROM games_configs_guide";
         $registros = $this->Db()->query($sql);
         $retorno = $registros->fetchAll(\PDO::FETCH_ASSOC)[0];
