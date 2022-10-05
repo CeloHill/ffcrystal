@@ -7,6 +7,7 @@ use App\Games;
 use App\Users;
 use App\System;
 use App\Polls;
+use App\controllers\GamesFolderController;
 use App\controllers\GamesController;
 use App\controllers\UsersController;
 
