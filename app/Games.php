@@ -591,7 +591,7 @@ class Games extends Init{
         return $retorno;
     }
 
-    public function getLastPromotions($pageSize = 5)
+    public function getLastPromotions()
     {
         $sql     = "SELECT g.*, p.discount_percent, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
                     FROM games g
@@ -604,7 +604,7 @@ class Games extends Init{
                     AND p.discount_percent > 0
                     GROUP BY p.games_id
                     ORDER BY p.discount_percent DESC 
-                    LIMIT 0, $pageSize";
+                    LIMIT 0, 1000";
         $registros  = $this->Db()->query($sql);
                                         
         $retorno = $registros->fetchAll(\PDO::FETCH_ASSOC);

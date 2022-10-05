@@ -43,10 +43,19 @@ class PrincipalController extends Init
         $topNowPlaying = $games->getGameMorePlayedByNowPlaying();
         $topWellRated  = $games->getGamesMoreWellRated();
 
-        $reviews       = $games->getReviews([], 5);
-        $promotions    = $games->getLastPromotions(5);
-        // print_r($promotions); die();
-
+        $reviews = $games->getReviews([], 5);
+        $promotionsList = $games->getPricing([], 1000);
+        $pricing = new GamesFolderController();
+        $promotions = [];
+        foreach($promotionsList['lista'] as $k => $game){
+            $promotionsList['lista'][$k]['price'] = $pricing->getPricing($game['id']);
+            foreach($promotionsList['lista'][$k]['price'] as $key => $price){
+                if($price['discount_percent'] > 0){
+                    //unset($promotions['lista'][$k]);
+                    $promotions[] = $promotionsList['lista'][$k];
+                }
+            }
+        }
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
 

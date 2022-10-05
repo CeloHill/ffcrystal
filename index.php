@@ -19,6 +19,5 @@ $app->setSite('descricao', 'Site não oficial de Final Fantasy. Guia completo pa
 $app->setSite('keywords', 'final fantasy, guides, square enix, final fantasy series, final fantasy vii, final fantasy viii remake');
 $app->setSite('share_img', 'https://www.savecrystal.com/resources/images/logo.png');
 
-
 echo $app->corpo(compact('body'));
 // $app->parse();
