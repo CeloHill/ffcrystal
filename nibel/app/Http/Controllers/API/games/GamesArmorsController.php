@@ -26,7 +26,7 @@ class GamesArmorsController extends Controller
         $filtro      = request('filter');
         $campos      = ['games_armors.id', 'games_armors_categories.title as category', 'games.title as game', 'files.folder', 'files.title', 'magic_evade', 'games_armors.icon', 'strength', 'magic', 'evade', 'magic_evade', 'games_id', 'name', 'games_armors.description', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'price'];
         $leftJoin    = [['games', 'games_id', '=', 'games.id']];
-        $join        = [['files', 'files.id', '=', 'games_armors.icon'], ['games_armors_categories', 'games_armors_categories', '=', 'games_armors.games_armors_categories_id']];
+        $join        = [['files', 'files.id', '=', 'games_armors.icon'], ['games_armors_categories', 'games_armors.games_armors_categories_id', '=', 'games_armors_categories.id']];
 
         $armors   = new GamesArmors();
         $listagem = new ListagemController($table);
