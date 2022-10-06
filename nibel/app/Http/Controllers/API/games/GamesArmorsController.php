@@ -24,9 +24,9 @@ class GamesArmorsController extends Controller
     public function index(){
         $table       = 'games_armors';
         $filtro      = request('filter');
-        $campos      = ['games_armors.id', 'games.title as game', 'files.folder', 'files.title', 'magic_evade', 'games_armors.icon', 'strength', 'magic', 'evade', 'magic_evade', 'games_id', 'name', 'games_armors.description', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'price'];
+        $campos      = ['games_armors.id', 'games_armors_categories.title as category', 'games.title as game', 'files.folder', 'files.title', 'magic_evade', 'games_armors.icon', 'strength', 'magic', 'evade', 'magic_evade', 'games_id', 'name', 'games_armors.description', 'defense', 'defense_percent', 'magic_defense', 'magic_defense_percent', 'price'];
         $leftJoin    = [['games', 'games_id', '=', 'games.id']];
-        $join        = [['files', 'files.id', '=', 'games_armors.icon']];
+        $join        = [['files', 'files.id', '=', 'games_armors.icon'], ['games_armors_categories', 'games_armors_categories', '=', 'games_armors.games_armors_categories_id']];
 
         $armors   = new GamesArmors();
         $listagem = new ListagemController($table);
@@ -36,7 +36,7 @@ class GamesArmorsController extends Controller
         $listagem->setListFields('id', 'Id', 'id', true, '6%');
         $listagem->setEditables ([$table . '.defense', $table . '.evade', $table . '.magic', $table . '.strength', $table . '.price']);
         // $listagem->setListFields('name', 'Armadura', ['name','description', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
-        $listagem->setListFields('name', 'Armadura', ['name', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
+        $listagem->setListFields('name', 'Armadura', ['name', 'category', 'img' => ['folder', 'title']], true, false, false, false, 'main-data');
         $listagem->setListFields('game', 'Game', ['controller' => 'App\Games', 'method' => 'getGameForTableList', 'var' => 'games_id'], true, '200px', ['list' => $armors->getGameForSelect(), 'type' => 'select', 'value' => ''], false, false, 'multiple');
         $listagem->setListFields('defense', 'Def', 'defense', true); 
         $listagem->setListFields('evade', 'Eva', 'evade', true);
