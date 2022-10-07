@@ -29,7 +29,7 @@
                                 <div class="container proto-table">
                                     <div class="bloco-tr row">
                                         <div class="bloco-td destaque col-lg">
-                                            <div class="header">Level</div>
+                                            <div class="header"><?=(empty($profile['level_label'])) ? 'Level' : $profile['level_label'] ?></div>
                                             <div class="conteudo">
                                                 <?= $stat['level'] ?>
                                             </div>
@@ -184,7 +184,7 @@
                         <?php $c = 0;
                         foreach ($skills as $skill) { ?>
                             <div class="bloco-tr row primeira-linha">
-                                <div class="bloco-td col-lg-10 titulo-principal">
+                                <div class="bloco-td col titulo-principal">
                                     <?php if ($c == 0) { ?><div class="header ">Habilidade</div><?php } ?>
                                     <div class="conteudo titulo-principal <?php if ($c > 0) { ?>no-header<?php } ?>">
                                         <div class="conteudo-segundo">
@@ -194,12 +194,14 @@
                                         </div>
                                     </div>
                                 </div>
+                                <?php if($profile['show_ap_skills_list']){?>
                                 <div class="bloco-td col-lg-2">
                                     <?php if ($c == 0) { ?><div class="header">AP</div><?php } ?>
                                     <div class="conteudo <?php if ($c > 0) { ?>no-header<?php } ?>">
                                         <?= $skill['ap'] ?>
                                     </div>
                                 </div>
+                                <?php }?>
                             </div>
                         <?php $c++;
                         } ?>

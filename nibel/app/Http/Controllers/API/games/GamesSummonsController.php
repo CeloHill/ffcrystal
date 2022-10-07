@@ -134,6 +134,8 @@ class GamesSummonsController extends Controller
         // $formulario->setSource('api/gamesSummonsSpecialSkills/autocomplete');
         // $formulario->createRow();
         $formulario->setFields($table.'.order', 'Ordem', 'text', $info->order, 1, true);
+        $formulario->setFields($table.'.level_label', 'Label para Level', 'text', $info->level_label, 3);
+        $formulario->setFields($table.'.show_ap_skills_list', 'Mostrar AP em habilidades', 'bool', $info->show_ap_skills_list, 3);
         $formulario->createRow();
         $formulario->setFields($table.'.active', '', 'bool', $info->active, 12);
         $formulario->setWidth(90);
