@@ -81,7 +81,8 @@ class GamesSummons extends Init{
     {
         $summons   = $this->Db()->query("SELECT s.*
                                             FROM games_summons_level s
-                                            WHERE s.games_summons_id = $id");
+                                            WHERE s.games_summons_id = $id 
+                                            ORDER BY level ASC");
         $retorno       = $summons->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
