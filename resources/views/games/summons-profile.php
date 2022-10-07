@@ -28,77 +28,77 @@
                             <div class="col-lg" style="padding: 0;">
                                 <div class="container proto-table">
                                     <div class="bloco-tr row">
-                                        <div class="bloco-td destaque col-lg">
+                                        <div class="bloco-td destaque col">
                                             <?php if($key == 0) {?><div class="header"><?=(empty($profile['level_label'])) ? 'Level' : $profile['level_label'] ?></div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['level'] ?>
                                             </div>
                                         </div>
                                         <?php if(!empty($stat['hp'])){  ?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                             <?php if($key == 0) {?><div class="header">HP</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['hp'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['mp'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">MP</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['mp'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['str'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Str</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['str'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['defense'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Def</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['defense'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['magic'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Mag</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['magic'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['magic_defense'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Mag Def</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['magic_defense'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['agility'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Agl</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['agility'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['luck'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Lck</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['luck'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['evasion'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Evd</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['evasion'] ?>
                                             </div>
                                         </div>
                                         <?php } if(!empty($stat['accuracy'])){?>
-                                        <div class="bloco-td col-lg">
+                                        <div class="bloco-td col">
                                         <?php if($key == 0) {?><div class="header">Acc</div><?php }?>
                                             <div class="conteudo <?=($key > 0) ? 'no-header' : ''?>">
                                                 <?= $stat['accuracy'] ?>
