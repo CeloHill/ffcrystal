@@ -21,7 +21,7 @@
                 <?php if (count($status) > 0) { ?>
                     <h3>
                         Level e Status
-                        <span class="subtitulo">Status separados por level de <?= $profile['name'] ?>.</span>
+                        <span class="subtitulo">Status separados por <?=(empty($profile['level_label'])) ? 'Level' : $profile['level_label'] ?> de <?= $profile['name'] ?>.</span>
                     </h3>
                     <?php foreach ($status as $stat) { ?>
                     <div class="row" style="padding-left: 10px; padding-right:10px">
