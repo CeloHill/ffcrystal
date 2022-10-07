@@ -34,18 +34,77 @@
                                                 <?= $stat['level'] ?>
                                             </div>
                                         </div>
+                                        <?php if(!empty($stat['hp'])){  ?>
                                         <div class="bloco-td col-lg">
                                             <div class="header">HP</div>
                                             <div class="conteudo">
                                                 <?= $stat['hp'] ?>
                                             </div>
                                         </div>
+                                        <?php } if(!empty($stat['mp'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">MP</div>
+                                            <div class="conteudo">
+                                                <?= $stat['mp'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['str'])){?>
                                         <div class="bloco-td col-lg">
                                             <div class="header">Str</div>
                                             <div class="conteudo">
                                                 <?= $stat['str'] ?>
                                             </div>
                                         </div>
+                                        <?php } if(!empty($stat['defense'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Def</div>
+                                            <div class="conteudo">
+                                                <?= $stat['defense'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['magic'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Mag</div>
+                                            <div class="conteudo">
+                                                <?= $stat['magic'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['magic_defense'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Mag Def</div>
+                                            <div class="conteudo">
+                                                <?= $stat['magic_defense'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['agility'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Agl</div>
+                                            <div class="conteudo">
+                                                <?= $stat['agility'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['luck'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Lck</div>
+                                            <div class="conteudo">
+                                                <?= $stat['luck'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['evasion'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Evd</div>
+                                            <div class="conteudo">
+                                                <?= $stat['evasion'] ?>
+                                            </div>
+                                        </div>
+                                        <?php } if(!empty($stat['accuracy'])){?>
+                                        <div class="bloco-td col-lg">
+                                            <div class="header">Acc</div>
+                                            <div class="conteudo">
+                                                <?= $stat['accuracy'] ?>
+                                            </div>
+                                        </div>
+                                        <?php }?>
                                     </div>
                                 </div>
                             </div>
