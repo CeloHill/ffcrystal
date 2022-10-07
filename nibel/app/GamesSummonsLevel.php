@@ -13,7 +13,7 @@ class GamesSummonsLevel extends Model
      * @var string
      */
     protected $table = 'games_summons_level';
-    protected $fillable = ['games_summons_level.id', 'games_summons_id', 'level', 'hp', 'str'];
+    protected $fillable = ['games_summons_level.id', 'games_summons_id', 'level', 'hp', 'mp', 'str', 'defense', 'magic', 'magic_defense', 'agility', 'luck', 'evasion', 'accuracy'];
     public $timestamps = false;
     
     public function getData($id){

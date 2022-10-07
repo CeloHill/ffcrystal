@@ -142,11 +142,19 @@ class GamesSummonsController extends Controller
         $formulario->createPanel('Summon');
         $sub = 0;
         for ($x = 0; $x <= 10; $x++) {
-            $formulario->setFields('games_summons_level.level[' . $x . ']', 'Level', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->level : ''), 1);
-            $formulario->setFields('games_summons_level.hp[' . $x . ']', 'HP', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->hp : ''), 1);
-            $formulario->setFields('games_summons_level.str[' . $x . ']', 'STR', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->str : ''), 1);
+            $formulario->setFields('games_summons_level.level[' . $x . ']', 'Level', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->level : ''), 'auto');
+            $formulario->setFields('games_summons_level.hp[' . $x . ']', 'HP', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->hp : ''), 'auto');
+            $formulario->setFields('games_summons_level.mp[' . $x . ']', 'MP', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->mp : ''), 'auto');
+            $formulario->setFields('games_summons_level.str[' . $x . ']', 'Str', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->str : ''), 'auto');
+            $formulario->setFields('games_summons_level.defense[' . $x . ']', 'Def', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->defense : ''), 'auto');
+            $formulario->setFields('games_summons_level.magic[' . $x . ']', 'Mag', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->magic : ''), 'auto');
+            $formulario->setFields('games_summons_level.magic_defense[' . $x . ']', 'Mag Def', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->magic_defense : ''), 'auto');
+            $formulario->setFields('games_summons_level.agility[' . $x . ']', 'Agility', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->agility : ''), 'auto');
+            $formulario->setFields('games_summons_level.luck[' . $x . ']', 'Lck', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->luck : ''), 'auto');
+            $formulario->setFields('games_summons_level.evasion[' . $x . ']', 'Evd', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->evasion : ''), 'auto');
+            $formulario->setFields('games_summons_level.accuracy[' . $x . ']', 'Accuracy', 'text', (isset($infoLvl[$x - $sub]) && ($infoLvl[$x - $sub]->level == 1 || $infoLvl[$x - $sub]->level <= ($x*10)) ? $infoLvl[$x - $sub]->accuracy : ''), 'auto');
             $formulario->createGroupRow();
-
+            
             if($x === 0){
                 $formulario->createGroup('Level 1 - 9');
             }else{
