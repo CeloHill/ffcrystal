@@ -23,8 +23,8 @@
                         Level e Status
                         <span class="subtitulo">Status separados por level de <?= $profile['name'] ?>.</span>
                     </h3>
+                    <?php foreach ($status as $stat) { ?>
                     <div class="row" style="padding-left: 10px; padding-right:10px">
-                        <?php foreach ($status as $stat) { ?>
                             <div class="col-lg" style="padding: 0;">
                                 <div class="container proto-table">
                                     <div class="bloco-tr row">
@@ -108,8 +108,9 @@
                                     </div>
                                 </div>
                             </div>
-                        <?php } ?>
+                        
                     </div>
+                    <?php } ?>
                 <?php }
                 if (count($personagens) > 0) { ?>
                     <h3>
