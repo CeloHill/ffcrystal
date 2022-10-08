@@ -5058,7 +5058,7 @@ footer .conteudo{
 .os-mais-poderosos.destaque {
     border: 1px solid #eab434 !important;
     border-radius: 3px;
-    background: #f3f1ec;
+    background: transparent;
 }
 
 .os-mais-poderosos:first-of-type {
