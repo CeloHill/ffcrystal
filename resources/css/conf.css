@@ -5034,7 +5034,7 @@ footer .conteudo{
     font-size: 25px;
     text-align: center;
     margin-right: 10px;
-    padding-top: 8px;
+    padding-top: 0px;
     color: #cdd7db;
     font-weight: 600;
 }
@@ -5069,15 +5069,18 @@ footer .conteudo{
     width: 100%;
     padding: 10px;
     border-top: 1px solid #e5ecef;
+    display: flex;
 }
 .os-mais-poderosos .avatar img {
     width: 30px;
 }
 .os-mais-poderosos .avatar{
-    float:left;
+    float: left;
+    display: flex;
+    align-items: center;
 }
 .bloco-barra-compatibilidade {
-    margin-top: 7px;
+    margin-top: 0px;
     float: left;
     width: 100%;
     position: relative;
@@ -5085,9 +5088,10 @@ footer .conteudo{
 .bar-holder{
     width: calc(100% - 120px);
     margin-left: 30px;
-    top: calc(50% - 13px);
-    display: inline-block;
+    /* top: calc(50% - 13px); */
+    display: flex;
     position: relative;
+    align-items: center;
 }
 .barra-compabilidade, .barra-compabilidade span {
     float: left;
