@@ -131,7 +131,7 @@ class GamesSummonsController extends GamesProfileController
             // $personagem['img_principal_url'] = $this->getSite('url_api') . $personagem['img_principal'];
         
             $dcList = new GamesDynamicContent();
-            $dc     = null;
+            $dc     = $dcList->getContent($game['id'], 14);
             // $dc     = $dcList->getContent($game['id'], 9, $summonId);
             // $dc     = $dcList->getContent($game['id'], 9);
             // print_r($powers);
