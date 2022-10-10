@@ -9,7 +9,7 @@
                 <div class="row">
                     <?php
                         foreach($summons as $summon){?>
-                        <div class="col-lg-4">
+                        <div class="col-lg-4 col-md-4 col-6">
                             <div class="personagem-bloco">
                                 <a title="<?=$summon['name'] ?>" href="<?=$summon['url_full']?>">
                                     <div class="capa" style="background-image:url(<?=$summon['img_list_url'] ?>)">
