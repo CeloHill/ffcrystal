@@ -49,6 +49,16 @@ class Router
         $this->setUrl($router);
     }
 
+    public function redirectToCrystal($server)
+    {
+        echo $server['HTTP_HOST']; die();
+        if($server['HTTP_HOST'] !== 'localhost' && $server['HTTP_HOST'] !== 'localhost'){
+            $router = str_replace('/ffcrystal', '', $server['REQUEST_URI']);
+        }else{
+            $router = $server['REQUEST_URI'];
+        }
+    }
+
     public function setRoute($path, $method)
     {
         $this->route[$path] = ['path' => explode('/',$path), 'controller' => explode('@', $method)[0], 'method' => explode('@', $method)[1]];
