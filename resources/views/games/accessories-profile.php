@@ -256,6 +256,21 @@
                         </div>
                     </div>
                     <?php }?>
+                    <?php foreach($dc as $content){?>
+                    <section class="bloco-lateral">
+                        <h3>
+                            <?=$content['title']?>
+                            <span class="subtitulo"><?=$content['subtitle']?></span>
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="bloco-conteudo-dinamico  text-format">
+                                    <?=$content['content']?>
+                                </div>
+                            </div>
+                        </div>
+                    </section>                       
+                    <?php }?>
                 </section> 
             </aside>
         </div>

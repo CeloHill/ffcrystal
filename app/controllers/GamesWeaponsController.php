@@ -159,7 +159,7 @@ class GamesWeaponsController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>$profile['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/armas/'. $this->url_slug($profile['title']) . '/' . $profile['id']]);
 
             $dcList = new GamesDynamicContent();
-            $dc     = $dcList->getContent($game['id'], 4);
+            $dc     = $dcList->getContent($game['id'], 5);
 
             $_titulo_principal = 'Armas';
 
