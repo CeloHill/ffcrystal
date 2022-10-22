@@ -49,13 +49,13 @@ class Router
         $this->setUrl($router);
     }
 
-    public function redirectToCrystal($server)
+    public function redirectToCrystal()
     {
-        echo $server['HTTP_HOST']; die();
-        if($server['HTTP_HOST'] !== 'localhost' && $server['HTTP_HOST'] !== 'localhost'){
-            $router = str_replace('/ffcrystal', '', $server['REQUEST_URI']);
-        }else{
-            $router = $server['REQUEST_URI'];
+        $server = $_SERVER['HTTP_HOST'];
+        if($server['HTTP_HOST'] !== 'localhost' && $server['SERVER_NAME'] === 'www.ffcrystal.com'){
+            $redirectTo = 'https://www.savecrystal.com.br' . $server['REQUEST_URI'];
+            header("Location: " . $redirectTo);
+            exit();
         }
     }
 
@@ -734,6 +734,7 @@ class Router
 }
 
 $route = new Router($_SERVER);
+$route->redirectToCrystal();
 // $route->setRoute('/', 'PrincipalController@index');
 // $route->setRoute('/games', 'GamesController@index');
 // $route->setRoute('/games/{maq}', 'GamesFolderController@profile');
