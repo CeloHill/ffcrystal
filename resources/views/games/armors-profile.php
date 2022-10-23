@@ -8,15 +8,13 @@
                     <span class="subtitulo">Equipamento de <?=$game['title']?> </span>
                 </h3>
                 <div class="row">
-                    <div class="col-md-12">
-                        <div id="damnList" class="context-search-results">
-                            <?php foreach($armors['list'] as $armor){?>
-                            <div class="container proto-table">
-                                <?=$this->damnTable($armor, $config, 'json_armors_list', $game['url']); ?>
-                            </div>
-                            <div class="divisor-line"></div>
-                            <?php }?>
+                    <div class="col-md-12 hide-arrows">
+                        <?php foreach($armors['list'] as $armor){?>
+                        <div class="container proto-table">
+                            <?=$this->damnTable($armor, $config, 'json_armors_list', $game['url']); ?>
                         </div>
+                        <div class="divisor-line"></div>
+                        <?php }?>
                     </div>
                 </div>
             </section>

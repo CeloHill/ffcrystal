@@ -7,7 +7,7 @@
                     <span class="subtitulo">Acessório de <?=$game['title']?> </span>
                 </h3>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-12 hide-arrows">
                         <?php foreach($accessories['list'] as $accessory){?>
                         <div class="container proto-table">
                             <?=$this->damnTable($accessory, $config, 'json_armors_list', $game['url']); ?>

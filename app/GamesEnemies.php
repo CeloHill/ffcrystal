@@ -156,10 +156,8 @@ class GamesEnemies extends Init{
                                             LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
                                             LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id,
                                             games_enemies_locations l$_WHERE_TABLE, games g
-                                            WHERE (i.games_id = $game AND g.id = i.games_id)
-                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
-                                            AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . "
-                                            AND l.games_enemies_id = i.id
+                                            WHERE (i.games_id = $game AND g.id = i.games_id AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . " AND l.games_enemies_id = i.id)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . " AND l.games_enemies_id = i.id)
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
                                             LIMIT  $inicio, $pageSize");
