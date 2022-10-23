@@ -163,7 +163,7 @@ class GamesEnemies extends Init{
                                             LIMIT  $inicio, $pageSize");
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
-                                             FROM $this->table i$_WHERE_TABLE, games g
+                                             FROM $this->table i$_WHERE_TABLE, games g, games_enemies_locations l
                                             WHERE (i.games_id = $game AND g.id = i.games_id AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . " AND l.games_enemies_id = i.id)
                                             OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND l.games_locations_id = " . (is_numeric($category[1]) ? $category[1] : 0) . " AND l.games_enemies_id = i.id) $_WHERE");
         }else{
