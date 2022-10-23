@@ -63,9 +63,9 @@ class GamesMagicsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null){
+    public function buildList($maq, $game, $category = null, $query = null, $limit = QTDPORPAGINA, $filter = null){
         $magicsList  = new GamesMagics();
-        $lista       = $magicsList->getMagicsByGame($game, $category, $query);
+        $lista       = $magicsList->getMagicsByGame($game, $category, $query, $limit, $filter);
         $categorias  = $magicsList->getCategories($game);
 
         foreach ($lista['list'] as $key => $item){
@@ -108,6 +108,15 @@ class GamesMagicsController extends GamesProfileController
         }else{
             $_magics  = $this->buildList($maq, $game['id'], ['id', $id]);
             $itens      = $_magics['fullList'];
+
+            $filter = " AND a.id != $id";
+            
+            if($itens['list'][0]['games_magics_categories_id'] > 0){
+                $filter .= " AND games_magics_categories_id = " . $itens['list'][0]['games_magics_categories_id'];
+            }
+
+            $_extraItems = $this->buildList($maq, $game['id'], null, null, 3, $filter);
+            $extraItems = $_extraItems['fullList'];
         }
         // echo $id; die();
 
@@ -143,7 +152,7 @@ class GamesMagicsController extends GamesProfileController
             }        
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/magics-profile', compact('itens', 'category', 'categorias', '_titulo_principal', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/magics-profile', compact('itens', 'extraItems', 'category', 'categorias', '_titulo_principal', 'config', 'game', 'dc'));
 
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));

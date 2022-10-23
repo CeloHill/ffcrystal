@@ -23,7 +23,7 @@ class GamesMagics extends Init{
         return $retorno;
     }
 
-    public function getMagicsByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA){
+    public function getMagicsByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $filter = null){
         
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -62,6 +62,10 @@ class GamesMagics extends Init{
             }
             $_WHERE .= ")";
         }
+        $_WHERE_FILTER = '';
+        if(!empty($filter)){
+            $_WHERE_FILTER .= $filter;
+        }
 
         if(empty($category)){
             $sql = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, c.title as category, CONCAT('equipamentos/', LOWER(c.title)) as link
@@ -69,8 +73,8 @@ class GamesMagics extends Init{
                     LEFT JOIN games_magics_categories as c ON a.games_magics_categories_id = c.id
                     LEFT JOIN files as icon_f ON a.image = icon_f.id
                     LEFT JOIN files as icon_f2 ON c.icon = icon_f2.id, games g
-                    WHERE ((a.games_id = $game AND g.id = a.games_id)
-                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
+                    WHERE ((a.games_id = $game AND g.id = a.games_id $_WHERE_FILTER)
+                    OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game $_WHERE_FILTER))
                     $_WHERE 
                     " . $this->getOrder('ORDER BY a.title ASC', 'a') . "
                     LIMIT  $inicio, $pageSize";

@@ -36,7 +36,7 @@ class GamesItens extends Init{
         return $retorno;
     }
 
-    public function getItensByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $id = null){
+    public function getItensByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $id = null, $filter = null){
 
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -64,10 +64,13 @@ class GamesItens extends Init{
         }
 
         $_WHERE_ID = '';
+        $_WHERE_FILTER = '';
         if(!empty($id)){
             $_WHERE_ID .= " AND a.id = $id";
         }
-
+        if(!empty($filter)){
+            $_WHERE_FILTER .= $filter;
+        }
         if(empty($category)){
             $principal   = $this->Db()->query("SELECT a.*, a.icon, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, c.id as category_id
                                             FROM $this->table a
@@ -75,8 +78,8 @@ class GamesItens extends Init{
                                             LEFT JOIN games_itens_categories as c ON a.games_itens_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_itens = icon_f2.id, games g
-                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id $_WHERE_ID)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND  g.games_parent_id = conf.games_id $_WHERE_ID)
+                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id $_WHERE_ID $_WHERE_FILTER)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND  g.games_parent_id = conf.games_id $_WHERE_ID $_WHERE_FILTER)
                                             $_WHERE 
                                             " . $this->getOrder('ORDER BY a.order ASC', 'a') . "
                                             LIMIT  $inicio, $pageSize");
@@ -92,9 +95,8 @@ class GamesItens extends Init{
                                             LEFT JOIN games_itens_categories as c ON a.games_itens_categories_id = c.id,
                                             games_configs conf
                                             LEFT JOIN files as icon_f2 ON conf.icon_itens = icon_f2.id, games g
-                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id)
-                                            AND games_itens_categories_id = " . (is_numeric($category) ? $category : 0) . "
+                                            WHERE (a.games_id = $game AND g.id = a.games_id AND a.games_id = conf.games_id AND games_itens_categories_id = " . (is_numeric($category) ? $category : 0) . ")
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND g.games_parent_id = conf.games_id AND games_itens_categories_id = " . (is_numeric($category) ? $category : 0) . ")
                                             $_WHERE
                                             " . $this->getOrder('ORDER BY a.order ASC', 'a') . "
                                             LIMIT  $inicio, $pageSize");

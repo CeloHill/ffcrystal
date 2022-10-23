@@ -31,6 +31,15 @@ class GamesItensController extends GamesProfileController
         
             $_itens     = $this->buildList($maq, $game['id'], null, null, $id);
             $itens      = $_itens['fullList'];
+
+            $filter = " AND a.id != $id";
+            
+            if($itens['list'][0]['games_itens_categories_id'] > 0){
+                $filter .= " AND games_itens_categories_id = " . $itens['list'][0]['games_itens_categories_id'];
+            }
+
+            $_extraItems = $this->buildList($maq, $game['id'], null, null, null, 3, $filter);
+            $extraItems = $_extraItems['fullList'];
             $categorias = $_itens['categorias'];
     
             $config['currency']                 = $this->getConfig('currency');
@@ -60,7 +69,7 @@ class GamesItensController extends GamesProfileController
             $dc     = $dcList->getContent($game['id'], 2);
             
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/itens-profile', compact('profile', 'itens', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/itens-profile', compact('profile', 'extraItems', 'itens', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
@@ -121,9 +130,9 @@ class GamesItensController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null, $id = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null, $limit = QTDPORPAGINA, $filter = null){
         $model = new GamesItens();
-        $lista      = $model->getItensByGame($game, $category, $query, QTDPORPAGINA, $id);
+        $lista      = $model->getItensByGame($game, $category, $query, $limit, $id, $filter);
         $categorias = $model->getCategories($game);
 
         foreach ($lista['list'] as $key => $item){
