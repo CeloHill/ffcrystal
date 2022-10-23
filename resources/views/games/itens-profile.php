@@ -7,7 +7,7 @@
                     <span class="subtitulo">Item de <?=$game['title']?> </span>
                 </h3>
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-12 hide-arrows">
                         <?php foreach($itens['list'] as $item){?>
                         <div class="container proto-table">
                             <?=$this->damnTable($item, $config, 'json_list', $game['url']); ?>
