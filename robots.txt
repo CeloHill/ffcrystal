@@ -2,4 +2,4 @@ User-agent: *
 Disallow:
 Disallow:/resources/js/
 Disallow:/resources/fonts/
-Sitemap: https://www.ffcrystal.com/sitemap.xml
+Sitemap: https://www.savecrystal.com.br/sitemap.xml

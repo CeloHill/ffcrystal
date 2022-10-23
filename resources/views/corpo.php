@@ -153,7 +153,7 @@
         <meta property="og:image" content="<?=$site['share_img']?>">
 
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:site" content="@ffcrystalfdb">
+        <meta name="twitter:site" content="@thesavecrystal">
         <meta name="twitter:title" content="<?=str_replace('"', "'", $site['titulo']);?>">
         <meta name="twitter:description" content="<?=$site['descricao']?>">
         <meta name="twitter:image" content="<?=$site['share_img']?>">
@@ -716,9 +716,9 @@
                             ©<?=date('Y')?> Save Crystal. Todos os Direitos Reservados. <a href="<?=$this->getSite('url')?>termos/" class="divisor">Termos de Uso</a> <a href="<?=$this->getSite('url')?>politica/">Política de Privacidade</a>
                         </div>
                         <div class="col-md-4 col-12 social">
-                            <a title="Twiiter" href="https://twitter.com/ffcrystaldb" target="_blank"><i class="bi bi-twitter"></i></a>
-                            <a title="Facebook" href="https://www.facebook.com/ffcrystaldb" target="_blank"><i class="bi bi-facebook"></i></a>
-                            <a title="Instagram" href="https://www.instagram.com/ffcrystaldb" target="_blank"><i class="bi bi-instagram"></i></a>
+                            <a title="Twiiter" href="https://twitter.com/thesavecrystal" target="_blank"><i class="bi bi-twitter"></i></a>
+                            <a title="Facebook" href="https://www.facebook.com/thesavecrystal" target="_blank"><i class="bi bi-facebook"></i></a>
+                            <a title="Instagram" href="https://www.instagram.com/thesavecrystal" target="_blank"><i class="bi bi-instagram"></i></a>
                         </div>
                     </div>
                 </div>
