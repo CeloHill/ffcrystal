@@ -54,9 +54,9 @@ class GamesAccessoriesController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null){
         $model = new GamesAccessories();
-        $accessories     = $model->getAccessoriesByGame($game, $query);
+        $accessories     = $model->getAccessoriesByGame($game, $query, QTDPORPAGINA, $id);
 
         foreach ($accessories['list'] as $key => $accessory){
             $accessories['list'][$key]['buy_locations']  = $model->getBuyLocationsByAccessory($accessory['id']);
@@ -131,53 +131,25 @@ class GamesAccessoriesController extends GamesProfileController
             $this->setBreadcrumbs(['title'=>'Acessórios', 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/acessorios/']);
             $this->setBreadcrumbs(['title'=>$profile['title'], 'url'=>$this->getSite('url') . 'games/' . $game['url'] . '/acessorios/' . $this->url_slug($profile['title']) . '/' . $profile['id'] . '/']);
             
+            $_accessories = $this->buildList($maq, $game['id'], null, null, $id);
+            $accessories  = $_accessories['fullList'];
+            $armors       = $accessories;
+            $categorias   = [];
+            $category   = null;
+            $acessorios = $accessories;
+            // print_r($accessories); die();
+            // print_r($accessories[$key]['compatibility_list']); die();
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
-            $config['json_list']                = $this->getConfig('json_weapons_list');
+            $config['json_armors_list']         = $this->getConfig('json_accessories_list');
             $config['armors_name']              = $this->getConfig('armors_name');
-            $config['magics_name']              = $this->getConfig('magics_name');
             $config['icon_max_width']           = $this->getConfig('icon_max_width');
-
-
-            $profile['buy_locations']  = $model->getBuyLocationsByAccessory($id);
-            $profile['find_locations'] = $model->getFindLocationsByAccessory($id);
-            $profile['link']           = $this->getSite('url') . 'games/' . $maq . '/acessorios/' . $this->url_slug($profile['title']) . '/' . $id;
-
-            $chars = $model->getCompatibilityByAccessory($id);
-            foreach($chars as $keyc => $char){
-                $chars[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
-            }
-
-            $charss = $model->getStartersByAccessory($id);
-            foreach($charss as $keyc => $char){
-                $charss[$keyc]['url_char'] = $this->getSite('url') . 'games/' . $maq . '/personagens/' . $this->url_slug($char['name']) . '/' . $char['id'];
-            }
-
-            $enemiesDrop = $model->getDropEnemyListByAccessory($id);
-            foreach($enemiesDrop as $keye => $e){
-                $enemiesDrop[$keye]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-
-            $enemiesSteal = $model->getStealEnemyListByAccessory($id);
-            foreach($enemiesSteal as $keye2 => $e){
-                $enemiesSteal[$keye2]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-
-            $enemiesMorph = $model->getMorphEnemyListByAccessory($id);
-            foreach($enemiesMorph as $keye3 => $e){
-                $enemiesMorph[$keye3]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }            
-            $profile['compatibility_list'] = $chars;            
-            $profile['starters_list']      = $charss;
-            $profile['enemy_drop']         = $enemiesDrop;  
-            $profile['steal_from']         = $enemiesSteal;  
-            $profile['morph_from']         = $enemiesMorph;  
-            
+    
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 4);
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/accessories-profile', compact('profile', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/accessories-profile', compact('profile', 'accessories', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;

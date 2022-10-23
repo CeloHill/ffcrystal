@@ -29,11 +29,14 @@ class GamesItensController extends GamesProfileController
             $this->redirect($redirectTo);
         }else{
         
+            $_itens     = $this->buildList($maq, $game['id'], null, null, $id);
+            $itens      = $_itens['fullList'];
+            $categorias = $_itens['categorias'];
+    
             $config['currency']                 = $this->getConfig('currency');
             $config['currency_symbol_position'] = $this->getConfig('currency_symbol_position');
-            $config['json_list']                = $this->getConfig('json_weapons_list');
+            $config['json_list']                = $this->getConfig('json_itens_list');
             $config['armors_name']              = $this->getConfig('armors_name');
-            $config['magics_name']              = $this->getConfig('magics_name');
             $config['icon_max_width']           = $this->getConfig('icon_max_width');
 
 
@@ -53,28 +56,11 @@ class GamesItensController extends GamesProfileController
             }
 
 
-            $profile['buy_locations']  = $model->getBuyLocationsByItem($id);
-            $profile['find_locations'] = $model->getFindLocationsByItem($id);
-            $profile['link']           = $this->getSite('url') . 'games/' . $maq . '/itens/' . $this->url_slug($profile['title']) . '/' . $id;
-
-            $enemiesDrop = $model->getDropEnemyListByItem($id);
-            foreach($enemiesDrop as $keye => $e){
-                $enemiesDrop[$keye]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }
-            
-            $enemiesSteal = $model->getStealEnemyListByItem($id);
-            foreach($enemiesSteal as $keye2 => $e){
-                $enemiesSteal[$keye2]['url_enemy'] = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($e['name']) . '/' . $e['id'];
-            }          
-
-            $profile['enemy_drop']         = $enemiesDrop;  
-            $profile['steal_from']        = $enemiesSteal;  
-
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 2);
             
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/itens-profile', compact('profile', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/itens-profile', compact('profile', 'itens', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
@@ -135,9 +121,9 @@ class GamesItensController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null){
         $model = new GamesItens();
-        $lista      = $model->getItensByGame($game, $category, $query);
+        $lista      = $model->getItensByGame($game, $category, $query, QTDPORPAGINA, $id);
         $categorias = $model->getCategories($game);
 
         foreach ($lista['list'] as $key => $item){
