@@ -54,9 +54,9 @@ class GamesAccessoriesController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null, $id = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null, $limit = QTDPORPAGINA, $filter = null){
         $model = new GamesAccessories();
-        $accessories     = $model->getAccessoriesByGame($game, $query, QTDPORPAGINA, $id);
+        $accessories     = $model->getAccessoriesByGame($game, $query, $limit, $id, $filter);
 
         foreach ($accessories['list'] as $key => $accessory){
             $accessories['list'][$key]['buy_locations']  = $model->getBuyLocationsByAccessory($accessory['id']);
@@ -133,6 +133,8 @@ class GamesAccessoriesController extends GamesProfileController
             
             $_accessories = $this->buildList($maq, $game['id'], null, null, $id);
             $accessories  = $_accessories['fullList'];
+            $_extraItems  = $this->buildList($maq, $game['id'], null, null, null, 3, " AND a.id != $id");
+            $extraItems   = $_extraItems['fullList'];
             $armors       = $accessories;
             $categorias   = [];
             $category   = null;
@@ -149,7 +151,7 @@ class GamesAccessoriesController extends GamesProfileController
             $dc     = $dcList->getContent($game['id'], 4);
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/accessories-profile', compact('profile', 'accessories', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/accessories-profile', compact('profile', 'extraItems', 'accessories', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;

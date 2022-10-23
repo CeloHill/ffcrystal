@@ -35,7 +35,7 @@ class GamesAccessories extends Init{
         return $retorno;
     }
 
-    public function getAccessoriesByGame($game, $query = null, $pageSize = QTDPORPAGINA, $id = null){
+    public function getAccessoriesByGame($game, $query = null, $pageSize = QTDPORPAGINA, $id = null, $filter = null){
 
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -69,6 +69,9 @@ class GamesAccessories extends Init{
         }
         if(!empty($id)){
             $_WHERE .= " AND a.id = $id";
+        }
+        if(!empty($filter)){
+            $_WHERE .= $filter;
         }
         
         $principal   = $this->Db()->query("SELECT a.*, a.icon, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon

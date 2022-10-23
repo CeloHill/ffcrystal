@@ -16,6 +16,20 @@
                         <?php }?>
                     </div>
                 </div>
+                <h3 class="margin-neutro">
+                    Alternativas para <?=$profile['title']?>
+                    <span class="subtitulo">Alguns acessórios diferentes que podem ter mais acertividade com o que você procura do que o que é oferecido por <?=$profile['title']?> em <?=$game['title']?>. </span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12 hide-arrows">
+                        <?php foreach($extraItems['list'] as $accessory){?>
+                        <div class="container proto-table">
+                            <?=$this->damnTable($accessory, $config, 'json_armors_list', $game['url']); ?>
+                        </div>
+                        <div class="divisor-line"></div>
+                        <?php }?>
+                    </div>
+                </div>
             </section>
             <aside class="col-lg-4">
                 <?php foreach($dc as $content){?>
