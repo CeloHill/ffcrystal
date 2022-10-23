@@ -39,7 +39,7 @@ class GamesWeapons extends Init{
         return $retorno;
     }
 
-    public function getList($game, $category = null, $query = null, $id = null, $pageSize = QTDPORPAGINA)
+    public function getList($game, $category = null, $query = null, $id = null, $pageSize = QTDPORPAGINA, $filter = null)
     {
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -63,6 +63,9 @@ class GamesWeapons extends Init{
         }
         if(!empty($id)){
             $_WHERE = " AND w.id = $id";
+        }
+        if(!empty($filter)){
+            $_WHERE .= $filter;
         }
         if(empty($category)){
             $sql     = "SELECT w.*, ca.title as weapon_name, games_elements.title as element, games_licenses.title as license, ca.title_eng as weapon_name_eng, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_icon, CONCAT('" . $this->getSite('url_api') . "', img_f.folder, img_f.title) as url_image,

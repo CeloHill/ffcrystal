@@ -16,6 +16,20 @@
                         <?php }?>
                     </div>
                 </div>
+                <h3 class="margin-neutro">
+                    Alternativas para <?=$armas['list'][0]['title']?>
+                    <span class="subtitulo">Armas que podem servir como alteranativas para <?=$game['title']?> em <?=$game['title']?>. </span>
+                </h3>
+                <div class="row">
+                    <div class="col-md-12 hide-arrows">
+                        <?php foreach($extraItems['list'] as $weaponx){?>
+                            <div class="container proto-table">
+                                <?=$this->damnTable($weaponx, $config, 'json_list', $game['url']); ?>
+                            </div>
+                            <div class="divisor-line"></div>
+                        <?php }?>
+                    </div>
+                </div>
             </section>
             <aside class="col-lg-4">            
                 <?php foreach($dc as $content){?>

@@ -65,10 +65,10 @@ class GamesWeaponsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null, $id = null){
+    public function buildList($maq, $game, $category = null, $query = null, $id = null, $limit = QTDPORPAGINA, $filter = null){
         $magicModel = new GamesMagics();
         $model      = new GamesWeapons();
-        $armas      = $model->getList($game, $category, $query, $id);
+        $armas      = $model->getList($game, $category, $query, $id, $limit, $filter);
         $categorias = $model->getCategories($game);
         // print_r($armas); die();
         
@@ -131,8 +131,14 @@ class GamesWeaponsController extends GamesProfileController
             $this->redirect($redirectTo);
             exit();
         }else{
-            $_armas     = $this->buildList($maq, $game['id'], null, null, $id);
-            $armas      = $_armas['lista'];
+            $_armas = $this->buildList($maq, $game['id'], null, null, $id);
+            $armas = $_armas['lista'];
+            $filter = " AND w.id != $id";
+            if($armas['list'][0]['games_weapons_categories_id'] > 0){
+                $filter .= " AND games_weapons_categories_id = " . $armas['list'][0]['games_weapons_categories_id'];
+            }
+            $_extraItems = $this->buildList($maq, $game['id'], null, null, null, 3, $filter);
+            $extraItems = $_extraItems['lista'];
             $categorias = $_armas['categorias'];
             
             
@@ -165,7 +171,7 @@ class GamesWeaponsController extends GamesProfileController
 
             $_breadcrumbs = $this->getBreadcrumbs();
             // $corpo_game = $this->view('games/weapons-profile', compact('compatibilidade', 'profile', 'config', 'game', 'dc'));
-            $corpo_game = $this->view('games/weapons-profile', compact('armas', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/weapons-profile', compact('armas', 'extraItems', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
