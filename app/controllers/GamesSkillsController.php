@@ -61,10 +61,10 @@ class GamesSkillsController extends GamesProfileController
         return $body;
     }
 
-    public function buildList($maq, $game, $category = null, $query = null, $job = 0)
+    public function buildList($maq, $game, $category = null, $query = null, $job = 0, $limit = QTDPORPAGINA, $filter = null)
     {
         $skillsModel = new GamesSkills();
-        $skills      = $skillsModel->getSkillsByGame($game, $category, $query, QTDPORPAGINA, $job);
+        $skills      = $skillsModel->getSkillsByGame($game, $category, $query, $limit, $job, $filter);
         $categorias  = $skillsModel->getCategories($game);
 
         // print_r($skills['list']); die();
@@ -111,6 +111,15 @@ class GamesSkillsController extends GamesProfileController
         }else{
             $_skills    = $this->buildList($maq, $game['id'], ['id', $id]);
             $skills     = $_skills['skills'];
+
+            $filter = " AND a.id != $id";
+            
+            if($skills['list'][0]['games_skills_types_id'] > 0){
+                $filter .= " AND games_skills_types_id = " . $skills['list'][0]['games_skills_types_id'];
+            }
+
+            $_extraItems = $this->buildList($maq, $game['id'], null, null, 0, 3, $filter);
+            $extraItems = $_extraItems['skills'];
         }
 
         if(!isset($skills['list'][0])){
@@ -143,7 +152,7 @@ class GamesSkillsController extends GamesProfileController
             $_titulo_principal = 'Habilidades';
 
             $_breadcrumbs = $this->getBreadcrumbs();
-            $corpo_game = $this->view('games/skills', compact('skills', 'category', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/skills-profile', compact('skills', 'category', 'extraItems', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;

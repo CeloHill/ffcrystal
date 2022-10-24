@@ -94,7 +94,7 @@ class GamesSkills extends Init{
         return $retorno;
     }
 
-    public function getSkillsByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $job = 0)
+    public function getSkillsByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $job = 0, $filter = null)
     {    
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -118,14 +118,19 @@ class GamesSkills extends Init{
             $_WHERE .= ")";
         }
 
+        $_WHERE_FILTER = '';
+        if(!empty($filter)){
+            $_WHERE_FILTER .= $filter;
+        }
+
         if(empty($category)){
             $_WHERE .= ' AND a.games_skills_types_id != 8 ';
             $sql      = "SELECT a.*, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as mImage, c.name as category, c.id as category_id
                         FROM $this->table a 
                         LEFT JOIN files as icon_f ON a.image = icon_f.id
                         LEFT JOIN games_skills_types as c ON a.games_skills_types_id = c.id, games g 
-                        WHERE ((a.games_id = $game AND g.id = a.games_id)
-                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
+                        WHERE ((a.games_id = $game AND g.id = a.games_id $_WHERE_FILTER)
+                        OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game $_WHERE_FILTER))
                         $_WHERE 
                         " . $this->getOrder('ORDER BY a.order ASC, a.title ASC', 'a') . "
                         LIMIT  $inicio, $pageSize";

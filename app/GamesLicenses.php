@@ -29,7 +29,7 @@ class GamesLicenses extends Init{
       return $retorno;
     }
 
-    public function getLicensesByGame($game, $category = null, $query = null, $pageSize = 21)
+    public function getLicensesByGame($game, $category = null, $query = null, $pageSize = QTDPORPAGINA, $filter = null)
     {
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -59,16 +59,21 @@ class GamesLicenses extends Init{
           $_WHERE = ' AND games_licenses_categories_id = ' . $category;
         }
 
+        $_WHERE_FILTER = '';
+        if(!empty($filter)){
+            $_WHERE_FILTER .= $filter;
+        }
+
         $sql       = "SELECT l.*, ct.title as category
                         FROM $this->table l
                         LEFT JOIN games_licenses_categories as ct ON l.games_licenses_categories_id = ct.id
-                        WHERE l.games_id = $game $_WHERE
+                        WHERE l.games_id = $game $_WHERE $_WHERE_FILTER
                         ORDER BY l.`title` ASC
                         LIMIT  $inicio, $pageSize";
 
         $total    = $this->Db()->query("SELECT COUNT(*) as total
                                         FROM $this->table l 
-                                        WHERE games_id = $game $_WHERE");
+                                        WHERE games_id = $game $_WHERE $_WHERE_FILTER");
 
         $principal         = $this->Db()->query($sql);
         $retorno['list']   = $principal->fetchAll(\PDO::FETCH_ASSOC);

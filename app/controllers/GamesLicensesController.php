@@ -63,11 +63,11 @@ class GamesLicensesController extends GamesProfileController
     return $body;
   }
 
-  public function buildList($maq, $game, $category = null, $class = null, $where = null, $whereTable = null, $query = null, $pageSize = 20, $id = null)
+  public function buildList($maq, $game, $category = null, $class = null, $where = null, $whereTable = null, $query = null, $pageSize = QTDPORPAGINA, $id = null)
   {
     // print_r($category);
     $model = new GamesLicenses();
-    $lista = $model->getLicensesByGame($game, $category, $query, 21);
+    $lista = $model->getLicensesByGame($game, $category, $query, $pageSize, $where);
     
     foreach ($lista['list'] as $key => $item){
       $lista['list'][$key]['link']               = $this->getSite('url') . 'games/' . $maq . '/licencas/' . $this->url_slug($item['title']) . '/' . $item['id'];
@@ -118,12 +118,21 @@ class GamesLicensesController extends GamesProfileController
           $_itens     = $licenças->buildList($maq, $game['id'], null, null, null, null, ['l.id'=>$localId]);
           // print_r($_itens);
           $itens      = $_itens['fullList'];        
+          
+          $filter = " AND l.id != $localId";
+            
+          if($itens['list'][0]['games_licenses_categories_id'] > 0){
+              $filter .= " AND games_licenses_categories_id = " . $itens['list'][0]['games_licenses_categories_id'];
+          }
+
+          $_extraItems = $this->buildList($maq, $game['id'], null, null, $filter, null, 0, 3, null);
+          $extraItems = $_extraItems['fullList'];
           $url_string = 'licencas';
       
           $dcList = new GamesDynamicContent();
           $dc     = $dcList->getContent($game['id'], 10);
 
-          $corpo_game = $this->view('games/licenses-profile', compact('dc', 'itens', 'config', 'local', 'game'));
+          $corpo_game = $this->view('games/licenses-profile', compact('dc', 'itens', 'extraItems', 'config', 'local', 'game'));
 
           $_breadcrumbs = $this->getBreadcrumbs();
           $body['site']  = $this->getSite(true);

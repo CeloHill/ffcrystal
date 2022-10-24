@@ -18,7 +18,7 @@
                 </div>
                 <h3 class="margin-neutro">
                     Alternativas para <?=$itens['list'][0]['title']?>
-                    <span class="subtitulo">Itens que podem servir como alteranativas para <?=$itens['list'][0]['title']?>em <?=$game['title']?>. </span>
+                    <span class="subtitulo">magias que podem servir como alteranativas para <?=$itens['list'][0]['title']?>em <?=$game['title']?>. </span>
                 </h3>
                 <div class="row">
                     <div class="col-md-12 hide-arrows">
