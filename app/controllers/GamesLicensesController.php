@@ -39,7 +39,7 @@ class GamesLicensesController extends GamesProfileController
     $url_string = 'licencas';
 
     $dcList = new GamesDynamicContent();
-    $dc     = $dcList->getContent($game['id'], 10);
+    $dc     = $dcList->getContent($game['id'], 25);
 
     $model = new GamesLicenses();
     $_titulo_principal = 'Licenças';
