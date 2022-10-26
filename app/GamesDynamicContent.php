@@ -23,13 +23,14 @@ class GamesDynamicContent extends Init{
         return $retorno;
     }
 
-    public function getContent($game, $area, $character = 0){
+    public function getContent($game, $area, $character = 0, $pos = 2){
         if($character == 0){
             $content   = $this->Db()->query('SELECT dc.* 
                                                FROM games_dynamic_content dc, games_dynamic_content_areas a, games g 
                                                WHERE ((dc.games_id = ' . $game . ' AND g.id = dc.games_id) 
                                                OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = ' . $game . '))
                                                AND a.games_dynamic_content_id = dc.id
+                                               AND dc.pos = ' . $pos . '
                                                AND a.games_dynamic_content_area_id=' . $area);
         }else{
             // echo "SELECT dc.* FROM games_dynamic_content dc, games_dynamic_content_characters c WHERE  dc.games_id = " . $game . "  AND c.games_dynamic_content_id = dc.id AND c.games_characters_id = " . $character;
@@ -37,7 +38,8 @@ class GamesDynamicContent extends Init{
                                                FROM games_dynamic_content dc, games_dynamic_content_characters c, games g
                                               WHERE ((dc.games_id = " . $game . " AND g.id = dc.games_id) 
                                               OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = " . $game . "))
-                                              AND c.games_dynamic_content_id = dc.id 
+                                              AND c.games_dynamic_content_id = dc.id
+                                              AND dc.pos = ' . $pos . ' 
                                               AND c.games_characters_id = " . $character);
         }
         $retorno   = $content->fetchAll(\PDO::FETCH_ASSOC);
