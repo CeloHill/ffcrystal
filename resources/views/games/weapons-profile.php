@@ -16,14 +16,14 @@
                         <?php }?>
                     </div>
                 </div>
-                <?php foreach($dc2 as $content){?>
+                <?php foreach($dc2 as $content2){?>
                 <h3 class="margin-neutro">
-                    <?=$content['title']?>
-                    <span class="subtitulo"><?=$content['subtitle']?></span>
+                    <?=$content2['title']?>
+                    <span class="subtitulo"><?=$content2['subtitle']?></span>
                 </h3>
                 <div class="row">
                     <div class="col-md-12 text-format">
-                        <?=$content['content']?>
+                        <?=$content2['content']?>
                     </div>
                 </div>
                 <?php }?> 

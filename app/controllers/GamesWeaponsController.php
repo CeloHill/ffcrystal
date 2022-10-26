@@ -172,7 +172,7 @@ class GamesWeaponsController extends GamesProfileController
 
             $_breadcrumbs = $this->getBreadcrumbs();
             // $corpo_game = $this->view('games/weapons-profile', compact('compatibilidade', 'profile', 'config', 'game', 'dc'));
-            $corpo_game = $this->view('games/weapons-profile', compact('armas', 'extraItems', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc'));
+            $corpo_game = $this->view('games/weapons-profile', compact('armas', 'extraItems', 'acessorios', '_titulo_principal', 'categorias', 'config', 'game', 'dc', 'dc2'));
             $body['site']  = $this->getSite(true);
             $body['html']  = $this->view('games/corpo-perfil', compact('game', 'corpo_game', '_breadcrumbs'));
             $body['breadcrumbs'] = $_breadcrumbs;
