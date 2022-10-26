@@ -166,6 +166,7 @@ class GamesWeaponsController extends GamesProfileController
 
             $dcList = new GamesDynamicContent();
             $dc     = $dcList->getContent($game['id'], 5);
+            $dc2    = $dcList->getContent($game['id'], 18);
 
             $_titulo_principal = 'Armas';
 
