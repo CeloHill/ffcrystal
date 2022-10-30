@@ -26,8 +26,9 @@ class GamesSkills extends Init{
     public function getCharactersSkillsByGame($game, $character = '', $type = ''){
         if(!empty($type)){
             // echo "SELECT s.* FROM $this->table s, games_skills_characters c WHERE s.id = c.games_skills_id AND c.games_characters_id = $character AND s.games_id = $game AND games_skills_types_id IN " . $type . " ORDER BY `id` ASC"; die();
-            $skills   = $this->Db()->query("SELECT s.* 
-                                            FROM $this->table s, games_skills_characters c 
+            $skills   = $this->Db()->query("SELECT s.*, CONCAT('" . $this->getSite('url_api') . "', img.folder, img.title) as img_principal 
+                                            FROM $this->table s
+                                            LEFT JOIN files as img ON s.image = img.id, games_skills_characters c
                                             WHERE s.id = c.games_skills_id 
                                             AND c.games_characters_id = $character 
                                             AND s.games_id = $game 
