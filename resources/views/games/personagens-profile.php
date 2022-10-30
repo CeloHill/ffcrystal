@@ -289,7 +289,7 @@
                                     </video>
                                 </div>
                                 <?php }?>
-                                <img src="<?=$miniatura['img_principal']?>" width="84" data-bs-toggle="tooltip" data-bs-placement="bottom" data-min-game1="<?=$miniatura['gId']?>" data-min-game="<?=$miniatura['games_id']?>" alt="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>" data-bs-title="<?=($miniatura['games_id'] == $game['id']) ? $miniatura['name'] : $miniatura['name'] . ' (' . $miniatura['game'] . ')' ?>">
+                                <img src="<?=$skill['img_principal']?>" width="84">
                                 <div class="descricao">
                                     <?=$this->TextToImage($this->TextToLink($skill['description'], $game['url']))?>
                                     <?php if(!empty($skill['acquire'])){?>
