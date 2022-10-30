@@ -1530,21 +1530,21 @@ docReady(function(event) {
 
     //AREA PESQUISA
     cj('.bloco-pesquisa .bloco input').on('keyup', function(e){
-        var query = cj(this).val().trim();
+        var searchQuerySite = cj(this).val().trim();
         var area = cj('#selected-area').attr('data-area');
-        cj('.input-term').html(query);
-        if(query === ''){
+        cj('.input-term').html(searchQuerySite);
+        if(searchQuerySite === ''){
             cj('.bloco-pesquisa .resposta-pesquisa').addClass('ultimos-termos');
         }else{
             cj('.bloco-pesquisa .resposta-pesquisa').removeClass('ultimos-termos');
         }
         digitacao(function(){
             // var area  = $('.dd3-procurar .select .opt-selecionado').attr('data-pesquisa');
-            if(query.trim() != ''){
-                salvarPesquisaLocal(query.trim());
+            if(searchQuerySite.trim() != ''){
+                salvarPesquisaLocal(searchQuerySite.trim());
                 const info = fetch(site_url() + 'crystal/context/search/', {
                     method:'POST',
-                    body: JSON.stringify({'q': query, 'area': area}) 
+                    body: JSON.stringify({'q': searchQuerySite, 'area': area}) 
                 }).then((response) => response.json())
                 .then((info) => {
                     return info;
@@ -1586,15 +1586,15 @@ docReady(function(event) {
 
     
     cj('.side-search-mobile .top-opts .search-bar input').on('keyup', function(e){
-        var query = cj(this).val().trim();
+        var searchQuery = cj(this).val().trim();
         var area = cj('#selected-area-mobile').attr('data-area');
         digitacao(function(){
             // var area  = $('.dd3-procurar .select .opt-selecionado').attr('data-pesquisa');
-            if(query.trim() != ''){
+            if(searchQuery.trim() != ''){
                 // salvarPesquisaLocal(query.trim());
                 const info = fetch(site_url() + 'crystal/context/search/', {
                     method:'POST',
-                    body: JSON.stringify({'q': query, 'area': area }) 
+                    body: JSON.stringify({'q': searchQuery, 'area': area }) 
                 }).then((response) => response.json())
                 .then((info) => {
                     return info;

@@ -2191,6 +2191,10 @@ main.menu-reduzido{
 .boxmenu.tabs.--show-secondary .-secondary li a:hover{
     border-radius: 0;
 }
+.boxmenu.tabs.--show-secondary .-secondary li.selecionado a{
+    background-color: #2aacbb;  
+    color: #FFF;
+}
 .boxmenu.tabs .-more button{
     width: 100%;
     float: left;
@@ -6018,7 +6022,7 @@ aside .bloco-lat-conteudo .crystal-info{
 }
 aside .bloco-lat-conteudo .crystal-info .icon-column .user-list{
     margin-top: 2px;
-    padding-top: 4px;
+    padding-top: 2px;
 }
 aside .bloco-lat-conteudo .crystal-info .icon-column .user-list i{
     line-height: initial;

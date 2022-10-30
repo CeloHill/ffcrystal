@@ -633,6 +633,7 @@
                     </div>
                 </div>
             </div>
+            <?php if(!defined('AREA_COMMUNITY') || (defined('AREA_COMMUNITY') && AREA_COMMUNITY !== 'registro' && AREA_COMMUNITY == 'login')){?>
             <div class="container-fluid barra-menu-global">
                 <div class="container">
                     <div class="row">
@@ -642,6 +643,7 @@
                     </div>
                 </div>
             </div>
+            <?php }?>
         </header>
         <main>
             <?=$body['html']?>

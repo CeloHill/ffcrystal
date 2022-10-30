@@ -77,7 +77,7 @@ class GamesDynamicContentController extends Controller
         $formulario->setFields($table . '.content', 'Conteúdo', 'editor', $info->content, 12);
         $formulario->createRow();  
 
-        $formulario->createPanel('Armadura');
+        $formulario->createPanel('Conteúdo Dinâmico');
         
         return response()->json($formulario->getJson());
     }
