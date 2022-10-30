@@ -4090,6 +4090,9 @@ aside .menu-inside a[data-type="armor"]:hover{
 .bloco-menu-habilidades video{
     display: flex;
 }
+.bloco-menu-habilidades .img-main-skills{
+    max-width: 100%;
+}
 .bloco-menu-habilidades {
     float: left;
     width: 100%;
