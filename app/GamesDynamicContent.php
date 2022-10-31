@@ -27,11 +27,10 @@ class GamesDynamicContent extends Init{
         if($character == 0){
             $content   = $this->Db()->query('SELECT dc.* 
                                                FROM games_dynamic_content dc, games_dynamic_content_areas a, games g 
-                                               WHERE ((dc.games_id = ' . $game . ' AND g.id = dc.games_id) 
-                                               OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = ' . $game . '))
+                                               WHERE ((dc.games_id = ' . $game . ' AND g.id = dc.games_id AND a.games_dynamic_content_area_id=' . $area . ') 
+                                               OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = ' . $game . ' AND a.games_dynamic_content_area_id=' . $area . '))
                                                AND a.games_dynamic_content_id = dc.id
-                                               AND dc.pos = ' . $pos . '
-                                               AND a.games_dynamic_content_area_id=' . $area);
+                                               AND dc.pos = ' . $pos);
         }else{
             // echo "SELECT dc.* FROM games_dynamic_content dc, games_dynamic_content_characters c WHERE  dc.games_id = " . $game . "  AND c.games_dynamic_content_id = dc.id AND c.games_characters_id = " . $character;
             $content   = $this->Db()->query("SELECT dc.* 
