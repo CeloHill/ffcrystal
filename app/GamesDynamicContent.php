@@ -35,11 +35,10 @@ class GamesDynamicContent extends Init{
             // echo "SELECT dc.* FROM games_dynamic_content dc, games_dynamic_content_characters c WHERE  dc.games_id = " . $game . "  AND c.games_dynamic_content_id = dc.id AND c.games_characters_id = " . $character;
             $content   = $this->Db()->query("SELECT dc.* 
                                                FROM games_dynamic_content dc, games_dynamic_content_characters c, games g
-                                              WHERE ((dc.games_id = " . $game . " AND g.id = dc.games_id) 
-                                              OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = " . $game . "))
+                                              WHERE ((dc.games_id = " . $game . " AND g.id = dc.games_id AND c.games_characters_id = " . $character . ") 
+                                              OR (dc.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = " . $game . " AND c.games_characters_id = " . $character . "))
                                               AND c.games_dynamic_content_id = dc.id
-                                              AND dc.pos = ' . $pos . ' 
-                                              AND c.games_characters_id = " . $character);
+                                              AND dc.pos = ' . $pos);
         }
         $retorno   = $content->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
