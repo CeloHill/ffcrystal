@@ -1244,6 +1244,39 @@ main.menu-reduzido{
     z-index: 9;
     background-color: #FFF;
 }
+.barra-menu-global .shortcuts-header::after{
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #eff6f9;
+    border-top: 1px solid #e5ecef;
+    border-right: 1px solid #e5ecef;
+    transform: rotate(45deg);
+    right: -7px;
+    top: 18px;
+}
+
+.barra-menu-global .shortcuts-header{
+    background: #eff6f9;
+    position:relative;
+    float: left;
+    height: 48px;
+    padding: 15px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #9cabaa;
+    border-left: 1px solid #e5ecef;
+    border-right: 1px solid #e5ecef;
+    letter-spacing: 1px;
+}
+.barra-menu-global .add-shortcut{
+    height: 48px;
+    padding: 14px;
+    float: left;
+    color: #ffffff;
+    background-color: #49b4ae;
+}
 .container-logo > .row,
 .container-logo > .row > .col-12{
     height: 125px;

@@ -638,7 +638,10 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-12">
-                          
+                            <div style="display: none;">
+                                <span class="shortcuts-header">Shortcuts</span>
+                                <i class="add-shortcut bi bi-plus"></i>
+                            </div>
                         </div>
                     </div>
                 </div>

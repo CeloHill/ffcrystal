@@ -200,14 +200,14 @@
                     <div class="col-md-12 lista-galerias">
                         <div class="row">
                             <?php foreach($imagens as $imagem){?>
-                            <figure class="col-md-4 col-6">
-                                <a title="Galeria Image" href="" rel="shadowbox" id="<?=$imagem['id']?>">
-                                    <img src="<?=$this->miniatura($imagem['id']);?>" alt="<?=$imagem['description']?>">
-                                    <?php if(!empty($imagem['description'])){?>
-                                        <figcaption><?=$imagem['description']?></figcaption>
-                                    <?php }?>
-                                </a>
-                            </figure>                        
+                                <figure class="col-lg-4 col-6">
+                                    <a title="Galeria Image" href="<?=$imagem['img_url_full']?>" rel="shadowbox" id="<?=$imagem['id']?>">
+                                        <img src="<?=$this->miniatura($imagem['id'], 250, 140);?>" alt="<?=$imagem['description']?>">
+                                        <?php if(!empty($imagem['description'])){?>
+                                            <figcaption><?=$imagem['description']?></figcaption>
+                                        <?php }?>
+                                    </a>
+                                </figure>                         
                             <?php }?>
                         </div>
                     </div>
