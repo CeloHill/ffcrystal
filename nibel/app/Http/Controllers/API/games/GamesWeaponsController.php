@@ -129,6 +129,9 @@ class GamesWeaponsController extends Controller
         $formulario->setFields($table.'.acquire', 'Como adquirir', 'editor', $info->acquire, 6, false);
         $formulario->setHeight(200);
         $formulario->createRow();
+        $formulario->setFields($table.'.info_extra', 'Extra Info', 'editor', $info->info_extra, 12, false);
+        $formulario->setHeight(200);
+        $formulario->createRow();
         $formulario->setFields($table.'.attack', 'Ataque', 'text', $info->attack, 3);
         $formulario->setFields($table.'.attack_percent', 'Ataque %', 'text', $info->attack_percent, 3);
         $formulario->setFields($table.'.materia_slots', 'Materia Slots', 'text', $info->materia_slots, 3);
