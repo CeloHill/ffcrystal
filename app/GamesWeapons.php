@@ -75,14 +75,15 @@ class GamesWeapons extends Init{
                         LEFT JOIN files as icon_f ON w.icon = icon_f.id
                         LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id
                         LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
-                        LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
-                        LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
+                        LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id,
+                        -- LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                         games_weapons_categories ca, games g 
                         WHERE ((w.games_id = $game AND g.id = w.games_id AND ca.id = w.games_weapons_categories_id )
                         OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND ca.id = w.games_weapons_categories_id ))
                         $_WHERE
                         " . $this->getOrder('ORDER BY w.games_weapons_categories_id ASC, w.order ASC', 'w') . "
                         LIMIT  $inicio, $pageSize";
+                        // echo $sql; die();
             $armas   = $this->Db()->query($sql);
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
@@ -97,8 +98,8 @@ class GamesWeapons extends Init{
                                             LEFT JOIN files as icon_f ON w.icon = icon_f.id
                                             LEFT JOIN games_elements  ON w.games_elements_id = games_elements.id 
                                             LEFT JOIN games_licenses  ON w.games_licenses_id = games_licenses.id
-                                            LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
-                                            LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
+                                            LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id,
+                                            -- LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                                             games_weapons_categories ca, games g 
                                             WHERE ((w.games_id = $game AND g.id = w.games_id AND ca.id = w.games_weapons_categories_id AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . ")
                                             OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND ca.id = w.games_weapons_categories_id AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "))
