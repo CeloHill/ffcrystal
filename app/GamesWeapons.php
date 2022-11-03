@@ -78,9 +78,8 @@ class GamesWeapons extends Init{
                         LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                         LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                         games_weapons_categories ca, games g 
-                        WHERE ((w.games_id = $game AND g.id = w.games_id)
-                        OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
-                        AND ca.id = w.games_weapons_categories_id 
+                        WHERE ((w.games_id = $game AND g.id = w.games_id AND ca.id = w.games_weapons_categories_id )
+                        OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND ca.id = w.games_weapons_categories_id ))
                         $_WHERE
                         " . $this->getOrder('ORDER BY w.games_weapons_categories_id ASC, w.order ASC', 'w') . "
                         LIMIT  $inicio, $pageSize";
@@ -101,19 +100,17 @@ class GamesWeapons extends Init{
                                             LEFT JOIN games_weapons_status  ON w.id = games_weapons_status.games_weapons_id
                                             LEFT JOIN games_weapons_characters ON w.id = games_weapons_characters.games_weapons_id,
                                             games_weapons_categories ca, games g 
-                                            WHERE ((w.games_id = $game AND g.id = w.games_id)
-                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
-                                            AND ca.id = w.games_weapons_categories_id
-                                            AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "
+                                            WHERE ((w.games_id = $game AND g.id = w.games_id AND ca.id = w.games_weapons_categories_id AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . ")
+                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND ca.id = w.games_weapons_categories_id AND w.games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "))
                                             $_WHERE
                                             " . $this->getOrder('ORDER BY w.games_weapons_categories_id ASC, w.order ASC', 'w') . "
                                             LIMIT  $inicio, $pageSize");
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table w, games g 
-                                            WHERE ((w.games_id = $game AND g.id = w.games_id)
-                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
-                                            AND games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
+                                            WHERE ((w.games_id = $game AND g.id = w.games_id AND games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . ")
+                                            OR (w.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND games_weapons_categories_id = " . (is_numeric($category) ? $category : 0) . "))
+                                            $_WHERE");
         }
         $retorno['list']  = $armas->fetchAll(\PDO::FETCH_ASSOC);
         $retorno['count']  = $total->fetchAll(\PDO::FETCH_ASSOC)[0];
