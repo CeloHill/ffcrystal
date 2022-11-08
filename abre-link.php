@@ -1206,7 +1206,6 @@ EOD;
                         VALUES (?, ?)";
             $up  = $app->Db()->prepare($sql_in);
             $up->execute([$lastEnemy, $itemId]);
-            echo 'drop: ' . $itemId; 
         }
 
         //procura itens, se não existir, adiciona
