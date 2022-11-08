@@ -589,7 +589,7 @@ EOD;
             $info['scan_en'] = '';
             $info['sensor_en'] = "Just take out the ones in front. They launch Spines soon after their wings start to flicker./Take them out with Auron's Overdrive Dragon Fang.";
             $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['sensor_pt'] = 'Elimine os que estão na frente. Eles lançam Spines logo após suas asas começarem a piscar./Tire-os com o Overdrive Dragon Fang de Auron.';
             $info['obs'] = 'Este inimigo não pode ser capturado.';
             $info['monsterArena'] = "Mi'ihen Highroad";
             $info['bribe'] = "";
@@ -607,7 +607,7 @@ EOD;
             $info['scan_en'] = '';
             $info['sensor_en'] = 'Unleashes Demi when its HP is reduced by 1/4';
             $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['sensor_pt'] = 'Solta Demi quando o HP fica abaixo de 1/4';
             $info['obs'] = '';
             $info['bribe'] = "";
             $info['monsterArena'] = "";
@@ -624,8 +624,8 @@ EOD;
             $info['attacks'] = 'Physical attack, Breath';
             $info['scan_en'] = 'Covered with hard scales. Piercing weapons are the way to go.';
             $info['sensor_en'] = "Covered with hard scales, but piercing weapons can easily defeat it. Physical and magical defense are high, but it's weak against ice. Watch out for its Breath, which hits all.";
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'Coberto com escamas duras. Armas perfurantes são o caminho a percorrer.';
+            $info['sensor_pt'] = 'Coberto com escamas duras, mas armas perfurantes podem facilmente derrotá-lo. A defesa física e mágica é alta, mas é fraca contra o gelo. Cuidado com o seu Breath, que atinge todos.';
             $info['obs'] = 'Este inimigo não pode ser capturado.';
             $info['monsterArena'] = "";
             $info['bribe'] = "";
@@ -642,8 +642,8 @@ EOD;
             $info['attacks'] = 'Physical attack, Sonic Boom';
             $info['scan_en'] = 'Dodging its attacks is easier after inflicting Darkness.';
             $info['sensor_en'] = 'It has high strength and tons of HP. Beware of Sonic Boom, which hits all characters. Dodge its attacks more easily by inflicting darkness.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'Esquivar de seus ataques é mais fácil depois de causar Darkness.';
+            $info['sensor_pt'] = 'Tem alta resistência e toneladas de HP. Cuidado com o Sonic Boom, que atinge todos os personagens. Desvie de seus ataques mais facilmente causando darkness.';
             $info['obs'] = '';
             $info['monsterArena'] = "Mushroom Rock Road";
             $info['bribe'] = "";
@@ -679,7 +679,7 @@ EOD;
             $info['scan_en'] = '';
             $info['sensor_en'] = 'Covered with thick scales. Vulnerable to magic.';
             $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['sensor_pt'] = 'Coberto com escamas grossas. Vulnerável à magia.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
             $info['bribe'] = "";
@@ -712,10 +712,10 @@ EOD;
         } elseif($key === 7) {
             $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/7/76/Tros-enemy-ffx.png';
             $info['attacks'] = 'Physical attack, Tentacles, Nautilus Charge, Flank';
-            $info['scan_en'] = 'Retreats behind the column after taking damage, where it cannot be attacked. Hits all targets with Nautilus Charge on the next turn, inflicting great damage. Use trigger commands to stop it from unleashing Nautilus Charge.';
-            $info['sensor_en'] = 'Attacks with Nautilus Charge after backing away.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_en'] = 'Attacks with Nautilus Charge after backing away.';
+            $info['sensor_en'] = 'Retreats behind the column after taking damage, where it cannot be attacked. Hits all targets with Nautilus Charge on the next turn, inflicting great damage. Use trigger commands to stop it from unleashing Nautilus Charge.';
+            $info['scan_pt'] = 'Ataca com Nautilus Charge depois de recuar.';
+            $info['sensor_pt'] = 'Recua atrás da coluna depois de receber dano, onde não pode ser atacada. Atinge todos os alvos com Nautilus Charge no próximo turno, causando grande dano. Use comandos de gatilho para impedir que ele libere o Nautilus Charge.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
             $info['bribe'] = "";
@@ -732,8 +732,8 @@ EOD;
             $info['attacks'] = 'Physical attack';
             $info['scan_en'] = 'Attacks by biting. Low HP and strength. It should be an easy enemy to handle.';
             $info['sensor_en'] = 'Low attack and HP.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'Ataques por mordidas. Baixo HP e força. Deve ser um inimigo fácil de lidar.';
+            $info['sensor_pt'] = 'Baixo ataque e HP.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
             $info['bribe'] = "Water Gem x1 (1,250 gil)";
@@ -750,8 +750,8 @@ EOD;
             $info['attacks'] = 'Physical attack';
             $info['scan_en'] = 'Very nimble and hard to hit. Magic defense is also high. Try to defeat it quickly to avoid damage. Attack swiftly with Tidus.';
             $info['sensor_en'] = 'Very nimble. Resistant to magic.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'Muito ágil e difícil de acertar. A defesa mágica também é alta. Tente derrotá-lo rapidamente para evitar danos. Ataque rapidamente com Tidus.';
+            $info['sensor_pt'] = 'Muito ágil. Resistente à magia.';
             $info['obs'] = '';
             $info['monsterArena'] = "Besaid";
             $info['bribe'] = "Sleeping Powder x4 (3,125 gil)";
@@ -768,8 +768,8 @@ EOD;
             $info['attacks'] = 'Physical attack';
             $info['scan_en'] = "Aerial and hard to hit. Use Wakka's attack to knock it down. It's vulnerable to fire, so you can also use Lulu's Fire spell.";
             $info['sensor_en'] = 'Aerial. Magic attacks are the way to go.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = "Aéreo e difícil de acertar. Use o ataque de Wakka para derrubá-lo. É vulnerável ao fogo, então você também pode usar o feitiço Lulu, Fire.";
+            $info['sensor_pt'] = 'Aéreo. Ataques mágicos são o caminho a percorrer.';
             $info['obs'] = '';
             $info['monsterArena'] = "Besaid";
             $info['bribe'] = "Smoke Bomb x3 (1,900 gil)";
@@ -786,8 +786,8 @@ EOD;
             $info['attacks'] = '';
             $info['scan_en'] = "Water-based. So soft, it's hard to damage physically. Weak against lightning, so blast it with Lulu's Thunder spell. Don't use Water or it will recover HP.";
             $info['sensor_en'] = 'Water elemental. Vulnerable to opposing element. Resistant to physical attacks.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'A base de água. Tão macio, é difícil de danificar fisicamente. Fraco contra raios, então exploda com o feitiço Thunder de Lulu. Não use água ou recuperará HP.';
+            $info['sensor_pt'] = 'Água elementar. Vulnerável ao elemento oposto. Resistente a ataques físicos.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
             $info['bribe'] = "";
@@ -822,8 +822,8 @@ EOD;
             $info['attacks'] = 'Physical attack, Sonic Boom';
             $info['scan_en'] = 'It has high strength and tons of HP. Beware of Sonic Boom, which hits all characters. Dodge its attacks more easily by inflicting darkness.';
             $info['sensor_en'] = 'Dodging its attacks is easier after inflicting Darkness.';
-            $info['scan_pt'] = '';
-            $info['sensor_pt'] = '';
+            $info['scan_pt'] = 'Tem alta resistência e toneladas de HP. Cuidado com o Sonic Boom, que atinge todos os personagens. Desvie de seus ataques mais facilmente causar darkness.';
+            $info['sensor_pt'] = 'Esquivar de seus ataques é mais fácil depois de causar Darkness.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
             $info['bribe'] = "";
@@ -1039,7 +1039,7 @@ EOD;
             $c++;
         }
     }
-    print_r($resultado); die();
+    // print_r($resultado); die();
 
     // print_r($resultado); die();
 
@@ -1179,21 +1179,122 @@ EOD;
     //         )
 
     // )
-        $sql_in = "INSERT INTO `games_enemies`(`games_id`, `games_enemies_types_id`, `name`, `attacks`, `move`, `jump`, `evasion`, `mag_evasion`, `observacao`, `created_at`, `updated_at`) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
+        $sql_in = "INSERT INTO `games_enemies`(`games_id`, 
+                                               `games_enemies_types_id`, 
+                                               `name`, 
+                                               `hp`, 
+                                               `overkillHp`, 
+                                               `ap`, 
+                                               `overkillAp`, 
+                                               `mp`, 
+                                               `gil`, 
+                                               `attacks`, 
+                                               `attack`, 
+                                               `magic_attack`, 
+                                               `defense`, 
+                                               `magic_defense`, 
+                                               `speed`, 
+                                               `evasion`, 
+                                               `bribe`,
+                                               `scan_en`,
+                                               `sensor_pt`,
+                                               `sensor_en`,
+                                               `scan_pt`,
+                                               `observacao`,
+                                               `absorbs`,
+                                               `resist`,
+                                               `vulnerable`,
+                                               `imune`,
+                                               `created_at`, 
+                                               `updated_at`) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())";
         $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$game, $data['type'], $data['titulo'], $data['ataques'], $data['move'], $data['Jump'], $data['C-EV Phys.'], $data['C-EV Magic'], $data['habilidades']]);
+        $up->execute([$game, 
+                      1, 
+                      $data['name'], 
+                      $data['hp'], 
+                      $data['overkillHp'], 
+                      $data['ap'], 
+                      $data['overkillAp'], 
+                      $data['mp'], 
+                      $data['gil'],
+                      $data['extras']['attacks'],
+                      $data['power'],
+                      $data['mPower'],
+                      $data['defense'],
+                      $data['mDefense'],
+                      $data['speed'],
+                      $data['evade'],
+                      ((isset($data['extras']['bribe'])) ? $data['extras']['bribe'] : ''),
+                      $data['extras']['scan_en'],
+                      $data['extras']['sensor_pt'],
+                      $data['extras']['sensor_en'],
+                      $data['extras']['scan_pt'],
+                      $data['extras']['obs'],
+                      $data['absorb'],
+                      $data['resistence'],
+                      $data['vulnerability'],
+                      $data['imune']
+                    ]);
 
         $lastEnemyQuery   = $app->Db()->query("SELECT id FROM games_enemies ORDER BY id DESC LIMIT 0,1");
         $lastEnemyID = $lastEnemyQuery->fetchAll(\PDO::FETCH_ASSOC);
         $lastEnemy = $lastEnemyID[0]['id'];
+
+        //ADD STATUS
+        $sql_in = "INSERT INTO `games_enemies_status_properties` (
+                                    `games_enemies_id`, 
+                                    `silence`, 
+                                    `blind`, 
+                                    `poison`, 
+                                    `poison_hp_consume`, 
+                                    `petrify`, 
+                                    `slow`, 
+                                    `zombie`, 
+                                    `sleep`, 
+                                    `death`, 
+                                    `dth_sentance`, 
+                                    `dth_sentance_turns`, 
+                                    `threaten`, 
+                                    `sensor`, 
+                                    `scan`, 
+                                    `provoke`, 
+                                    `delay_attack`, 
+                                    `power_break`, 
+                                    `magic_break`, 
+                                    `armor_break`, 
+                                    `mental_break`)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $up  = $app->Db()->prepare($sql_in);
+        $up->execute([$lastEnemy, 
+                        $data['status']['Silence'], 
+                        $data['status']['Blind'], 
+                        $data['status']['Poison'],
+                        $data['status']['PoisonHpConsume'],
+                        $data['status']['Petrify'],
+                        $data['status']['Slow'],
+                        $data['status']['Zombie'],
+                        $data['status']['Sleep'],
+                        $data['status']['Death'],
+                        $data['status']['DthSentance'],
+                        $data['status']['DthSentanceTurns'],
+                        $data['status']['Threaten'],
+                        $data['status']['Sensor'],
+                        $data['status']['Scan'],
+                        $data['status']['Provoke'],
+                        $data['status']['DelayAttack'],
+                        $data['status']['PowerBreak'],
+                        $data['status']['MagicBreak'],
+                        $data['status']['ArmorBreak'],
+                        $data['status']['MentalBreak']
+                    ]);
 
         //UPDATE PORTRAIT
         $lastFileIDQuery   = $app->Db()->query("SELECT id FROM files ORDER BY id DESC LIMIT 0,1");
         $lastFileID     = $lastFileIDQuery->fetchAll(\PDO::FETCH_ASSOC);
         $lastFile = $lastFileID[0]['id'];
 
-        $url = $data['portrait'];
+        $url = $data['extras']['img'];
         $file = explode('/', $url);
         if (!file_exists($server_api_path . '/guias/inimigos/' . $lastEnemy . '/')) {
             mkdir($server_api_path . '/guias/inimigos/' . $lastEnemy . '/', 0777, true);
@@ -1215,67 +1316,12 @@ EOD;
         $up_enemies  = $app->Db()->prepare($sql_update);
         $up_enemies->execute();
 
-        //UPDATE SPRITE - ICON
-        $lastFile++;
-        $url = $data['sprite'];
-        $file = explode('/', $url);
-        if (!file_exists($server_api_path . '/guias/inimigos/' . $lastEnemy . '/')) {
-            mkdir($server_api_path . '/guias/inimigos/' . $lastEnemy . '/', 0777, true);
-        }
-        $img = $server_api_path . '/guias/inimigos/' . $lastEnemy . '/' . fileNameEdit(end($file), $lastFile);
-        file_put_contents($img, file_get_contents($url));
-
-        // print_r(end($file)); die();
-        $sql_in = "INSERT INTO `files`(`users_id`, `files_types_id`, `title`, `original_title`, `folder`, `extension`, `active`, `size`) 
-                        VALUES (1, 1, ?, ?, '" . '/guias/inimigos/' . $lastEnemy . '/' . "', '" . explode('.', end($file))[1] . "', 1, 0)";
-        $up  = $app->Db()->prepare($sql_in);
-        $up->execute([fileNameEdit(end($file), $lastFile), end($file)]);
-
-        $lastFileIDQuery   = $app->Db()->query("SELECT id FROM files ORDER BY id DESC LIMIT 0,1");
-        $lastFileID     = $lastFileIDQuery->fetchAll(\PDO::FETCH_ASSOC);
-        $lastFile = $lastFileID[0]['id'];
-
-        $sql_update = "UPDATE `games_enemies` SET icon = $lastFile, updated_at = NOW() WHERE id = $lastEnemy";
-        $up_enemies  = $app->Db()->prepare($sql_update);
-        $up_enemies->execute();
-
-        //INSERT LEVELS
-        $sql_in = "INSERT INTO `games_enemies_level`(`games_enemies_id`, `level`, `hp`,`mp`,`str`,`mag`,`spd`) 
-                            VALUES (?, ?, ?, ?, ?, ?, ?)";
-        $up  = $app->Db()->prepare($sql_in);
-        $up->execute([$lastEnemy, 1, $data[1]['hp'], $data[1]['mp'], $data[1]['ataque'], $data[1]['magia'], $data[1]['velocidade']]);
-        $up->execute([$lastEnemy, 99, $data[99]['hp'], $data[99]['mp'], $data[99]['ataque'], $data[99]['magia'], $data[99]['velocidade']]);
-
-        //procura location, se não existir, adiciona
-        $_look = explode(',', $data['locations']);
-        foreach($_look as $location){
-            $query   = $app->Db()->prepare("SELECT id FROM games_locations WHERE title LIKE :title AND games_id = $game");
-                       $query->execute(['title' => $location]);
-            $local   = $query->fetchAll(\PDO::FETCH_ASSOC);
-            if(isset($local[0])){
-                $localId = $local[0]['id'];
-            }else{
-                $sql_in = "INSERT INTO `games_locations`(`games_id`, `games_locations_types_id`, `title`) 
-                                VALUES (?, ?, ?)";
-                $up  = $app->Db()->prepare($sql_in);
-                $up->execute([$game, 1, $location]);
-
-                $lastIDQuery   = $app->Db()->query("SELECT id FROM games_locations ORDER BY id DESC LIMIT 0,1");
-                $lastID     = $lastIDQuery->fetchAll(\PDO::FETCH_ASSOC);
-                $localId = $lastID[0]['id'];
-            }
-
-            $sql_in = "INSERT INTO `games_enemies_locations`(`games_enemies_id`, `games_locations_id`) 
-                                VALUES (?, ?)";
-            $up  = $app->Db()->prepare($sql_in);
-            $up->execute([$game, $localId]);
-        }
-
         //procura itens, se não existir, adiciona
-        $_look = explode(',', $data['itens']);
-        foreach($_look as $item){
+        $_lookDrop = $data['drop'];
+        foreach($_lookDrop as $item){
+            // echo $item .'<br>';
             $query   = $app->Db()->prepare("SELECT id FROM games_itens WHERE title LIKE :title AND games_id = $game");
-                       $query->execute(['title' => $item]);
+                       $query->execute(['title' => trim($item)]);
             $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
             if(isset($oItem[0])){
                 // print_r($oItem);
@@ -1294,7 +1340,141 @@ EOD;
             $sql_in = "INSERT INTO `games_enemies_itens_drop`(`games_enemies_id`, `games_itens_id`) 
                         VALUES (?, ?)";
             $up  = $app->Db()->prepare($sql_in);
-            $up->execute([$game, $itemId]);
+            $up->execute([$lastEnemy, $itemId]);
+        }
+
+        //procura itens, se não existir, adiciona
+        $_lookSteal = $data['steal'];
+        foreach($_lookSteal as $item){
+            // echo $item .'<br>';
+            $query   = $app->Db()->prepare("SELECT id FROM games_itens WHERE title LIKE :title AND games_id = $game");
+                       $query->execute(['title' => trim($item)]);
+            $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
+            if(isset($oItem[0])){
+                // print_r($oItem);
+                    $itemId = $oItem[0]['id'];
+            }else{
+                $sql_in = "INSERT INTO `games_itens`(`games_id`, `games_itens_categories_id`, `title`) 
+                                VALUES (?, ?, ?)";
+                $up  = $app->Db()->prepare($sql_in);
+                $up->execute([$game, 1, $item]);
+
+                $lastIDQuery   = $app->Db()->query("SELECT id FROM games_itens ORDER BY id DESC LIMIT 0,1");
+                $lastID     = $lastIDQuery->fetchAll(\PDO::FETCH_ASSOC);
+                $itemId = $lastID[0]['id'];
+            }
+
+            $sql_in = "INSERT INTO `games_enemies_itens_steal`(`games_enemies_id`, `games_itens_id`) 
+                        VALUES (?, ?)";
+            $up  = $app->Db()->prepare($sql_in);
+            $up->execute([$lastEnemy, $itemId]);
+        }
+
+        //add property weapon as drop identifier to enemy...
+        $_lookDroppedWeapons = $data['DroppedWeapons'];
+        foreach($_lookDroppedWeapons as $item){
+            if(!empty($item)){
+                if($item == 'Thunderstrike'){
+                    $item = 'Lightningstrike';
+                }
+                if($item == 'Str +3%' || $item == 'Str +5%' || $item == 'Str +10%' || $item == 'Str +10%'){
+                    $item = 'Strength +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Magic +3%' || $item == 'Magic +5%' || $item == 'Magic +10%' || $item == 'Magic +10%'){
+                    $item = 'Magic +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Defense +3%' || $item == 'Defense +5%' || $item == 'Defense +10%' || $item == 'Defense +10%'){
+                    $item = 'Defense +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Magic Defense +3%' || $item == 'Magic Defense +5%' || $item == 'Magic Defense +10%' || $item == 'Magic Defense +10%'){
+                    $item = 'Magic Def +3%, +5%, +10% e +20%';
+                }
+                if($item == 'HP +3%' || $item == 'HP +5%' || $item == 'HP +10%' || $item == 'HP +10%'){
+                    $item = 'HP +5%, +10%, +20% e +30%';
+                }
+                if($item == 'MP +3%' || $item == 'MP +5%' || $item == 'MP +10%' || $item == 'MP +10%'){
+                    $item = 'MP +5%, +10%, +20% e +30%';
+                }
+                $query   = $app->Db()->prepare("SELECT id FROM games_skills WHERE title LIKE :title AND games_id = $game");
+                        $query->execute(['title' => trim($item)]);
+                $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
+                // echo 'name ' . $item;
+                // print_r($oItem);
+                $itemId = $oItem[0]['id'];
+
+                $sql_in = "INSERT INTO `games_enemies_weapons_drop_by_skills`(`games_skills_id`, `games_enemies_id`) 
+                            VALUES (?, ?)";
+                $up  = $app->Db()->prepare($sql_in);
+                $up->execute([$itemId, $lastEnemy]);
+            }
+        }
+
+        //add property armor as drop identifier to enemy...
+        $_lookDroppedArmors = $data['DroppedArmor'];
+        foreach($_lookDroppedArmors as $item){
+            if(!empty($item)){
+                if($item == 'Thunderstrike'){
+                    $item = 'Lightningstrike';
+                }
+                if($item == 'Str +3%' || $item == 'Str +5%' || $item == 'Str +10%' || $item == 'Str +10%'){
+                    $item = 'Strength +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Magic +3%' || $item == 'Magic +5%' || $item == 'Magic +10%' || $item == 'Magic +10%'){
+                    $item = 'Magic +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Defense +3%' || $item == 'Defense +5%' || $item == 'Defense +10%' || $item == 'Defense +10%'){
+                    $item = 'Defense +3%, +5%, +10% e +20%';
+                }
+                if($item == 'Magic Defense +3%' || $item == 'Magic Defense +5%' || $item == 'Magic Defense +10%' || $item == 'Magic Defense +10%'){
+                    $item = 'Magic Def +3%, +5%, +10% e +20%';
+                }
+                if($item == 'HP +3%' || $item == 'HP +5%' || $item == 'HP +10%' || $item == 'HP +10%'){
+                    $item = 'HP +5%, +10%, +20% e +30%';
+                }
+                if($item == 'MP +3%' || $item == 'MP +5%' || $item == 'MP +10%' || $item == 'MP +10%'){
+                    $item = 'MP +5%, +10%, +20% e +30%';
+                }
+                $query   = $app->Db()->prepare("SELECT id FROM games_skills WHERE title LIKE :title AND games_id = $game");
+                        $query->execute(['title' => trim($item)]);
+                $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
+                // echo 'name ' . $item;
+                // print_r($oItem);
+                $itemId = $oItem[0]['id'];
+
+                $sql_in = "INSERT INTO `games_enemies_armors_drop_by_skills`(`games_skills_id`, `games_enemies_id`) 
+                            VALUES (?, ?)";
+                $up  = $app->Db()->prepare($sql_in);
+                $up->execute([$itemId, $lastEnemy]);
+            }
+        }
+
+        //find / create, add location to game enemies
+        $_locations = [];
+        if(isset($data['locations'])){
+            foreach($data['locations'] as $local){
+                $lastLocalQuery = $app->Db()->query("SELECT id FROM games_locations WHERE title LIKE '" . trim($local) . "' AND games_id = $game ORDER BY id DESC LIMIT 0,1");
+                $lastLocalID = $lastLocalQuery->fetchAll(\PDO::FETCH_ASSOC);
+                if(isset($lastLocalID[0]['id'])){
+                    $lastLocal = $lastLocalID[0]['id'];
+                }else{
+                    $sql_in = "INSERT INTO `games_locations`(`games_id`, `games_locations_types_id`, `title`) 
+                                    VALUES ($game, 1, ?)";
+                    $up  = $app->Db()->prepare($sql_in);
+                    $up->execute([$local]);
+
+                    $lastLocationIDQuery   = $app->Db()->query("SELECT id FROM games_locations ORDER BY id DESC LIMIT 0,1");
+                    $lastLocationID     = $lastLocationIDQuery->fetchAll(\PDO::FETCH_ASSOC);
+                    $lastLocation = $lastLocationID[0]['id'];
+
+                    $lastLocal = $lastLocation;
+                }
+                if($lastLocal > 0){
+                    $sql_in = "INSERT INTO `games_enemies_locations`(`games_enemies_id`, `games_locations_id`) 
+                                    VALUES ($lastEnemy, $lastLocal)";
+                    $up  = $app->Db()->prepare($sql_in);
+                    $up->execute();
+                }
+            }
         }
 
         // }
