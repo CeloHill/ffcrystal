@@ -587,7 +587,7 @@ EOD;
     function getInfos($key) {
         $info = [];
         if($key === 0) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/e/e7/Gemini_(Blue)-enemy-ffx.png';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/e/e7/Gemini_%28Blue%29-enemy-ffx.png';
             $info['attacks'] = 'Physical attack, Leaping Swing, Reaper';
             $info['scan_en'] = "Targets character with lowest HP. Beware its Reaper attack, which hits all characters. No elemental weaknesses. Takes half damage from lightning. Use piercing weapons and Dark Buster.";
             $info['sensor_en'] = "Dark Buster is effective, but beware its Reaper attack.";

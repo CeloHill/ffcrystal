@@ -114,21 +114,7 @@ class GamesEnemies extends Init{
         }
 
         if(empty($category)){
-            //     echo "SELECT i.id, i.games_id, i.games_enemies_types_id, i.level, i.bribe, i.monsterArena, i.overkillHp, i.overkillAp, i.scan_en, i.scan_pt, i.sensor_en, i.sensor_pt, i.evasion, i.mag_evasion, i.name, i.move, i.jump, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, games_magics_id, games_skills_id, skills.title as skill, magics.title as magic, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, case when i.level_formula IS NULL or i.level_formula = ''
-            //     then i.exp
-            //     else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')
-            //     end as exp, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title) as url_image, 'something' as link, status.*
-            // FROM $this->table i
-            // LEFT JOIN files as icon_f ON i.image = icon_f.id
-            // LEFT JOIN games_magics as magics ON i.games_magics_id = magics.id
-            // LEFT JOIN games_skills as skills ON i.games_skills_id = skills.id
-            // LEFT JOIN files as icon_f2 ON i.icon = icon_f2.id
-            // LEFT JOIN games_enemies_status_properties as status ON status.games_enemies_id = i.id$_WHERE_TABLE, games g
-            // WHERE ((i.games_id = $game AND g.id = i.games_id)
-            // OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))
-            // $_WHERE 
-            // " . $this->getOrder('ORDER BY i.name ASC', 'i') . "
-            // LIMIT  $inicio, $pageSize";
+            
             $principal   = $this->Db()->query("SELECT status.*, i.id, i.games_id, i.games_enemies_types_id, i.level, i.bribe, i.monsterArena, i.overkillHp, i.overkillAp, i.scan_en, i.scan_pt, i.sensor_en, i.sensor_pt, i.evasion, i.mag_evasion, i.name, i.move, i.jump, i.image, i.hp, i.mp, i.attack, i.magic_attack, i.defense, i.magic_defense, i.dexterity, i.percentual_defense, i.luck, i.attacks, i.absorbs, i.block, i.resist, i.vulnerable, i.imune, i.ap, i.gil, i.speed, i.spirit, i.strength, i.drop_card, i.observacao, games_magics_id, games_skills_id, skills.title as skill, magics.title as magic, CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title) as url_icon, case when i.level_formula IS NULL or i.level_formula = ''
                                                 then i.exp
                                                 else CONCAT(i.exp, ' <span data-type=\"formula\">(', i.level_formula, ')</span>')

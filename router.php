@@ -145,7 +145,7 @@ class Router
                             }elseif($url[3] == 'enemies'){
                                 $controllerMethod = 'GamesEnemiesController@buildList';
                                 $_area = 'crystal';
-                                $vars = [$_REQUEST['maq'],$_REQUEST['game'], $_REQUEST['category'], $_REQUEST['q']];
+                                $vars = [$_REQUEST['maq'],$_REQUEST['game'], $_REQUEST['category'], null, null, null, $_REQUEST['q']];
                             }elseif($url[3] == 'magics'){
                                 $controllerMethod = 'GamesMagicsController@buildList';
                                 $_area = 'crystal';
@@ -508,6 +508,20 @@ class Router
                 $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2]);    
             }elseif($_count == 4){
                 $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3]);    
+            }elseif($_count == 5){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4]);    
+            }elseif($_count == 6){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5]);    
+            }elseif($_count == 7){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5], $vars[6]);    
+            }elseif($_count == 8){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5], $vars[6], $vars[7]);    
+            }elseif($_count == 9){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5], $vars[6], $vars[7], $vars[8]);    
+            }elseif($_count == 10){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5], $vars[6], $vars[7], $vars[8], $vars[9]);    
+            }elseif($_count == 11){
+                $body = $controller->{$_controller['method']}($vars[0], $vars[1], $vars[2], $vars[3], $vars[4], $vars[5], $vars[6], $vars[7], $vars[8], $vars[9], $vars[10]);    
             }
             if($ajax_crystal){
                 // todo se o método $_controller['method'] executar a damnTable com os dados que a mesma precisa. O buildList deve oferecer os dados da damntable
