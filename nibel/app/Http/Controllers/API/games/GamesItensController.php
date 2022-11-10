@@ -37,7 +37,7 @@ class GamesItensController extends Controller
             $where = [];
             if(isset($filtro['search'])){
                 $where['search'] = [
-                                    ['where'    => [$table . '.name', 'LIKE', $filtro['search'] . '%']],
+                                    ['where'    => [$table . '.title', 'LIKE', $filtro['search'] . '%']],
                                     ['orWhere'  => ['games.title', 'LIKE', $filtro['search'] . '%']],
                                 ];
             }

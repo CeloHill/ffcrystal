@@ -59,17 +59,17 @@ class GamesItens extends Model
         if(is_array($id)){
             foreach($id as $registro){
                 $delete_buy = new GamesItensBuy();
-                $delete_buy->deleteByFK('games_id', $registro);
+                $delete_buy->deleteByFK('games_itens_id', $registro);
                 $delete_find = new GamesItensFind();
-                $delete_find->deleteByFK('games_id', $registro);
+                $delete_find->deleteByFK('games_itens_id', $registro);
                 $this->where('id', $registro)->delete();
             }
             return true;
         }else{
             $delete_buy = new GamesItensBuy();
-            $delete_buy->deleteByFK('games_id', $id);
+            $delete_buy->deleteByFK('games_itens_id', $id);
             $delete_find = new GamesItensFind();
-            $delete_find->deleteByFK('games_id', $id);
+            $delete_find->deleteByFK('games_itens_id', $id);
         return $this->where('id', $id)->delete();
         }
     }
