@@ -86,8 +86,8 @@ class GamesItens extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table a, games g 
-                                            WHERE (a.games_id = $game AND g.id = a.games_id)
-                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game) $_WHERE");
+                                            WHERE (a.games_id = $game AND g.id = a.games_id $_WHERE_ID $_WHERE_FILTER $_WHERE)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game $_WHERE_ID $_WHERE_FILTER $_WHERE)");
         }else{
             $principal   = $this->Db()->query("SELECT a.*, IF(a.icon > 0, CONCAT('" . $this->getSite('url_api') . "', icon_f.folder, icon_f.title), CONCAT('" . $this->getSite('url_api') . "', icon_f2.folder, icon_f2.title)) as url_icon, c.title as category, c.id as category_id
                                             FROM $this->table a
