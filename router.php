@@ -93,6 +93,7 @@ class Router
         $_area = '';
         $ajax_crystal = false;
         // print_r($url);
+        $baseUrl = null;
         switch ($url[1]) {
             case 'crystal':
                 $ajax_crystal = true;
@@ -100,6 +101,7 @@ class Router
                     if($url[2] == 'context'){
                         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $_REQUEST = json_decode(file_get_contents('php://input'), true);
+                            $baseUrl = (isset($_REQUEST['baseUrl']) ? $_REQUEST['baseUrl'] : null);
                             if($url[3] == 'armors'){
                                 $controllerMethod = 'GamesArmorsController@buildList';
                                 $_area = 'crystal';
@@ -529,27 +531,27 @@ class Router
                     $html = '';
                     if($_controller['controller'] == 'GamesArmorsController'){
                         $_table_list = $body['armors'];
-                        $retorno = $app->damnTable($_table_list, null,'json_armors_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_armors_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $armor){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($armor, null,'json_armors_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($armor, null,'json_armors_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
                     }elseif($_controller['controller'] == 'GamesItensController'){
                         $_table_list = $body['fullList'];
-                        $retorno = $app->damnTable($_table_list, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
                     }elseif($_controller['controller'] == 'GamesLocationsController'){
                         $_table_list = $body['fullList'];
-                        $retorno = $app->damnTable($_table_list, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_itens_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $local){
                             $html .= '<div class="col-lg-4 col-md-4 col-6">
@@ -569,41 +571,41 @@ class Router
                         }
                     }elseif($_controller['controller'] == 'GamesSkillsController'){
                         $_table_list = $body['skills'];
-                        $retorno = $app->damnTable($_table_list, null,'json_skills_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_skills_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_skills_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_skills_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
                     }elseif($_controller['controller'] == 'GamesWeaponsController'){
                         $_table_list = $body['lista'];
-                        $retorno = $app->damnTable($_table_list, null,'json_weapons_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_weapons_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_weapons_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_weapons_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
                     }elseif($_controller['controller'] == 'GamesEnemiesController'){
                         $_table_list = $body['fullList'];
-                        $retorno = $app->damnTable($_table_list, null,'json_enemies_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_enemies_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_enemies_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_enemies_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
                     }elseif($_controller['controller'] == 'GamesMagicsController'){
                         $_table_list = $body['fullList'];
-                        $retorno = $app->damnTable($_table_list, null,'json_magics_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_magics_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_magics_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_magics_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }
@@ -615,11 +617,11 @@ class Router
                         $html        = $_table_list['html'];
                     }elseif($_controller['controller'] == 'GamesAccessoriesController'){
                         $_table_list = $body['fullList'];
-                        $retorno = $app->damnTable($_table_list, null,'json_accessories_list', $_REQUEST['maq'], $_REQUEST['game']);
+                        $retorno = $app->damnTable($_table_list, null,'json_accessories_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl);
 
                         foreach($_table_list['list'] as $item){
                             $html .= '<div class="container proto-table">' . 
-                                $app->damnTable($item, null,'json_accessories_list', $_REQUEST['maq'], $_REQUEST['game']) .
+                                $app->damnTable($item, null,'json_accessories_list', $_REQUEST['maq'], $_REQUEST['game'], $baseUrl) .
                             '</div>
                             <div class="divisor-line"></div>';
                         }

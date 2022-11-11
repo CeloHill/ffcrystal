@@ -820,7 +820,7 @@ class Init
         return $exists;
     }
 
-    public function damnTable($lista, $config, $json, $game_url, $game_id = 0)
+    public function damnTable($lista, $config, $json, $game_url, $game_id = 0, $base_url = null)
     {
         $c=0; 
         // echo print_r($json);
@@ -830,7 +830,13 @@ class Init
             $config  = $configs->getConfigsByGame($game_id);
         }
         $estrutura_tabela = json_decode($config[$json]);
-        $actual_link      = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+
+        if($base_url){
+            $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$base_url";
+        }else{
+            $actual_link = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+        }
+
         if(strpos($actual_link, 'pagina') !== false){
             $actual_link = explode('pagina', $actual_link)[0];
         }

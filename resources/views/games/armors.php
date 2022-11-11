@@ -107,7 +107,8 @@
         params = {
             maq: '<?=$game['url']?>',
             game:<?=$game['id']?>,
-            category:'<?=$category?>'
+            category:'<?=$category?>',
+            baseUrl: "<?="$_SERVER[REQUEST_URI]"?>"
         }
 
         contextSearch(site_url() + 'crystal/context/<?php if(AREA == 'acessorios'){echo 'accessories';}else{echo 'armors';}?>/', function(_json, query){

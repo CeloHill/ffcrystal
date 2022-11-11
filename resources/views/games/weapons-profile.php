@@ -72,7 +72,8 @@
         params = {
             maq: '<?=$game['url']?>',
             game:<?=$game['id']?>,
-            category:'<?=$category?>'
+            category:'<?=$category?>',
+            baseUrl: "<?="$_SERVER[REQUEST_URI]"?>"
         }
 
         contextSearch(site_url() + 'crystal/context/weapons', function(_json, query){

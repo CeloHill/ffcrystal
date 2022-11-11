@@ -81,7 +81,8 @@
         params = {
             maq: '<?=$game['url']?>',
             game:<?=$game['id']?>,
-            category:'<?=$category?>'
+            category:'<?=$category?>',
+            baseUrl: "<?="$_SERVER[REQUEST_URI]"?>"
         }
 
         contextSearch(site_url() + 'crystal/context/itens/', function(_json, query){
@@ -90,7 +91,7 @@
             }else{
                 cj('#damnList').html('<div class="alerta">Nenhum resultado encontrado.</div>');
             }
-            cj('.paginacao-bloco .total .num-total').html((_json.total == 1) ? '1 item encontrado.' : _json.total + ' resultados.');
+            cj('.paginacao-bloco .total .num-total').html((_json.total == 1) ? '1 item encontrado.' : _json.total + ' itens encontrados.');
             Crystalize();
             tooltipUp();
             if(query.q.trim() == ''){
