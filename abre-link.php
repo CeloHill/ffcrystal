@@ -8,15 +8,130 @@ $str = <<<EOD
 	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
 	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
 </tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Mortiorchis</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet</td><td class="m2"> </td></tr>
+<tr><td colspan="2" rowspan="3" class="mhead">Defender Zero</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
 <tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">4,000 ()</td><td class="m2">512</td><td class="m1"> ()</td><td class="m2"></td></tr>
+<tr><td class="m1">42,300 (8,848)</td><td class="m2">1</td><td class="m1">6,000 (9,000)</td><td class="m2">2,400</td></tr>
 <tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><a href="../item/?Lunar Curtain">Lunar Curtain</a></td><td class="m2"><a href="../item/?Level 2 Key Sphere">Level 2 Key Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Designer Wallet">Designer Wallet</a> x<b>5</b> for <b>846,000</b> gil</td></tr>
+<tr><td class="m1"></td><td class="m2"><i><a href="../item/?Level 3 Key Sphere">Level 3 Key Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
 </tbody></table><table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">40</td><td class="m2">100</td><td class="m1">40</td><td class="m2">1</td><td class="m1">38</td><td class="m2">0</td></tr>
+<tr><td class="m1">45</td><td class="m2">70</td><td class="m1">5</td><td class="m2">70</td><td class="m1">16</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(10)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Str +10%">Str +10%</a></td><td colspan="3" class="m2"><a href="../attribute?SOS Protect">SOS Protect</a>, <a href="../attribute?Defense +10%">Defense +10%</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Spectral Keeper</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">52,000 (8,000)</td><td class="m2">500</td><td class="m1">12,000 (18,000)</td><td class="m2">7,000</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Ether">Ether</a></td><td class="m2"><a href="../item/?Level 4 Key Sphere">Level 4 Key Sphere</a></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><i><a href="../item/?Turbo Ether">Turbo Ether</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">36</td><td class="m2">100</td><td class="m1">1</td><td class="m2">100</td><td class="m1">36</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">0%</td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a></td><td colspan="3" class="m2"><a href="../attribute?Fireproof">Fireproof</a>, <a href="../attribute?Lightningproof">Lightningproof</a>, <a href="../attribute?Waterproof">Waterproof</a>, <a href="../attribute?Iceproof">Iceproof</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Lady Yunalesca</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">varies (varies)</td><td class="m2">500</td><td class="m1">14,000 (21,000)</td><td class="m2">9,000</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Stamina Tablet">Stamina Tablet</a></td><td class="m2"><a href="../item/?Level 3 Key Sphere">Level 3 Key Sphere</a></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><i><a href="../item/?Farplane Wind">Farplane Wind</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">20</td><td class="m2">50</td><td class="m1">30</td><td class="m2">50</td><td class="m1">40</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">75%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Zombiestrike">Zombiestrike</a></td><td colspan="3" class="m2"><a href="../attribute?Zombieproof">Zombieproof</a></td></tr>
+<tr><td colspan="6" class="mtitle">Note</td></tr>
+<tr><td colspan="6" class="m1">1st form: 24,000 HP  2nd form: 48,000 HP  3rd form: 60,000 HP (Overkill: 10,000)</td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Sin's Fins</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Airship</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">65,000 (10,000)</td><td class="m2">999</td><td class="m1">16,000 (24,000)</td><td class="m2">10,000</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Mega Potion">Mega Potion</a></td><td class="m2"><a href="../item/?HP Sphere">HP Sphere</a></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><a href="../item/?X-Potion">X-Potion</a></td><td class="m2"><a href="../item/?Level 3 Key Sphere">Level 3 Key Sphere</a></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">30</td><td class="m2">100</td><td class="m1">30</td><td class="m2">50</td><td class="m1">20</td><td class="m2">0</td></tr>
 <tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
 <tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
 <tr><td colspan="6" class="mtitle">Status Properties</td></tr>
@@ -25,9 +140,9 @@ $str = <<<EOD
 <tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
 <tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
 <tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
 <tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?"></a></td><td colspan="3" class="m2"><a href="../attribute?"></a></td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Poisonstrike">Poisonstrike</a>, <a href="../attribute?Stonestrike">Stonestrike</a></td><td colspan="3" class="m2"><a href="../attribute?Poisonproof">Poisonproof</a>, <a href="../attribute?Stoneproof">Stoneproof</a></td></tr>
 
 <tr>
 	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
@@ -44,28 +159,173 @@ $str = <<<EOD
 	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
 	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
 </tr>
-<tr><td colspan="2" rowspan="4" class="mhead">Ahriman</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern</td><td class="m2"> </td></tr>
-<tr><td class="m1">· Zanarkand Ruins</td><td class="m2"> </td></tr>
-<tr><td class="m1">· Inside Sin</td><td class="m2"> </td></tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Black Element</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
 <tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">2,800 (4,200)</td><td class="m2">400</td><td class="m1">2,200 (4,400)</td><td class="m2">650</td></tr>
+<tr><td class="m1">7,600 (11,400)</td><td class="m2">500</td><td class="m1">3,150 (6,300)</td><td class="m2">1,040</td></tr>
 <tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Musk">Musk</a></td><td class="m2"><a href="../item/?Speed Sphere">Speed Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Farplane Wind">Farplane Wind</a> x<b>6</b> for <b>56,000</b> gil</td></tr>
+<tr><td class="m1"><a href="../item/?High Potion">High Potion</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Black Magic Sphere">Black Magic Sphere</a> x<b>2</b> for <b>152,000</b> gil</td></tr>
+<tr><td class="m1"><i><a href="../item/?Shining Gem">Shining Gem</a></i></td><td class="m2"><i><a href="../item/?Return Sphere">Return Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
 </tbody></table><table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">1</td><td class="m2">1</td><td class="m1">38</td><td class="m2">180</td><td class="m1">24</td><td class="m2">18</td></tr>
+<tr><td class="m1">1</td><td class="m2">240</td><td class="m1">28</td><td class="m2">1</td><td class="m1">20</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a></td><td colspan="3" class="m2"><a href="../attribute?Fire Ward">Fire Ward</a>, <a href="../attribute?Fireproof">Fireproof</a>, <a href="../attribute?Lightning Ward">Lightning Ward</a>, <a href="../attribute?Lightningproof">Lightningproof</a>, <a href="../attribute?Water Ward">Water Ward</a>, <a href="../attribute?Waterproof">Waterproof</a>, <a href="../attribute?Ice Ward">Ice Ward</a>, <a href="../attribute?Iceproof">Iceproof</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Spirit</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2">White Wind </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">10,000 (13,560)</td><td class="m2">700</td><td class="m1">4,300 (8,600)</td><td class="m2">1,300</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Stamina Spring">Stamina Spring</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Twin Stars">Twin Stars</a> x<b>10</b> for <b>200,000</b> gil</td></tr>
+<tr><td class="m1"></td><td class="m2"><i><a href="../item/?Friend Sphere">Friend Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">1</td><td class="m2">60</td><td class="m1">42</td><td class="m2">1</td><td class="m1">24</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="red">Absorb</font></td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#ffcc00">1/2</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(3)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Sleeptouch">Sleeptouch</a>, <a href="../attribute?Sleepstrike">Sleepstrike</a></td><td colspan="3" class="m2"><a href="../attribute?Sleepproof">Sleepproof</a>, <a href="../attribute?Magic Defense +20%">Magic Defense +20%</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Zaurus</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">7,850 (11,775)</td><td class="m2">1</td><td class="m1">5,000 (10,000)</td><td class="m2">950</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Petrify Grenade">Petrify Grenade</a></td><td class="m2"><a href="../item/?Speed Sphere">Speed Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Rename Card">Rename Card</a> x<b>10</b> for <b>157,000</b> gil</td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">38</td><td class="m2">30</td><td class="m1">1</td><td class="m2">120</td><td class="m1">46</td><td class="m2">14</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2">20%</td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Magic +3%">Magic +3%</a></td><td colspan="3" class="m2"><a href="../attribute?Slow Ward">Slow Ward</a>, <a href="../attribute?Slowproof">Slowproof</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Master Coeurl</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">13,000 (13,560)</td><td class="m2">540</td><td class="m1">6,500 (9,750)</td><td class="m2">2,030</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Farplane Shadow">Farplane Shadow</a></td><td class="m2"><a href="../item/?Level 1 Key Sphere">Level 1 Key Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Warp Sphere">Warp Sphere</a> x<b>1</b> for <b>260,000</b> gil</td></tr>
+<tr><td class="m1"></td><td class="m2"><i><a href="../item/?Friend Sphere">Friend Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">42</td><td class="m2">1</td><td class="m1">38</td><td class="m2">40</td><td class="m1">23</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#ffcc00">Null</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#ffcc00">Null</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2">20%</td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(2)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Deathtouch">Deathtouch</a>, <a href="../attribute?Deathstrike">Deathstrike</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a>, <a href="../attribute?Magic +10%">Magic +10%</a></td><td colspan="3" class="m2"><a href="../attribute?Death Ward">Death Ward</a>, <a href="../attribute?Deathproof">Deathproof</a>, <a href="../attribute?Curseproof">Curseproof</a>, <a href="../attribute?Defense +10%">Defense +10%</a>, <a href="../attribute?Magic Defense +10%">Magic Defense +10%</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Floating Death</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">6,700 (10,050)</td><td class="m2">520</td><td class="m1">7,100 (14,200)</td><td class="m2">1,265</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Musk">Musk</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Gambler's Spirit">Gambler's Spirit</a> x<b>10</b> for <b>134,000</b> gil</td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">1</td><td class="m2">1</td><td class="m1">45</td><td class="m2">120</td><td class="m1">33</td><td class="m2">18</td></tr>
 <tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
 <tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
 <tr><td colspan="6" class="mtitle">Status Properties</td></tr>
 <tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
 <tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
 <tr><td class="m1b">Sleep</td><td class="m2">20%</td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
 <tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
 <tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
 <tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Magic +3%">Magic +3%</a></td><td colspan="3" class="m2"><a href="../attribute?Confuse Ward">Confuse Ward</a></td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Magic +3%">Magic +3%</a></td><td colspan="3" class="m2"><a href="../attribute?Confuse Ward">Confuse Ward</a>, <a href="../attribute?Confuseproof">Confuseproof</a>, <a href="../attribute?MP +10%">MP +10%</a></td></tr>
 
 <tr>
 	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
@@ -82,215 +342,27 @@ $str = <<<EOD
 	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
 	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
 </tr>
-<tr><td colspan="2" rowspan="3" class="mhead">Grendel</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern</td><td class="m2">Fire Breath </td></tr>
-<tr><td class="m1">· Zanarkand Ruins</td><td class="m2"> </td></tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Halma</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
 <tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">9,500 (6,972)</td><td class="m2">62</td><td class="m1">2,600 (3,900)</td><td class="m2">730</td></tr>
+<tr><td class="m1">13,000 (13,560)</td><td class="m2">1</td><td class="m1">5,300 (10,600)</td><td class="m2">1,030</td></tr>
 <tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?High Potion">High Potion</a></td><td class="m2"><a href="../item/?Ability Sphere">Ability Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Mega Potion">Mega Potion</a> x<b>60</b> for <b>190,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Mega Potion">Mega Potion</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><a href="../item/?Hypello Potion">Hypello Potion</a></td><td class="m2"><a href="../item/?Power Sphere">Power Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Supreme Gem">Supreme Gem</a> x<b>20</b> for <b>260,000</b> gil</td></tr>
+<tr><td class="m1"><i><a href="../item/?Shadow Gem">Shadow Gem</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
 </tbody></table><table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">41</td><td class="m2">50</td><td class="m1">23</td><td class="m2">1</td><td class="m1">31</td><td class="m2">0</td></tr>
+<tr><td class="m1">46</td><td class="m2">1</td><td class="m1">1</td><td class="m2">120</td><td class="m1">23</td><td class="m2">0</td></tr>
 <tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td class="m1">Armored </td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
 <tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">0%</td><td class="m1b">Blind</td><td class="m2">95%</td><td class="m1b">Poison</td><td class="m2">25% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">25%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2">25%</td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2">80%</td><td class="m1b">Death</td><td class="m2">50%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(2)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Silencetouch">Silencetouch</a></td><td colspan="3" class="m2"><a href="../attribute?HP +10%">HP +10%</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Dark Flan</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern</td><td class="m2">White Wind </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">12,800 (19,200)</td><td class="m2">250</td><td class="m1">3,750 (7,500)</td><td class="m2">1,080</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Star Curtain">Star Curtain</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?White Magic Sphere">White Magic Sphere</a> x<b>2</b> for <b>256,000</b> gil</td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">1</td><td class="m2">220</td><td class="m1">30</td><td class="m2">200</td><td class="m1">11</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">80%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">95%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Magic +5%">Magic +5%</a>, <a href="../attribute?Magic +10%">Magic +10%</a></td><td colspan="3" class="m2"><a href="../attribute?MP +10%">MP +10%</a>, <a href="../attribute?MP +20%">MP +20%</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="3" class="mhead">Mandragora</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern</td><td class="m2"> </td></tr>
-<tr><td class="m1">· Zanarkand Ruins</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">31,000 (5,384)</td><td class="m2">120</td><td class="m1">6,230 (9,345)</td><td class="m2">1,200</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Remedy">Remedy</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Return Sphere">Return Sphere</a> x<b>24</b> for <b>620,000</b> gil</td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">34</td><td class="m2">12</td><td class="m1">40</td><td class="m2">15</td><td class="m1">13</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="red">Absorb</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">95%</td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2">25% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">25%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2">80%</td><td class="m1b">Death</td><td class="m2">50%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(3)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Poisontouch">Poisontouch</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a></td><td colspan="3" class="m2"><a href="../attribute?Dark Ward">Dark Ward</a>, <a href="../attribute?Silence Ward">Silence Ward</a>, <a href="../attribute?Sleep Ward">Sleep Ward</a>, <a href="../attribute?Poison Ward">Poison Ward</a>, <a href="../attribute?Stone Ward">Stone Ward</a>, <a href="../attribute?Berserk Ward">Berserk Ward</a>, <a href="../attribute?Confuse Ward">Confuse Ward</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="3" class="mhead">Behemoth</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern</td><td class="m2">Mighty Guard </td></tr>
-<tr><td class="m1">· Zanarkand Ruins</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">23,000 (6,972)</td><td class="m2">480</td><td class="m1">6,540 (9,810)</td><td class="m2">1,350</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Ether">Ether</a></td><td class="m2"><a href="../item/?Power Sphere">Power Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Level 2 Key Sphere">Level 2 Key Sphere</a> x<b>30</b> for <b>460,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Mana Tablet">Mana Tablet</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">43</td><td class="m2">1</td><td class="m1">34</td><td class="m2">1</td><td class="m1">23</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2">50% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2">25%</td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2">80%</td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(5)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2">80%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Zombietouch">Zombietouch</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a>, <a href="../attribute?SOS Overdrive">SOS Overdrive</a></td><td colspan="3" class="m2"><a href="../attribute?SOS Shell">SOS Shell</a>, <a href="../attribute?SOS Protect">SOS Protect</a>, <a href="../attribute?SOS Reflect">SOS Reflect</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Splasher</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern (flooded portion)</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">400 (900)</td><td class="m2">4</td><td class="m1">300 (880)</td><td class="m2">140</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Grenade">Grenade</a></td><td class="m2"><a href="../item/?Power Sphere">Power Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Dragon Scale">Dragon Scale</a> x<b>4</b> for <b>4,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Frag Grenade">Frag Grenade</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">Varies</td><td class="m2">1</td><td class="m1">1</td><td class="m2">1</td><td class="m1">Varies</td><td class="m2">Varies</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#339900">1.5x</font></td><td class="m2"><font color="#ffcc00">Null</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
 <tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a></td><td colspan="3" class="m2"><a href="../attribute?HP +5%">HP +5%</a>, <a href="../attribute?Defense +3%">Defense +3%</a></td></tr>
-<tr><td colspan="6" class="mtitle">Note</td></tr>
-<tr><td colspan="6" class="m1">19 or 24 Attack Power, 17 or 15 Speed, 8 or 6 % Evade rate</td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Achelous</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern (flooded portion)</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">5,100 (7,500)</td><td class="m2">85</td><td class="m1">730 (1,095)</td><td class="m2">420</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Water Gem">Water Gem</a></td><td class="m2"><a href="../item/?Power Sphere">Power Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Healing Spring">Healing Spring</a> x<b>16</b> for <b>102,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Healing Spring">Healing Spring</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">33</td><td class="m2">10</td><td class="m1">52</td><td class="m2">20</td><td class="m1">20</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#339900">1.5x</font></td><td class="m2"><font color="#ffcc00">Null</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">0%</td><td class="m1b">Blind</td><td class="m2">0%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
 <tr><td class="m1b">Sleep</td><td class="m2">20%</td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
 <tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
 <tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
 <tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a>, <a href="../attribute?Magic +10%">Magic +10%</a></td><td colspan="3" class="m2"><a href="../attribute?MP +10%">MP +10%</a>, <a href="../attribute?Auto Med">Auto Med</a></td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a>, <a href="../attribute?Thunderstrike">Thunderstrike</a>, <a href="../attribute?Waterstrike">Waterstrike</a>, <a href="../attribute?Icestrike">Icestrike</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Magic +3%">Magic +3%</a></td><td colspan="3" class="m2"><a href="../attribute?Berserk Ward">Berserk Ward</a>, <a href="../attribute?Always Berserk Ward">Always Berserk Ward</a></td></tr>
 
 <tr>
 	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
@@ -307,26 +379,27 @@ $str = <<<EOD
 	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
 	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
 </tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Maelspike</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet cavern (flooded portion)</td><td class="m2"> </td></tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Machea</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
 <tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">10,000 (7,500)</td><td class="m2">35</td><td class="m1">600 (900)</td><td class="m2">330</td></tr>
+<tr><td class="m1">18,000 (13,560)</td><td class="m2">59</td><td class="m1">8,300 (12,450)</td><td class="m2">1,450</td></tr>
 <tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Water Gem">Water Gem</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Attribute Sphere">Attribute Sphere</a> x<b>1</b> for <b>200,000</b> gil</td></tr>
+<tr><td class="m1"><a href="../item/?High Potion">High Potion</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Chocobo Wing">Chocobo Wing</a> x<b>60</b> for <b>360,000</b> gil</td></tr>
+<tr><td class="m1"><i><a href="../item/?Stamina Tonic">Stamina Tonic</a></i></td><td class="m2"><i><a href="../item/?Level 3 Key Sphere">Level 3 Key Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
 </tbody></table><table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">40</td><td class="m2">50</td><td class="m1">33</td><td class="m2">1</td><td class="m1">14</td><td class="m2">0</td></tr>
+<tr><td class="m1">35</td><td class="m2">55</td><td class="m1">1</td><td class="m2">10</td><td class="m1">39</td><td class="m2">0</td></tr>
 <tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#339900">1.5x</font></td><td class="m2"><font color="#ffcc00">Null</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
 <tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2">0%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(1)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">95%</td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(3)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
 <tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
 <tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +3%">Str +3%</a>, <a href="../attribute?Str +5%">Str +5%</a></td><td colspan="3" class="m2"><a href="../attribute?Zombie Ward">Zombie Ward</a>, <a href="../attribute?Defense +5%">Defense +5%</a>, <a href="../attribute?Defense +10%">Defense +10%</a></td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a>, <a href="../attribute?SOS Overdrive">SOS Overdrive</a></td><td colspan="3" class="m2"><a href="../attribute?Defense +10%">Defense +10%</a>, <a href="../attribute?Defense +20%">Defense +20%</a></td></tr>
 
 <tr>
 	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
@@ -343,214 +416,138 @@ $str = <<<EOD
 	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
 	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
 </tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Sanctuary Keeper</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Mt. Gagazet summit</td><td class="m2"> </td></tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Master Tonberry</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
 <tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">40,000 (6,400)</td><td class="m2">256</td><td class="m1">11,000 (16,500)</td><td class="m2">6,500</td></tr>
+<tr><td class="m1">48,000 (13,560)</td><td class="m2">1</td><td class="m1">20,000 (30,000)</td><td class="m2">2,400</td></tr>
 <tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Turbo Ether">Turbo Ether</a></td><td class="m2"><a href="../item/?Return Sphere">Return Sphere</a></td><td class="m1" colspan="2"></td></tr>
+<tr><td class="m1"><a href="../item/?Mana Spring">Mana Spring</a></td><td class="m2"><a href="../item/?Power Sphere">Power Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Pendulum">Pendulum</a> x<b>3</b> for <b>960,000</b> gil</td></tr>
+<tr><td class="m1"><i><a href="../item/?Tetra Elemental">Tetra Elemental</a></i></td><td class="m2"><i><a href="../item/?Teleport Sphere">Teleport Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
 </tbody></table><table border="0" cellpadding="2" cellspacing="1">
 <tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">37</td><td class="m2">100</td><td class="m1">40</td><td class="m2">100</td><td class="m1">32</td><td class="m2">0</td></tr>
+<tr><td class="m1">47</td><td class="m2">10</td><td class="m1">52</td><td class="m2">1</td><td class="m1">18</td><td class="m2">0</td></tr>
 <tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2">100%</td><td class="m1b">Poison</td><td class="m2">90% <i>(5%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2">0%</td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2">50%</td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2">50%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Half MP Cost">Half MP Cost</a></td><td colspan="3" class="m2"><a href="../attribute?MP +10%">MP +10%</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Fallen Monk A</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">3,300 (4,950)</td><td class="m2">1</td><td class="m1">1,200 (2,400)</td><td class="m2">540</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Candle of Life">Candle of Life</a></td><td class="m2"><a href="../item/?Ability Sphere">Ability Sphere</a></td><td class="m1" colspan="2"></td></tr>
-<tr><td class="m1"><i><a href="../item/?Purifying Salt">Purifying Salt</a></i></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">28</td><td class="m2">40</td><td class="m1">33</td><td class="m2">40</td><td class="m1">27</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2">95%</td><td class="m1b">Poison</td><td class="m2">50% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">50%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2">80%</td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(15)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic Counter">Magic Counter</a></td><td colspan="3" class="m2"><a href="../attribute?Zombie Ward">Zombie Ward</a>, <a href="../attribute?Magic Defense +5%">Magic Defense +5%</a></td></tr>
-<tr><td colspan="6" class="mtitle">Note</td></tr>
-<tr><td colspan="6" class="m1">Wields bayonet. The Fallen Monk is already a zombie and therefore curative items and spells cause damage.</td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">Fallen Monk B</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">3,300 (4,950)</td><td class="m2">1</td><td class="m1">1,200 (2,400)</td><td class="m2">540</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Candle of Life">Candle of Life</a></td><td class="m2"><a href="../item/?Ability Sphere">Ability Sphere</a></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">28</td><td class="m2">40</td><td class="m1">33</td><td class="m2">40</td><td class="m1">27</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2">95%</td><td class="m1b">Poison</td><td class="m2">50% <i>(25%)</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2">50%</td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2">80%</td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(15)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic Counter">Magic Counter</a></td><td colspan="3" class="m2"><a href="../attribute?Zombie Ward">Zombie Ward</a>, <a href="../attribute?Magic Defense +5%">Magic Defense +5%</a></td></tr>
-<tr><td colspan="6" class="mtitle">Note</td></tr>
-<tr><td colspan="6" class="m1">Wields flamethrower. The Fallen Monk is already a zombie and therefore curative items and spells cause damage.</td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">YAT-97</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">3,700 (5,550)</td><td class="m2">1</td><td class="m1">3,200 (4,800)</td><td class="m2">1,080</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Holy Water">Holy Water</a></td><td class="m2"><a href="../item/?Phoenix Down">Phoenix Down</a></td><td class="m1" colspan="2"><a href="../item/?Ether">Ether</a> x<b>16</b> for <b>74,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Ether">Ether</a></i></td><td class="m2"><i><a href="../item/?Mega Phoenix">Mega Phoenix</a></i></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">43</td><td class="m2">1</td><td class="m1">38</td><td class="m2">120</td><td class="m1">12</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#ffcc00">1/2</font></td><td class="m1"><font color="#ffcc00">1/2</font></td><td class="m2"><font color="#ffcc00">1/2</font></td></tr>
 <tr><td colspan="6" class="mtitle">Status Properties</td></tr>
 <tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(15)</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2">99%</td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(25)</i></td></tr>
 <tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
 <tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a></td><td colspan="3" class="m2"><a href="../attribute?Fire Ward">Fire Ward</a>, <a href="../attribute?Lightning Ward">Lightning Ward</a>, <a href="../attribute?Water Ward">Water Ward</a>, <a href="../attribute?Ice Ward">Ice Ward</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">YAT-97</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Yevon Dome</td><td class="m2"> </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">3,700 (5,550)</td><td class="m2">1</td><td class="m1">3,200 (4,800)</td><td class="m2">1,080</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Holy Water">Holy Water</a></td><td class="m2"><a href="../item/?Phoenix Down">Phoenix Down</a></td><td class="m1" colspan="2"><a href="../item/?Ether">Ether</a> x<b>16</b> for <b>74,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Ether">Ether</a></i></td><td class="m2"><i><a href="../item/?Mega Phoenix">Mega Phoenix</a></i></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">43</td><td class="m2">1</td><td class="m1">38</td><td class="m2">120</td><td class="m1">12</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(15)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
-<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a></td><td colspan="3" class="m2"><a href="../attribute?Fire Ward">Fire Ward</a>, <a href="../attribute?Lightning Ward">Lightning Ward</a>, <a href="../attribute?Water Ward">Water Ward</a>, <a href="../attribute?Ice Ward">Ice Ward</a></td></tr>
-
-<tr>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
-</tr>
-</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
-	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
-</tr>
-<tr><td colspan="2" rowspan="2" class="mhead">YKT-11</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
-<tr><td class="m1">· Yevon Dome</td><td class="m2">Thrust Kick </td></tr>
-<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
-<tr><td class="m1">6,200 (8,848)</td><td class="m2">1</td><td class="m1">3,200 (4,800)</td><td class="m2">1,080</td></tr>
-<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
-<tr><td class="m1"><a href="../item/?Holy Water">Holy Water</a></td><td class="m2"><a href="../item/?High Potion">High Potion</a></td><td class="m1" colspan="2"><a href="../item/?Elixir">Elixir</a> x<b>12</b> for <b>124,000</b> gil</td></tr>
-<tr><td class="m1"><i><a href="../item/?Ether">Ether</a></i></td><td class="m2"><i><a href="../item/?Mega Potion">Mega Potion</a></i></td><td class="m1" colspan="2"></td></tr>
-</tbody></table><table border="0" cellpadding="2" cellspacing="1">
-<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
-<tr><td class="m1">34</td><td class="m2">1</td><td class="m1">1</td><td class="m2">60</td><td class="m1">25</td><td class="m2">0</td></tr>
-<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
-<tr><td class="m1"> </td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#339900">1.5x</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
-<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
-<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2">95%</td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
-<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
-<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(15)</i></td></tr>
-<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
-<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
 <tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
 <tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
-<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Str +5%">Str +5%</a>, <a href="../attribute?Magic +5%">Magic +5%</a></td><td colspan="3" class="m2"><a href="../attribute?Fire Ward">Fire Ward</a>, <a href="../attribute?Lightning Ward">Lightning Ward</a>, <a href="../attribute?Water Ward">Water Ward</a>, <a href="../attribute?Ice Ward">Ice Ward</a></td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Deathstrike">Deathstrike</a>, <a href="../attribute?Slowstrike">Slowstrike</a></td><td colspan="3" class="m2"><a href="../attribute?Death Ward">Death Ward</a>, <a href="../attribute?Deathproof">Deathproof</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Puroboros</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2">Self-Destruct </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">20,000 (13,560)</td><td class="m2">180</td><td class="m1">3,200 (6,400)</td><td class="m2">970</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Fire Gem">Fire Gem</a></td><td class="m2"><a href="../item/?Mana Sphere">Mana Sphere</a></td><td class="m1" colspan="2"><a href="../item/?Shining Gem">Shining Gem</a> x<b>36</b> for <b>400,000</b> gil</td></tr>
+<tr><td class="m1"></td><td class="m2"><i><a href="../item/?Level 1 Key Sphere">Level 1 Key Sphere</a></i></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">36</td><td class="m2">40</td><td class="m1">25</td><td class="m2">1</td><td class="m1">28</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="red">Absorb</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2">20%</td><td class="m1b">Blind</td><td class="m2">20%</td><td class="m1b">Poison</td><td class="m2">0% <i>(25%)</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2">0%</td><td class="m1b">Slow</td><td class="m2">0%</td><td class="m1b">Zombie</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2">0%</td><td class="m1b">Dth Sentance</td><td class="m2">0% <i>(3)</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2">0%</td><td class="m1b">Delay Attack</td><td class="m2">0%</td><td class="m1b">Power Break</td><td class="m2">0%</td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2">0%</td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Firestrike">Firestrike</a></td><td colspan="3" class="m2"><a href="../attribute?Fireproof">Fireproof</a>, <a href="../attribute?Fire Eater">Fire Eater</a></td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Mimic Box A</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· Omega Ruins</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">60,000 (13,560)</td><td class="m2">10</td><td class="m1"> ()</td><td class="m2">50,000</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"></td><td class="m2"></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">54</td><td class="m2">1</td><td class="m1">26</td><td class="m2">1</td><td class="m1">25</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Scan</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Mental Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?"></a></td><td colspan="3" class="m2"><a href="../attribute?"></a></td></tr>
+<tr><td colspan="6" class="mtitle">Note</td></tr>
+<tr><td colspan="6" class="m1">Resembles <a href="?Find=Vouivre">Vouivre</a> or <a href="?Find=Dual">Dual Horn</a>; appears as regular treasure chest. Steal from before the other enemy is killed and it will either become an item or one of four Mimic Boxes.</td></tr>
+
+<tr>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+	<td width="95" style="padding:0px;"><img src="/index/pixel.gif" width="95" height="1"></td>
+</tr>
+</tbody></table><br><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="144" style="padding:0px;"><img src="/index/pixel.gif" width="144" height="1"></td>
+	<td width="143" style="padding:0px;"><img src="/index/pixel.gif" width="143" height="1"></td>
+</tr>
+<tr><td colspan="2" rowspan="2" class="mhead">Sin's Core</td><td class="mtitle">Location</td><td class="mtitle">Ronso</td></tr>
+<tr><td class="m1">· On Sin's exterior</td><td class="m2"> </td></tr>
+<tr><td class="mtitle">HP (Overkill)</td><td class="mtitle">MP</td><td class="mtitle">AP (Overkill)</td><td class="mtitle">Gil</td></tr>
+<tr><td class="m1">36,000 (3,000)</td><td class="m2">999</td><td class="m1">18,000 (27,000)</td><td class="m2">10,000</td></tr>
+<tr><td class="mtitle">Steal</td><td class="mtitle">Drop</td><td class="mtitle" colspan="2">Bribe</td></tr>
+<tr><td class="m1"><a href="../item/?Stamina Spring">Stamina Spring</a></td><td class="m2"><a href="../item/?MP Sphere">MP Sphere</a></td><td class="m1" colspan="2"></td></tr>
+</tbody></table><table border="0" cellpadding="2" cellspacing="1">
+<tbody><tr><td class="mtitle">Power</td><td class="mtitle">Defense</td><td class="mtitle">M. Power</td><td class="mtitle">M. Defense</td><td class="mtitle">Speed</td><td class="mtitle">Evade %</td></tr>
+<tr><td class="m1">1</td><td class="m2">100</td><td class="m1">30</td><td class="m2">100</td><td class="m1">20</td><td class="m2">0</td></tr>
+<tr><td class="mtitle">Armor</td><td class="mtitle">Fire</td><td class="mtitle">Thunder</td><td class="mtitle">Water</td><td class="mtitle">Ice</td><td class="mtitle">Holy</td></tr>
+<tr><td class="m1"> </td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td><td class="m1"><font color="#3333cc">N/A</font></td><td class="m2"><font color="#3333cc">N/A</font></td></tr>
+<tr><td colspan="6" class="mtitle">Status Properties</td></tr>
+<tr><td class="m1b">Silence</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Blind</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Poison</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Petrify</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Slow</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Zombie</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Sleep</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Death</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Dth Sentance</td><td class="m2"><font color="red">GUARD</font> <i>()</i></td></tr>
+<tr><td class="m1b">Threaten</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Sensor</td><td class="m2"><font color="#009900">YES</font></td><td class="m1b">Scan</td><td class="m2"><font color="#009900">YES</font></td></tr>
+<tr><td class="m1b">Provoke</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Delay Attack</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Power Break</td><td class="m2"><font color="red">GUARD</font></td></tr>
+<tr><td class="m1b">Magic Break</td><td class="m2"><font color="red">GUARD</font></td><td class="m1b">Armor Break</td><td class="m2">0%</td><td class="m1b">Mental Break</td><td class="m2">0%</td></tr>
+<tr><td colspan="3" class="mtitle">Dropped Weapons</td><td colspan="3" class="mtitle">Dropped Armor</td></tr>
+<tr><td colspan="3" class="m1"><a href="../attribute?Piercing">Piercing</a>, <a href="../attribute?Slowstrike">Slowstrike</a></td><td colspan="3" class="m2"><a href="../attribute?Slowproof">Slowproof</a></td></tr>
 
 <tr>
 	<td width="96" style="padding:0px;"><img src="/index/pixel.gif" width="96" height="1"></td>
@@ -595,138 +592,138 @@ EOD;
     function getInfos($key) {
         $info = [];
         if($key === 0) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/d/dd/Mortiorchis_Render.png';
-            $info['attacks'] = 'Cross Cleave, Full-Life, Mortibsorption, Slowga, Auto-Attack Mode, Ready To Annihilate, Total Annihilation';
-            $info['scan_en'] = "Beware its combo attacks. If a character is zombified by Seymour's Lance of Atrophy, it will cast Full-Life, causing instant KO. Cast Protect to help survive Cross Cleave.";
-            $info['sensor_en'] = "Watch out for their combo attacks.";
-            $info['scan_pt'] = "Cuidado com seus ataques combinados. Se um personagem for zumbificado pela Lança de Atrofia de Seymour, ele lançará Full-Life, causando KO instantâneo. Lance Protect para ajudar a sobreviver ao Cross Cleave.";
-            $info['sensor_pt'] = 'Cuidado com seus ataques combinados.';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/8/89/Defender_Z.jpg';
+            $info['attacks'] = 'Physical attack, Blast Punch, Haymaker';
+            $info['scan_en'] = "Strength, physical, and magic defense are high. There is a 1/2 chance of the monster using Haymaker. When HP is low, it also releases Blast Punch, which delays turns.";
+            $info['sensor_en'] = "Mental Break works well.";
+            $info['scan_pt'] = "Força, defesa física e mágica são altas. Há uma chance de 1/2 do monstro usar Haymaker. Quando o HP está baixo, ele também libera o Blast Punch, que atrasa os turnos.";
+            $info['sensor_pt'] = 'Mental Break funciona bem.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
         } elseif($key === 1) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/c4/Ahriman-ffx.png';
-            $info['attacks'] = 'Gaze, Ultrasonics';
-            $info['scan_en'] = "Aerial and hard to hit. It has high magic defense and no elemental weaknesses. Its Gaze may cause confusion. It also has Ultrasonics, which strikes all characters.";
-            $info['sensor_en'] = 'Aerial. Resistant to magic. Watch out for confusion.';
-            $info['scan_pt'] = 'Aéreo e difícil de acertar. Tem alta defesa mágica e nenhuma fraqueza elementar. Seu Olhar pode causar confusão. Ele também possui Ultrasonics, que atinge todos os personagens.';
-            $info['sensor_pt'] = 'Aéreo. Resistente à magia. Cuidado com a confusão.';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/5/51/Spectral_Keeper-enemy-ffx.png';
+            $info['attacks'] = 'Physical attack, Berserk Tail, Glyph Mine';
+            $info['scan_en'] = "Attacks all frontal targets when hit. It will plant a Glyph Mine upon a circle, causing instant KO when detonated. Use the trigger command Move to transfer to another circle.";
+            $info['sensor_en'] = 'Attacks all frontal targets when hit. Use trigger command Move to get out of the way.';
+            $info['scan_pt'] = 'Ataca todos os alvos frontais quando atingido. Ele plantará uma Glyph Mine em um círculo, causando KO instantâneo quando detonado. Use o comando de gatilho Mover para transferir para outro círculo.';
+            $info['sensor_pt'] = 'Ataca todos os alvos frontais quando atingido. Use o comando de gatilho Mover para sair do caminho.';
             $info['obs'] = '';
-            $info['monsterArena'] = "Mt. Gagazet";
+            $info['monsterArena'] = "";
         } elseif($key === 2) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/9/93/Grendel.jpg';
-            $info['attacks'] = 'Physical attack, Charging, Flame Ball, Gore';
-            $info['scan_en'] = "Inflict darkness to hinder its attacks. Its Flame Ball is a powerful fire attack that hits all, but it needs to Charge before it's released. Use poison and piercing weapons. Kimahri can learn Fire Breath.";
-            $info['sensor_en'] = "Inflict darkness to evade its attacks. Piercing weapons are the way to go.";
-            $info['scan_pt'] = 'Cause Darknees para impedir seus ataques. Sua Flame Ball é um poderoso ataque de fogo que atinge todos, mas precisa carregar antes de ser lançado. Use armas venenosas e perfurantes. Kimahri pode aprender Fire Breath.';
-            $info['sensor_pt'] = 'Inflija escuridão para escapar de seus ataques. Armas perfurantes são o caminho a seguir.';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/4/4b/Yunalesca-enemy-ffx.png';
+            $info['attacks'] = 'Dispelling Slap, Absorb, Sleep, Silence, Blind, Metamorphosis';
+            $info['scan_en'] = "Save Kilika! Hit Sin from a distance with Wakka's blitzball and Lulu's black magic. Valefor's attacks work well, too.";
+            $info['sensor_en'] = "Reaper of souls. Vulnerable to holy magic.";
+            $info['scan_pt'] = 'Salve Kilika! Acerte Sin à distância com a blitzball de Wakka e a magia negra de Lulu. Os ataques de Valefor também funcionam bem.';
+            $info['sensor_pt'] = 'Ceifador de Almas. Vulnerável à magia sagrada.';
             $info['obs'] = '';
-            $info['monsterArena'] = "Mt. Gagazet";
+            $info['monsterArena'] = "";
         } elseif($key === 3) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/6/64/Dark_Flan.jpg';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/cc/Sin_Fin-enemy-ffx.png';
             $info['attacks'] = 'Bio, Demi, Drain, Flare, Osmose, White Wind';
             $info['scan_en'] = "Resistant to physical attacks and cuts all elemental damage by half. Casts non-elemental magic like Demi, Bio, Flare, Osmose, and Drain. Kimahri can learn White Wind.";
-            $info['sensor_en'] = "No elemental weaknesses. Resistant to physical attacks.";
+            $info['sensor_en'] = "Attack with magic and Wakka's ball.";
             $info['scan_pt'] = 'Resistente a ataques físicos e corta todos os danos elementares pela metade. Lança magia não elementar como Demi, Bio, Flare, Osmose e Drain. Kimahri pode aprender White Wind.';
-            $info['sensor_pt'] = 'Sem fraquezas elementares. Resistente a ataques físicos.';
+            $info['sensor_pt'] = 'Ataque com magia e bola de Wakka.';
             $info['obs'] = '';
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 4) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/c1/Mandragora-enemy-ffx.png';
-            $info['attacks'] = 'Physical attack, Earthquake, Ochu Dance';
-            $info['scan_en'] = "The more damage it takes, the sooner it uses Earthquake. Its Ochu Dance inflicts darkness, silence, confusion, and slow. Also beware of poison. Vulnerable to fire.";
-            $info['sensor_en'] = "Vulnerable to fire.";
-            $info['scan_pt'] = 'Quanto mais dano sofrer, mais cedo usará Earthquake. Sua Ochu Dance inflige escuridão, silêncio, confusão e lentidão. Cuidado também com o veneno. Vulnerável ao fogo (fire).';
-            $info['sensor_pt'] = 'Vulnerável ao fogo (fire).';
-            $info['obs'] = 'Ataque pode causar Veneno (Poison).';
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 5) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/3/3c/Behemoth.png';
-            $info['attacks'] = 'Physical attack, Heave, Thundara';
-            $info['scan_en'] = "Its Thundara, Heave, and claw attacks are deadly. One good hit will knock you out. Kimahri can learn Mighty Guard.";
-            $info['sensor_en'] = 'Watch out for its Heave.';
-            $info['scan_pt'] = 'Seus ataques Thundara, Heave e garra são mortais. Um bom golpe irá nocauteá-lo. Kimahri pode aprender Mighty Guard.';
-            $info['sensor_pt'] = 'Cuidado com o seu Heave.';
-            $info['obs'] = '';
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 6) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/c5/Splasher_%28FFX%29.jpg';
-            $info['attacks'] = 'Gnaw';
-            $info['scan_en'] = "When defeated, it sometimes inflicts damage on its attacker with Self-Destruct.";
-            $info['sensor_en'] = 'Watch out for Self-Destruct.';
-            $info['scan_pt'] = 'Quando derrotado, às vezes causa dano ao atacante com Autodestruição.';
-            $info['sensor_pt'] = 'Cuidado com a autodestruição.';
-            $info['obs'] = "Luta debaixo da água.";
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 7) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/b/b8/Achelous_%28FFX%29.jpg';
-            $info['attacks'] = 'Physical attack';
-            $info['scan_en'] = "It starts glowing when hit. After the 3rd pulse, it attacks with a Sonic Wave. Put it to sleep to prevent it from glowing. It takes no damage from water, but is weak against lightning.";
-            $info['sensor_en'] = 'Watch out when it starts glowing. It releases Sonic Wave after the third pulse.';
-            $info['scan_pt'] = 'Ele começa a brilhar quando atingido. Após o 3º pulso, ele ataca com uma Onda Sônica. Coloque-o para dormir para evitar que brilhe. Não sofre dano de água, mas é fraco contra raios.';
-            $info['sensor_pt'] = 'Cuidado quando começar a brilhar. Ele libera Sonic Wave após o terceiro pulso.';
-            $info['obs'] = "Luta debaixo da água.";
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 8) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/2/22/Maelspike.jpg';
-            $info['attacks'] = 'Physical attack, Maelstrom, Rush';
-            $info['scan_en'] = "The more you attack it the sooner it casts Maelstrom. Immune to water and weak against lightning. Darkness and poison are the way to go.";
-            $info['sensor_en'] = 'Watch out for Maelstrom.';
-            $info['scan_pt'] = 'Quanto mais você atacar, mais cedo ele lançará Maelstrom. Imune à água e fraco contra raios. Escuridão e veneno são o caminho a seguir.';
-            $info['sensor_pt'] = 'Cuidado com Maelstrom.';
-            $info['obs'] = "Luta debaixo da água.";
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 9) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/d/dc/Sanctuary_Keeper-enemy-ffx.png';
-            $info['attacks'] = 'Physical attack, Curaga, Esuna, Haste, Mana Breath, Photon Wings, Protect, Regen, Reflect, Tail Sweep';
-            $info['scan_en'] = "Its Photon Wings attack causes confusion, sleep, silence, darkness, curse, and other status effects. Tail Sweep negates Haste and delays targets' next turn. Uses healing magic and Reflect, among other spells.";
-            $info['sensor_en'] = "High physical and magic defense.";
-            $info['scan_pt'] = "Seu ataque Photon Wings causa confusion, sleep, silence, darkness, curse e outros efeitos de status. Tail Sweep nega Haste e atrasa o próximo turno dos alvos. Usa magia de cura e Reflect, entre outros feitiços.";
-            $info['sensor_pt'] = 'Alta defesa física e mágica.';
-            $info['obs'] = 'O atributo mágico é aumentado para 180 antes de usar Curaga e reduzido para 40 antes de usar Mana Breath.';
-            $info['monsterArena'] = "Mt. Gagazet";
-        } elseif($key === 10) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/f/fc/Fallen_Monk_A.jpg';
-            $info['attacks'] = 'Rifle';
-            $info['scan_en'] = "A soldier who continues to protect the Yevon Dome even after death. His rifle hits single targets. He can inflict zombie status, so watch out.";
-            $info['sensor_en'] = "Zombie. Vulnerable to healing magic and items.";
-            $info['scan_pt'] = "Um soldado que continua protegendo o Yevon Dome mesmo após a morte. Seu rifle atinge alvos únicos. Ele pode causar status de zombie, então cuidado.";
-            $info['sensor_pt'] = 'Zumbi. Vulnerável a magias de cura e itens.';
-            $info['obs'] = 'Ataque pode causar Zombie.';
             $info['monsterArena'] = "";
+        } elseif($key === 4) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/d/dc/Blackelement.gif';
+            $info['attacks'] = 'Berserk, Demi, Flare';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 5) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/9/95/Spirit.jpg';
+            $info['attacks'] = 'Blizzara, Fira, Poison Mist, Thundaga, Thundara, Watera, White Wind';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 6) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/5/57/Zaurus.jpg';
+            $info['attacks'] = 'Blizzara, Fira, Poison Mist, Thundaga, Thundara, Watera, White Wind';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 7) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/3/3d/Master_Coeurl.jpg';
+            $info['attacks'] = 'Physical attack';
+            $info['scan_en'] = "High magic attack and defense. Casts Thundaga and Blizzaga. Also casts Drain and Confuse when HP is low. Beware of Blaster, since it's unblockable and causes instant death.";
+            $info['sensor_en'] = 'Casts Drain, Confuse, and Blaster when low on HP.';
+            $info['scan_pt'] = 'Ataque e defesa de alta magia. Lança Thundaga e Blizzaga. Também lança Drain and Confuse quando HP está baixo. Cuidado com o Blaster, pois ele não pode ser bloqueado e causa morte instantânea.';
+            $info['sensor_pt'] = 'Conjura Drain, Confuse e Blaster quando está com pouco HP.';
+            $info['obs'] = "";
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 8) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/c4/Ahriman-ffx.png';
+            $info['attacks'] = 'Gaze, Ultrasonics';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 9) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/0/02/Halma.jpg';
+            $info['attacks'] = 'Physical attack';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
+        } elseif($key === 10) {
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/3/3b/Machea.jpg';
+            $info['attacks'] = 'Physical attack, Blades';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = '';
+            $info['monsterArena'] = "Omega Dungeon";
         } elseif($key === 11) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/3/34/Fallen_Monk_B.jpg';
-            $info['attacks'] = 'Flamethrower';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/e/e2/Master_Tonberry_%28FFX%29.jpg';
+            $info['attacks'] = 'Physical attack, Karma, Voodoo, Waddle';
             $info['scan_en'] = "A soldier who continues to protect the Yevon Dome even after death. Attacks all targets with his flamethrower for fire-based damage.";
             $info['sensor_en'] = 'Zombie. Vulnerable to healing magic and items.';
             $info['scan_pt'] = 'Um soldado que continua protegendo o Yevon Dome mesmo após a morte. Ataca todos os alvos com seu lança-chamas causando dano baseado em fogo.';
             $info['sensor_pt'] = 'Zumbi. Vulnerável a magias de cura e itens.';
-            $info['obs'] = '';
-            $info['monsterArena'] = "";
+            $info['obs'] = 'Defesa e Defesa Mágica aumentam para 130 depois de gingar quatro vezes nas versões Internacional e posteriores.';
+            $info['monsterArena'] = "Omega Dungeon";
         } elseif($key === 12) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/0/0c/YAT-97.jpg';
-            $info['attacks'] = 'Cannon (single), Cannon (all)';
-            $info['scan_en'] = "Hits multiple targets from a firing distance. Immune to delay skills.";
-            $info['sensor_en'] = 'Close in to melee range by defeating front-line enemies first.';
-            $info['scan_pt'] = 'Acerta vários alvos a uma distância de tiro. Imune a habilidades de atraso.';
-            $info['sensor_pt'] = 'Aproxime-se do alcance corpo a corpo derrotando os inimigos da linha de frente primeiro.';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/5/5d/Puroboros_%28FFX%29.jpg';
+            $info['attacks'] = 'Rush, Firaga, Self-Destruct, Grow 1/2';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
             $info['obs'] = '';
-            $info['monsterArena'] = "";       
+            $info['monsterArena'] = "Omega Dungeon";       
         } elseif($key === 13) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/c/c2/Nidhogg_%28FFX%29.jpg';
-            $info['attacks'] = 'Poison Dart';
-            $info['scan_en'] = "Covered with hard scales. Physical and magic defense are high. It only takes half damage from fire, but it's weak against ice. Its attack may cause slow. Beware of its fire-based Breath, which hits all.";
-            $info['sensor_en'] = 'Covered with hard scales. Piercing weapons are the way to go. Watch out for Slow.';
-            $info['scan_pt'] = 'Coberto com escamas duras. A defesa física e mágica são altas. Leva apenas metade do dano de fogo, mas é fraco contra gelo. Seu ataque pode causar slow. Cuidado com seu Breath baseado em fogo, que atinge todos.';
-            $info['sensor_pt'] = 'Coberto com escamas duras. Armas perfurantes são o caminho a percorrer. Cuidado com o Slow.';
-            $info['obs'] = 'Ataque pode causar Slow.';
-            $info['monsterArena'] = "Stolen Fayth Cavern";        
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/0/0c/MimicB_%28FFX%29.jpg';
+            $info['attacks'] = 'Physical attack';
+            $info['scan_en'] = "";
+            $info['sensor_en'] = "";
+            $info['scan_pt'] = '';
+            $info['sensor_pt'] = '';
+            $info['obs'] = 'Assim que Mimic aparecer, o grupo não poderá escapar. Anula Copycat.';
+            $info['monsterArena'] = "";        
         } elseif($key === 14) {
-            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/9/9f/YKT-11.jpg';
-            $info['attacks'] = 'Physical attack, Thrust Kick';
-            $info['scan_en'] = "If it's the last enemy standing, it throws a mean Thrust Kick that ejects the target from the battle. Immune to delay techniques.";
-            $info['sensor_en'] = "If it's the last enemy standing, it will unleash a vicious Thrust Kick.";
-            $info['scan_pt'] = 'Se for o último inimigo em pé, ele lança um Thrust Kick médio que ejeta o alvo da batalha. Imune a técnicas de atraso.';
-            $info['sensor_pt'] = 'Se for o último inimigo em pé, ele desferirá um cruel chute de impulso.';
+            $info['img'] = 'https://static.wikia.nocookie.net/finalfantasy/images/6/67/Sin_Core-enemy-ffx.png';
+            $info['attacks'] = 'Gravija, Negation, Fire, Water, Thunder, Blizzard, Core is inactive., Core gathers energy.';
+            $info['scan_en'] = "When Genais enters its shell, the core begins to energize, unleashing Gravija, which reduces HP of all targets by 3/4. Also dispels positive status effects with Negation.";
+            $info['sensor_en'] = "Gathers energy when Genais enters its shell.";
+            $info['scan_pt'] = 'Quando Genais entra em sua casca, o núcleo começa a energizar, liberando Gravija, que reduz o HP de todos os alvos em 3/4. Também dissipa efeitos de status positivos com Negação.';
+            $info['sensor_pt'] = 'Reúne energia quando Genais entra em sua concha.';
             $info['obs'] = '';
             $info['monsterArena'] = "";
         }
@@ -1310,6 +1307,9 @@ EOD;
                 if($item == 'Auto Med'){
                     $item = 'Auto-Med';
                 }
+                if($item == 'Always Berserk Ward'){
+                    $item = 'Berserk Ward';
+                }
                 if($item == 'Str +3%' || $item == 'Str +5%' || $item == 'Str +10%' || $item == 'Str +20%'){
                     $item = 'Strength +3%, +5%, +10% e +20%';
                 }
@@ -1331,8 +1331,8 @@ EOD;
                 $query   = $app->Db()->prepare("SELECT id FROM games_skills WHERE title LIKE :title AND games_id = $game");
                         $query->execute(['title' => trim($item)]);
                 $oItem   = $query->fetchAll(\PDO::FETCH_ASSOC);
-                // echo 'name ' . $item;
-                // print_r($oItem);
+                echo 'name ' . $item;
+                print_r($oItem);
                 $itemId = $oItem[0]['id'];
 
                 $sql_in = "INSERT INTO `games_enemies_armors_drop_by_skills`(`games_skills_id`, `games_enemies_id`) 
