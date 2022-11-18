@@ -26,6 +26,7 @@ use App\GamesEnemiesLevelMagicsDraw;
 use App\GamesEnemiesCategories;
 use App\GamesEnemiesCategoriesList;
 use App\Games;
+use App\GamesLocations;
 use App\GamesSkills;
 use App\GamesMagics;
 use App\Http\Controllers\API\ListagemController;
@@ -111,6 +112,7 @@ class GamesEnemiesController extends Controller
         $itensSteal        = new GamesEnemiesLevelItensSteal();
         $summonsDraw       = new GamesEnemiesLevelSummonsDraw();
         $magicsDraw        = new GamesEnemiesLevelMagicsDraw();
+        $locations         = new GamesLocations();
         $Skills            = new GamesSkills();
         $Magics            = new GamesMagics();
         $infoLvl           = $eStatusLevel->getByEnemy($id);
@@ -165,40 +167,33 @@ class GamesEnemiesController extends Controller
         $formulario->setFields('games_enemies_categories_list.games_enemies_categories_id', 'Categorias', 'multiple', $categories->getByEnemy($info->id), 3, false);
         $formulario->setList($categoriesL->getEnemiesCategoriesForTable());
         $formulario->createRow();  
-        $formulario->setFields($table.'.image', 'Imagem', 'files', [$info->image], 4);
+        $formulario->setFields($table.'.image', 'Imagem', 'files', [$info->image], 3);
         $formulario->setMax(1);
         if($id > 0){
             $formulario->setPath('/guias/inimigos/' . $id . '/');    
         }else{
             $formulario->setPath('/guias/inimigos/{id}/');  
         }
-        $formulario->setFields($table.'.icon', 'Ícone', 'files', [$info->icon], 4);
+        $formulario->setFields($table.'.icon', 'Ícone', 'files', [$info->icon], 3);
         $formulario->setMax(1);
         if($id > 0){
             $formulario->setPath('/guias/inimigos/' . $id . '/');    
         }else{
             $formulario->setPath('/guias/inimigos/{id}/');  
         }
-        $formulario->setFields('games_enemies_locations.games_locations_id', 'Onde encontrar', 'multiple', $enemiesLocations->getByEnemy($info->id), 4);
+        $formulario->setFields('games_enemies_locations.games_locations_id', 'Onde encontrar', 'multiple', $enemiesLocations->getByEnemy($info->id), 3);
+        if(!empty($info->games_id)){
+            $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id);
+        }else{
+            $formulario->setSource('api/gamesLocations/autocomplete');
+        }     
+        $formulario->setFields($table . '.monsterArena', 'Monster Arena', 'multiple', $locations->getLocationsById($info->monsterArena), 3);
         if(!empty($info->games_id)){
             $formulario->setSource('api/gamesLocations/autocomplete/' . $info->games_id);
         }else{
             $formulario->setSource('api/gamesLocations/autocomplete');
         }     
         $formulario->setMicropanel('games_locations');
-        $formulario->createRow();  
-        $formulario->setFields($table . '.exp', 'Experiência', 'text', $info->exp, 'auto');
-        $formulario->setHint("Pontos de Experiência (EXP) que os personagens recebem ao derrotar este inimigo.");
-        $formulario->setFields($table . '.ap', 'AP', 'text', $info->ap, 'auto');
-        $formulario->setHint("Pontos de Habilidades (AP - Ability Points) que os personagens recebem ao derrotar este inimigo.");
-        $formulario->setFields($table . '.gil', 'GIL', 'text', $info->gil, 'auto');
-        $formulario->setHint("GIL, GOLD, dinheiros que os personagens recebem ao derrotar este inimigo.");
-        $formulario->setFields($table . '.move', 'Move', 'text', $info->move, 'auto');
-        $formulario->setHint("Movimentos horizontais que o personagem pode fazer.");
-        $formulario->setFields($table . '.jump', 'Jump', 'text', $info->jump, 'auto');
-        $formulario->setHint("Movimentos verticais que o personagem pode fazer.");
-        $formulario->setFields($table . '.level_formula', 'Fórmula para Level UP', 'text', $info->level_formula, 'auto');
-        $formulario->setHint("Lógica para evolução do inimigo.");
         $formulario->createRow();  
         $formulario->setFields($table . '.attacks', 'Lista de Habilidades', 'text', $info->attacks, 4);
         $formulario->setFields($table . '.absorbs', 'Elementos Absorvidos', 'autocomplete', $info->absorbs, 4);
@@ -218,13 +213,21 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.games_skills_id', 'Habilidade Inimiga (Eat)', 'select', $Skills->getByIdForTable($info->games_skills_id), 4);
         $formulario->setList($Skills->getForTable($info->games_id));
         $formulario->createRow();  
-        $formulario->setFields($table . '.observacao', 'Observação', 'textarea', $info->observacao, 12);
+        $formulario->setFields($table . '.scan_pt', 'Scan (BR-PT)', 'textarea', $info->scan_pt, 6);
+        $formulario->setFields($table . '.scan_en', 'Scan (EN)', 'textarea', $info->scan_en, 6);
+        $formulario->createRow();  
+        $formulario->setFields($table . '.sensor_pt', 'Sensor (BR-PT)', 'textarea', $info->sensor_pt, 6);
+        $formulario->setFields($table . '.sensor_en', 'Sensor (EN)', 'textarea', $info->sensor_en, 6);
+        $formulario->createRow();  
+        $formulario->setFields($table . '.observacao', 'Observação', 'textarea', $info->observacao, 6);
+        $formulario->setFields($table . '.bribe', 'Bribe', 'textarea', $info->bribe, 6);
         $formulario->createRow();  
 
         $formulario->createPanel('Inimigo');
 
         $formulario->setFields($table . '.level', 'Level', 'text', $info->level, 'auto');
         $formulario->setFields($table . '.hp', 'HP', 'text', $info->hp, 'auto');
+        $formulario->setFields($table . '.ap', 'Overkill HP', 'text', $info->overkillHp, 'auto');
         $formulario->setFields($table . '.mp', 'MP', 'text', $info->mp, 'auto');
         $formulario->setFields($table . '.attack', 'Attack', 'text', $info->attack, 'auto');
         $formulario->setFields($table . '.magic_attack', 'Mag. Atk', 'text', $info->magic_attack, 'auto');
@@ -238,6 +241,20 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.evasion', 'Evade', 'text', $info->evasion, 'auto');
         $formulario->setFields($table . '.mag_evasion', 'Mag. Evade', 'text', $info->mag_evasion, 'auto');
         $formulario->setFields($table . '.spirit', 'Spirit', 'text', $info->spirit, 'auto');
+        $formulario->createRow();  
+        $formulario->setFields($table . '.exp', 'Experiência', 'text', $info->exp, 'auto');
+        $formulario->setHint("Pontos de Experiência (EXP) que os personagens recebem ao derrotar este inimigo.");
+        $formulario->setFields($table . '.ap', 'AP', 'text', $info->ap, 'auto');
+        $formulario->setHint("Pontos de Habilidades (AP - Ability Points) que os personagens recebem ao derrotar este inimigo.");
+        $formulario->setFields($table . '.overkillAp', 'Overkill AP', 'text', $info->overkillAp, 'auto');
+        $formulario->setFields($table . '.gil', 'GIL', 'text', $info->gil, 'auto');
+        $formulario->setHint("GIL, GOLD, dinheiros que os personagens recebem ao derrotar este inimigo.");
+        $formulario->setFields($table . '.move', 'Move', 'text', $info->move, 'auto');
+        $formulario->setHint("Movimentos horizontais que o personagem pode fazer.");
+        $formulario->setFields($table . '.jump', 'Jump', 'text', $info->jump, 'auto');
+        $formulario->setHint("Movimentos verticais que o personagem pode fazer.");
+        $formulario->setFields($table . '.level_formula', 'Fórmula para Level UP', 'text', $info->level_formula, 'auto');
+        $formulario->setHint("Lógica para evolução do inimigo.");
         $formulario->createRow();  
 
         $formulario->createPanel('Status Geral');
