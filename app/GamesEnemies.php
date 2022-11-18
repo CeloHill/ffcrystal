@@ -175,9 +175,8 @@ class GamesEnemies extends Init{
 
             $total    = $this->Db()->query("SELECT COUNT(*) as total
                                             FROM $this->table i$_WHERE_TABLE, games g
-                                            WHERE (i.games_id = $game AND g.id = i.games_id)
-                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game)
-                                            AND games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE");
+                                            WHERE (i.games_id = $game AND g.id = i.games_id AND games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE)
+                                            OR (i.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game AND games_enemies_types_id = " . (is_numeric($category) ? $category : 0) . " $_WHERE)");
         }
 
         $retorno['list']   = $principal->fetchAll(\PDO::FETCH_ASSOC);
