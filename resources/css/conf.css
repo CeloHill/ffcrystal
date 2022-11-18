@@ -3856,6 +3856,7 @@ aside .menu-inside a[data-type="armor"]:hover{
     display: inline-block;
     vertical-align: middle;
     max-height: 100%;
+    border-radius: 3px;
 }
 .bloco-td a .table-img{
     text-align: center;
