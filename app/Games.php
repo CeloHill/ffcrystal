@@ -1562,7 +1562,7 @@ class Games extends Init{
         return $retorno;
     }
 
-    public function getUsersWhoPlayed ($game)
+    public function getUsersWhoPlayed ($game, $limit=5)
     {
         $game    = $this->Db()->query("SELECT n.*, g.title, g.url, u.name, u.username, (
                                             SELECT IF(a.files_id > 0, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title), a.file_url) as avatar 
@@ -1575,7 +1575,7 @@ class Games extends Init{
                                         AND n.users_id = u.id
                                         GROUP BY users_id
                                         ORDER BY created_at DESC
-                                        LIMIT 0, 5");
+                                        LIMIT 0, $limit");
         $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
         return $retorno; 
     }
