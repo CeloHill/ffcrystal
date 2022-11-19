@@ -94,6 +94,23 @@ class Games extends Init{
         $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
+    
+    public function saveGamesCharactersBirthdays($json, $game = null) 
+    {
+        $sql = "INSERT INTO  games_characters_birthdays(json, games_id, created_at) VALUES (?, ?, NOW())";
+        $up  =  $this->Db()->prepare($sql);
+        return $up->execute([$json, $game]);
+    }
+
+    public function getGamesCharactersBirthdays($game = null) 
+    {
+        $principal = $this->Db()->query("SELECT id, 
+                                                json
+                                            FROM games_characters_birthdays
+                                            WHERE date(created_at) = curdate()");
+        $retorno = $principal->fetchAll(\PDO::FETCH_ASSOC);
+        return $retorno;
+    }
 
     public function gameReleasesPlataform($releaseId) 
     {

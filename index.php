@@ -12,8 +12,10 @@ use App\controllers\PrincipalController as Principal;
 //     echo $_teste['title'] . '<br>';
 // }
 // $app->setSite('titulo', 'Meu Cu, gata!');
+
 $principal = new Principal();
 $body = $principal->index();
+
 $app->setSite('titulo', 'Save Crystal');
 $app->setSite('descricao', 'Site não oficial de Final Fantasy. Guia completo para suas aventuras nessa série incrível!');
 $app->setSite('keywords', 'final fantasy, guides, square enix, final fantasy series, final fantasy vii, final fantasy viii remake');

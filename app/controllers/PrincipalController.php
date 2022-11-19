@@ -16,7 +16,8 @@ class PrincipalController extends Init
     public function index()
     {
         $_breadcrumbs = $this->getBreadcrumbs();
-
+        //place this before any script you want to calculate time
+        $time_start = microtime(true); 
         $noticias      = new News();
         $destaques     = $noticias->getDestaques();
         foreach($destaques['lista'] as $k => $destaque){
@@ -26,28 +27,44 @@ class PrincipalController extends Init
                 $destaques['lista'][$k]['link'] = $this->getSite('url') . 'games/' . $destaque['url'] . '/analise/';
             }
         }
+
         $subDestaques  = $noticias->getSubDestaques();
         $lista         = $noticias->getList('', 12);
         $games_c       = new GamesController();
         $games         = new Games();
+
+
         $lancamentos   = $games->getGamesNextReleases();
+        $agendaGames = $games_c->todayInGames();
+        // print_r($agendaGames);
+        // die();
         $updates       = $games->getList([], 6, 'updated_at DESC');
         // $system        = new System();
         // $views         = $system->allViews();
-        $agendaGames = $games_c->todayInGames();
         // print_r($agendaGames); die();
         $views         = 0;
         foreach($updates['lista'] as $k => $update){
             $updates['lista'][$k]['percent'] = $games_c->percentageDevelopment($update['id']);
-        }
+        }        
+
         // print_r($updates['lista']); die();
         $topNowPlaying = $games->getGameMorePlayedByNowPlaying();
         $topWellRated  = $games->getGamesMoreWellRated();
 
         $reviews = $games->getReviews([], 5);
         $promotionsList = $games->getPricing([], 1000);
+        
         $pricing = new GamesFolderController();
         $promotions = [];
+        $time_end = microtime(true);
+
+        //dividing with 60 will give the execution time in minutes otherwise seconds
+        $execution_time = ($time_end - $time_start)/60;
+
+        //execution time of the script
+        echo '<b>Total Execution Time:</b> '. number_format((float)$execution_time, 2, '.', '').' Mins';
+        // if you get weird results, use number_format((float) $execution_time, 10)
+
         foreach($promotionsList['lista'] as $k => $game){
             $promotionsList['lista'][$k]['price'] = $pricing->getPricing($game['id']);
             foreach($promotionsList['lista'][$k]['price'] as $key => $price){
@@ -57,6 +74,7 @@ class PrincipalController extends Init
                 }
             }
         }
+        
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
 

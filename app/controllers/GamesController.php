@@ -195,7 +195,7 @@ class GamesController extends Init
     public function charactersBirthdays($game = null)
     {
         $games = new Games();
-        $lista = $games->charactersBirthdays($game = null);
+        $lista = $games->charactersBirthdays($game);
         $retorno = [];
 
         foreach($lista as $date){
@@ -274,6 +274,23 @@ class GamesController extends Init
 
     public function todayInGames($game = null)
     {
+        $retorno = null;
+        $games = new Games();
+        $lista = $games->getGamesCharactersBirthdays($game);
+        if (!empty($lista)) {
+            $retorno = $lista[0]['json'];
+        }else{
+            $retorno = $this->saveTodayInGames($game);
+        }
+
+        // print_r($retorno);
+        // die();
+        
+        return json_decode($retorno, true);
+    }
+
+    public function saveTodayInGames($game = null)
+    {
         $day = '03'; date("d");
         $month = '09'; date("m");
         $calendario = [];
@@ -300,9 +317,14 @@ class GamesController extends Init
                 }
             }
         }
+
+        $retorno = json_encode($retorno);
+
+        $games = new Games();
+        $games->saveGamesCharactersBirthdays($retorno, $game);
         
         // echo date('d-m-Y', strtotime(date('d-m-Y') . ' + 3 days'));
-        // print_r($retorno); die();
+        // echo json_encode($retorno); die();
         return $retorno;
     }
 

@@ -3893,6 +3893,10 @@ aside .menu-inside a[data-type="armor"]:hover{
     border-bottom: 2px solid #ffbe47;
     /* border-bottom: 2px solid #63efff; */
 }
+.primeira-linha .bloco-td.boss{
+    border-bottom: 2px solid #ffbe47;
+    /* border-bottom: 2px solid #63efff; */
+}
 
 .titulo-principal,
 .titulo-principal .conteudo-segundo a{
