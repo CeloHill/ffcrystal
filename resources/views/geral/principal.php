@@ -228,7 +228,7 @@
                     </div>
                 </section>
                 <aside class="col-lg-4">
-                    <?php if(isset($promotions[0])){ ?>
+                    <?php if(isset($promotions['lista'])){ ?>
                     <section class="bloco-lateral menu-inside">
                         <h3>
                             Games em Promoção!
@@ -237,7 +237,7 @@
                         <div class="row">
                             <div class="col-md">
                                 <div class="polls">
-                                    <?php foreach($promotions as $game){?>
+                                    <?php foreach($promotions['lista'] as $game){?>
                                         <article class="bloco-lateral-gr"> 
                                             <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
                                                 <figure class="icone-game-titulo">

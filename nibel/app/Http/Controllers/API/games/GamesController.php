@@ -328,6 +328,8 @@ class GamesController extends Controller
                 $gamesIn->final_formatted = $prc['final_formatted'];
                 $gamesIn->subscription_formatted = $prc['subscription_formatted'];
                 $gamesIn->save();
+
+                Games::where('id',$prc['games_id'])->update(['active_discount'=>($prc['discount_percent'] > 0 ? 1 : 0)]);
             }
         }
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);

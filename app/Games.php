@@ -558,7 +558,7 @@ class Games extends Init{
         return $retorno;
     }
 
-    public function getPricing($query = [], $pageSize = 20)
+    public function getPricing($query = [], $pageSize = 20, $discount = false)
     {
         if(!defined('PAGINA')){
             $inicio = 0;
@@ -582,18 +582,34 @@ class Games extends Init{
         if(!empty($query)){
             $_WHERE .= " AND g.title LIKE '%" . $query . "%'";
         }
-        
-        $sql     = "SELECT g.*, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
-                    FROM games g
-                    LEFT JOIN files as f ON g.main_art = f.id
-                    LEFT JOIN files as f2 ON g.icon = f2.id
-                    LEFT JOIN games_links as l ON g.id = l.games_id,
-                    games_pricing_by_apis p
-                    WHERE g.active = 1
-                    AND p.games_id = g.id $_WHERE
-                    GROUP BY p.games_id
-                    ORDER BY g.title ASC 
-                    LIMIT $inicio, $pageSize";
+        if (!$discount) {
+            $sql     = "SELECT g.id, g.title, g.url, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
+                        FROM games g
+                            LEFT JOIN files as f ON g.main_art = f.id
+                            LEFT JOIN files as f2 ON g.icon = f2.id
+                            LEFT JOIN games_links as l ON g.id = l.games_id,
+                        games_pricing_by_apis p
+                        WHERE g.active = 1
+                        AND p.games_id = g.id $_WHERE
+                        GROUP BY p.games_id
+                        ORDER BY g.title ASC 
+                        LIMIT $inicio, $pageSize";
+        } else {
+            $sql     = "SELECT g.id, g.title, g.url, CONCAT('" . $this->getSite('url_api') . "', f.folder, f.title) as logo, CONCAT('" . $this->getSite('url_api') . "', f2.folder, f2.title) as iconUrl, l.steam, l.apple_iphone, l.psn, l.nintendo as nintendo_link
+                        FROM games g
+                            LEFT JOIN files as f ON g.main_art = f.id
+                            LEFT JOIN files as f2 ON g.icon = f2.id
+                            LEFT JOIN games_links as l ON g.id = l.games_id,
+                        games_pricing_by_apis p
+                        WHERE g.active = 1
+                        AND p.games_id = g.id
+                        AND g.active_discount = 1
+                        $_WHERE
+                        GROUP BY p.games_id
+                        ORDER BY g.title ASC 
+                        LIMIT $inicio, $pageSize";
+
+        }
         $registros  = $this->Db()->query($sql);
 
         $_total      = $this->Db()->query("SELECT COUNT(p.games_id) as total

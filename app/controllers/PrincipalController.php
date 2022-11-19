@@ -17,6 +17,7 @@ class PrincipalController extends Init
     {
         $_breadcrumbs = $this->getBreadcrumbs();
         //place this before any script you want to calculate time
+        $time_start = microtime(true); 
         $noticias      = new News();
         $destaques     = $noticias->getDestaques();
         foreach($destaques['lista'] as $k => $destaque){
@@ -51,21 +52,12 @@ class PrincipalController extends Init
         $topWellRated  = $games->getGamesMoreWellRated();
 
         $reviews = $games->getReviews([], 5);
-        $promotionsList = $games->getPricing([], 1000);
+        $promotions = $games->getPricing([], 5, true);
         
         $pricing = new GamesFolderController();
-        $promotions = [];
 
-
-        foreach($promotionsList['lista'] as $k => $game){
-            $promotionsList['lista'][$k]['price'] = $pricing->getPricing($game['id']);
-            foreach($promotionsList['lista'][$k]['price'] as $key => $price){
-                if($price['discount_percent'] > 0){
-                    //unset($promotions['lista'][$k]);
-                    $promotions[] = $promotionsList['lista'][$k];
-                }
-            }
-        }
+        // print_r($promotionsList['lista']);
+        // die();     
         
         $corpoListaBlock = $games_c->charactersBuildList(null, 8);
         $this->setBreadcrumbs(['title'=>'Principal', 'url'=>'/']);
@@ -82,7 +74,16 @@ class PrincipalController extends Init
 
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
         $body['html']        = $this->view('geral/principal', compact('agendaGames', 'promotions', 'principalNews', 'views', 'poll', 'userProfile', 'topWellRated', 'topNowPlaying', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $time_end = microtime(true);
+
+        //dividing with 60 will give the execution time in minutes otherwise seconds
+        $execution_time = ($time_end - $time_start)/60;
+
+        //execution time of the script
+        echo '<b>Total Execution Time:</b> '. number_format((float)$execution_time, 2, '.', '').' Mins';
+        // if you get weird results, use number_format((float) $execution_time, 10)
         $body['breadcrumbs'] = $_breadcrumbs;
+
         return $body;
     }
 
