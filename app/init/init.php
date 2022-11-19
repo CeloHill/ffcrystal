@@ -820,6 +820,81 @@ class Init
         return $exists;
     }
 
+    private function createCondition($obj, $data)
+    {
+        if (is_object($obj)){
+            // echo print_r($obj->if);
+            // die();
+            if(isset($obj->if)){
+                if($obj->if->condicao->regra == "==") {
+                    if($data[$obj->if->condicao->campo] == $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == "===") {
+                    if($data[$obj->if->condicao->campo] === $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == "!==") {
+                    if($data[$obj->if->condicao->campo] !== $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+
+                if($obj->if->condicao->regra == "!=") {
+                    if($data[$obj->if->condicao->campo] != $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == ">") {
+                    if($data[$obj->if->condicao->campo] > $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == "<") {
+                    if($data[$obj->if->condicao->campo] < $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == ">=") {
+                    if($data[$obj->if->condicao->campo] >= $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+                
+                if($obj->if->condicao->regra == "<=") {
+                    if($data[$obj->if->condicao->campo] <= $obj->if->condicao->valor){
+                        return $obj->if->true;
+                    }else{
+                        return $obj->if->false;
+                    }
+                }
+            }
+        }else{
+            return $obj;
+        }
+    }
+
     public function damnTable($lista, $config, $json, $game_url, $game_id = 0, $base_url = null)
     {
         $c=0; 
@@ -848,6 +923,7 @@ class Init
             echo 'Configuração da tabela não foi definida';
             return;
         }
+
         ob_start();
 
         foreach($estrutura_tabela as $table){ 
@@ -871,10 +947,10 @@ class Init
                                     foreach($lista[$column->groupField] as $keyFe => $fe){?>
                                         <div class="bloco-tr row">
                                             <?php foreach($tr as $td){?>
-                                                <div class="<?=$td->css?> <?=(isset($td->destaque) && $td->destaque == '>0' && $lista[$td->campo] > 0) ? 'destaque' :''?>">
+                                                <div class="<?=$this->createCondition($td->css, $lista)?> <?=(isset($td->destaque) && $td->destaque == '>0' && $lista[$td->campo] > 0) ? 'destaque' :''?>">
                                                     <?php if(isset($td->titulo) && $cr == 0){?>
                                                         <div class="header">
-                                                            <?=$td->titulo?>
+                                                            <?=$this->createCondition($td->titulo, $lista)?>
                                                         </div>
                                                     <?php }?>
                                                     <div class="conteudo <?php if($cr > 0){echo 'no-header';}?>">
@@ -938,10 +1014,10 @@ class Init
                                                 }
                                             }
                                     ?>
-                                    <div class="<?=$td->css?> <?=(isset($td->destaque) && $td->destaque == '>0' && $lista[$td->campo] > 0) ? 'destaque' :''?> <?=$_css_order_by?>">
+                                    <div class="<?=$this->createCondition($td->css, $lista)?> <?=(isset($td->destaque) && $td->destaque == '>0' && $lista[$td->campo] > 0) ? 'destaque' :''?> <?=$_css_order_by?>">
                                         <?php if(isset($td->titulo)){?>
                                             <div class="header">
-                                                <?=$td->titulo?>
+                                                <?=$this->createCondition($td->titulo, $lista)?>
                                                 <?php if(isset($td->order)){?>
                                                 <a href="<?=(!empty($_css_order_by) && $_css_order == 'desc') ? explode('order/', $actual_link)[0] : explode('order/', $actual_link)[0] . 'order/' . $td->order->var . '/desc'?>">
                                                     <i class="bi bi-caret-down-fill set-order <?=(!empty($_css_order_by) && $_css_order == 'desc') ? 'order-destaque' : ''?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?=$td->order->title?> (do maior para o menor)"></i>

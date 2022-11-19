@@ -232,16 +232,16 @@ class GamesEnemiesController extends Controller
         $formulario->setFields($table . '.attack', 'Attack', 'text', $info->attack, 'auto');
         $formulario->setFields($table . '.magic_attack', 'Mag. Atk', 'text', $info->magic_attack, 'auto');
         $formulario->setFields($table . '.speed', 'Speed', 'text', $info->speed, 'auto');
-        $formulario->setFields($table . '.strength', 'Strength', 'text', $info->strength, 'auto');
         $formulario->createRow();  
+        $formulario->setFields($table . '.strength', 'Strength', 'text', $info->strength, 'auto');
         $formulario->setFields($table . '.defense', 'Defense', 'text', $info->defense, 'auto');
         $formulario->setFields($table . '.percentual_defense', 'Defense %', 'text', $info->percentual_defense, 'auto');
         $formulario->setFields($table . '.magic_defense', 'Mag. Defense', 'text', $info->defense, 'auto');
         $formulario->setFields($table . '.luck', 'Luck', 'text', $info->luck, 'auto');
         $formulario->setFields($table . '.evasion', 'Evade', 'text', $info->evasion, 'auto');
         $formulario->setFields($table . '.mag_evasion', 'Mag. Evade', 'text', $info->mag_evasion, 'auto');
-        $formulario->setFields($table . '.spirit', 'Spirit', 'text', $info->spirit, 'auto');
         $formulario->createRow();  
+        $formulario->setFields($table . '.spirit', 'Spirit', 'text', $info->spirit, 'auto');
         $formulario->setFields($table . '.exp', 'Experiência', 'text', $info->exp, 'auto');
         $formulario->setHint("Pontos de Experiência (EXP) que os personagens recebem ao derrotar este inimigo.");
         $formulario->setFields($table . '.ap', 'AP', 'text', $info->ap, 'auto');
@@ -253,6 +253,7 @@ class GamesEnemiesController extends Controller
         $formulario->setHint("Movimentos horizontais que o personagem pode fazer.");
         $formulario->setFields($table . '.jump', 'Jump', 'text', $info->jump, 'auto');
         $formulario->setHint("Movimentos verticais que o personagem pode fazer.");
+        $formulario->createRow();  
         $formulario->setFields($table . '.level_formula', 'Fórmula para Level UP', 'text', $info->level_formula, 'auto');
         $formulario->setHint("Lógica para evolução do inimigo.");
         $formulario->createRow();  
