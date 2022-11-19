@@ -17,7 +17,6 @@ class PrincipalController extends Init
     {
         $_breadcrumbs = $this->getBreadcrumbs();
         //place this before any script you want to calculate time
-        $time_start = microtime(true); 
         $noticias      = new News();
         $destaques     = $noticias->getDestaques();
         foreach($destaques['lista'] as $k => $destaque){
@@ -56,14 +55,7 @@ class PrincipalController extends Init
         
         $pricing = new GamesFolderController();
         $promotions = [];
-        $time_end = microtime(true);
 
-        //dividing with 60 will give the execution time in minutes otherwise seconds
-        $execution_time = ($time_end - $time_start)/60;
-
-        //execution time of the script
-        echo '<b>Total Execution Time:</b> '. number_format((float)$execution_time, 2, '.', '').' Mins';
-        // if you get weird results, use number_format((float) $execution_time, 10)
 
         foreach($promotionsList['lista'] as $k => $game){
             $promotionsList['lista'][$k]['price'] = $pricing->getPricing($game['id']);
