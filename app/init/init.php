@@ -773,13 +773,14 @@ class Init
             // if(class_exists('Imagick')){
             //     $this->optimize($file->folder . $img, 85);
             // }        
-
+            
             if(!empty($__img)){
                 return $__img;
             }else{
-                return $this->getSite('url_api') . $file['folder'] . $img . '?local';
+                return $this->getSite('url_api') . $file['folder'] . $img;
             }
         }
+
     }
 
     public function DTCondition($lista, $td){

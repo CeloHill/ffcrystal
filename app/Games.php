@@ -1539,7 +1539,18 @@ class Games extends Init{
 
     public function getGameMorePlayedByNowPlaying()
     {
-        $game    = $this->Db()->query("SELECT n.*, g.id as game_id, COUNT(n.games_id) as TOTAL, g.title, g.url FROM nowplaying n, games g WHERE n.games_id = g.id GROUP BY games_id ORDER BY TOTAL DESC LIMIT 0, 5");
+        $sql = "SELECT n.id, 
+                       g.id as game_id, 
+                       COUNT(n.games_id) as TOTAL, 
+                       g.title, 
+                       g.url 
+                    FROM nowplaying n, 
+                         games g 
+                    WHERE n.games_id = g.id 
+                    GROUP BY games_id 
+                    ORDER BY TOTAL DESC 
+                    LIMIT 0, 5";
+        $game    = $this->Db()->query($sql);
         $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
         return $retorno;
     }

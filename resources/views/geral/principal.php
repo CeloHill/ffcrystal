@@ -36,7 +36,7 @@
                     </div>
                 </section>
             </a>
-        <?php }?>
+        <?php } ?>
         </div>
         <section class="menu-corpo principal  destaques-principal">
             <div class="inner-menu">
@@ -44,7 +44,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <section class="menu-destaques">
-                                <?php foreach($destaques['lista'] as $k => $destaque){?>
+                                <?php   foreach($destaques['lista'] as $k => $destaque){?>
                                 <div class="bloco-destaque <?=($k == 0 ? 'selecionado' : '')?>" data-news="<?=$k?>">
                                     <div class="miniatura" style="background-image:url('<?=$this->miniatura($destaque['img_small'], 230, 120)?>')">
                                         <div class="shadow">
@@ -71,7 +71,7 @@
                         </h3>
                     </header>
                     <div class="container-games-updated row">
-                        <?php foreach($updates['lista'] as $_game){ ?>
+                        <?php   foreach($updates['lista'] as $_game){ ?>
                         <div class="col-md-2 col-5">
                             <a href="<?=$this->getSite('url') . 'games/' . $_game['url'] . '/'?>">
                                 <div class="box-profile">
@@ -86,7 +86,7 @@
                                 </div>
                             </a>
                         </div>
-                        <?php }?>
+                        <?php } ?>
                     </div>
                 </section>
             </div>
@@ -108,6 +108,7 @@
                                     <div class="calendario">
                                     <?php
                                     $today = implode('/', explode('/', date('d/m'))); 
+                                     
                                     foreach($agendaGames as $key => $day){ ?>
                                         <div class="day <?=($today == $key ? 'today' : '')?>">
                                             <div class="date"><?=$key?></div>
@@ -163,7 +164,7 @@
                                 </h3>
                                 <div class="row">
                                     <div class="col-md">
-                                        <?php $count = 1; foreach($topNowPlaying as $top){
+                                        <?php $count = 1;  foreach($topNowPlaying as &$top){
                                             $usersWhoPlayed = $games->getUsersWhoPlayed($top['game_id']);?>
                                             <div class="top-games played">
                                                 <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar-2.gif">-->' : $count . '.')?></div>
@@ -180,7 +181,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        <?php $count++;}?>
+                                        <?php $count++;} ?>
                                     </div>
                                 </div>
                             </section>
@@ -193,7 +194,7 @@
                                 </h3>
                                 <div class="row">
                                     <div class="col-md">
-                                        <?php $count = 1; foreach($topWellRated as $top){
+                                        <?php $count = 1;  foreach($topWellRated as &$top){
                                             $usersWhoRated = $games->getUsersWhoRated($top['id'], 3);?>
                                             <div class="top-games">
                                                 <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar.gif">-->' : $count . '.')?></div>
@@ -237,7 +238,7 @@
                         <div class="row">
                             <div class="col-md">
                                 <div class="polls">
-                                    <?php foreach($promotions['lista'] as $game){?>
+                                    <?php  foreach($promotions['lista'] as $game){?>
                                         <article class="bloco-lateral-gr"> 
                                             <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
                                                 <figure class="icone-game-titulo">
@@ -264,7 +265,7 @@
                                 <div class="polls">
                                     <div class="block-poll active"><div class="loader"></div></div>
                                     <div class="title"><?=$poll['question']['question']?></div>
-                                    <?php foreach($poll['answers'] as $answer){?>
+                                    <?php  foreach($poll['answers'] as $answer){?>
                                     <div class="answer" data-answer="<?=$answer['id']?>">
                                         <span class="checkbox"><i class="bi bi-check check-icon"></i></span>
                                         <span class="option-text">
@@ -299,7 +300,7 @@
                         </h3>
                         <div class="row">
                             <div class="col-md">
-                                <?php foreach($lancamentos as $k => $game){?>
+                                <?php  foreach($lancamentos as $k => &$game){?>
                                     <article class="bloco-lateral-lancamentos"> 
                                         <a title="<?=$game['title']?>" href="<?=$this->getSite('url') . 'games/' . $game['url'] . '/'?>"> 
                                             <figure class="box">
@@ -315,7 +316,7 @@
                                             </div> 
                                         </a>
                                     </article>
-                                <?php }?>
+                                <?php } ?>
                             </div>
                         </div>
                     </section>  
@@ -327,7 +328,7 @@
                         </h3>
                         <div class="row">
                             <div class="col-md">
-                                <?php foreach($reviews['lista'] as $review){?>
+                                <?php  foreach($reviews['lista'] as &$review){?>
                                 <article class="bloco-analise-sec"> 
                                     <div class="sombra">
                                         <a href="<?=$this->getSite('url') . 'games/' . $review['url'] . '/analise/'?>" title="<?=$review['title']?>"> 
@@ -336,11 +337,11 @@
                                                 <?=$review['title']?>
                                                 <span><?=$review['description']?></span>
                                             </h3>
-                                            <div class="nota-analise circulo" data-score="<?php $s = explode(',', $review['score']); echo implode('.', $s)?>"></div>
+                                            <div class="nota-analise circulo" data-score="<?=$review['score']?>"></div>
                                         </a>
                                     </div>
                                 </article>
-                                <?php }?>
+                                <?php } ?>
                             </div>
                         </div>
                     </section>                    
@@ -361,7 +362,7 @@
                             <span class="subtitulo">Últimos membros cadastrados na nossa comunidade.</span>
                         </h3>
                         <div class="row">
-                            <?php foreach($listaUsuarios as $usuario){
+                            <?php  foreach($listaUsuarios as &$usuario){
                                 $level = $userProfile->level($usuario['exp']);
                                 $usuario['level'] = $level['level'];
                                 $usuario['level_perc'] = intval(((($level['next'] - $level['prev']) > 0) ? (($usuario['exp'] * 100)/$level['next']) : 0)); ?>
