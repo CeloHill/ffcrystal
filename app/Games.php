@@ -1562,6 +1562,17 @@ class Games extends Init{
         return $retorno;
     }
 
+    public function checkPriceLastUpdate () 
+    {
+        $sql = "SELECT created_at
+                    FROM games_pricing_by_apis
+                    ORDER BY id DESC
+                    LIMIT 0,1";
+        $game    = $this->Db()->query($sql);
+        $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
+        return $retorno[0];      
+    }
+
     public function getUsersWhoPlayed ($game, $limit=5)
     {
         $game    = $this->Db()->query("SELECT n.*, g.title, g.url, u.name, u.username, (

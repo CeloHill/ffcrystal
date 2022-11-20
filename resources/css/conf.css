@@ -1554,6 +1554,15 @@ main.menu-reduzido{
     margin-bottom: 5px;
     color: #474e56;
 }
+.price-last-update-check i{
+    margin-right: 5px;
+}
+.price-last-update-check{
+    float: left;
+    padding: 14px;
+    font-size: 12px;
+    color: #b6c9cf;
+}
 .now-playing-box .bloco-form .field-button button:hover {
     background-color: #018898;
 }

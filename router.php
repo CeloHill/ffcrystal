@@ -82,7 +82,7 @@ class Router
     public function load(){
         $share = [
             'titulo'    => 'Save Crystal',
-            'descricao' => 'Guia não oficial para games da série Final Fantasy da Square Enix.',
+            'descricao' => 'Guia para games de aventura, RPG, JRPG entre outros conectados ao fundo de fantasia.',
             'url'       => 'http://www.savecrystal.com.br/',
             'img'       => 'https://www.savecrystal.com.br/resources/images/logo.png',
         ];
@@ -490,7 +490,6 @@ class Router
 
         }
         // print_r($vars);
-
         if(!empty($controllerMethod)){
             require 'app/init/starter.php';
             $_controller = ['controller' => explode('@', $controllerMethod)[0], 'method' => explode('@', $controllerMethod)[1]];

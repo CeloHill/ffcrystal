@@ -6,6 +6,7 @@ use App\GamesConfigs;
 use App\Trophies;
 use App\controllers\UsersController;
 use App\controllers\GamesEnemiesController;
+use App\Games;
 use App\Users;
 
 class Init
@@ -75,8 +76,23 @@ class Init
         $site   = $this->getSite(true);
         $server = $this->getServer(true);
         $body   = $variables['body'];
+        $exeUpdate = false; 
+        $priceLastUpdate = $this->checkPriceLastUpdate()['created_at'];
 
-        return $this->view('corpo', compact('body', 'site', 'server'));
+        $timefromdatabase = strtotime($priceLastUpdate);
+
+        $dif = time() - $timefromdatabase;
+
+        // if ($dif > 21600) {
+        if ($dif > 600) {
+            $exeUpdate = true;
+            if (isset($_SESSION['users_id']) && $_SESSION['users_id'] == 1) {
+                $api = $this->nibelAPI('updatePricing', 'GET');
+                echo $api; die();
+            }
+        }
+
+        return $this->view('corpo', compact('body', 'site', 'server', 'priceLastUpdate', 'exeUpdate'));
     }
 
     public function getSite($data)
@@ -642,8 +658,10 @@ class Init
         $curl = curl_init();
         curl_setopt_array($curl, $cPropriedades);
         $response = curl_exec($curl);
-        // echo curl_errno($curl); die();
-        // print_r($cPropriedades); die();
+        // if($api == 'updatePricing'){
+        //     // echo curl_errno($curl); die();
+        //     // print_r($cPropriedades); die();
+        // }
         if (!curl_errno($curl)) {
             $info = curl_getinfo($curl);
             // print_r($info); die();
@@ -743,6 +761,14 @@ class Init
         }
         curl_close($ch);
         return $status;
+    }
+
+    public function checkPriceLastUpdate() 
+    {
+        $games = new Games();
+        $retorno = $games->checkPriceLastUpdate();
+
+        return $retorno;
     }
 
     public function miniatura($id, $width = false, $height = false, $recortar = true, $forcar_geracao = false, $efeito = false)
