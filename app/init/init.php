@@ -84,7 +84,7 @@ class Init
         $dif = time() - $timefromdatabase;
 
         // if ($dif > 21600) {
-        if ($dif > 600) {
+        if ($dif > 21600) {
             $exeUpdate = true;
             if (isset($_SESSION['users_id']) && $_SESSION['users_id'] == 1) {
                 $api = $this->nibelAPI('updatePricing', 'GET');
