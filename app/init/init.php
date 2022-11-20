@@ -88,7 +88,7 @@ class Init
             $exeUpdate = true;
             if (isset($_SESSION['users_id']) && $_SESSION['users_id'] == 1) {
                 $api = $this->nibelAPI('updatePricing', 'GET');
-                echo $api; die();
+                // echo $api; die();
             }
         }
 
