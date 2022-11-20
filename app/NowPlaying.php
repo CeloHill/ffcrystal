@@ -11,10 +11,29 @@ class NowPlaying extends Init{
     public function get($id = null)
     {
         if($id > 0){
-            $sql       = "SELECT games_id as id, g.title, g.url FROM  nowplaying np, games g WHERE np.games_id = g.id AND np.users_id = " . $id . " AND np.active = 1 ORDER BY id DESC";
+            $sql       = "SELECT games_id as id, 
+                                 g.title, 
+                                 g.url,
+                                 CONCAT('{$this->getSite('url_api')}', f2.folder, f2.title) as iconUrl 
+                            FROM  nowplaying np, games g 
+                                LEFT JOIN files as f2 ON g.icon = f2.id
+                            WHERE np.games_id = g.id 
+                            AND np.users_id = $id
+                            AND np.active = 1 
+                            ORDER BY id DESC";
         }else{
-            $sql       = "SELECT games_id as id, g.title, g.url FROM  nowplaying np, games g WHERE np.games_id = g.id AND np.users_id = " . $_SESSION['users_id'] . " AND np.active = 1 ORDER BY id DESC";
+            $sql       = "SELECT games_id as id, 
+                                 g.title, 
+                                 g.url,
+                                 CONCAT('{$this->getSite('url_api')}', f2.folder, f2.title) as iconUrl 
+                            FROM  nowplaying np, games g 
+                                LEFT JOIN files as f2 ON g.icon = f2.id
+                            WHERE np.games_id = g.id 
+                            AND np.users_id = {$_SESSION['users_id']} 
+                            AND np.active = 1 
+                            ORDER BY id DESC";
         }
+        // echo $sql; die();
         $registros = $this->Db()->query($sql);
         $retorno   = $registros->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;

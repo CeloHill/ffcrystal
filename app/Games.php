@@ -1524,8 +1524,8 @@ class Games extends Init{
         }
 
         $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
-        echo $id . ' | ' .$fields;
-        print_r($retorno); die();   
+        // echo $id . ' | ' .$fields;
+        // print_r($retorno); die();   
         return (isset($retorno[0]) ? $retorno[0] : '');
     }
 

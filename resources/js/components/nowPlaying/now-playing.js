@@ -12,7 +12,7 @@ Vue.component('crystal-now-playing', {
                     <i class="bi bi-x close" v-on:click="mostrar=false"></i>
                 </header>
                 <div class="game-np-selecionado link-dark-background" v-if="game.selecionado">
-                    <a :href="[game.selecionado.url.indexOf('http') === 0 ? game.selecionado.url : site_url() + 'games/' + game.selecionado.url + '/']"><figure class="icone-game-titulo"><img :src="site_url() + 'resources/images/ff-icones/' + game.selecionado.id + '.png'"></figure> {{game.selecionado.title}}</a> <i class="bi bi-eraser" v-on:click="remove"></i>
+                    <a :href="[game.selecionado.url.indexOf('http') === 0 ? game.selecionado.url : site_url() + 'games/' + game.selecionado.url + '/']"><figure class="icone-game-titulo"><img :src="game.selecionado.iconUrl"></figure> {{game.selecionado.title}}</a> <i class="bi bi-eraser" v-on:click="remove"></i>
                 </div>
                 <div class="crystal-form" v-else>
                     <div class="bloco-form campo" style="border: 0; position: relative;">
