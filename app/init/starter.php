@@ -9,6 +9,8 @@ if($_SERVER['HTTP_HOST'] == 'localhost'){
     $_local = 'local';
 }
 
+date_default_timezone_set('America/Sao_Paulo');
+
 define('CGV', '541');
 $app = new Init($_local);
 $app->autoload();
