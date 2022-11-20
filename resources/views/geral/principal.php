@@ -155,69 +155,6 @@
                         </div>
                     </div>
                     <?php }?>
-                    <div class="row">
-                        <div class="col-md-6 first list-two-blocks">
-                            <section class="lista-6">
-                                <h3>
-                                    Os mais jogados
-                                    <span class="subtitulo">Games mais jogados pela nossa comunidade.</span>
-                                </h3>
-                                <div class="row">
-                                    <div class="col-md">
-                                        <?php $count = 1;  foreach($topNowPlaying as &$top){
-                                            $usersWhoPlayed = $games->getUsersWhoPlayed($top['game_id']);?>
-                                            <div class="top-games played">
-                                                <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar-2.gif">-->' : $count . '.')?></div>
-                                                <div class="game-title">
-                                                    <div class="game-title-block"><a href="<?=$this->getSite('url') . 'games/' . $top['url'] . '/'?>"><?=$top['title']?></a></div>
-                                                </div>
-                                                <div class="rate">
-                                                    <div class="users-who-rated">
-                                                        <?php foreach($usersWhoPlayed as $user_r){?>
-                                                            <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                                                <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] ?>">
-                                                            </a>
-                                                        <?php }?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        <?php $count++;} ?>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="col-md-6 list-two-blocks">
-                            <section class="lista-6">
-                                <h3>
-                                    Os mais bem avaliados
-                                    <span class="subtitulo">Games com as melhores avaliações pela nossa comunidade.</span>
-                                </h3>
-                                <div class="row">
-                                    <div class="col-md">
-                                        <?php $count = 1;  foreach($topWellRated as &$top){
-                                            $usersWhoRated = $games->getUsersWhoRated($top['id'], 3);?>
-                                            <div class="top-games">
-                                                <div class="number"><?=($count == 1 ? '1.<!--<img src="' . $this->getSite("url") . 'resources/images/primeiro-lugar.gif">-->' : $count . '.')?></div>
-                                                <div class="game-title">
-                                                    <div class="game-title-block"><a href="<?=$this->getSite('url') . 'games/' . $top['url'] . '/'?>"><?=$top['title']?></a></div>
-                                                </div>
-                                                <div class="rate">
-                                                    <div class="nota-analise circulo" data-score="<?php $s = explode(',', $top['media']); echo number_format(implode('.', $s), 1)?>"></div>
-                                                    <div class="users-who-rated">
-                                                        <?php foreach($usersWhoRated as $user_r){?>
-                                                            <a href="<?=$this->getSite('url') . 'membros/' . $user_r['username'] . '/'?>" >
-                                                                <img src="<?=(!empty($user_r['avatar']) ? $user_r['avatar'] : $this->getSite('url') . 'resources/images/no-image.png')?>" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?='@' . $user_r['username'] . ': ' . number_format($user_r['rate'], 1)?>" data-rate="<?='@' . $user_r['username'] . ': ' . number_format($user_r['rate'], 1)?>">
-                                                            </a>
-                                                        <?php }?>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        <?php $count++;}?>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                    </div>
                     <header>
                         <h1>
                             Últimos Artigos
