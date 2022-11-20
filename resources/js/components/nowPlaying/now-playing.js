@@ -89,11 +89,12 @@ Vue.component('crystal-now-playing', {
         getRows(query){
             if(query.length > 0){
                 var self = this;
-                var data = new FormData();
-                    data.append('q', query);
+                // var data = new FormData();
+                //     data.append('q', query);
+                //     data.append('area', 'Games');
                 this.loader = true;
                 console.log('query', query)
-                axios.post(crystalApi() + 'crystal/context/search/games/', data)
+                axios.post(crystalApi() + 'crystal/context/search/games/', {"q": query, "area": "Games"})
                 .then(function (response) {
                     self.lista   = response.data;
                     self.loader = false;
