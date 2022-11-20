@@ -737,7 +737,7 @@ class Init
 
         foreach ($string as $k => &$v) {
             if ($diff->$k) {
-                $v = $diff->$k . ' ' . $v . ($diff->$k > 1 ? (($k == 'm') ? 'es': 's') : ''); 
+                $v = $diff->$k . ' ' . ($diff->$k > 1 ? (($k == 'm') ? 'meses': $v . 's') : $v); 
             } else {
                 unset($string[$k]);
             }
