@@ -24,10 +24,10 @@ class SendListController extends Controller
     { 
       $this->validate($request, [
           'user_id' => 'required',
-          'username' => 'required',
           'email' => 'required',
           'subject' => 'required',
-          'body' => 'required'
+          'body' => 'required',
+          'text' => 'required'
       ]);
       $array = request(['user', 'email', 'subject', 'body']);
       $array['send_list_status_id'] = 1;
