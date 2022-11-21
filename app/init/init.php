@@ -649,9 +649,6 @@ class Init
         $cPropriedades[CURLOPT_HTTP_VERSION]   = CURL_HTTP_VERSION_1_1;
         $cPropriedades[CURLOPT_CUSTOMREQUEST]  = $request;
         $cPropriedades[CURLOPT_HTTPHEADER]     = $header;
-        if ($request == 'POST') {
-            $cPropriedades[CURLOPT_POST]       = true;
-        }
         
         // curl_setopt($ch, CURLOPT_USERPWD, "".$username.":".$password."");
         // curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
@@ -664,6 +661,7 @@ class Init
         // die();
 
         if (!empty($body)) {
+            $cPropriedades[CURLOPT_POST]       = true;
             $cPropriedades[CURLOPT_POSTFIELDS]     = $body;
         }
 
