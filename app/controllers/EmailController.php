@@ -301,7 +301,7 @@ class EmailController extends Init
         $data['subject'] = $mensagem['assunto'];
         $data['body'] = $mensagem['html'];
         $data['text'] = $mensagem['texto'];
-        $addToList = $this->nibelAPI('system/sendList/add', 'POST', $data);
+        $addToList = $this->nibelAPI('sendList/add', 'POST', $data);
         return $addToList;
     }
 

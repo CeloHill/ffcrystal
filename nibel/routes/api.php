@@ -81,7 +81,8 @@ Route::get('validateToken', function () {
 Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
 Route::match(['get', 'post'],'integrations/igdb', [IgdbController::class, 'search']);
 Route::get('updatePricing',[GamesController::class, 'updatePricing']);
-
+Route::post('sendList',  [SendListController::class, 'add']);
+Route::post('sendList/add',  [SendListController::class, 'add']);
 Route::group(['middleware' => 'auth:api'], function(){
 
     Route::prefix('system')->group(function () {
@@ -106,8 +107,6 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::get('dashboard', [SystemController::class, 'dashboard']);
         Route::get('mentions/{categoria}/{query}', [SystemController::class, 'mentions']);
         Route::get('trophies/{query}', [SystemController::class, 'trophies']);
-        Route::post('sendList',  [SendListController::class, 'add']);
-        Route::post('sendList/add',  [SendListController::class, 'add']);
     });
 
     // Route::prefix('sendList')->group(function () {
