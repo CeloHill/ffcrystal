@@ -47,6 +47,7 @@ use App\Http\Controllers\API\games\GamesReviewsExternosController;
 use App\Http\Controllers\API\games\GamesReviewsSitesController;
 use App\Http\Controllers\API\games\GamesPriceController;
 use App\Http\Controllers\API\system\SystemController;
+use App\Http\Controllers\API\system\SendListController;
 use App\Http\Controllers\API\news\NewsController;
 use App\Http\Controllers\API\news\NewsCategoriesController;
 use App\Http\Controllers\API\TrophiesTypesController;
@@ -105,8 +106,15 @@ Route::group(['middleware' => 'auth:api'], function(){
         Route::get('dashboard', [SystemController::class, 'dashboard']);
         Route::get('mentions/{categoria}/{query}', [SystemController::class, 'mentions']);
         Route::get('trophies/{query}', [SystemController::class, 'trophies']);
-
+        Route::post('sendList',  [SendListController::class, 'add']);
+        Route::post('sendList/add',  [SendListController::class, 'add']);
     });
+
+    // Route::prefix('sendList')->group(function () {
+    //     Route::post('',              [SendListController::class, 'index']);
+    //     Route::post('form',          [SendListController::class, 'form']);
+    //     Route::post('form/{id}',     [SendListController::class, 'form']);
+    // });  
 
     Route::prefix('news')->group(function () {
         Route::post('',              [NewsController::class, 'index']);

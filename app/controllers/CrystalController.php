@@ -794,7 +794,8 @@ class CrystalController extends Init
             }else{
                 $_user = $uMod->insert($__post);
                 $mail = new EmailController();
-                $mail->cadastro($_user['hash'], $_user['username'], $_user['email']);
+                $fuck = $mail->cadastro($_user['hash'], $_user['id'], $_user['username'], $_user['email']);
+                $mail->executeEmailList();
                 $retorno['status'] = 'insertedNoActivation';
             }    
             return json_encode($retorno);

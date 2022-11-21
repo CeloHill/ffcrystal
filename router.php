@@ -156,6 +156,10 @@ class Router
                                 $controllerMethod = 'GamesAccessoriesController@buildList';
                                 $_area = 'crystal';
                                 $vars = [$_REQUEST['maq'],$_REQUEST['game'], $_REQUEST['category'], $_REQUEST['q']];
+                            }elseif($url[3] == 'queue'){
+                                $controllerMethod = 'EmailController@executeEmailList';
+                                $_area = 'crystal';
+                                $vars = [];
                             }elseif($url[3] == 'games'){
                                 $controllerMethod = 'GamesController@gamesBuildList';
                                 $_area = 'crystal';

@@ -4,6 +4,7 @@ namespace App\Controllers;
 use App\Init\Init;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+use App\SendList;
 
 require 'PHPMailer/Exception.php';
 require 'PHPMailer/PHPMailer.php';
@@ -23,7 +24,7 @@ class EmailController extends Init
         return $retorno;
     }
     
-    public function cadastro($key, $usuario, $email){
+    public function cadastro($key, $user_id, $usuario, $email){
         $mensagem['html']  = '<html style="box-sizing: border-box;"><head style="box-sizing: border-box;">';
         $mensagem['html']  .= '<meta http-equiv="content-type" content="text/html; charset=utf-8" style="box-sizing: border-box;">';
         $mensagem['html']  .= '<!--[if gtemso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->';
@@ -104,7 +105,7 @@ class EmailController extends Init
 
         $mensagem['assunto'] = 'Seja Bem Vindo a Save Crystal!';
 
-        return $this->email($mensagem, $usuario, $email);
+        return $this->addToList($mensagem, $user_id, $email);
     }
 
     public function reenviarLinkAcesso($key, $usuario, $email){
@@ -213,7 +214,153 @@ class EmailController extends Init
         return $this->email($mensagem, $usuario, $email);
     }
 
-    private function email($mensagem, $usuario, $email){
+    public function discountDetected($user_id, $usuario, $email){
+        $mensagem['html']  = '<html style="box-sizing: border-box;"><head style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<meta http-equiv="content-type" content="text/html; charset=utf-8" style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<!--[if gtemso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->';
+        $mensagem['html']  .= '<style type="text/css">table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }</style>';
+        $mensagem['html']  .= '</head>';
+        $mensagem['html']  .= '<body style="pointer-events:none; box-sizing: border-box; background-color: #e6ecf4; padding: 0; margin: 0">';
+        $mensagem['html']  .= '<center style="box-sizing: border-box; width: 100%; table-layout: fixed; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #d9e0e8; width: 100%;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;"><td width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%; text-align: left; padding-top: 30px;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #e6ecf4; width: 600px;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 600px; text-align: left;">';
+        $mensagem['html']  .= '<div style="box-sizing: border-box; width: 600px; min-width: 600px; max-width: 600px; margin: 0 auto;"><table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; padding-bottom: 0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; background-color:; padding-left:20px;  padding-right:20px;  padding-top:0px;  padding-bottom:0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 560px; max-width: 560px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;"><td style="width: 560px; max-width: 560px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; " valign="top"><div class="bloco-editor-imagem" data-cin-width="" style="box-sizing: border-box; text-align: center; font-family: Arial; padding: 0; max-width: 560px; width: 560px; margin: 0; margin-bottom: 0px;">';
+        $mensagem['html']  .= '<table border="0" cellpadding="0" cellspacing="0" style="background-color: ; box-sizing: border-box; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; margin: 0; width: 560px; max-width: 560px;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; text-align: center; font-family: Arial; padding-right: 10px; padding-left: 10px; padding-bottom: 10px; padding-top: 10px; margin-bottom: 0px; max-width: 560px; width: 560px; margin: 0; font-size: 10.5pt;"><img width="160px" src="cid:logo.png"></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table><table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%; text-align: left; padding-top: 0px;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #d9e0e8; width: 600px; margin-bottom:30px">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 600px; text-align: left;">';
+        $mensagem['html']  .= '<div style="box-sizing: border-box; width: 600px; min-width: 600px; max-width: 600px; margin: 0 auto;"><table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; padding-bottom: 0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; background-color:#ffffff; padding-left:20px;  padding-right:20px;  padding-top:0px;  padding-bottom:0px;">';
+        $mensagem['html']  .= '    <table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 560px; max-width: 560px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '    <tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '    <tr style="box-sizing: border-box; border: 0;"><td style="width: 560px; max-width: 560px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; " valign="top">';
+        $mensagem['html']  .= '<div class="bloco-editor-texto" data-cin-width="" style="box-sizing: border-box; text-align: center; font-family: Arial; padding: 0; max-width: 560px; width: 560px; margin: 0; margin-bottom: 0px;">';
+        $mensagem['html']  .= '    <table border="0" cellpadding="0" cellspacing="0" style="background-color: ; box-sizing: border-box; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; margin: 0; width: 560px; max-width: 560px;">';
+        $mensagem['html']  .= '        <tbody style="box-sizing: border-box;">';
+        $mensagem['html']  .= '            <tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '               <td style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; text-align: left; font-family: Arial; padding-right: 10px; padding-left: 10px; padding-bottom: 10px; padding-top: 10px; margin-bottom: 0px; max-width: 560px; width: 560px; margin: 0; font-size: 10.5pt;">';
+        $mensagem['html']  .= "<div><h3>Olá, " . trim($usuario) . "</h3>";
+        $mensagem['html']  .= "<p>Games da sua lista de desejos na Save Crystal entraram em promoção!</p>";
+        $mensagem['html']  .= "<p>Para ter acesso a lista de todos os games em promoção, acesse: </p>";
+        $mensagem['html']  .= "<p><a href=\"https://www.savecrystal.com.br/games/precos/\">https://www.savecrystal.com.br/games/precos/</a></p>";
+        $mensagem['html']  .= "<p>Atenciosamente,<br>Marcelo Hillesheim</p>";
+        $mensagem['html']  .= "<p>Save Crystal - <a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a></p></div>";
+        $mensagem['html']  .= '                </td>';
+        $mensagem['html']  .= '            </tr>';
+        $mensagem['html']  .= '        </tbody>';
+        $mensagem['html']  .= '    </table>';
+        $mensagem['html']  .= '</div>';
+        $mensagem['html']  .= '</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></center>';
+        $mensagem['html']  .= '</body></html>';
+        // echo $mensagem['html']; die();
+        //CONTEÚDO HTML
+
+        //CONTEÚDO TEXTO PLANO
+        $mensagem['texto']  = "Olá, " . $usuario . ",\n\n";
+        $mensagem['texto'] .= "Games da sua lista de desejos na Save Crystal entraram em promoção!.\n\n";
+        $mensagem['texto'] .= "Para ter acesso a lista de todos os games em promoção, acesse:\n\n";
+        $mensagem['texto'] .= "https://www.savecrystal.com.br/games/precos/\n\n";
+        $mensagem['texto'] .= "\n\n";
+        $mensagem['texto'] .= "Lembre-se, este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!\n\n";
+        $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
+        $mensagem['texto'] .= "Atenciosamente,<br>Marcelo Hillesheim\n\n";
+
+        $mensagem['assunto'] = 'Games da sua lista de desejos entraram em promoção! - Save Crystal';
+
+        return $this->addToList($mensagem, $user_id, $email);
+    }
+
+    private function addToList($mensagem, $usuario, $email) 
+    {
+        $data['user'] = $usuario;
+        $data['email'] = $email;
+        $data['subject'] = $mensagem['assunto'];
+        $data['body'] = $mensagem['html'];
+        $data['text'] = $mensagem['texto'];
+        $addToList = $this->nibelAPI('system/sendList/add', 'POST', $data);
+        return $addToList;
+    }
+
+    public function executeEmailList()
+    {
+        $q = new SendList();
+        $list  = $q->queue();
+
+        foreach($list as $email) {
+            $status = $this->email2($email['body'], $email['text'], $email['subject'], $email['username'], $email['email']);
+            $q->updateStatus($email['id'], $status);
+        }
+    }
+
+    private function email2($bodyHtml, $bodyText, $subject,  $usuario, $email)
+    {
+        $config = $this->config();
+        $mail   = new PHPMailer(true);
+        $status = 0;
+        try {
+            //Server settings
+            //$mail->SMTPDebug = 2;                               // Enable verbose debug output
+            $mail->isSMTP();                                      // Set mailer to use SMTP
+            $mail->Host       = $config['host'];                  // Specify main and backup SMTP servers
+            $mail->SMTPAuth   = $config['SMTPAuth'];              // Enable SMTP authentication
+            $mail->Username   = $config['Username'];              // SMTP username
+            $mail->Password   = $config['Password'];              // SMTP password
+            $mail->SMTPSecure = $config['SMTPSecure'];            // Enable TLS encryption, `ssl` also accepted
+            $mail->Port       = $config['Port'];                  // TCP port to connect to
+            $mail->CharSet    = 'UTF-8';
+            //Recipients
+            $mail->setFrom('naoresponda@savecrystal.com.br', 'Save Crystal - Não Responda');
+            $mail->addAddress(trim($email), trim($usuario));     // Add a recipient
+            $mail->addReplyTo('naoresponda@savecrystal.com.br', 'Save Crystal - Não Responda');
+            //$mail->addCC('cc@example.com');
+            $mail->addBCC('celohill@gmail.com');
+
+            //Attachments
+            $mail->addAttachment('resources/images/mobile-logo-3.png', 'logo.png');         // Add attachments
+            //$mail->addAttachment('/tmp/image.jpg', 'new.jpg');    // Optional name
+
+
+            $mail->isHTML(true);                                 
+            $mail->Subject = $subject;
+            $mail->Body    = $bodyHtml;
+            $mail->AltBody = $bodyText;
+
+            $mail->send();
+            $status = 3;
+        }catch (Exception $e) {
+            echo 'O envio da mensagem falhou. Erro do Mailer: ', $mail->ErrorInfo;
+            $status = 4;
+        }
+
+        return $status;
+    }
+
+    private function email($mensagem, $usuario, $email)
+    {
         $config = $this->config();
         $mail   = new PHPMailer(true);
 

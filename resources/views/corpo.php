@@ -364,7 +364,7 @@
                                 <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Eventos</a></li> -->
                             </ul>
                             <?php if(isset($_SESSION['users_id']) && $_SESSION['users_id'] == 1) {?>
-                            <div class="price-last-update-check"><i class="bi bi-tags-fill"></i> Preços atualizados pela última há <?=$this->timeElapsed($priceLastUpdate)?>.</div>
+                            <div class="price-last-update-check"><i class="bi bi-tags-fill"></i> Preços atualizados pela última vez há <?=$this->timeElapsed($priceLastUpdate)?>.</div>
                             <?php }?>
                             <?php if(defined('AREA_COMMUNITY') && (AREA_COMMUNITY == 'login' || AREA_COMMUNITY == 'registro')){?>
                             <ul style="float: right;">

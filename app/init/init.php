@@ -597,7 +597,6 @@ class Init
 
     public function nibelAPI($api, $request, $dados = '', $erro = array())
     {
-
         $url_api = $this->getSite('url_api'). '/api/' . $api;
         // $sessionToken = $this->getRequest()->getSession()->read('Token.API');
         $sessionToken = '';
@@ -658,10 +657,7 @@ class Init
         $curl = curl_init();
         curl_setopt_array($curl, $cPropriedades);
         $response = curl_exec($curl);
-        // if($api == 'updatePricing'){
-        //     // echo curl_errno($curl); die();
-        //     // print_r($cPropriedades); die();
-        // }
+
         if (!curl_errno($curl)) {
             $info = curl_getinfo($curl);
             // print_r($info); die();
