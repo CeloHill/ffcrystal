@@ -23,13 +23,13 @@ class SendListController extends Controller
     public function add(Request $request)
     { 
       $this->validate($request, [
-          'user_id' => 'required',
+          'users_id' => 'required',
           'email' => 'required',
           'subject' => 'required',
           'body' => 'required',
           'text' => 'required'
       ]);
-      $array = request(['user', 'email', 'subject', 'body']);
+      $array = request(['users_id', 'email', 'subject', 'body', 'text']);
       $array['send_list_status_id'] = 1;
       $added = SendList::create($array);
       
