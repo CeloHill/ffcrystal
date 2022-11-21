@@ -297,7 +297,7 @@ class EmailController extends Init
 
     private function addToList($mensagem, $usuario, $email) 
     {
-        $data['user_id'] = $usuario;
+        $data['users_id'] = $usuario;
         $data['email'] = $email;
         $data['subject'] = $mensagem['assunto'];
         $data['body'] = $mensagem['html'];
