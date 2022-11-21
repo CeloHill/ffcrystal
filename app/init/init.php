@@ -650,7 +650,7 @@ class Init
         $cPropriedades[CURLOPT_HTTP_VERSION]   = CURL_HTTP_VERSION_1_1;
         $cPropriedades[CURLOPT_CUSTOMREQUEST]  = $request;
         $cPropriedades[CURLOPT_HTTPHEADER]     = $header;
-        $cPropriedades[CURLOPT_NOBODY]         = true;
+        // $cPropriedades[CURLOPT_NOBODY]         = true;
         // curl_setopt($ch, CURLOPT_USERPWD, "".$username.":".$password."");
         // curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
         $cPropriedades[CURLOPT_FAILONERROR]    = true;
@@ -662,7 +662,7 @@ class Init
         // die();
 
         if (!empty($body)) {
-            $cPropriedades[CURLOPT_POST]       = true;
+            // $cPropriedades[CURLOPT_POST]       = true;
             $cPropriedades[CURLOPT_POSTFIELDS]     = $body;
         }
 
