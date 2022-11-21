@@ -810,7 +810,11 @@ class Init
             // }        
             
             if(!empty($__img)){
-                return $__img;
+                if (isset($__img['http_code'])) {
+                    return '';
+                } else {
+                    return $__img;
+                }
             }else{
                 return $this->getSite('url_api') . $file['folder'] . $img;
             }
