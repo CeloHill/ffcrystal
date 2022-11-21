@@ -657,11 +657,11 @@ class Init
         $curl = curl_init();
         curl_setopt_array($curl, $cPropriedades);
         $response = curl_exec($curl);
-        // if($api === 'sendList/add'){
+        if($api === 'sendList/add'){
             
-        //     echo curl_errno($curl);
-        //     print_r($cPropriedades); die();
-        // }
+            echo curl_errno($curl);
+            print_r($cPropriedades); die();
+        }
         if (!curl_errno($curl)) {
             $info = curl_getinfo($curl);
             // print_r($info); die();
