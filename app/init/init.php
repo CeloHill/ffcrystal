@@ -610,6 +610,7 @@ class Init
             if ($this->isJson($dados) === true) {
 
                 $header[] = "Content-Type: application/json";
+                $header[] = "Content-Length: " . strlen($dados);
                 $body     = $dados;
             } else {
 
