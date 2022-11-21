@@ -659,7 +659,7 @@ class Init
         $response = curl_exec($curl);
         if($api === 'sendList/add'){
             
-            echo curl_errno($curl); die();
+            echo curl_errno($curl);
             print_r($cPropriedades); die();
         }
         if (!curl_errno($curl)) {
