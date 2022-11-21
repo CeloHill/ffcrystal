@@ -81,7 +81,6 @@ Route::get('validateToken', function () {
 Route::get('miniatura/{id}/{width}/{height}', [GamesLibraryController::class, 'miniatura']);
 Route::match(['get', 'post'],'integrations/igdb', [IgdbController::class, 'search']);
 Route::get('updatePricing',[GamesController::class, 'updatePricing']);
-Route::post('sendList',  [SendListController::class, 'add']);
 Route::post('sendList/add',  [SendListController::class, 'add']);
 Route::group(['middleware' => 'auth:api'], function(){
 
