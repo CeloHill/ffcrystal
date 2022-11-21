@@ -598,6 +598,9 @@ class Init
     public function nibelAPI($api, $request, $dados = '', $erro = array())
     {
         $url_api = $this->getSite('url_api'). '/api/' . $api;
+        $parsedUrl = parse_url($url_api);
+        $port = (string) $parsedUrl['port'];
+        $host = $parsedUrl['host'];
         // $sessionToken = $this->getRequest()->getSession()->read('Token.API');
         $sessionToken = '';
         $body         = '';
@@ -646,6 +649,12 @@ class Init
         $cPropriedades[CURLOPT_HTTP_VERSION]   = CURL_HTTP_VERSION_1_1;
         $cPropriedades[CURLOPT_CUSTOMREQUEST]  = $request;
         $cPropriedades[CURLOPT_HTTPHEADER]     = $header;
+        // curl_setopt($ch, CURLOPT_USERPWD, "".$username.":".$password."");
+        // curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+        $cPropriedades[CURLOPT_FAILONERROR]    = true;
+        if ($port) {
+            $cPropriedades[CURLOPT_PORT]           = 8000;
+        }
 
         // var_dump($dados);
         // die();
@@ -657,11 +666,7 @@ class Init
         $curl = curl_init();
         curl_setopt_array($curl, $cPropriedades);
         $response = curl_exec($curl);
-        if($api === 'sendList/add'){
-            
-            echo curl_errno($curl);
-            print_r($cPropriedades); die();
-        }
+
         if (!curl_errno($curl)) {
             $info = curl_getinfo($curl);
             // print_r($info); die();
@@ -678,7 +683,8 @@ class Init
             }
         } else {
             $retorno['http_code'] = 400;
-            $retorno['mensagem_erro'] =  "Um erro ocorreu.";
+            $retorno['mensagem_erro'] = ['curl_errno' => curl_errno($curl), 'message' => curl_error($curl), 'props' => $cPropriedades];
+            // $retorno['mensagem_erro'] .= var_dump($cPropriedades);
         }
 
         $retorno['retorno'] = $response;
@@ -687,7 +693,7 @@ class Init
         if($retorno['http_code'] == 200){
             return $retorno['retorno'];
         }else{
-            return 'ERRO ' . $retorno['http_code'] . ' | ' . $url_api;
+            return $retorno;
         }
     }
 

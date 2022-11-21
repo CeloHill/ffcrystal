@@ -106,6 +106,7 @@ class EmailController extends Init
         $mensagem['assunto'] = 'Seja Bem Vindo a Save Crystal!';
 
         return $this->addToList($mensagem, $user_id, $email);
+        // return $this->email($mensagem, $usuario, $email);
     }
 
     public function reenviarLinkAcesso($key, $usuario, $email){
@@ -301,7 +302,9 @@ class EmailController extends Init
         $data['subject'] = $mensagem['assunto'];
         $data['body'] = $mensagem['html'];
         $data['text'] = $mensagem['texto'];
-        $addToList = $this->nibelAPI('sendList/add', 'POST', json_encode($data));
+        $post = json_encode($data);
+
+        $addToList = $this->nibelAPI('sendList/add', 'POST', $post);
         return $addToList;
     }
 
