@@ -796,7 +796,6 @@ class CrystalController extends Init
                 $mail = new EmailController();
                 $sendEmail = $mail->cadastro($_user['hash'], $_user['id'], $_user['username'], $_user['email']);
                 $mail->executeEmailList();
-                print_r($sendEmail); die();
                 $retorno['status'] = 'insertedNoActivation';
             }    
             return json_encode($retorno);
