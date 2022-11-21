@@ -105,8 +105,8 @@ class EmailController extends Init
 
         $mensagem['assunto'] = 'Seja Bem Vindo a Save Crystal!';
 
-        return $this->addToList($mensagem, $user_id, $email);
-        // return $this->email($mensagem, $usuario, $email);
+        // return $this->addToList($mensagem, $user_id, $email);
+        return $this->email($mensagem, $usuario, $email);
     }
 
     public function reenviarLinkAcesso($key, $usuario, $email){
