@@ -344,7 +344,7 @@ class GamesController extends Controller
         }
 
         $this->addDiscountAlertToAllUsers($listUpdatedGames);
-        $response = Http::get(url('/') . '/crystal/context/queue/');
+        $response = Http::get('https://www.savecrystal.com.br/crystal/context/queue/');
         
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
         return response()->json($response);
