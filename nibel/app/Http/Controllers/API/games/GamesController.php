@@ -351,6 +351,7 @@ class GamesController extends Controller
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
     {
         $list = [];
+        $teste = [];
         $templatesBuildedByUser = [];
         $userGames = new UsersGamesListsGames();
         $listGamesByUser = $userGames->getGamesIdFromAllUsersList(1);
@@ -358,22 +359,23 @@ class GamesController extends Controller
         foreach($listGamesByUser as $game){
             $list[$game['games_id']][] = $game;
         }
-        // return response()->json([$list, $gamesWithDiscount]);
-        foreach($gamesWithDiscount as $game){
-            if (array_key_exists($game,  $list) && !array_key_exists($list[$game][0]['username'], $templatesBuildedByUser)) {
-                $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
-                $addToList = new SendList();
-                $addToList->users_id = $list[$game][0]['users_id'];
-                $addToList->email = $list[$game][0]['email'];
-                $addToList->subject = $mensagem['assunto'];
-                $addToList->body = $mensagem['html'];
-                $addToList->text = $mensagem['texto'];
-                $addToList->send_list_status_id = 1;
-                $addToList->save();
-                $templatesBuildedByUser[] = $list[$game][0]['users_id'];
+
+        if (count($list) > 0) {
+            foreach($gamesWithDiscount as $game){
+                if (array_key_exists($game,  $list) && !array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser)) {
+                    $templatesBuildedByUser[] = $list[$game][0]['users_id'];
+                    $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
+                    $addToList = new SendList();
+                    $addToList->users_id = $list[$game][0]['users_id'];
+                    $addToList->email = $list[$game][0]['email'];
+                    $addToList->subject = $mensagem['assunto'];
+                    $addToList->body = $mensagem['html'];
+                    $addToList->text = $mensagem['texto'];
+                    $addToList->send_list_status_id = 1;
+                    $addToList->save();
+                }
             }
         }
-        // return response()->json($teste);
     }
 
     public function princingEmailTemplate ($usuario) 
