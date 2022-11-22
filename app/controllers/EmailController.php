@@ -109,7 +109,7 @@ class EmailController extends Init
         // return $this->email($mensagem, $usuario, $email);
     }
 
-    public function reenviarLinkAcesso($key, $usuario, $email){
+    public function reenviarLinkAcesso($key, $user_id, $usuario, $email){
         //CONTEÚDO HTML
         $mensagem['html']  = "<div style=\"background-color:#f8f8f8; padding-left:35px; border:1px solid #f0f0f0; padding-right:35px;  padding-top:25px;  padding-bottom:25px \"><img width=\"160px\" src=\"cid:logo.png\"><br><h3>Olá, " . $usuario . "</h3>";
         $mensagem['html'] .= "<p>Você solicitou o reenvio do link de ativação da sua conta na Save Crystal.</p>";
@@ -132,7 +132,7 @@ class EmailController extends Init
 
         $mensagem['assunto'] = 'Save Crystal - Reenvio de Link de Ativação da Conta';
 
-        return $this->email($mensagem, $usuario, $email);
+        return $this->addToList($mensagem, $user_id, $email);
     }
 
     public function recuperarSenha($key, $usuario, $email){

@@ -829,12 +829,12 @@ class CrystalController extends Init
                     $username = $uMod->checkUser(null, $__post['user']);
                     if(count($username) > 0){
                         $getHash = $uMod->createRememberToken($username['username'], $username['email'], $username['id']);
-                        $mail->recuperarSenha($getHash, $username['username'], $username['email']);
+                        $mail->recuperarSenha($getHash, $username['id'], $username['username'], $username['email']);
                     }else{
                         $email    = $uMod->checkUser($__post['user']);
                         if(count($email) > 0){
                             $getHash = $uMod->createRememberToken($email['username'], $email['email'], $email['id']);
-                            $mail->recuperarSenha($getHash, $email['username'], $email['email']);
+                            $mail->recuperarSenha($getHash, $email['id'], $email['username'], $email['email']);
                             $retorno['status'] = json_encode($email);
                         }
                     }
