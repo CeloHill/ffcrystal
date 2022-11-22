@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API\games;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use App\Games;
 use App\GamesConsoles;
 use App\GamesTypes;
@@ -343,9 +344,10 @@ class GamesController extends Controller
         }
 
         $this->addDiscountAlertToAllUsers($listUpdatedGames);
-
+        $response = Http::get(url('/') . 'crystal/context/queue/');
+        
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        return response()->json($retorno);
+        return response()->json($response);
     }
 
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
@@ -363,7 +365,7 @@ class GamesController extends Controller
 
         if (count($list) > 0) {
             foreach($gamesWithDiscount as $game){
-                // $teste['bool'][] = [array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser), $list[$game][0]['users_id'], $templatesBuildedByUser];
+                $teste[] = array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser);
                 if (array_key_exists($game,  $list) && array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser) === false) {
                     $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                     $addToList = new SendList();
