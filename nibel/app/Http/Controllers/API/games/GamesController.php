@@ -351,6 +351,7 @@ class GamesController extends Controller
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
     {
         $list = [];
+        $templatesBuildedByUser = [];
         $userGames = new UsersGamesListsGames();
         $listGamesByUser = $userGames->getGamesIdFromAllUsersList(1);
         
@@ -359,8 +360,7 @@ class GamesController extends Controller
         }
         // return response()->json([$list, $gamesWithDiscount]);
         foreach($gamesWithDiscount as $game){
-            $teste[] = array_key_exists($game,  $list);
-            if (array_key_exists($game,  $list)) {
+            if (array_key_exists($game,  $list) && !array_key_exists($list[$game][0]['username'], $templatesBuildedByUser)) {
                 $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                 $addToList = new SendList();
                 $addToList->users_id = $list[$game][0]['users_id'];
@@ -370,7 +370,7 @@ class GamesController extends Controller
                 $addToList->text = $mensagem['texto'];
                 $addToList->send_list_status_id = 1;
                 $addToList->save();
-                $teste[] = $mensagem;
+                $templatesBuildedByUser[] = $list[$game][0]['users_id'];
             }
         }
         // return response()->json($teste);
