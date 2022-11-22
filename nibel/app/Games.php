@@ -29,7 +29,6 @@ use App\GamesReviewsExternos;
 use App\GamesSkills;
 use App\GamesSummons;
 use App\GamesWeapons;
-use App\Http\Controllers\API\FormController;
 use App\Http\Controllers\API\system\UpdatesController;
 
 class Games extends Model

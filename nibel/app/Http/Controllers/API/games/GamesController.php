@@ -17,10 +17,13 @@ use App\GamesLinks;
 use App\GamesBoxes;
 use App\GamesParents;
 use App\GamesMainBoxes;
+use App\UsersGamesListsGames;
 use App\GamesReleaseDatesConsoles;
 use App\GamesPricingByApis;
 use App\Http\Controllers\API\ListagemController;
+use App\Http\Controllers\API\system\SendListController;
 use App\Http\Controllers\API\FormController;
+use App\SendList;
 
 class GamesController extends Controller
 {
@@ -221,6 +224,7 @@ class GamesController extends Controller
         $retorno = [];
         $games = new Games();
         $lista = $games->getAllForApi();
+        $listUpdatedGames = [];
         // $api = json_decode(file_get_contents('https://platprices.com/api.php?key=QMXhU9C95wW36ZdO4iBpmd2iBCgCUgLN&psnid=UP0082-CUSA23910_00-CHRONOCROSS00000&region=BR'), true);
         // return response()->json($api);
         foreach($lista as $k => $game){
@@ -313,9 +317,10 @@ class GamesController extends Controller
                 }
             }
         }
+
         foreach($retorno as $store){
-            // print_r($prc);
             foreach($store as $k => $prc){
+                $check = Games::where('id',$prc['games_id'])->select('active_discount')->get()->first();
                 $gamesIn = new GamesPricingByApis();
                 $gamesIn->games_id = $prc['games_id'];
                 $gamesIn->store = $k;
@@ -329,13 +334,120 @@ class GamesController extends Controller
                 $gamesIn->subscription_formatted = $prc['subscription_formatted'];
                 $gamesIn->save();
 
-                Games::where('id',$prc['games_id'])->update(['active_discount'=>($prc['discount_percent'] > 0 ? 1 : 0)]);
+                $activatedDiscount = ($prc['discount_percent'] > 0 ? 1 : 0);
+                if($activatedDiscount != $check->active_discount){
+                    Games::where('id',$prc['games_id'])->update(['active_discount'=>$activatedDiscount]);
+                    $listUpdatedGames[] = $prc['games_id'];
+                }
             }
         }
+
+        $this->addDiscountAlertToAllUsers($listUpdatedGames);
+
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
         return response()->json($retorno);
     }
-    
+
+    public function addDiscountAlertToAllUsers ($gamesWithDiscount)
+    {
+        $list = [];
+        $userGames = new UsersGamesListsGames();
+        $addToList = new SendList();
+        $listGamesByUser = $userGames->getGamesIdFromAllUsersList(1);
+        
+        foreach($listGamesByUser as $game){
+            $list[$game['games_id']][] = $game['users_id'];
+        }
+        
+        foreach($gamesWithDiscount as $game){
+            if (array_key_exists($game,  $list)) {
+                $mensagem = $this->princingEmailTemplate($list['username']);
+                $addToList->addToList($list['users_id'], $list['email'], $mensagem['assunto'], $mensagem['html'], $mensagem['texto']);
+            }
+        }
+    }
+
+    public function princingEmailTemplate ($usuario) 
+    {
+        $mensagem['html']  = '<html style="box-sizing: border-box;"><head style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<meta http-equiv="content-type" content="text/html; charset=utf-8" style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<!--[if gtemso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->';
+        $mensagem['html']  .= '<style type="text/css">table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }</style>';
+        $mensagem['html']  .= '</head>';
+        $mensagem['html']  .= '<body style="pointer-events:none; box-sizing: border-box; background-color: #e6ecf4; padding: 0; margin: 0">';
+        $mensagem['html']  .= '<center style="box-sizing: border-box; width: 100%; table-layout: fixed; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #d9e0e8; width: 100%;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;"><td width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%; text-align: left; padding-top: 30px;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #e6ecf4; width: 600px;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 600px; text-align: left;">';
+        $mensagem['html']  .= '<div style="box-sizing: border-box; width: 600px; min-width: 600px; max-width: 600px; margin: 0 auto;"><table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; padding-bottom: 0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; background-color:; padding-left:20px;  padding-right:20px;  padding-top:0px;  padding-bottom:0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 560px; max-width: 560px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;"><td style="width: 560px; max-width: 560px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; " valign="top"><div class="bloco-editor-imagem" data-cin-width="" style="box-sizing: border-box; text-align: center; font-family: Arial; padding: 0; max-width: 560px; width: 560px; margin: 0; margin-bottom: 0px;">';
+        $mensagem['html']  .= '<table border="0" cellpadding="0" cellspacing="0" style="background-color: ; box-sizing: border-box; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; margin: 0; width: 560px; max-width: 560px;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; text-align: center; font-family: Arial; padding-right: 10px; padding-left: 10px; padding-bottom: 10px; padding-top: 10px; margin-bottom: 0px; max-width: 560px; width: 560px; margin: 0; font-size: 10.5pt;"><img width="160px" src="cid:logo.png"></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table><table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="100%" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%; text-align: left; padding-top: 0px;">';
+        $mensagem['html']  .= '<table align="center" border="0" cellpadding="0" cellspacing="0" width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; background: #d9e0e8; width: 600px; margin-bottom:30px">';
+        $mensagem['html']  .= '<tbody><tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '<td width="600" style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 600px; text-align: left;">';
+        $mensagem['html']  .= '<div style="box-sizing: border-box; width: 600px; min-width: 600px; max-width: 600px; margin: 0 auto;"><table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; padding-bottom: 0px;">';
+        $mensagem['html']  .= '<table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 600px; max-width: 600px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '<tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<tr style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '<td style="width: 600px; max-width: 600px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; background-color:#ffffff; padding-left:20px;  padding-right:20px;  padding-top:0px;  padding-bottom:0px;">';
+        $mensagem['html']  .= '    <table align="center" cellpadding="0" cellspacing="0" style="box-sizing: border-box;  width: 560px; max-width: 560px; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border: 0;">';
+        $mensagem['html']  .= '    <tbody style="box-sizing: border-box; border: 0;">';
+        $mensagem['html']  .= '    <tr style="box-sizing: border-box; border: 0;"><td style="width: 560px; max-width: 560px; box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; font-size: 14px; border: 0; " valign="top">';
+        $mensagem['html']  .= '<div class="bloco-editor-texto" data-cin-width="" style="box-sizing: border-box; text-align: center; font-family: Arial; padding: 0; max-width: 560px; width: 560px; margin: 0; margin-bottom: 0px;">';
+        $mensagem['html']  .= '    <table border="0" cellpadding="0" cellspacing="0" style="background-color: ; box-sizing: border-box; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; margin: 0; width: 560px; max-width: 560px;">';
+        $mensagem['html']  .= '        <tbody style="box-sizing: border-box;">';
+        $mensagem['html']  .= '            <tr style="box-sizing: border-box;">';
+        $mensagem['html']  .= '               <td style="box-sizing: border-box; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; text-align: left; font-family: Arial; padding-right: 10px; padding-left: 10px; padding-bottom: 10px; padding-top: 10px; margin-bottom: 0px; max-width: 560px; width: 560px; margin: 0; font-size: 10.5pt;">';
+        $mensagem['html']  .= "<div><h3>Olá, " . trim($usuario) . "</h3>";
+        $mensagem['html']  .= "<p>Games da sua lista de desejos na Save Crystal entraram em promoção!</p>";
+        $mensagem['html']  .= "<p>Para ter acesso a lista de todos os games em promoção, acesse: </p>";
+        $mensagem['html']  .= "<p><a href=\"https://www.savecrystal.com.br/games/precos/\">https://www.savecrystal.com.br/games/precos/</a></p>";
+        $mensagem['html']  .= "<p>Atenciosamente,<br>Marcelo Hillesheim</p>";
+        $mensagem['html']  .= "<p>Save Crystal - <a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a></p></div>";
+        $mensagem['html']  .= '                </td>';
+        $mensagem['html']  .= '            </tr>';
+        $mensagem['html']  .= '        </tbody>';
+        $mensagem['html']  .= '    </table>';
+        $mensagem['html']  .= '</div>';
+        $mensagem['html']  .= '</td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></div></td></tr></tbody></table></td></tr></tbody></table></center>';
+        $mensagem['html']  .= '</body></html>';
+        // echo $mensagem['html']; die();
+        //CONTEÚDO HTML
+
+        //CONTEÚDO TEXTO PLANO
+        $mensagem['texto']  = "Olá, " . $usuario . ",\n\n";
+        $mensagem['texto'] .= "Games da sua lista de desejos na Save Crystal entraram em promoção!.\n\n";
+        $mensagem['texto'] .= "Para ter acesso a lista de todos os games em promoção, acesse:\n\n";
+        $mensagem['texto'] .= "https://www.savecrystal.com.br/games/precos/\n\n";
+        $mensagem['texto'] .= "\n\n";
+        $mensagem['texto'] .= "Lembre-se, este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!\n\n";
+        $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
+        $mensagem['texto'] .= "Atenciosamente,<br>Marcelo Hillesheim\n\n";
+
+        $mensagem['assunto'] = 'Games da sua lista de desejos entraram em promoção! - Save Crystal';
+
+        return $mensagem;
+    }
+
     //TODO: OTIMIZAR A QUANTIDADE DE CONSULTAS AO DB
     public function form($id = 0)
     {

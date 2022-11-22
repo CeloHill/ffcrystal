@@ -36,4 +36,16 @@ class SendListController extends Controller
       return response()->json($added);
     }
 
+    public function addToList($users_id, $email, $subject, $htmlBody, $htmlText) 
+    {
+      SendList::create([
+        'users_id' => $users_id, 
+        'email' => $email, 
+        'subject' => $subject, 
+        'body' => $htmlBody, 
+        'text' => $htmlText,
+        'send_list_status_id' => 1
+      ]);
+    }
+
 }
