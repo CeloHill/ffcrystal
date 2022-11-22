@@ -342,7 +342,7 @@ class GamesController extends Controller
             }
         }
 
-        // return $this->addDiscountAlertToAllUsers($listUpdatedGames);
+        $this->addDiscountAlertToAllUsers($listUpdatedGames);
 
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
         return response()->json($retorno);
@@ -370,6 +370,7 @@ class GamesController extends Controller
                 $addToList->texto = $mensagem['texto'];
                 $addToList->send_list_status_id = 1;
                 $addToList->save();
+                $teste[] = $mensagem;
             }
         }
         // return response()->json($teste);
