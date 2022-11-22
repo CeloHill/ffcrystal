@@ -114,6 +114,8 @@
 <!DOCTYPE html>
 <html lang="pt-br">
     <head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2142967031161077"
+     crossorigin="anonymous"></script>
         <?php if($_SERVER['HTTP_HOST'] !== 'localhost'){ ?>
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-XP6FRND2SC"></script>

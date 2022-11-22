@@ -188,7 +188,7 @@ class EmailController extends Init
         $mensagem['html']  .= "<p>Você solicitou a recuperação de acesso da sua conta.</p>";
         $mensagem['html']  .= "<p>Para alterar sua senha, acesse o link abaixo e redefina a sua senha..</p>";
         $mensagem['html']  .= "<p><a href=\"https://www.savecrystal.com.br/login/recuperar/" . $key . "/\">https://www.savecrystal.com.br/login/recuperar/" . $key . "/</a></p>";
-        $mensagem['html']  .= "<p>Lembre-se, este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!</p>";
+        $mensagem['html']  .= "<p>Este link funcionará por somente 24 horas. Após esse tempo, será necessário requisitar novamente a recuperação da senha!</p>";
         $mensagem['html']  .= "<p>Atenciosamente,<br>Marcelo Hillesheim</p>";
         $mensagem['html']  .= "<p>Save Crystal - <a href=\"https://www.savecrystal.com.br/\">https://www.savecrystal.com.br/</a></p></div>";
         $mensagem['html']  .= '                </td>';
@@ -210,7 +210,7 @@ class EmailController extends Init
         $mensagem['texto'] .= "Esperamos você na nossa comunidade!\n\n";
         $mensagem['texto'] .= "Atenciosamente,<br>Equipe Save Crystal\n\n";
 
-        $mensagem['assunto'] = 'Recuperar senha na Save Crystal!';
+        $mensagem['assunto'] = 'Redefinição de senha na Save Crystal!';
 
         return $this->addToList($mensagem, $user_id, $email);
     }
