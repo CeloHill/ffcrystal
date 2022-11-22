@@ -364,7 +364,7 @@ class GamesController extends Controller
         if (count($list) > 0) {
             foreach($gamesWithDiscount as $game){
                 // $teste['bool'][] = [array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser), $list[$game][0]['users_id'], $templatesBuildedByUser];
-                if (array_key_exists($game,  $list) && array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser) !== false) {
+                if (array_key_exists($game,  $list) && array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser) === false) {
                     $templatesBuildedByUser[] = $list[$game][0]['users_id'];
                     $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                     $addToList = new SendList();
