@@ -345,7 +345,7 @@ class GamesController extends Controller
         // return $this->addDiscountAlertToAllUsers($listUpdatedGames);
 
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        response()->json($retorno);
+        return response()->json($retorno);
     }
 
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
