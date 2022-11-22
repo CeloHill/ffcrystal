@@ -342,10 +342,10 @@ class GamesController extends Controller
             }
         }
 
-        return $this->addDiscountAlertToAllUsers($listUpdatedGames);
+        $this->addDiscountAlertToAllUsers($listUpdatedGames);
 
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        // return response()->json($retorno);
+        return response()->json($retorno);
     }
 
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
@@ -357,14 +357,14 @@ class GamesController extends Controller
         foreach($listGamesByUser as $game){
             $list[$game['games_id']][] = $game;
         }
-        return response()->json([$list, $gamesWithDiscount]);
+        // return response()->json([$list, $gamesWithDiscount]);
         foreach($gamesWithDiscount as $game){
             $teste[] = array_key_exists($game,  $list);
             if (array_key_exists($game,  $list)) {
-                $mensagem = $this->princingEmailTemplate($list[$game]['username']);
+                $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                 $addToList = new SendList();
-                $addToList->users_id = $list[$game]['users_id'];
-                $addToList->email = $list[$game]['email'];
+                $addToList->users_id = $list[$game][0]['users_id'];
+                $addToList->email = $list[$game][0]['email'];
                 $addToList->assunto = $mensagem['assunto'];
                 $addToList->html = $mensagem['html'];
                 $addToList->texto = $mensagem['texto'];
