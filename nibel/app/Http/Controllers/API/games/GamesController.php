@@ -342,10 +342,10 @@ class GamesController extends Controller
             }
         }
 
-        $this->addDiscountAlertToAllUsers($listUpdatedGames);
+        return $this->addDiscountAlertToAllUsers($listUpdatedGames);
 
         // $retorno = json_decode(file_get_contents('https://platprices.com/api.php?key=<API key>&ppid=7704'), true);
-        return response()->json($retorno);
+        // return response()->json($retorno);
     }
 
     public function addDiscountAlertToAllUsers ($gamesWithDiscount)
@@ -357,7 +357,7 @@ class GamesController extends Controller
         foreach($listGamesByUser as $game){
             $list[$game['games_id']][] = $game;
         }
-        // return response()->json([$list, $gamesWithDiscount]);
+        return response()->json([$list, $gamesWithDiscount]);
         foreach($gamesWithDiscount as $game){
             $teste[] = array_key_exists($game,  $list);
             if (array_key_exists($game,  $list)) {
