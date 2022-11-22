@@ -135,7 +135,7 @@ class EmailController extends Init
         return $this->addToList($mensagem, $user_id, $email);
     }
 
-    public function recuperarSenha($key, $usuario, $email){
+    public function recuperarSenha($key, $user_id, $usuario, $email){
         $mensagem['html']  = '<html style="box-sizing: border-box;"><head style="box-sizing: border-box;">';
         $mensagem['html']  .= '<meta http-equiv="content-type" content="text/html; charset=utf-8" style="box-sizing: border-box;">';
         $mensagem['html']  .= '<!--[if gtemso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->';
@@ -212,7 +212,7 @@ class EmailController extends Init
 
         $mensagem['assunto'] = 'Recuperar senha na Save Crystal!';
 
-        return $this->email($mensagem, $usuario, $email);
+        return $this->addToList($mensagem, $user_id, $email);
     }
 
     public function discountDetected($user_id, $usuario, $email){
