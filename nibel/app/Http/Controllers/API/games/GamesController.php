@@ -365,9 +365,9 @@ class GamesController extends Controller
                 $addToList = new SendList();
                 $addToList->users_id = $list[$game][0]['users_id'];
                 $addToList->email = $list[$game][0]['email'];
-                $addToList->assunto = $mensagem['assunto'];
-                $addToList->html = $mensagem['html'];
-                $addToList->texto = $mensagem['texto'];
+                $addToList->subject = $mensagem['assunto'];
+                $addToList->body = $mensagem['html'];
+                $addToList->text = $mensagem['texto'];
                 $addToList->send_list_status_id = 1;
                 $addToList->save();
                 $teste[] = $mensagem;
