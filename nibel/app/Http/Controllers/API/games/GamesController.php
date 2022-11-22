@@ -365,7 +365,6 @@ class GamesController extends Controller
             foreach($gamesWithDiscount as $game){
                 // $teste['bool'][] = [array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser), $list[$game][0]['users_id'], $templatesBuildedByUser];
                 if (array_key_exists($game,  $list) && array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser) === false) {
-                    $templatesBuildedByUser[] = $list[$game][0]['users_id'];
                     $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                     $addToList = new SendList();
                     $addToList->users_id = $list[$game][0]['users_id'];
@@ -375,6 +374,7 @@ class GamesController extends Controller
                     $addToList->text = $mensagem['texto'];
                     $addToList->send_list_status_id = 1;
                     $addToList->save();
+                    $templatesBuildedByUser[] = $list[$game][0]['users_id'];
                 }
             }
         }
