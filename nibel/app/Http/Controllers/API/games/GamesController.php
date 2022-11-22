@@ -355,16 +355,16 @@ class GamesController extends Controller
         $listGamesByUser = $userGames->getGamesIdFromAllUsersList(1);
         
         foreach($listGamesByUser as $game){
-            $list[$game['games_id']][] = $game['users_id'];
+            $list[$game['games_id']][] = $game;
         }
         // return response()->json([$list, $gamesWithDiscount]);
         foreach($gamesWithDiscount as $game){
             $teste[] = array_key_exists($game,  $list);
             if (array_key_exists($game,  $list)) {
-                $mensagem = $this->princingEmailTemplate($list['username']);
+                $mensagem = $this->princingEmailTemplate($list[$game]['username']);
                 $addToList = new SendList();
-                $addToList->users_id = $list['users_id'];
-                $addToList->email = $list['email'];
+                $addToList->users_id = $list[$game]['users_id'];
+                $addToList->email = $list[$game]['email'];
                 $addToList->assunto = $mensagem['assunto'];
                 $addToList->html = $mensagem['html'];
                 $addToList->texto = $mensagem['texto'];
