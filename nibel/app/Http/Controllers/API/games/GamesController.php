@@ -359,10 +359,12 @@ class GamesController extends Controller
         foreach($listGamesByUser as $game){
             $list[$game['games_id']][] = $game;
         }
+        // return response()->json([$list, $gamesWithDiscount]);
 
         if (count($list) > 0) {
             foreach($gamesWithDiscount as $game){
-                if (array_key_exists($game,  $list) && !array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser)) {
+                // $teste['bool'][] = [array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser), $list[$game][0]['users_id'], $templatesBuildedByUser];
+                if (array_key_exists($game,  $list) && array_key_exists($list[$game][0]['users_id'], $templatesBuildedByUser) !== false) {
                     $templatesBuildedByUser[] = $list[$game][0]['users_id'];
                     $mensagem = $this->princingEmailTemplate($list[$game][0]['username']);
                     $addToList = new SendList();
@@ -376,6 +378,7 @@ class GamesController extends Controller
                 }
             }
         }
+        // return response()->json($teste);
     }
 
     public function princingEmailTemplate ($usuario) 
