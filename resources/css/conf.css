@@ -3957,9 +3957,15 @@ aside .menu-inside a[data-type="armor"]:hover{
     color: #fdbf5b;
 }
 .calendario .day .message .event a:hover{
-    color: #ffb343;
+    color: #2aacbb;
 }
 .calendario .day .message .event a{
+    color: #11171d;
+}
+.calendario .day.today .message .event a:hover{
+    color: #ffb343;
+}
+.calendario .day.today .message .event a{
     color: #b7843a;
 }
 .calendario .day .message .event{
