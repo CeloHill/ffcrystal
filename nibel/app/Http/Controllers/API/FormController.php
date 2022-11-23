@@ -855,7 +855,8 @@ class FormController extends Controller
 
         $arquivo = FileModel::find($image);
 
-        list($or_w, $or_h) = getimagesize($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+        list($or_w, $or_h) = getimagesize(public_path() . $arquivo['folder'] . $arquivo['title']);
+        list($or_w, $or_h) = getimagesize(public_path() . $arquivo['folder'] . $arquivo['title']);
         $nome_arquivo = explode('.', $arquivo['title']);
         $ext = end($nome_arquivo);
 
@@ -863,7 +864,7 @@ class FormController extends Controller
         // die();
         
         if(!file_exists($_SERVER['DOCUMENT_ROOT'] . 'public/' . $arquivo['folder'] . $arquivo['title'])){
-            $retorno = ['error' => 'image (' . $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title'] . ') not found'];
+            $retorno = ['error' => 'image (' . public_path() . $arquivo['folder'] . $arquivo['title'] . ') not found'];
         }else{
 
             if($recortar){
@@ -994,13 +995,13 @@ class FormController extends Controller
     {
         $arquivo = FileModel::find($image);
        
-        if(!file_exists($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title'])){
+        if(!file_exists(public_path() . $arquivo['folder'] . $arquivo['title'])){
 
-            $retorno = ['error' => 'image (' . $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title'] . ') not found'];
+            $retorno = ['error' => 'image (' . public_path() . $arquivo['folder'] . $arquivo['title'] . ') not found'];
 
         }else{
 
-            list($or_w, $or_h) = getimagesize($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+            list($or_w, $or_h) = getimagesize(public_path() . $arquivo['folder'] . $arquivo['title']);
 
             $nome_arquivo = explode('.', $arquivo['title']);
             $ext = end($nome_arquivo);
@@ -1027,22 +1028,22 @@ class FormController extends Controller
             
             switch($ext){
                 case "gif":
-                    $or_image = imagecreatefromgif($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+                    $or_image = imagecreatefromgif(public_path() . $arquivo['folder'] . $arquivo['title']);
                     $rs_image = imagecreatetruecolor($corta_w, $corta_h);
                     imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $x, $y, $width, $height, $width_destino, $height_destino);
     
-                    imagegif($rs_image, $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $img);
+                    imagegif($rs_image, public_path() . $arquivo['folder'] . $img);
                 break;
                 case "jpg":
                 case "jpeg":
-                    $or_image = imagecreatefromjpeg($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+                    $or_image = imagecreatefromjpeg(public_path() . $arquivo['folder'] . $arquivo['title']);
                     $rs_image = imagecreatetruecolor($corta_w, $corta_h);
                     imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $x, $y, $width, $height, $width_destino, $height_destino);
     
-                    imagejpeg($rs_image, $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $img, $qualidade);
+                    imagejpeg($rs_image, public_path() . $arquivo['folder'] . $img, $qualidade);
                 break;
                 case "png":
-                    $or_image = imagecreatefrompng($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+                    $or_image = imagecreatefrompng(public_path() . $arquivo['folder'] . $arquivo['title']);
                     imagealphablending($or_image, true);
                     
                     $rs_image = imagecreatetruecolor($corta_w, $corta_h);
@@ -1051,15 +1052,15 @@ class FormController extends Controller
     
                     imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $x, $y, $width, $height, $width_destino, $height_destino);
     
-                    imagepng($rs_image, $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $img);         
+                    imagepng($rs_image, public_path() . $arquivo['folder'] . $img);         
                 break;
                 case "bmp":
                     $img = $nome_arquivo[0].$sufixo.".jpg";
                     //$or_image = imagecreatefromjpeg($this->ImageCreateFromBMP($_SERVER['DOCUMENT_ROOT'] . $arquivo['folder'] . '/' . $arquivo['title']));
-                    $rs_image = $this->ImageCreateFromBMP($_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $arquivo['title']);
+                    $rs_image = $this->ImageCreateFromBMP(public_path() . $arquivo['folder'] . $arquivo['title']);
                     //imagecopyresampled($rs_image, $or_image, $pos_x1, 0, $x, $pos_y2, $width, $height, $width_destino, $height_destino);
     
-                    imagejpeg($rs_image, $_SERVER['DOCUMENT_ROOT'] . '/public' . $arquivo['folder'] . $img, $qualidade);
+                    imagejpeg($rs_image, public_path() . $arquivo['folder'] . $img, $qualidade);
                     
                     // Atualizar no banco de dados a extensão do arquivo e seu nome
                     // $sql='UPDATE arquivo SET arq_extensao = \'jpg\', arq_nome = \'' . $img . '\' WHERE id_arquivo = ' . $image;

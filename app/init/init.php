@@ -41,7 +41,7 @@ class Init
 
         if($_local == 'local'){
             $this->setSite('url', 'http://localhost/ffcrystal/');
-            $this->setSite('url_api', 'http://nibel-api.localhost:8000');
+            $this->setSite('url_api', 'http://localhost:8000');
             $this->setSite('backstage', 'http://localhost:8080');
             
             $this->setServer('folder', '/ffcrystal');
@@ -608,7 +608,6 @@ class Init
         if (!empty($dados)) {
 
             if ($this->isJson($dados) === true) {
-
                 $header[] = "Content-Type: application/json";
                 $header[] = "Content-Length: " . strlen($dados);
                 $body     = $dados;
@@ -631,7 +630,7 @@ class Init
                 }
             }
         } else {
-
+            $header[] = "Content-Type: application/json";
             $header[] = "Content-Length: 0";
         }
 
@@ -656,6 +655,8 @@ class Init
         $cPropriedades[CURLOPT_FAILONERROR]    = true;
         if ($port) {
             $cPropriedades[CURLOPT_PORT]           = 8000;
+            // $cPropriedades[CURLOPT_IPRESOLVE]  = CURL_IPRESOLVE_V4;
+            // $cPropriedades[CURLOPT_PROXY]      = $_SERVER['SERVER_ADDR'] . ':8000';
         }
 
         // var_dump($dados);
@@ -811,7 +812,7 @@ class Init
             
             if(!empty($__img)){
                 if (isset($__img['http_code'])) {
-                    return '';
+                    return print_r($__img);
                 } else {
                     return $__img;
                 }

@@ -1,7 +1,7 @@
     <article itemprop="itemListElement" itemscope itemtype="http://schema.org/NewsArticle">
         <div class="destaque-principal">
         <?php foreach($destaques['lista'] as $k => $destaque){?>
-            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$k?>" href="<?=$destaque['link']?>" class="capa-link">
+            <a style="<?php if($k == 0){ echo 'z-index: 1; height:100%'; } ?>" itemprop="mainEntityOfPage" data-id="<?=$k?>" href="<?=(($destaque['guide'] > 0) ? $this->getSite('url') . 'games/' . $destaque['url'] . '/detonado/' : $destaque['link'])?>" class="capa-link">
                 <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['created_at']));?>" />
                 <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($destaque['updated_at']));?>>" />
                 <span itemprop="publisher"  itemscope itemtype="https://schema.org/Organization">
@@ -21,15 +21,20 @@
                                     <?php if($destaque['special'] > 0){?>
                                     <span class="especial">Matéria Especial</span>
                                     <?php }?>
+                                    <?php if($destaque['guide'] > 0){?>
+                                    <span class="especial">Guias</span>
+                                    <?php }?>
                                     <?php if($destaque['type'] == 'review'){?>
                                     <div><div class="nota-analise circulo" data-score="<?php $s = explode(',', $destaque['score']); echo implode('.', $s)?>"></div></div>
                                     <span class="especial">Review</span>
                                     <?php }?>
                                     <h2><?=$destaque['title']?></h2>
                                     <div class="texto-destaque-principal"><?=$destaque['description']?></div>
-                                    <!-- <div class="botao-bloco">
-                                        <span class="botao-gc-1">Navegar Pelo Guia</span>
-                                    </div> -->
+                                    <?php if($destaque['guide'] > 0){?>
+                                    <div class="botao-bloco">
+                                        <span class="botao-gc-1">Acessar Guia</span>
+                                    </div>
+                                    <?php }?>
                                 </article>
                             </div>
                         </div>

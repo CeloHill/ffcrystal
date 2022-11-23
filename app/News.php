@@ -25,7 +25,21 @@ class News extends Init{
 
     public function getDestaques()
     {
-        $sql = "SELECT id, title, created_at, updated_at, type, url, uId, name, score, img_small, img_feature, description, special FROM(
+        $sql = "SELECT id, 
+                       title, 
+                       created_at, 
+                       updated_at, 
+                       type, 
+                       url, 
+                       uId, 
+                       name, 
+                       score, 
+                       img_small, 
+                       img_feature, 
+                       description, 
+                       special,
+                       guide
+                    FROM(
                         
             (SELECT n.id, 
                     n.title, 
@@ -36,10 +50,14 @@ class News extends Init{
                     n.img_feature,
                     u.id as uId, 
                     u.name, 
-                    null as url,
+                    IF(
+                        (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 14) > 0, 
+                        (SELECT g.url FROM news_games c, games g WHERE n.id = c.news_id AND c.games_id = g.id),
+                        null) as url,
                     'news' as type,
                     null as score,
-                    (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special 
+                    (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special,
+                    (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 14) as guide
                 FROM news n, users u
                 WHERE n.feature = 1 
                 AND n.active = 1
@@ -59,7 +77,8 @@ class News extends Init{
                     g.url, 
                     'review' as type,
                     n.score,
-                    null as special 
+                    null as special,
+                    null as guide
                 FROM games_reviews n, users u, games g
                 WHERE n.active = 1
                 AND u.id = n.users_id 
@@ -167,9 +186,15 @@ class News extends Init{
             $_WHERE_TABLE .= (isset($filter[0]['table'])) ? $filter[0]['table'] : '';
             $_WHERE       .= (isset($filter[0]['where'])) ? $filter[0]['where'] : '';
         }
-        $sql     = "SELECT n.*, u.id as uId, u.name, (SELECT COUNT(id) as comentarios FROM commentaries c WHERE c.fk = n.id AND c.fk_table = 'news') as comentarios, GROUP_CONCAT((SELECT GROUP_CONCAT(g.title SEPARATOR ', ') FROM news_spoilers s, games g WHERE s.news_id = n.id AND s.games_id = g.id)) as spoilers, (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special
+        $sql     = "SELECT n.*, 
+                           u.id as uId, 
+                           u.name, 
+                           (SELECT COUNT(id) as comentarios FROM commentaries c WHERE c.fk = n.id AND c.fk_table = 'news') as comentarios, GROUP_CONCAT((SELECT GROUP_CONCAT(g.title SEPARATOR ', ') FROM news_spoilers s, games g WHERE s.news_id = n.id AND s.games_id = g.id)) as spoilers, 
+                           (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 9) as special,
+                           (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 14) as guide
                     FROM $this->table n, users u $_WHERE_TABLE
                     WHERE n.active = 1
+                    AND (SELECT id FROM news_categories_list c WHERE n.id = c.news_id AND c.news_categories_id = 14) IS NULL
                     AND u.id = n.users_id $_WHERE
                     GROUP BY n.id
                     ORDER BY n.id DESC 
