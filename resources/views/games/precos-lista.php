@@ -42,6 +42,23 @@
             <aside class="col-lg-4">
                 <section class="bloco-lateral menu-inside">
                     <h3>
+                        Direto no seu E-mail!
+                        <span class="subtitulo">Não perca mais nenhuma promoção!</span>
+                    </h3>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="bloco-conteudo-dinamico menu-contexto">
+                                <p>A Save Crystal possui um sistema automático que identificará todos games na sua lista de desejos e toda vez que um game da sua lista entrar em promoção em uma das lojas que monitoramos, você receberá diretamente no seu e-mail um alerta.</p>
+                                <p>Não precisa mais ficar preocupado em acessar essa página a todo momento, basta se tornar um membro e adicionar o game na sua lista de desejos e mais nada. Você será informado de cada desconto que seu game receber.</p>
+                                <p>Para adicionar um game na sua lista de desejos, basta clicar no ícone abaixo e selecionar a lista de desejos.</p>
+                                <p><img src="<?=$this->getSite('url')?>resources/images/FiNO_zYWIAE3QyE.png" style="width: 100%; border-radius: 5px; border: 1px solid #e5ecef;"></p>
+                                <p>Nossa API consulta os preços online de 6 em 6 horas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>                       
+                <section class="bloco-lateral menu-inside">
+                    <h3>
                         Sobre os preços
                         <span class="subtitulo">Alguns pontos que vale a pena saber.</span>
                     </h3>
