@@ -3957,10 +3957,10 @@ aside .menu-inside a[data-type="armor"]:hover{
     color: #fdbf5b;
 }
 .calendario .day .message .event a:hover{
-    color: #2aacbb;
+    color: #ffb343;
 }
 .calendario .day .message .event a{
-    color: #11171d;
+    color: #b7843a;
 }
 .calendario .day .message .event{
     width: 100%;
@@ -3991,8 +3991,10 @@ aside .menu-inside a[data-type="armor"]:hover{
     color: #FFF;
     background-color: #e7aa49;
 }
+
 .calendario .day.today{
     border-top: 1px solid #fdbf5b;
+    color: #e5aa4c;
 }
 .calendario{
     float: left;
