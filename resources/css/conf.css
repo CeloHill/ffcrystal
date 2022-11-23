@@ -3974,6 +3974,9 @@ aside .menu-inside a[data-type="armor"]:hover{
     padding-top: 5px;
     padding-bottom: 5px;
 }
+.calendario .day.old {
+    text-decoration: line-through;
+}
 .calendario .day:nth-child(1) .message,.calendario .day:nth-child(5) .message{
     opacity: 33.33%;
 }

@@ -108,9 +108,9 @@
                                     <div class="calendario">
                                     <?php
                                     $today = implode('/', explode('/', date('d/m'))); 
-                                     
+                                    $count = 0;
                                     foreach($agendaGames as $key => $day){ ?>
-                                        <div class="day <?=($today == $key ? 'today' : '')?>">
+                                        <div class="day <?=($today == $key ? 'today' : '')?><?=($count > 2 ? 'old' : '')?>">
                                             <div class="date"><?=$key?></div>
                                             <div class="message">
                                         <?php 
@@ -149,7 +149,7 @@
                                         ?>                                                
                                             </div>
                                         </div>
-                                        <?php } ?>
+                                    <?php $count++; } ?>
                                 </div>
                             </div>
                         </div>
