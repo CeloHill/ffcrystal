@@ -216,6 +216,7 @@ class GamesController extends Controller
         if(empty($update->completion_hours)){
             $update->completion_hours = (isset($api['HoursCompletion']) ? $api['HoursCompletion'] : null);
         }
+        $update->timestamps = false;
         $update->save();
 
     }
