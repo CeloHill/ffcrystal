@@ -105,7 +105,7 @@
                                     </div>
                                     <div class="title"><?=$_game['title']?></div>
                                     <div class="guide-progress-holder">
-                                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em 5%">
+                                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em <?=$_game['percent']?>%">
                                             <div class="barra-in" style="width: <?=$_game['percent']?>%;"></div>
                                         </div>
                                     </div>
