@@ -99,14 +99,14 @@
                                 <div class="box-profile">
                                     <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 200, 280) : ''?>')">
                                         <span></span>
-                                        <?php if(isset($_game['percent'])){?>
-                                            <img alt="<?=$_game['title']?>" class="emdesenvolvimento" src="<?=$this->getSite('url') ?>resources/images/emdesenvolvimento.png">
-                                        <?php }?>
                                     </div>
-                                    <div class="title"><img src="<?=$_game['iconUrl']?>"><?=$_game['title']?></div>
+                                    <div class="title">
+                                        <div class="box-icone"><img src="<?=$_game['iconUrl']?>"></div>
+                                        <div class="box-title"><?=$_game['title']?></div>
+                                    </div>
                                     <div class="guide-progress-holder">
                                         <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em <?=$_game['percent']?>%">
-                                            <div class="barra-in" style="width: <?=$_game['percent']?>%;"></div>
+                                            <div class="barra-in" style="width: <?=(isset($_game['percent']) ? $_game['percent'] : 0)?>%;"></div>
                                         </div>
                                     </div>
                                 </div>

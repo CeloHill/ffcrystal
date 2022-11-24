@@ -1935,17 +1935,28 @@ main.menu-reduzido{
 .container-games-updated .title:hover{
     color: #4de0ff;
 }
+.container-games-updated .title .box-icone{
+    float: left;
+    width: 27px;
+}
+.container-games-updated .title .box-title{
+    float: left;
+    width: calc(100% - 27px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 .container-games-updated .title{
     padding: 10px 5px;
     /* border-top: 1px solid #e5ecef; */
-    font-size: 17px;
+    font-size: 16px;
     font-family: 'Roboto Condensed', Arial;
     color: #35404e;
 }
 .container-games-updated .title img{
     float: left;
     margin-right: 5px;
-    margin-top: 3px;
+    margin-top: 1px;
     border-radius: 3px;
 }
 .container-games-user .capa-game-user .degrade .icones i.selecionado{
