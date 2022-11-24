@@ -6557,6 +6557,8 @@ aside .bloco-analise-sec .sombra .circulo{
     float: right;
     width: 70px;
     position: relative;
+    right: 0;
+    top: initial;
     /* right: 20px; */
     /* bottom: calc(50% - 53px); */
     /* bottom: 20px; */
