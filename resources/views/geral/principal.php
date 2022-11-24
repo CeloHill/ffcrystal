@@ -71,28 +71,13 @@
                 <section class="col-12">
                     <header>
                         <h3 class="margin-neutro">
-                            Últimos guias atualizados
-                            <span class="subtitulo">Lista de guias recentemente atualizados</span>
+                            Últimos Artigos
+                            <span class="subtitulo">Nossos artigos e notícias mais recentes.</span>
                         </h3>
-                    </header>
-                    <div class="container-games-updated row">
-                        <?php   foreach($updates['lista'] as $_game){ ?>
-                        <div class="col-md-2 col-5">
-                            <a href="<?=$this->getSite('url') . 'games/' . $_game['url'] . '/'?>">
-                                <div class="box-profile">
-                                    <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 200, 280) : ''?>')">
-                                        <span></span>
-                                        <?php if(isset($_game['percent'])){?>
-                                            <img alt="<?=$_game['title']?>" class="emdesenvolvimento" src="<?=$this->getSite('url') ?>resources/images/emdesenvolvimento.png">
-                                            <div class="devPercent"><?=$_game['percent']?>%</div>
-                                        <?php }?>
-                                    </div>
-                                    <div class="title"><?=$_game['title']?></div>
-                                </div>
-                            </a>
+                        <div class="container-noticias-principal row">
+                            <?=$principalNews?>
                         </div>
-                        <?php } ?>
-                    </div>
+                    </header>
                 </section>
             </div>
         </div>
@@ -101,10 +86,38 @@
         <div class="container">
             <div class="row">
                 <section class="col-lg-8 col-md-12 col-principal lista-noticias">
+                    <header>
+                        <h1 style="margin-top: 20px;">
+                            Guias recentemente atualizados
+                            <span class="subtitulo">Nossos guias que receberam as atualizações mais recentes.</span>
+                        </h1>
+                    </header>
+                    <div class="container-games-updated row">
+                        <?php   foreach($updates['lista'] as $_game){ ?>
+                        <div class="col-md-4 col-5">
+                            <a href="<?=$this->getSite('url') . 'games/' . $_game['url'] . '/'?>">
+                                <div class="box-profile">
+                                    <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 200, 280) : ''?>')">
+                                        <span></span>
+                                        <?php if(isset($_game['percent'])){?>
+                                            <img alt="<?=$_game['title']?>" class="emdesenvolvimento" src="<?=$this->getSite('url') ?>resources/images/emdesenvolvimento.png">
+                                        <?php }?>
+                                    </div>
+                                    <div class="title"><?=$_game['title']?></div>
+                                    <div class="guide-progress-holder">
+                                        <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em 5%">
+                                            <div class="barra-in" style="width: <?=$_game['percent']?>%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <?php } ?>
+                    </div>
                     <?php if(count($agendaGames) > 0){?>
                     <div class="row">
                         <div class="col-md-12">
-                            <h1 style="margin-top: 20px;">
+                            <h1>
                                 O dia de hoje na história dos games
                                 <span class="subtitulo">A história dos games dia a dia.</span>
                             </h1>
@@ -159,16 +172,7 @@
                             </div>
                         </div>
                     </div>
-                    <?php }?>
-                    <header>
-                        <h1>
-                            Últimos Artigos
-                            <span class="subtitulo">Nossos artigos e notícias mais recentes.</span>
-                        </h1>
-                    </header>
-                    <div class="container-noticias-principal">
-                        <?=$principalNews?>
-                    </div>
+                    <?php }?>                    
                 </section>
                 <aside class="col-lg-4">
                     <?php if(isset($promotions['lista'])){ ?>

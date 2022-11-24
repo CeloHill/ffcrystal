@@ -1,5 +1,5 @@
 <?php foreach($lista['lista'] as $news){?>
-    <article class="bloco-noticia" itemscope="" itemtype="http://schema.org/NewsArticle">
+    <article class="bloco-noticia col-md-3" itemscope="" itemtype="http://schema.org/NewsArticle">
         <a itemprop="mainEntityOfPage" href="<?=$this->getSite('url') . 'noticias/' . $this->url_slug($news['title']) . '/' . $news['id'] . '/'?>" title="<?=str_replace('"', "'", $news['title']);?>">
             <meta itemprop="datePublished" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($news['created_at']));?>">
             <meta itemprop="dateModified" content="<?=gmdate("Y-m-d\TH:i:s\Z", strtotime($news['updated_at']));?>">

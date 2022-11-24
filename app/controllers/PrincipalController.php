@@ -28,8 +28,7 @@ class PrincipalController extends Init
             }
         }
 
-        $subDestaques  = $noticias->getSubDestaques();
-        $lista         = $noticias->getList('', 12);
+        $lista         = $noticias->getList('', 4);
         $games_c       = new GamesController();
         $games         = new Games();
 
@@ -38,7 +37,7 @@ class PrincipalController extends Init
         $agendaGames = $games_c->todayInGames();
         // print_r($agendaGames);
         // die();
-        $updates       = $games->getList([], 6, 'updated_at DESC');
+        $updates       = $games->getList([], 12, 'updated_at DESC');
         // $system        = new System();
         // $views         = $system->allViews();
         // print_r($agendaGames); die();
@@ -73,7 +72,7 @@ class PrincipalController extends Init
         }
 
         $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
-        $body['html']        = $this->view('geral/principal', compact('agendaGames', 'promotions', 'principalNews', 'views', 'poll', 'userProfile', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'subDestaques', 'lancamentos', 'games', 'reviews'));
+        $body['html']        = $this->view('geral/principal', compact('agendaGames', 'promotions', 'principalNews', 'views', 'poll', 'userProfile', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
 
         return $body;

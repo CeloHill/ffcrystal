@@ -93,9 +93,12 @@ class News extends Init{
         return $retorno;
     }
 
-    public function getSubDestaques()
+    public function getSubDestaques($limit)
     {
-        $teste   = $this->Db()->query("SELECT * FROM games ORDER BY id DESC LIMIT 0, 4");
+        $teste   = $this->Db()->query("SELECT * 
+                                         FROM games 
+                                     ORDER BY id DESC 
+                                     LIMIT 0, $limit");
         $retorno = $teste->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno;
     }
