@@ -97,7 +97,7 @@
                         <div class="col-md-4 col-5">
                             <a href="<?=$this->getSite('url') . 'games/' . $_game['url'] . '/'?>">
                                 <div class="box-profile">
-                                    <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 260, 365) : ''?>')">
+                                    <div class="box-game" style="background-image:url('<?=($_game['poster'] > 0) ? $this->miniatura($_game['poster'], 272, 383) : ''?>')">
                                         <span></span>
                                     </div>
                                     <div class="title">
