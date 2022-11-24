@@ -1531,7 +1531,15 @@ class Games extends Init{
 
     public function getGameByReview($id)
     {
-        $game    = $this->Db()->query("SELECT g.* FROM games g, games_reviews r WHERE r.games_id = g.id AND r.id = " . $id);
+        $game    = $this->Db()->query("SELECT g.*, 
+                                              u.username, 
+                                              u.email
+                                         FROM games g, 
+                                              games_reviews r,
+                                              users u
+                                        WHERE r.games_id = g.id 
+                                          AND r.users_id = u.id
+                                          AND r.id = " . $id);
 
         $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
         return (isset($retorno[0]) ? $retorno[0] : '');
@@ -1617,7 +1625,18 @@ class Games extends Init{
 
     public function getGameByGuide($id)
     {
-        $game    = $this->Db()->query("SELECT g.*, p.name, p.games_id, p.name FROM games g, games_guides_pages p WHERE p.games_id = g.id AND p.id = " . $id);
+        $game    = $this->Db()->query("SELECT g.*, 
+                                              p.name, 
+                                              p.games_id, 
+                                              p.name
+                                              -- u.username,
+                                              -- u.email 
+                                        FROM games g, 
+                                             games_guides_pages p
+                                             -- users u
+                                       WHERE p.games_id = g.id
+                                        -- AND u.id = p.users_id 
+                                         AND p.id = " . $id);
         $retorno = $game->fetchAll(\PDO::FETCH_ASSOC); 
         return (isset($retorno[0]) ? $retorno[0] : '');
     }

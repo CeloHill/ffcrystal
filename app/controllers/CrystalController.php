@@ -678,22 +678,28 @@ class CrystalController extends Init
                     $retorno = [];
                     $model    = new Commentaries();
                     $uModel   = new Updates();
+                    $mail = new EmailController();
                     $model->comment($__post['table'], $__post['fk'], $__post['comment'], $comentario);
                     if($__post['table'] == 'news' || $__post['table'] == 'games_reviews' || $__post['table'] == 'games_guides_pages'){
                         if($__post['table'] == 'news'){
                             $nModel = new News();
                             $_news  = $nModel->getArticle($__post['fk'])[0]; 
+                            $_news['url'] = $this->getSite('url') . 'noticias/' . $this->url_slug($_news['title']) . '/' . $_news['id'] . '/';
                             $retorno['success'] = $uModel->add(11, [$_SESSION['users_id'], $__post['fk']], $this->getSite('url') . 'noticias/' . $this->url_slug($_news['title']) . '/' . $_news['id'] . '/', '', 'bi bi-chat-right-dots-fill', $_SESSION['users_id']);
+                            $sendEmail = $mail->newCommentInWritersArticle($_news['uId'], $_news['username'], $_news['email'], $_news);        
                         }elseif($__post['table'] == 'games_reviews'){
                             $nModel = new Games();
                             $_game  = $nModel->getGameByReview($__post['fk']); 
                             $retorno['success'] = $uModel->add(17, [$_SESSION['users_id'], $_game['id']], $this->getSite('url') . 'games/' . $_game['url'] . '/analise/', '', 'bi bi-chat-right-dots-fill', $_SESSION['users_id']);
+                            $sendEmail = $mail->newCommentInWritersReview($_game['users_id'], $_game['username'], $_game['email'], $_game);
                         }elseif($__post['table'] == 'games_guides_pages'){
                             $nModel = new Games();
                             $_game  = $nModel->getGameByGuide($__post['fk']); 
                             $retorno['success'] = $uModel->add(20, [$_SESSION['users_id'], $__post['fk'], $_game['id']], $this->getSite('url') . 'games/' . $_game['url'] . '/analise/', '', 'bi bi-chat-right-dots-fill', $_SESSION['users_id']);
+                            $sendEmail = $mail->newCommentInWritersGuidePage(1, 'celohill', 'celohill@gmail.com', $_game);
                         }
                     }
+                    $mail->executeEmailList();
                     return json_encode($retorno);
                 }elseif($action == 'like'){
                     $retorno = [];

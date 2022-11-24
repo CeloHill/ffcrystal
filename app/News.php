@@ -112,6 +112,7 @@ class News extends Init{
                            u.id as uId, 
                            u.name, 
                            u.username, 
+                           u.email,
                            u.system_users_id, 
                            (SELECT COUNT(reactions.user_token_id) as reactTotal FROM reactions WHERE fk=$id AND fk_table='news') as reactTotal, 
                            GROUP_CONCAT((SELECT GROUP_CONCAT(g.title SEPARATOR ', ') FROM news_spoilers s, games g WHERE s.news_id = n.id AND s.games_id = g.id)) as spoilers,
