@@ -6358,6 +6358,11 @@ aside .bloco-lateral.menu-inside{
     border-bottom: 0;
     padding-bottom: 0;
 }
+aside .bloco-lateral.menu-inside .nota-analise{
+    position: absolute;
+    right: 0;
+    top: -12px
+}
 aside .bloco-lateral{
     border-bottom: 1px solid #e5ecef;
     padding-bottom: 10px;
