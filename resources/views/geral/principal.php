@@ -103,7 +103,7 @@
                                             <img alt="<?=$_game['title']?>" class="emdesenvolvimento" src="<?=$this->getSite('url') ?>resources/images/emdesenvolvimento.png">
                                         <?php }?>
                                     </div>
-                                    <div class="title"><?=$_game['title']?></div>
+                                    <div class="title"><img src="<?=$_game['iconUrl']?>"><?=$_game['title']?></div>
                                     <div class="guide-progress-holder">
                                         <div class="barra-block" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Progresso do guia em <?=$_game['percent']?>%">
                                             <div class="barra-in" style="width: <?=$_game['percent']?>%;"></div>

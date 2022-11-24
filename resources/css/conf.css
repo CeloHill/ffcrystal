@@ -1942,6 +1942,11 @@ main.menu-reduzido{
     font-family: 'Roboto Condensed', Arial;
     color: #35404e;
 }
+.container-games-updated .title img{
+    float: left;
+    margin-right: 5px;
+    margin-top: 3px;
+}
 .container-games-user .capa-game-user .degrade .icones i.selecionado{
     opacity: 1;
 }
