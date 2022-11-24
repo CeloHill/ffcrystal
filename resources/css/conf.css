@@ -1903,7 +1903,7 @@ main.menu-reduzido{
     background-position: center;
     position: relative;
     /* box-shadow: rgb(0 0 0 / 12%) 0px 10px 20px, rgb(0 0 0 / 12%) 0px 6px 6px; */
-    border-radius: 3px;
+    border-radius: 5px;
     border: 1px solid #e5ecef;
 }
 .container-games-updated > div{
@@ -1946,6 +1946,7 @@ main.menu-reduzido{
     float: left;
     margin-right: 5px;
     margin-top: 3px;
+    border-radius: 3px;
 }
 .container-games-user .capa-game-user .degrade .icones i.selecionado{
     opacity: 1;
