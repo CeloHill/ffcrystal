@@ -6774,7 +6774,7 @@ aside .bloco-lateral-lancamentos .info{
     text-align: center;
     width:60px;
 }
-.container-noticias-principal {
+.container-noticias-principal.lateral-list {
     display: flex;
     width: 100%;
 }

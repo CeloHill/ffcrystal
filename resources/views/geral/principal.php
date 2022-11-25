@@ -74,7 +74,7 @@
                             Últimos Artigos
                             <span class="subtitulo">Nossos artigos e notícias mais recentes.</span>
                         </h3>
-                        <div class="container-noticias-principal row">
+                        <div class="container-noticias-principal row lateral-list">
                             <?=$principalNews?>
                         </div>
                     </header>
