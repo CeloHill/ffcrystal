@@ -6382,14 +6382,14 @@ aside .img-sinopse{
 }
 .main-updates-list .up-line .up-icon{
     float: left;
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    background-color: #e5ecef;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
     border-radius: 2px;
-    margin-right: 8px;
     overflow: hidden;
     text-align: center;
+    color: #232b36;
+    font-size: 15px;
 }
 .main-updates-list .up-line .up-title a:hover{
     color: #04bed4;

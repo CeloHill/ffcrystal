@@ -442,7 +442,7 @@
                 var html = '';
                 _json.lista.forEach(function(item) {
                     html += `<div class="up-line">
-                                <div class="up-icon">` + ((item.img !== null && item.img !== 'null') ? `<img src="${item.img}">` : '') + `</div>
+                                <div class="up-icon"><i class="bi bi-plus"></i></div>
                                 <div class="up-title">${item.text}</div>
                                 <div class="up-date"></div>
                             </div>`;
