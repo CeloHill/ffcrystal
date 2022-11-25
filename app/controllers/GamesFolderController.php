@@ -107,7 +107,7 @@ class GamesFolderController extends GamesProfileController
         $reviewOficial = $gamesModel->getReviewOficial($game['id']);
 
         $newsModel       = new News();
-        $lista           = $newsModel->getList('', 5, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
+        $lista           = $newsModel->getList('', 3, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
         $newsPerLine = 3;
         $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel', 'newsPerLine'));
 
