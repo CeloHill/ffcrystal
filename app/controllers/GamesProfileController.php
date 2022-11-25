@@ -261,10 +261,10 @@ class GamesProfileController extends Init
         return $updates;
     }
 
-    public function checkGameUpdates($game, $page)
+    public function checkGameUpdates($game, $page, $limit)
     {
         $games   = new Games();
-        $Updates = $this->formatGameUpdate($games->getUpdates($game, $page));
+        $Updates = $this->formatGameUpdate($games->getUpdates($game, $page, $limit));
         return json_encode($Updates);
     }
 

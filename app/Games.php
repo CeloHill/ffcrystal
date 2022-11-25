@@ -149,8 +149,8 @@ class Games extends Init{
         return $retorno;
     }
 
-    public function getUpdates($game, $page){
-        $pageSize = 10;
+    public function getUpdates($game, $page, $limit = 10){
+        $pageSize = $limit;
         if(empty($page)){
             $inicio = 0;
         }else{

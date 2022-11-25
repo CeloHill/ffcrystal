@@ -109,6 +109,7 @@
                                             <div class="barra-in" style="width: <?=(isset($_game['percent']) ? $_game['percent'] : 0)?>%;"></div>
                                         </div>
                                     </div>
+                                    <div class="main-updates-list" id="game-block-<?=$_game['id']?>"></div>
                                 </div>
                             </a>
                         </div>
@@ -420,6 +421,37 @@
             
             build();
         }
+        function getGameUpdates(game, page, limit) {
+            var params = {
+                game: game,
+                page: page,
+                limit: limit
+            }
+            cj('#game-block-' + game).html('<div class="box-table-loader"><div class="loader"></div></div>');
+            const info = fetch(site_url() + 'crystal/context/getGameUpdates/', {
+                method:'POST',
+                body: JSON.stringify( params ) 
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+
+            const build = async () => {
+                const _json = await info;
+                var html = '';
+                _json.lista.forEach(function(item) {
+                    html += `<div class="up-line">
+                                <div class="up-icon">` + ((item.img !== null && item.img !== 'null') ? `<img src="${item.img}">` : '') + `</div>
+                                <div class="up-title">${item.text}</div>
+                                <div class="up-date"></div>
+                            </div>`;
+                })
+                cj('#game-block-' + game).html(html);
+            };
+            
+            build();
+        }        
         docReady(function() {
             var featuresWidth = (parseInt(window.innerWidth) - 12) * 4
 
@@ -448,6 +480,10 @@
                     cj(this).addClass('voted');
                 }
             });
+
+            <?php   foreach($updates['lista'] as $_game){ ?>
+                getGameUpdates(<?=$_game['id']?>, 1, 3)
+            <?php }?>
 
             //circulos de analises
             var notas = cj('.nota-analise').all();

@@ -6365,6 +6365,44 @@ aside .img-sinopse{
 .lista-6 h3{
     margin-top: 20px;
 }
+.main-updates-list {
+    float: left;
+    width: 100%;
+}
+.main-updates-list .up-line{
+    display: flex;
+    flex: 0 1 auto;
+    border-bottom: 1px solid #e5ecef;
+    padding: 5px 0px;
+    font-size: 13px;
+    width: 100%;
+}
+.main-updates-list .up-line .up-icon img{
+    max-width: 100%;
+}
+.main-updates-list .up-line .up-icon{
+    float: left;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    background-color: #e5ecef;
+    border-radius: 2px;
+    margin-right: 8px;
+    overflow: hidden;
+    text-align: center;
+}
+.main-updates-list .up-line .up-title a:hover{
+    color: #04bed4;
+}
+.main-updates-list .up-line .up-title a{
+    color: #232b36;
+}
+.main-updates-list .up-line .up-title{
+    color: #232b36;
+}
+.main-updates-list .up-line .up-date{
+
+}
 aside .menu-inside{
     border-bottom: 0;
     padding-bottom: 15px;
