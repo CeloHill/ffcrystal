@@ -447,6 +447,11 @@
                                 <div class="up-date"></div>
                             </div>`;
                 })
+                if (_json.total > 3) {
+                    html += `<div class="up-line">
+                                <div class="up-total"> Mais ${(_json.total - 3)} Atualizações </div>
+                            </div>`;
+                }
                 cj('#game-block-' + game).html(html);
             };
             
