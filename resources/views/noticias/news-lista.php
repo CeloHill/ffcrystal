@@ -25,7 +25,7 @@
                                 <span class="bt-fechar"><i class="bi bi-x"></i></span>
                             </div>  
                         </div>
-                        <div class="container-noticias-principal context-search-results">
+                        <div class="container-noticias-principal news-mutiple-lines row context-search-results">
                             <?=$corpoListaBlock['html']?>
                         </div>
                     </div>

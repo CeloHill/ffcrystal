@@ -6774,6 +6774,7 @@ aside .bloco-lateral-lancamentos .info{
     text-align: center;
     width:60px;
 }
+
 .container-noticias-principal.lateral-list {
     display: flex;
     width: 100%;
@@ -6799,6 +6800,10 @@ aside .bloco-lateral-lancamentos .info{
     margin-left: -100px;
     z-index: 9;
     background-color: rgb(114 75 4 / 80%);
+}
+
+.news-mutiple-lines .bloco-noticia {
+    margin-bottom: 30px;
 }
 
 .capa .sombra .container .conteudo .especial{

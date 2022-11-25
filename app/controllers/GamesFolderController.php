@@ -108,7 +108,8 @@ class GamesFolderController extends GamesProfileController
 
         $newsModel       = new News();
         $lista           = $newsModel->getList('', 5, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
-        $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel'));
+        $newsPerLine = 3;
+        $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel', 'newsPerLine'));
 
         foreach ($inimigos['list'] as $key => $item){
             $inimigos['list'][$key]['link']  = $this->getSite('url') . 'games/' . $maq . '/inimigos/' . $this->url_slug($item['name']) . '/' . $item['id'];

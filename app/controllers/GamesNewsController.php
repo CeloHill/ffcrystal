@@ -21,7 +21,8 @@ class GamesNewsController extends GamesProfileController
         $game            = $this->getGame();
         $newsModel       = new News();
         $lista           = $newsModel->getList('', 5, [['table' => ', news_games g', 'where' => ' AND g.games_id = ' . $game['id'] . ' AND g.news_id = n.id']]);
-        $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel'));
+        $newsPerLine = 3;
+        $corpoListaNews  = $this->view('noticias/news-block-list', compact('lista', 'newsModel', 'newsPerLine'));
 
 
         $this->setBreadcrumbs(['title'=>'Games', 'url'=>$this->getSite('url') . 'games/']);

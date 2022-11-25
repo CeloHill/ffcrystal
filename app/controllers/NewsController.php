@@ -31,11 +31,11 @@ class NewsController extends Init
         return $body;
     }
 
-    public function newsBuildList($query = '', $pageSize = 20, $filter=[])
+    public function newsBuildList($query = '', $pageSize = 20, $filter=[], $newsPerLine = 3)
     {
         $news            = new News();
         $lista           = $news->getList($query, $pageSize, $filter);
-        $corpoLista      = $this->view('noticias/news-block-list', compact('lista', 'news'));
+        $corpoLista      = $this->view('noticias/news-block-list', compact('lista', 'news', 'newsPerLine'));
         $retorno['html'] = $corpoLista;
         $retorno['count']['total'] = $lista['total'];
         return $retorno;

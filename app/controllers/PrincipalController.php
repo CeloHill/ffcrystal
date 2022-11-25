@@ -70,8 +70,8 @@ class PrincipalController extends Init
         if(isset($poll['question']['id'])){
             $poll['answers'] = $_polls->getAnswers($poll['question']['id']);
         }
-
-        $principalNews       = $this->view('noticias/news-block-list', compact('lista'));
+        $newsPerLine = 4;
+        $principalNews       = $this->view('noticias/news-block-list', compact('lista', 'newsPerLine'));
         $body['html']        = $this->view('geral/principal', compact('agendaGames', 'promotions', 'principalNews', 'views', 'poll', 'userProfile', 'listaUsuarios', 'corpoListaBlock', 'updates', 'destaques', 'lancamentos', 'games', 'reviews'));
         $body['breadcrumbs'] = $_breadcrumbs;
 
