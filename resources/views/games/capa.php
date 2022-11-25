@@ -146,7 +146,7 @@
                 </h3>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="container-noticias-principal">
+                        <div class="container-noticias-principal lateral-list row">
                             <?=$corpoListaNews?>
                         </div>
                     </div>
