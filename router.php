@@ -52,6 +52,7 @@ class Router
     public function redirectToCrystal()
     {
         $server = $_SERVER;
+        echo $server['SERVER_NAME'];
         if($server['HTTP_HOST'] !== 'localhost' && ($server['SERVER_NAME'] === 'www.ffcrystal.com' || $server['SERVER_NAME'] === 'ffcrystal.com' || $server['SERVER_NAME'] === 'savecrystal.com.br')){
             $redirectTo = 'https://www.savecrystal.com.br' . $server['REQUEST_URI'];
             header("Location: " . $redirectTo);
