@@ -12,6 +12,16 @@ use App\controllers\PrincipalController as Principal;
 //     echo $_teste['title'] . '<br>';
 // }
 // $app->setSite('titulo', 'Meu Cu, gata!');
+function redirectToCrystal()
+{
+    $server = $_SERVER;
+    if($server['HTTP_HOST'] !== 'localhost' && ($server['SERVER_NAME'] === 'www.ffcrystal.com' || $server['SERVER_NAME'] === 'ffcrystal.com' || $server['SERVER_NAME'] === 'savecrystal.com.br')){
+        $redirectTo = 'https://www.savecrystal.com.br' . $server['REQUEST_URI'];
+        header("Location: " . $redirectTo);
+        exit();
+    }
+}
+redirectToCrystal();
 
 $principal = new Principal();
 $body = $principal->index();
