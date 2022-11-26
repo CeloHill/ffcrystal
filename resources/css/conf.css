@@ -1947,7 +1947,7 @@ main.menu-reduzido{
     text-overflow: ellipsis;
 }
 .container-games-updated .title{
-    padding: 10px 5px;
+    padding: 10px 0px;
     /* border-top: 1px solid #e5ecef; */
     font-size: 16px;
     font-family: 'Roboto Condensed', Arial;
@@ -6398,7 +6398,7 @@ aside .img-sinopse{
     overflow: hidden;
     text-align: center;
     color: #232b36;
-    font-size: 15px;
+    font-size: 13px;
 }
 .main-updates-list .up-line .up-title a:hover{
     color: #04bed4;
@@ -6408,6 +6408,7 @@ aside .img-sinopse{
 }
 .main-updates-list .up-line .up-title{
     color: #232b36;
+    font-size: 12px;
 }
 .main-updates-list .up-line .up-date{
 
