@@ -4191,6 +4191,11 @@ aside .menu-inside a[data-type="armor"]:hover{
     padding: 4px 15px;
     flex: 4;
 }
+.bloco-menu-habilidades .subtitulo .subtitulo_nome {
+    position: relative;
+    padding: 4px 15px;
+    flex: 4;
+}
 .bloco-menu-habilidades .subtitulo .subtitulo_info {
     font-weight: normal;
     background-color: #607579;
@@ -4223,7 +4228,6 @@ aside .menu-inside a[data-type="armor"]:hover{
 }
 .bloco-menu-habilidades .subtitulo {
     background-color: #b3c0cf;
-    padding: 4px 15px;
     font-size: 12px;
     font-weight: 400;
     color: #FFF;

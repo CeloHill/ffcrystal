@@ -271,8 +271,8 @@
                                     <?php if($skill['mp'] > 0){?><div class="titulo_mp"><?=$skill['mp']?> MP</div><?php }?>
                                     </div>
                                 <div class="subtitulo">
-                                    <?=$skill['subtitle']?>
-                                    <?php if($skill['atb_cost'] > 0){?><div class="subtitulo_info"><?=$skill['atb_cost']?> ATB Recuperado</div><?php }?>
+                                    <div class="subtitulo_nome"><?=$skill['subtitle']?></div>
+                                    <?php if($skill['atb_regain'] > 0){?><div class="subtitulo_info"><?=$skill['atb_regain']?> ATB Recuperado</div><?php }?>
                                 </div>
                                 <?php if($skill['video'] > 0 || $skill['video_remaster'] > 0){                                    
                                     $_url = $this->FileInfo($skill['video']);
