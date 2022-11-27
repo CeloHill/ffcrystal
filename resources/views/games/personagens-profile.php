@@ -305,7 +305,9 @@
                                     </video>
                                 </div>
                                 <?php }?>
+                                <?php if(empty($_video_url)){?>
                                 <img class="img-main-skills" src="<?=$skill['img_principal']?>">
+                                <?php }?>
                                 <div class="descricao">
                                     <?=$this->TextToImage($this->TextToLink($skill['description'], $game['url']))?>
                                     <?php if(!empty($skill['acquire'])){?>
