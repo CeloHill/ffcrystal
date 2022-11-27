@@ -4236,6 +4236,9 @@ aside .menu-inside a[data-type="armor"]:hover{
 .bloco-menu-habilidades .subtitulo.color2 {
     background-color: #95a6b9;
 }
+.bloco-menu-habilidades .subtitulo.color2 .subtitulo_nome{
+    flex: initial;
+}
 .bloco-menu-habilidades .descricao {
     padding: 4px 15px;
     margin-top: 8px;
