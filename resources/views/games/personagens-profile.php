@@ -276,10 +276,13 @@
                                 </div>
                                 <?php if($skill['interrupt_strength'] > 0 || $skill['interrupt_defense'] > 0) {?>
                                 <div class="subtitulo color2">
-                                    <?php } if($skill['interrupt_strength'] > 0) {?>
+                                    <?php if($skill['interrupt_strength'] > 0) {?>
                                     <div class="subtitulo_nome"><b>Força Interrupta: </b> <?=$skill['interrupt_strength']?></div>
                                     <?php } if($skill['interrupt_defense'] > 0) {?>
                                     <div class="subtitulo_nome"><b>Defesa Interrupta: </b> <?=$skill['interrupt_defense']?></div>
+                                    <?php } if($skill['power'] > 0) {?>
+                                    <div class="subtitulo_nome"><b>Poder: </b> <?=$skill['power']?></div>
+                                    <?php } ?>
                                 </div>
                                 <?php } if($skill['video'] > 0 || $skill['video_remaster'] > 0){                                    
                                     $_url = $this->FileInfo($skill['video']);
