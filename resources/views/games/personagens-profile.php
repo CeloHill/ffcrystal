@@ -274,7 +274,6 @@
                                     <?=$skill['subtitle']?>
                                     <?php if($skill['atb_cost'] > 0){?><div class="subtitulo_info"><?=$skill['atb_cost']?> ATB Recuperado</div><?php }?>
                                 </div>
-                                <div class="subtitulo"><?=$skill['subtitle']?></div>
                                 <?php if($skill['video'] > 0 || $skill['video_remaster'] > 0){                                    
                                     $_url = $this->FileInfo($skill['video']);
                                     $_video_url = $this->getSite('url_api') . $_url['folder'] . $_url['title'];
