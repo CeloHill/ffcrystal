@@ -278,7 +278,7 @@
                                 <div class="subtitulo">
                                     <div class="subtitulo_nome"><b>Força Interrupta: </b> <?=$skill['interrupt_strength']?></div>
                                 </div>
-                                <?php if($skill['interrupt_defense'] > 0) {?>
+                                <?php } if($skill['interrupt_defense'] > 0) {?>
                                 <div class="subtitulo">
                                     <div class="subtitulo_nome"><b>Defesa Interrupta: </b> <?=$skill['interrupt_defense']?></div>
                                 </div>
