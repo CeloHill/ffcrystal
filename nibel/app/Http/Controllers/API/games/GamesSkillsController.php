@@ -119,6 +119,7 @@ class GamesSkillsController extends Controller
         $formulario->setFields($table.'.stagger_rate_pressure', 'Stagger Rate Pressure', 'text', $info->stagger_rate_pressure, 'auto');
         $formulario->setFields($table.'.atb_regain', 'Reganho de ATB', 'text', $info->atb_regain, 'auto');
         $formulario->setFields($table.'.interrupt_strength', 'Força interrupta', 'text', $info->interrupt_strength, 'auto');
+        $formulario->setFields($table.'.interrupt_defense', 'Defesa interrupta', 'text', $info->interrupt_defense, 'auto');
         $formulario->createRow();
         $formulario->setFields($table.'.element', 'Elemento', 'select', $element->getByIdForTable($info->element), 4);
         $formulario->setSource('api/gamesElements/autocomplete');

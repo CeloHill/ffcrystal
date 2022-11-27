@@ -13,7 +13,7 @@ class GamesSkills extends Model
      * @var string
      */
     protected $table = 'games_skills';
-    protected $fillable = ['id', 'atb_cost', 'stagger_rate', 'stagger_rate_pressure', 'interrupt_strength', 'atb_regain', 'games_id', 'rank', 'order', 'sphere_grid', 'power', 'element', 'games_skills_types_id', 'trigger', 'range', 'speed','effect',  'title', 'subtitle', 'description', 'acquire', 'image', 'video', 'video_remaster', 'mp', 'ap', 'created_at', 'updated_at', 'deleted_at'];
+    protected $fillable = ['id', 'atb_cost', 'stagger_rate', 'stagger_rate_pressure', 'interrupt_strength', 'interrupt_defense', 'atb_regain', 'games_id', 'rank', 'order', 'sphere_grid', 'power', 'element', 'games_skills_types_id', 'trigger', 'range', 'speed','effect',  'title', 'subtitle', 'description', 'acquire', 'image', 'video', 'video_remaster', 'mp', 'ap', 'created_at', 'updated_at', 'deleted_at'];
     
     public function getForAutocomplete($query)
     {
