@@ -272,9 +272,9 @@
                                     </div>
                                 <div class="subtitulo">
                                     <?php if($skill['subtitle'] > 0){?><div class="subtitulo_nome"><?=$skill['subtitle']?></div><?php }?>
-                                    <?php if($skill['stagger_rate'] > 0){?><div class="subtitulo_info"><b>Stagger:</b> <?=$skill['stagger_rate']?></div><?php }?>
-                                    <?php if($skill['stagger_rate_pressure'] > 0){?><div class="subtitulo_info"><b>Pressão:</b> <?=$skill['stagger_rate_pressure']?></div><?php }?>
-                                    <?php if($skill['atb_regain'] > 0){?><div class="subtitulo_info"><?=$skill['atb_regain']?> ATB Recuperado</div><?php }?>
+                                    <?php if($skill['stagger_rate'] > 0){?><div class="subtitulo_nome"><b>Stagger:</b> <?=$skill['stagger_rate']?></div><?php }?>
+                                    <?php if($skill['stagger_rate_pressure'] > 0){?><div class="subtitulo_nome"><b>Pressão:</b> <?=$skill['stagger_rate_pressure']?></div><?php }?>
+                                    <?php if($skill['atb_regain'] > 0){?><div class="subtitulo_nome"><?=$skill['atb_regain']?> ATB Recuperado</div><?php }?>
                                 </div>
                                 <?php if($skill['interrupt_strength'] > 0 || $skill['interrupt_defense'] > 0) {?>
                                 <div class="subtitulo color2">
