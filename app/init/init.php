@@ -51,7 +51,7 @@ class Init
             
             $this->setDB('localhost', 'localhost');
             $this->setDB('usuario', 'root');
-            $this->setDB('password', '');
+            $this->setDB('password', 'NWYeX9x.I@-Y2ImX');
             $this->setDB('db_name', 'nibel_api');
         }else{
             $this->setSite('url', 'https://www.savecrystal.com.br/');

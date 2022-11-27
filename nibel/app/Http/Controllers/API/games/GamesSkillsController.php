@@ -114,6 +114,12 @@ class GamesSkillsController extends Controller
         }               
         $formulario->setMax(1);
         $formulario->createRow();
+        $formulario->setFields($table.'.atb_cost', 'Custo ATB', 'text', $info->atb_cost, 'auto');
+        $formulario->setFields($table.'.stagger_rate', 'Stagger Rate', 'text', $info->stagger_rate, 'auto');
+        $formulario->setFields($table.'.stagger_rate_pressure', 'Stagger Rate Pressure', 'text', $info->stagger_rate_pressure, 'auto');
+        $formulario->setFields($table.'.atb_regain', 'Reganho de ATB', 'text', $info->atb_regain, 'auto');
+        $formulario->setFields($table.'.interrupt_strength', 'Força interrupta', 'text', $info->interrupt_strength, 'auto');
+        $formulario->createRow();
         $formulario->setFields($table.'.element', 'Elemento', 'select', $element->getByIdForTable($info->element), 4);
         $formulario->setSource('api/gamesElements/autocomplete');
         $formulario->setAppend('button', '', ['function' => 'pinField', 'params' => $table . '.element'], 'fas fa-thumbtack');

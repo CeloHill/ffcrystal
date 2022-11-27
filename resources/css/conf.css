@@ -4191,6 +4191,16 @@ aside .menu-inside a[data-type="armor"]:hover{
     padding: 4px 15px;
     flex: 4;
 }
+.bloco-menu-habilidades .subtitulo .subtitulo_info {
+    font-weight: normal;
+    background-color: #607579;
+    height: 100%;
+    padding: 4px 6px;
+    color: #b6d5ec;
+    flex: 1;
+    white-space: nowrap;
+    text-align: center;
+}
 .bloco-menu-habilidades .titulo .titulo_ap {
     font-weight: normal;
     background-color: #607579;
@@ -4217,6 +4227,7 @@ aside .menu-inside a[data-type="armor"]:hover{
     font-size: 12px;
     font-weight: 400;
     color: #FFF;
+    display: flex;
 }
 .bloco-menu-habilidades .descricao {
     padding: 4px 15px;
