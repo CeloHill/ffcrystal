@@ -274,12 +274,11 @@
                                     <div class="subtitulo_nome"><?=$skill['subtitle']?></div>
                                     <?php if($skill['atb_regain'] > 0){?><div class="subtitulo_info"><?=$skill['atb_regain']?> ATB Recuperado</div><?php }?>
                                 </div>
-                                <?php if($skill['interrupt_strength'] > 0) {?>
-                                <div class="subtitulo">
+                                <?php if($skill['interrupt_strength'] > 0 || $skill['interrupt_defense'] > 0) {?>
+                                <div class="subtitulo color2">
+                                    <?php } if($skill['interrupt_strength'] > 0) {?>
                                     <div class="subtitulo_nome"><b>Força Interrupta: </b> <?=$skill['interrupt_strength']?></div>
-                                </div>
-                                <?php } if($skill['interrupt_defense'] > 0) {?>
-                                <div class="subtitulo">
+                                    <?php } if($skill['interrupt_defense'] > 0) {?>
                                     <div class="subtitulo_nome"><b>Defesa Interrupta: </b> <?=$skill['interrupt_defense']?></div>
                                 </div>
                                 <?php } if($skill['video'] > 0 || $skill['video_remaster'] > 0){                                    
