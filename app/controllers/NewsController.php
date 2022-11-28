@@ -31,7 +31,7 @@ class NewsController extends Init
         return $body;
     }
 
-    public function newsBuildList($query = '', $pageSize = 20, $filter=[], $newsPerLine = 3)
+    public function newsBuildList($query = '', $pageSize = 21, $filter=[], $newsPerLine = 3)
     {
         $news            = new News();
         $lista           = $news->getList($query, $pageSize, $filter);

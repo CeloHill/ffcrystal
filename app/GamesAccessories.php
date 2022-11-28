@@ -176,10 +176,11 @@ class GamesAccessories extends Init{
                                                             FROM $this->table ar
                                                             LEFT JOIN games_parents p ON p.games_id = $game, games gr 
                                                             WHERE gr.id = p.games_parent_id 
-                                                            AND ar.games_id = p.games_parent_id)) as total 
+                                                            AND ar.games_id = p.games_parent_id
+                                                            AND g.games_types_id = 5)) as total 
                                         FROM $this->table a, games g 
-                                        WHERE g.id = a.games_id 
-                                        AND a.games_id = $game");
+                                        WHERE ((g.id = a.games_id AND a.games_id = $game)
+                                            OR (a.games_id = g.games_parent_id AND g.games_types_id = 5 AND g.id = $game))");
         $retorno = $count->fetchAll(\PDO::FETCH_ASSOC);
         return $retorno[0]['total'];
     }

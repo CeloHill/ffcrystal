@@ -69,7 +69,7 @@
             link: true,
             selecionado: <?=(defined('PAGINA')) ? PAGINA : 1?>,
             qtdNumeros: 5,
-            qtdPorPagina:<?=QTDPORPAGINA?>
+            qtdPorPagina:21
         });
 
     });  

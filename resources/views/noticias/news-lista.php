@@ -92,7 +92,7 @@
                     selecionado: 1,
                     qtdNumeros: 5,
                     link: true,
-                    qtdPorPagina:<?=QTDPORPAGINA?>
+                    qtdPorPagina:21
                 });
             }
         });
@@ -103,7 +103,7 @@
             link: true,
             selecionado: <?=(defined('PAGINA')) ? PAGINA : 1?>,
             qtdNumeros: 5,
-            qtdPorPagina:<?=QTDPORPAGINA?>
+            qtdPorPagina:21
         });
 
     });  

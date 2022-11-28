@@ -160,7 +160,7 @@ class News extends Init{
         return $retorno;
     }
 
-    public function getList($query = '', $pageSize = 20, $filter = [], $order = 'id DESC')
+    public function getList($query = '', $pageSize = 21, $filter = [], $order = 'id DESC')
     {
         if(!defined('PAGINA')){
             $inicio = 0;

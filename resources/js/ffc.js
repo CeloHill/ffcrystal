@@ -1128,7 +1128,7 @@ function ScrollTopoSite(){
                 var className         = '';
                 var classSetaE        = '';
                 var classSetaD        = '';
-                var max_pag           = parseInt( parseInt( qtdTotal / qtdPorPagina ) + 1 );
+                var max_pag           = ( parseInt( qtdTotal - qtdPorPagina ) == 0 ? parseInt( qtdTotal / qtdPorPagina ) : parseInt( parseInt( qtdTotal / qtdPorPagina ) + 1 ));
 
                 if( parseInt(selecionado - nc) <= 0 ){
                     inicio = 1;
@@ -1167,7 +1167,7 @@ function ScrollTopoSite(){
                 html += `<li class="pag-left ` + classSetaE + `"> 
                     <span><i class="bi bi-chevron-left"></i></span> 
                 </li>`; 
-
+                console.log('inicio', inicio, fim, qtdPorPagina, qtdTotal)
                 for (var i = inicio; i <= fim; i++) {
                     className = '';
                     if(i == selecionado){
