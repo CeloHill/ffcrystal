@@ -151,7 +151,7 @@ class GamesProfileController extends Init
                 $menu['Habilidades']['name'] = $config['skills_name'];
             } 
         }
-        if(!isset($_SESSION)){
+        if(isset($_SESSION)){
             echo $config['skills_name']; die();
         }
         $itens = new GamesItens();
