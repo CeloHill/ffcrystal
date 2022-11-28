@@ -4195,6 +4195,7 @@ aside .menu-inside a[data-type="armor"]:hover{
     position: relative;
     padding: 4px 15px;
     flex: 4;
+    white-space: nowrap;
 }
 .bloco-menu-habilidades .subtitulo .subtitulo_info {
     font-weight: normal;
