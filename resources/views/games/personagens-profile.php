@@ -306,7 +306,9 @@
                                 </div>
                                 <?php }?>
                                 <?php if(empty($_video_url)){?>
-                                <img class="img-main-skills" src="<?=$skill['img_principal']?>">
+                                <a title="Galeria Image" href="<?=$skill['img_principal']?>" rel="shadowbox" id="<?=$skill['id']?>">
+                                    <img class="img-main-skills" src="<?=$skill['img_principal']?>">
+                                </a>
                                 <?php }?>
                                 <div class="descricao">
                                     <?=$this->TextToImage($this->TextToLink($skill['description'], $game['url']))?>
