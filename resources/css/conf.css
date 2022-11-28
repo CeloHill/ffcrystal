@@ -10117,7 +10117,7 @@ h3.titulo-artigo{
 }
 .inner-shadow .circulo.big .circle-progress-value,
 .inner-shadow .circulo.big.midia .circle-progress-value {
-
+    stroke: #FFF;
 }
 .inner-shadow .circulo.big .circle-progress-circle,
 .inner-shadow .circulo.big.midia .circle-progress-circle {
