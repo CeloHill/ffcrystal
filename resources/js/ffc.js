@@ -716,9 +716,19 @@ function Crystalize(){
 }
 
 function tooltipUp(){
-    console.log('tooltip fucked')
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl, {
+        trigger : 'hover'
+    }))
+}
+
+function tooltipForceHide() {
+    const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltips.forEach((tooltip) => {
+        const instance = bootstrap.Tooltip.getInstance(tooltip);
+        console.log(instance)
+        instance.hide();
+    })
 }
 
 var digitacao = (function(){

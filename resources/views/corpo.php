@@ -781,19 +781,23 @@
                     })
 
                     cj('*[data-opt="backstage"]').on('click', function(){
+                        tooltipForceHide();
                         window.open('http://backstage.savecrystal.com.br/', '_blank');
                     })
 
                     cj('*[data-opt="edit"], .topo_site .logado .user-box .top-info figure img').on('click', function(){
+                        tooltipForceHide();
                         screenUser.$refs.UserScreen.show('edit');
                         sideMenuMobile('close');
                     })
 
                     cj('*[data-opt="config"]').on('click', function(){
+                        tooltipForceHide();
                         screenUser.$refs.UserScreen.show('config');
                     })
                     
                     cj('*[data-gameList="Favoritos"], *[data-gameList="Desejos"], *[data-gameList="Zerados"], *[data-gameList="Colecao"]').on('click', function(){
+                        tooltipForceHide();
                         screenUser.$refs.UserScreen.show('games');
                     })
                     
