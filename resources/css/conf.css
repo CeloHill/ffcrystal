@@ -10087,16 +10087,16 @@ h3.titulo-artigo{
 }
 /* progressBar... */
 .circle-progress-value {
-	stroke-width: 5px;
-	stroke: #31adbb;
-	stroke-linecap: round;
+    stroke-width: 3px;
+    stroke: #e71558;
+    stroke-linecap: round;
 }
 .circle-progress-circle {
-	stroke-width: 7px;
-	stroke: #d8e0e5;
+    stroke-width: 5px;
+    stroke: #ecf0f3;
 }
 .circle-progress-text {
-    fill: #31adbb;
+    fill: #404f58;
     font-size: 30px;
     font-family: 'Roboto Condensed',Arial;
     font-weight: 600;
