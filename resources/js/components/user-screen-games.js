@@ -108,24 +108,18 @@ Vue.component('crystal-user-screen-games', {
             });
         },
         hideTooltips(){
-            // var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            // var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            //     var tooltip = new bootstrap.Tooltip(tooltipTriggerEl, {
-            //         sanitizeFn: function (content) {
-            //           return DOMPurify.sanitize(content)
-            //         }
-            //     });
-            //     tooltip.hide();
-            // });
+            const tooltips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+            tooltips.forEach((tooltip) => {
+                const instance = bootstrap.Tooltip.getInstance(tooltip);
+                console.log(instance)
+                instance.hide();
+            })
         },
         activateTooltip(){
-            // this.hideTooltips();
-            // this.$nextTick(() => {
-            //     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            //     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            //         return new window.bootstrap.Tooltip(tooltipTriggerEl)
-            //     });
-            // });
+            const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+            const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new window.bootstrap.Tooltip(tooltipTriggerEl, {
+                trigger : 'hover'
+            }))
         }
     },
     mounted() {
