@@ -152,6 +152,7 @@ class GamesProfileController extends Init
             } 
         }
         if(isset($_SESSION)){
+            var_dump($config['skills_name']);
             echo $game['id'] . ': ' . $config['skills_name']; die();
         }
         $itens = new GamesItens();
