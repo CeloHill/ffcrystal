@@ -151,7 +151,9 @@ class GamesProfileController extends Init
                 $menu['Habilidades']['name'] = $config['skills_name'];
             } 
         }
-
+        if(!isset($_SESSION)){
+            echo $config['skills_name']; die();
+        }
         $itens = new GamesItens();
         if ($itens->countByGame($game['id']) > 0){
             $menu['Itens']['show'] = true;    
