@@ -146,6 +146,10 @@ class GamesProfileController extends Init
                 $menu['Habilidades']['name'] = $config['skills_name'];
             } 
             $total++;
+        }else{
+            if(!empty($config)){
+                $menu['Habilidades']['name'] = $config['skills_name'];
+            } 
         }
 
         $itens = new GamesItens();

@@ -5935,6 +5935,10 @@ footer .conteudo{
 .game-precos .discount{
     color: #e81f59 !important;
 }
+.game-precos .discount-alert i{
+    background: #FFF;
+    border-radius: 50%;
+}
 .game-precos .discount-alert{
     position: absolute;
     left: -7px;
