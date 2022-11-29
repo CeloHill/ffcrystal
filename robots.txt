@@ -3,3 +3,5 @@ Disallow:
 Disallow:/resources/js/
 Disallow:/resources/fonts/
 Sitemap: https://www.savecrystal.com.br/sitemap.xml
+Sitemap: https://www.savecrystal.com.br/sitemap_full.xml
+Sitemap: https://www.savecrystal.com.br/sitemap_4307598_images.xml
