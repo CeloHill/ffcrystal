@@ -9,9 +9,8 @@
     var cjs = function( selector ){
         var option = {
             on( event, fn ){                
-                if(fn == undefined){
-                    console.log('on event', event, fn, selector);
-                    if(event == 'keydown' || event == 'keyup' || event == 'keypress'){
+                if(fn === undefined){
+                    if(event === 'keydown' || event === 'keyup' || event === 'keypress'){
                         if(typeof selector === 'object'){
                             if(selector.length == undefined){
                                 selector.dispatchEvent(new KeyboardEvent(event,{'key':'a'}));
@@ -26,7 +25,7 @@
                                 v.dispatchEvent(new KeyboardEvent(event,{'key':'a'}));
                             });
                         }
-                    }else if(event == 'click'){
+                    }else if(event === 'click'){
                         if(typeof selector === 'object'){
                             if(selector.length == undefined){
                                 selector.click();
@@ -43,12 +42,14 @@
                     if(typeof selector === 'object'){
                         if(selector.length === undefined || selector.length == 0){
                             selector.addEventListener(event, fn);
+                            selector.replaceWith(selector.cloneNode(true));
                         }else{
                             if(Object.is(window, selector)){
                                 selector.addEventListener(event, fn);
                             }else{    
                                 selector.forEach(function(item){
                                     item.addEventListener(event, fn);
+                                    item.replaceWith(selector.cloneNode(true));
                                 })
                             }
                         }        

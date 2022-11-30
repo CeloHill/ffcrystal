@@ -259,28 +259,6 @@
                         </section>
                     </li>
                     <?php } ?>
-                    <li style="overflow: auto; display: none;">
-                        <div class="bloco-mobile-menu-games">
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxvi/" class="mobileffmenu mffxvi">Final Fantasy XV</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxv/" class="mobileffmenu mffxv">Final Fantasy XV</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxiv/" class="mobileffmenu mffxiv">Final Fantasy XIV</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxiii2/" class="mobileffmenu mffxiii2">Final Fantasy XIII-2</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxiii/" class="mobileffmenu mffxiii">Final Fantasy XIII</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxii/" class="mobileffmenu mffxii">Final Fantasy XII</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyxi/" class="mobileffmenu mffxi">Final Fantasy XI</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyx2/" class="mobileffmenu mffx2">Final Fantasy X-2</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyx/" class="mobileffmenu mffx">Final Fantasy X</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyix/" class="mobileffmenu mffix">Final Fantasy IX</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyviii/" class="mobileffmenu mffviii">Final Fantasy VIII</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyvii/" class="mobileffmenu mffvii">Final Fantasy VII</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyvi/" class="mobileffmenu mffvi">Final Fantasy VI</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyv/" class="mobileffmenu mffv">Final Fantasy V</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyiv/" class="mobileffmenu mffiv">Final Fantasy IV</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyiii/" class="mobileffmenu mffiii">Final Fantasy III</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasyii/" class="mobileffmenu mffii">Final Fantasy II</a>
-                            <a href="<?=$this->getSite('url')?>games/finalfantasy/" class="mobileffmenu mffi">Final Fantasy I</a>
-                        </div>
-                    </li>
                     <li><a href="<?=$this->getSite('url')?>" class="" title="Principal">Home</a></li>
                     <li><a href="<?=$this->getSite('url')?>games/" class="" title="Games">Games</a></li>
                     <li><a href="<?=$this->getSite('url')?>noticias/" class="" title="Artigos">Artigos</a></li>
@@ -557,84 +535,6 @@
                             </div>
                             <?php }?>  
                         </div>
-                        <div class="menu-logos-ff" style="display: none;">
-                            <ul class="menu-ff">
-                                <!-- <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxvi/" class="menu-numeros xvi" title="XVI">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li> -->
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxv/" class="menu-numeros xv" title="XV">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <!-- <li class="disabled"> -->
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxivarealmreborn/" class="menu-numeros xiv" title="XIV">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxiii/" class="menu-numeros xiii" title="XIII">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxii/" class="menu-numeros xii" title="XII">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyxi/" class="menu-numeros xi" title="XI">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyx/" class="menu-numeros x" title="X">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyix/" class="menu-numeros ix" title="IX">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyviii/" class="menu-numeros viii" title="VIII">
-                                        <span class="full-color" style="background-position: center 17px;"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyvii/" class="menu-numeros vii" title="VII">
-                                        <span class="full-color" style="background-position: center -4px;"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>games/finalfantasyvi/" class="menu-numeros vi" title="VI">
-                                        <span class="full-color" style="background-position: center -4px;"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li>
-                                <!--
-                                <li>
-                                    <a href="<?=$this->getSite('url')?>videos/" class="menu-numeros v disabled" title="V">
-                                        <span class="full-color"></span>
-                                        <span class="num"></span>
-                                    </a>
-                                </li> -->
-                            </ul>
-                        </div>                        
                     </div>
                 </div>
             </div>
@@ -760,6 +660,14 @@
             <crystal-user-screen tela="edit" ref="UserScreen"></crystal-user-screen>
         </div>
         <?php }?>
+        <!-- <div class="toast align-items-center text-bg-primary border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                Hello, world! This is a toast message.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div> -->
         <script>
             var crystal = [
                 {

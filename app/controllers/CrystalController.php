@@ -434,6 +434,33 @@ class CrystalController extends Init
         }
     }
 
+    public function followUser ($user_id)
+    {
+        $success = false;
+        $user = new Users();
+        $uModel = new Updates();
+        $mail = new EmailController();
+        if($user->checkUserFollowing($user_id)['total'] == 0){
+            $success = $user->followUser($user_id);
+            $user_info = $user->getUser($user_id);
+            $uModel->add(22, [$_SESSION['users_id']], $this->getSite('url') . 'membros/' . $_SESSION['username'] . '/', $_SESSION['avatar'], 'bi bi-tropical-storm', $user_id);
+            $mail->followingUser($user_id, $user_info['username'], $user_info['email'], (empty($_SESSION['name']) ? $_SESSION['username'] : $_SESSION['name']), $_SESSION['username']);
+            $mail->executeEmailList();
+        }
+
+        return json_encode(['success' => $success]);
+    }
+
+    public function unfollowUser ($user_id)
+    {
+        $success = false;
+        $user = new Users();
+        if($user->checkUserFollowing($user_id)['total'] > 0){
+            $success = $user->unfollowUser($user_id);
+        }
+        return json_encode(['success' => $success]);
+    }
+
     public function user($action)
     {
         if(isset($_SESSION['users_id'])){

@@ -201,7 +201,59 @@ class Users extends Init{
         $rows    = $this->Db()->query($sql);
         $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
         return (isset($retorno[0])) ? $retorno[0] : [];
-        
+    }
+
+    public function checkUserFollowing($user)
+    {
+        $sql     = "SELECT COUNT(id) as total
+                    FROM users_following 
+                    WHERE users_following_id = $user
+                    AND users_id = {$_SESSION['users_id']}";
+        $rows    = $this->Db()->query($sql);
+        $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
+        return (isset($retorno[0])) ? $retorno[0] : [];
+    }
+
+    public function followUser($user)
+    {
+        $sql     = "INSERT INTO users_following(users_id, users_following_id, created_at) VALUES (?, ?, NOW())";
+        $up  = $this->Db()->prepare($sql);
+        if($up->execute([$_SESSION['users_id'], $user])){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public function unfollowUser($user)
+    {
+        $sql     = "DELETE FROM users_following WHERE users_id = ? AND users_following_id = ?";
+        $up  = $this->Db()->prepare($sql);
+        if($up->execute([$_SESSION['users_id'], $user])){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public function totalFollowers($user)
+    {
+        $sql     = "SELECT COUNT(id) as total
+                    FROM users_following
+                    WHERE users_following_id = '$user'";
+        $rows    = $this->Db()->query($sql);
+        $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
+        return (isset($retorno[0])) ? $retorno[0] : [];
+    }
+
+    public function totalFollowing($user)
+    {
+        $sql     = "SELECT COUNT(id) as total
+                    FROM users_following
+                    WHERE users_id = '$user'";
+        $rows    = $this->Db()->query($sql);
+        $retorno = $rows->fetchAll(\PDO::FETCH_ASSOC);
+        return (isset($retorno[0])) ? $retorno[0] : [];
     }
 
     public function getUserSocial($id)

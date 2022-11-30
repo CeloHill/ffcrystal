@@ -176,7 +176,7 @@
                     <?php }?>                    
                 </section>
                 <aside class="col-lg-4">
-                    <?php if(isset($promotions['lista'])){ ?>
+                    <?php if(isset($promotions['lista']) && count($promotions['lista']) > 0){ ?>
                     <section class="bloco-lateral menu-inside">
                         <h3>
                             Games em Promoção!

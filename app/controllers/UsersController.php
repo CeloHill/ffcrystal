@@ -53,7 +53,6 @@ class UsersController extends Init
         $user = new Users;
         $usuario = $user->getUser($username);
         $level   = $this->level($usuario['exp']);
-        // print_r($level); die();
         $usuario['level']      = $level['level'];
         $usuario['level_perc'] = intval(((($level['next'] - $level['prev']) > 0) ? (($usuario['exp'] * 100)/$level['next']) : 0));
         if(count($usuario) == 0 || empty($username)){
@@ -64,7 +63,8 @@ class UsersController extends Init
             }
         }
         $usuario['social'] = $user->getUserSocial($usuario['id']);
-        // print_r($usuario); die();
+        $usuario['followers'] = $user->totalFollowers($usuario['id'])['total'];
+        $usuario['following'] = $user->totalFollowing($usuario['id'])['total'];
         $nMod = new NowPlaying();
         $jogando = '';
         if(isset($nMod->get($usuario['id'])[0])){

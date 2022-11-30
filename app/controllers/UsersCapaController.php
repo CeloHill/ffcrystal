@@ -21,6 +21,7 @@ class UsersCapaController extends UsersController
         $this->setBreadcrumbs(['title'=>'Membros', 'url'=>$this->getSite('url') . 'membros/']);
 
         $uMod  = new Users();
+        $following = $uMod->checkUserFollowing($usuario['id']);
         $retorno['listas'] = $uMod->getUsersGamesLists('*', $usuario['id'], 15);
         foreach($retorno['listas'] as $key => $lista){
             $retorno['games'][$lista['games_id']]['title']    = $lista['title'];
@@ -34,7 +35,7 @@ class UsersCapaController extends UsersController
         
         $corpoProfile  = $this->view('users/profile', compact('usuario', 'retorno'));
         $body['site']  = $this->getSite(true);
-        $body['html']  = $this->view('users/corpo-perfil', compact('usuario', 'corpoProfile', 'jogando'));
+        $body['html']  = $this->view('users/corpo-perfil', compact('usuario', 'corpoProfile', 'jogando', 'following'));
         $body['breadcrumbs'] = $_breadcrumbs;
 
         return $body;

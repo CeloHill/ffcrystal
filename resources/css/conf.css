@@ -1521,6 +1521,24 @@ main.menu-reduzido{
     display: flex;
     color: #474e56;
 }
+.lista-ajax-updates .bloco-scroll ul li a figure img{
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: 6px;
+}
+.lista-ajax-updates .bloco-scroll ul li a figure{
+    width: 70px;
+    /* height: 100%; */
+    background: #eaecef;
+    /* float: left; */
+    margin: 0;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    text-align: center;
+    flex-direction: column;;
+}
 .lista-ajax-updates .bloco-scroll .message-no-update{
     float: left;
     width: 100%;
@@ -2112,7 +2130,7 @@ main.menu-reduzido{
 .boxmenu .-primary li.--last{
     border-radius: 0 4px 4px 0;
 }
-.boxmenu .-primary li:not(.-more):not(.addbt){
+.boxmenu .-primary li:not(.-more):not(.addbt):not(.addbt2){
     float: left;
     padding: 0;
     margin: 0;
@@ -2128,7 +2146,8 @@ main.menu-reduzido{
 .boxmenu .-primary li.-more{
     position: relative;
 }
-.boxmenu .-primary .addbt .bloco .log-icone{
+.boxmenu .-primary .addbt .bloco .log-icone,
+.boxmenu .-primary .addbt2 .bloco .log-icone{
     position: absolute;
     bottom: -7px;
     font-size: 15px;
@@ -2141,7 +2160,23 @@ main.menu-reduzido{
     padding-top: 1px;
     color: #2b95a1;
 }
-.boxmenu .-primary .addbt{
+.boxmenu .-primary .addbt.gold.left:hover, 
+.boxmenu .-primary .addbt2.gold.left:hover{
+    background-color: #e53a34;
+    color: #FFF;
+}
+.boxmenu .-primary .addbt.gold:hover,
+.boxmenu .-primary .addbt2.gold:hover{
+    background-color: #e5a634;
+    color: #FFF;
+}
+.boxmenu .-primary .addbt.gold,
+.boxmenu .-primary .addbt2.gold{
+    background-color: #ffbe47;
+    color: #FFF;
+}
+.boxmenu .-primary .addbt,
+.boxmenu .-primary .addbt2{
     background-color: #c2cbcd;
     color: #828c97;
     font-size: 17px;
@@ -2154,14 +2189,16 @@ main.menu-reduzido{
     border-right: 1px solid #3d4652; */
     margin-top: 0px;
 }
-.boxmenu .-primary .addbt > .selecionado {
+.boxmenu .-primary .addbt > .selecionado,
+.boxmenu .-primary .addbt2 > .selecionado {
     padding: 18px 20px;
     padding-bottom: 19px;
     float: left;
     overflow: hidden;
 }
 
-.boxmenu .-primary .addbt.logged{
+.boxmenu .-primary .addbt.logged,
+.boxmenu .-primary .addbt2.logged{
     background-color: #e7eced;
     color: #474e56;
     font-size: 17px;
@@ -2170,7 +2207,14 @@ main.menu-reduzido{
     position: relative;
     margin-top: 0px;
 }
+.boxmenu .-primary .addbt2 i.left-user,
+.boxmenu .-primary .addbt2:hover i{
+    display: none;
+}
 
+.boxmenu .-primary .addbt2:hover i.left-user{
+    display: block;
+}
 .boxmenu .-primary{
     float: left;
     list-style: none;
@@ -3058,9 +3102,22 @@ main.menu-reduzido{
 .inner-shadow .info .usuario-info{
     float: left;
     margin-left: 30px;
-    margin-top: 4px;
+    margin-top: 0px;
     color: #FFF;
     width: calc(100% - 200px);
+}
+.followers-numbers span:first-of-type{
+    padding-right: 15px;
+    border-right: 1px dashed #FFF;
+}
+.followers-numbers span{
+    float: left;
+    margin-right: 15px;
+}
+.followers-numbers{
+    font-size: 12px;
+    margin-top: 10px;
+    float: left;
 }
 .topo-interno.user-set .inner-shadow{
     backdrop-filter: blur(15px);

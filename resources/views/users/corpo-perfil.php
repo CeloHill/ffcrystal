@@ -20,6 +20,10 @@
                             <div class="num">Level <?=$usuario['level']?></div>
                             <div class="barra"><div class="barra-atual" style="width: <?=$usuario['level_perc']?>%;"></div></div>
                         </div>
+                        <div class="followers-numbers">
+                            <span><?=($usuario['followers'] == 1) ? '<b>1</b> Seguidor' : '<b>' . $usuario['followers'] . '</b> Seguidores'?></span>
+                            <span>Seguindo <b><?=$usuario['following']?></b></span>
+                        </div>
                     </div>                    
                 </div>
             </div>
@@ -43,8 +47,24 @@
                                     </span>
                                 </span>
                             </li>
+                            <?php }elseif($_SESSION['users_id'] === $usuario['id']){?>
+                            <li class="addbt editbt gold" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Editar Profile">
+                                <span class="selecionado">
+                                    <span class="bloco"> 
+                                        <i class="bi bi-pencil-square"></i>
+                                    </span>
+                                </span>
+                            </li>
                             <?php }else{?>
-                            <li class="addbt" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Sistema de conexão ainda em desenvolvimento">
+                            <li class="gold addbt2 left" style="display: <?=($following['total'] > 0 ? 'block' : 'none') ?>;" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?="Deixar de seguir @{$usuario['username']}"?>">
+                                <span class="selecionado">
+                                    <span class="bloco"> 
+                                        <i class="bi bi-tropical-storm"></i>
+                                        <i class="bi bi-x-circle left-user"></i>
+                                    </span>
+                                </span>
+                            </li>
+                            <li class="gold addbt" style="display: <?=($following['total'] > 0 ? 'none' : 'block') ?>;" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?="Seguir @{$usuario['username']}"?>">
                                 <span class="selecionado">
                                     <span class="bloco"> 
                                         <i class="bi bi-tropical-storm"></i>
@@ -149,11 +169,59 @@
         })
     }
 
+    function unfollow(){
+        cj('.addbt2.left').on('click', function(){
+            const info = fetch(site_url() + 'crystal/unfollowUser/<?=$usuario['id']?>/', {
+                method:'POST'
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+            
+            const build = async () => {
+                const _json = await info;
+                if(_json.success){
+                    cj('.addbt2').hide();
+                    cj('.addbt').show()
+                }
+            };
+            
+            build();
+        })
+    }
+
+    function follow(){
+        cj('.addbt').on('click', function(){
+            const info = fetch(site_url() + 'crystal/followUser/<?=$usuario['id']?>/', {
+                method:'POST'
+            })
+            .then((response) => response.json())
+            .then((info) => {
+                return info;
+            });
+            
+            const build = async () => {
+                const _json = await info;
+                if(_json.success){
+                    cj('.addbt2').show();
+                    cj('.addbt').hide()
+                }
+            };
+            
+            build();
+        })
+    }
+
     docReady(function() {
-        <?php if(isset($_SESSION['users_id'])){?>
-        var gameList = new Vue({
-            el: '#crystalAddGameList'
-        });
+        <?php if($_SESSION['users_id'] !== $usuario['id']){?>
+        unfollow()
+        follow()
+        
+        <?php }else{?>
+            cj('.addbt').on('click', function(){
+                cj('*[data-opt="edit"]').on('click')
+            });
         <?php }?>
     });
 </script>
