@@ -21,7 +21,7 @@ class UsersCapaController extends UsersController
         $this->setBreadcrumbs(['title'=>'Membros', 'url'=>$this->getSite('url') . 'membros/']);
 
         $uMod  = new Users();
-        $following = $uMod->checkUserFollowing($usuario['id']);
+        $following = (isset($_SESSION['id']) ? $uMod->checkUserFollowing($usuario['id']) : false);
         $retorno['listas'] = $uMod->getUsersGamesLists('*', $usuario['id'], 15);
         foreach($retorno['listas'] as $key => $lista){
             $retorno['games'][$lista['games_id']]['title']    = $lista['title'];
